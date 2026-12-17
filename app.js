@@ -22,6 +22,28 @@
   let src = "direct";
   try { src = new URLSearchParams(location.search).get("src") || (document.referrer ? new URL(document.referrer).hostname : "direct"); } catch (e) {}
   const MAIL = window.BARWA_MAIL || "";
+  // عدّاد مخفي: أرقام بس من غير أي بيانات شخصية. لو العدّاد واقع، الموقع بيكمل عادي
+  const COUNT_NS = window.BARWA_COUNT_NS || "";
+  function bump(key) {
+    if (!COUNT_NS || typeof fetch !== "function") return;
+    try {
+      const ctl = typeof AbortController === "function" ? new AbortController() : null;
+      if (ctl) setTimeout(() => { try { ctl.abort(); } catch (e) {} }, 4000);
+      fetch("https://abacus.jasoncameron.dev/hit/" + COUNT_NS + "/" + key, { mode: "no-cors", cache: "no-store", keepalive: true, signal: ctl ? ctl.signal : undefined }).catch(() => {});
+    } catch (e) {}
+  }
+  function srcGroup(s) {
+    s = String(s || "").toLowerCase();
+    if (!s || s === "direct") return "direct";
+    if (s === "fb" || s.indexOf("facebook") >= 0 || s === "fb.com" || s.indexOf("fb.me") >= 0) return "fb";
+    if (s === "ig" || s.indexOf("instagram") >= 0) return "ig";
+    if (s === "x" || s === "t.co" || s === "twitter.com" || s === "x.com" || s.indexOf("twitter") >= 0) return "x";
+    if (s === "tt" || s.indexOf("tiktok") >= 0) return "tiktok";
+    if (s === "wa" || s.indexOf("whatsapp") >= 0) return "wa";
+    if (s === "share") return "share";
+    if (s.indexOf("github.io") >= 0 || s.indexOf("vercel.app") >= 0) return "direct";
+    return "other";
+  }
   // stage: "تسجيل" أول ما يبدأ، و"نتيجة" لما يخلص
   function sendLead(b, stage) {
     const tasks = [];
@@ -36,7 +58,14 @@
       };
       tasks.push(fetch("https://formsubmit.co/ajax/" + MAIL, {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail), keepalive: true,
-      }).then((r) => { if (!r.ok) throw new Error("mail"); }));
+      }).then((r) => r.json().catch(() => ({})).then((j) => {
+        const tag = stage === "نتيجة" ? "score" : "reg";
+        const ok = r.ok && String(j.success) === "true";
+        if (ok) { bump("mail_ok_" + tag); return; }
+        if (/activat/i.test(String(j.message || ""))) bump("mail_activate");
+        bump("mail_fail_" + tag);
+        throw new Error("mail");
+      }), () => { bump("mail_fail_" + (stage === "نتيجة" ? "score" : "reg")); throw new Error("mail"); }));
     }
     if (ENDPOINT) tasks.push(post(Object.assign({ kind: "lead", stage, vid, src }, b)));
     return Promise.all(tasks);
@@ -53,10 +82,14 @@
     // نص عادي عشان المتصفح ما يعملش طلب استئذان قبله
     return fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true });
   }
+  const COUNTED = { visit: 1, start: 1, finish: 1, share: 1, talk: 1, tofas: 1, group: 1, form_view: 1, form_start: 1, form_submit: 1 };
   function track(type, extra) {
+    if (COUNTED[type]) bump(type);
     try { post(Object.assign({ kind: "event", type, vid }, extra || {})).catch(() => {}); } catch (e) {}
   }
   track("visit", { src });
+  bump("visit_" + srcGroup(src));
+  if (!LS.getItem("barwa_counted")) { LS.setItem("barwa_counted", "1"); bump("visitor"); }
 
   let state = load();
   let cur = 0, tick = null;
@@ -371,9 +404,11 @@
     $("regBox").classList.toggle("hidden", !on); $("readyBox").classList.toggle("hidden", on);
     const p = profile();
     if (!on && p) $("hello").textContent = `أهلاً ${p.name}، جاهز؟`;
-    if (on) track("form_view");
+    if (on && !showReg.seen) { showReg.seen = true; track("form_view"); }
   }
   const rf = $("regForm");
+  let formStarted = false;
+  ["input", "change", "focusin"].forEach((ev) => rf.addEventListener && rf.addEventListener(ev, () => { if (!formStarted) { formStarted = true; track("form_start"); } }));
   function syncRole() { $("parentRow").classList.toggle("hidden", rf.elements.role.value !== "طالب"); }
   rf.querySelectorAll("input[name=role]").forEach((r) => r.addEventListener("change", () => { syncRole(); checkField("parent"); updateGo(); }));
   Object.keys(CHECKS).forEach((k) => {
@@ -409,7 +444,7 @@
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     showReg(false);
     beginExam();
-    if (!el.website.value) safeSend(b, "تسجيل");
+    if (!el.website.value) { track("form_submit"); safeSend(b, "تسجيل"); }
   }
   rf.onsubmit = (e) => { e.preventDefault(); submitReg(); };
   // على الموبايل: لما الكيبورد يقفل الصفحة بتتحرك، فالضغطة ساعات ما تتحسبش. بنحسبها من لمسة الصباع نفسها

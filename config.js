@@ -7,3 +7,5 @@ window.BARWA_ENDPOINT = "";
 window.BARWA_WA = "201156039209";
 // لينك جروب أو قناة الواتساب. لو فاضي، زرار الجروب مش هيظهر.
 window.BARWA_GROUP = "https://chat.whatsapp.com/Bx483xvIIo24mcxGcqL8iF";
+// اسم العدّاد المخفي (صفحة الأرقام stats.html). لو فاضي، مفيش عدّ.
+window.BARWA_COUNT_NS = "qureo_mm_2026";
