@@ -103,3 +103,8 @@ form input.good,form select.good{border-color:var(--green)}
 .rv .a.codea{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
 .endcard h3{margin:0 0 10px}
 .endcard .tofas-mini{margin-bottom:10px}
+.more-box{background:#eef2ff;border:2px solid var(--blue);border-radius:14px;padding:14px;margin:14px 0;text-align:center}
+.more-box b{display:block;font-size:17px;color:var(--blue);margin-bottom:4px}
+.more-box p{margin:0 0 10px;font-size:15px}
+.more-box p:last-child{margin:0}
+.more-box .btn{width:100%}

@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#1f4fd8">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <!-- شاشة البداية -->
@@ -22,11 +22,15 @@
     </div>
     <div class="card">
       <ul class="facts">
-        <li><b>٢٠</b> سؤال اختيار من متعدد</li>
+        <li><b>٢٠</b> سؤال اختيار من متعدد، زي الامتحان الحقيقي</li>
         <li><b>٤٠</b> دقيقة، والمؤقت بيبدأ أول ما تدوس ابدأ</li>
         <li>تقدر تسيب سؤال وترجعله من قايمة الأسئلة</li>
         <li>نتيجتك وشرح كل سؤال أول ما تخلص</li>
       </ul>
+      <div class="more-box">
+        <b>عايز تتمرن أكتر أو تحل أسئلة تانية؟</b>
+        <p>عندنا <span class="bank-count">٨٠</span> سؤال. كل امتحان بيجيبلك ٢٠ سؤال منهم في ٤٠ دقيقة، زي الامتحان الحقيقي. وبعد ما تخلص، دوس "امتحان جديد" وهنجيبلك امتحان جديد بأسئلة مختلفة.</p>
+      </div>
       <p class="hint">الأسئلة على جزء البرمجة في منهج الترم الأول: الطباعة، المتغيرات، العمليات الحسابية، الشروط، اللفات، المصفوفات، الدوال، ومقدمة HTML و CSS.</p>
       <div id="regBox">
         <h3 class="reg-title">اكتب بياناتك وابدأ</h3>
@@ -126,8 +130,10 @@
       <p class="hint" id="timeUpNote"></p>
       <div class="score"><span id="scoreNum">٠</span><small>من ٢٠</small></div>
       <p id="scoreMsg" class="msg"></p>
-      <div class="row">
-        <button id="retryBtn" class="btn">امتحان جديد</button>
+      <div class="more-box">
+        <b>عايز تتمرن أكتر أو تحل أسئلة تانية؟</b>
+        <p>دوس "امتحان جديد" وهنجيبلك ٢٠ سؤال مختلفين في ٤٠ دقيقة.</p>
+        <button id="retryBtn" class="btn primary big">امتحان جديد</button>
       </div>
       <div class="row">
         <button id="shareBtn" class="btn wa">ابعت درجتك على واتساب</button>
@@ -151,8 +157,10 @@
         <button class="btn js-share-any">شير في أي حتة</button>
       </div>
       <button class="btn tofas-mini hidden" data-where="end">عايز حل امتحان توفاس اللي اتعمل في المحافظات؟ ابعتلي على واتساب</button>
-      <div class="row">
-        <button class="btn primary js-retry">امتحان جديد</button>
+      <div class="more-box">
+        <b>عايز تتمرن أكتر أو تحل أسئلة تانية؟</b>
+        <p>دوس "امتحان جديد" وهنجيبلك ٢٠ سؤال مختلفين في ٤٠ دقيقة.</p>
+        <button class="btn primary big js-retry">امتحان جديد</button>
       </div>
     </div>
     <div class="card talk hidden">
@@ -170,8 +178,8 @@
   </section>
 
   <div id="toast" class="toast hidden"></div>
-<script src="config.js?v=9"></script>
-  <script src="questions.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+<script src="config.js?v=10"></script>
+  <script src="questions.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

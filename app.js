@@ -79,12 +79,19 @@
     css_size: ["العرض والطول width و height", D + "css/width-height", "width height في CSS"],
   };
   const MIN_OUT = 15;
+  const SEEN_KEY = "barwa_seen";
   const isOut = (q) => ["out", "lines", "code"].includes(q.check) || q.kind === "out";
   function pickIds() {
     const byTopic = {};
     window.QUESTIONS.forEach((q) => (byTopic[q.topic] = byTopic[q.topic] || []).push(q.id));
+    // الأسئلة اللي ظهرتله قبل كده بتيجي في الآخر، عشان كل امتحان جديد يبقى فيه أسئلة مختلفة
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || "[]"); } catch (e) {}
+    // اللي ما ظهرش خالص الأول، وبعده اللي ظهر من زمان
+    const age = (id) => seen.lastIndexOf(id);
+    const fresh = (arr) => shuffle(arr.slice()).sort((x, y) => age(x) - age(y));
     let ids = [];
-    QUOTA.forEach(([t, n]) => { ids = ids.concat(shuffle((byTopic[t] || []).slice()).slice(0, n)); });
+    QUOTA.forEach(([t, n]) => { ids = ids.concat(fresh(byTopic[t] || []).slice(0, n)); });
     if (ids.length < N) ids = ids.concat(shuffle(window.QUESTIONS.map((q) => q.id).filter((id) => !ids.includes(id))).slice(0, N - ids.length));
     ids = ids.slice(0, N);
     // نخلّي أغلب الامتحان أسئلة فيها كود ونسأل هيطبع إيه، زي امتحان توفاس
@@ -92,9 +99,11 @@
     shuffle(ids.map((id, i) => i)).forEach((i) => {
       if (outs >= MIN_OUT || isOut(byId[ids[i]])) return;
       const t = byId[ids[i]].topic;
-      const alt = shuffle(byTopic[t].filter((id) => isOut(byId[id]) && !ids.includes(id)))[0];
+      const alt = fresh(byTopic[t].filter((id) => isOut(byId[id]) && !ids.includes(id)))[0];
       if (alt) { ids[i] = alt; outs++; }
     });
+    seen = seen.filter((id) => !ids.includes(id)).concat(ids).slice(-200);
+    localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
     return ids;
   }
 
@@ -381,6 +390,7 @@
   };
   showReg(!profile());
   updateGo();
+  document.querySelectorAll(".bank-count").forEach((x) => (x.textContent = ar(window.QUESTIONS.length)));
 
   // لو فيه امتحان شغال أو خلصان قبل كده
   if (state && !state.done && remaining() > 0) $("resumeNote").classList.remove("hidden");
