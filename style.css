@@ -75,3 +75,8 @@ form input:not([type=radio]):not([type=checkbox]),form select{display:block;widt
 .rv.right .tag{color:var(--green)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50}
 .rv .why::before{content:"الشرح";display:block;font-weight:700;margin-bottom:2px}
+.talk{text-align:center;border:2px dashed #25d366;background:#f3fdf6}
+.talk-icon{font-size:34px;line-height:1}
+.talk h3{margin:8px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.chip{font:inherit;font-size:14px;border:1px solid #25d366;background:#fff;color:#128c4a;border-radius:999px;padding:7px 14px;cursor:pointer}

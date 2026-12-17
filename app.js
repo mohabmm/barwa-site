@@ -172,6 +172,13 @@
     if (copied) toast("اتنسخ، الزقه في أي حتة.");
     else window.prompt("انسخ اللينك ده:", url);
   }
+  const WA = String(window.BARWA_WA || "").replace(/\D/g, "");
+  if (WA) document.querySelectorAll(".talk").forEach((card) => {
+    card.classList.remove("hidden");
+    card.querySelectorAll("[data-msg]").forEach((b) => {
+      b.onclick = () => { track("talk"); window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(b.dataset.msg), "_blank", "noopener"); };
+    });
+  });
   $("homeWa").onclick = () => toWhatsApp(homeText("wa"));
   $("homeShare").onclick = () => shareAny(homeText("share").split("\n")[0], siteLink("share"));
   $("shareBtn").onclick = () => toWhatsApp(scoreText("wa"));
