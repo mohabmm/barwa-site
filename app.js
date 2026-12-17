@@ -10,6 +10,23 @@
   let vid = localStorage.getItem("barwa_vid");
   if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("barwa_vid", vid); }
   const ENDPOINT = window.BARWA_ENDPOINT || "";
+  const MAIL = window.BARWA_MAIL || "";
+  function sendLead(b) {
+    const tasks = [];
+    if (MAIL) {
+      const mail = {
+        _subject: "بروفة البرمجة: تسجيل جديد", _template: "table",
+        "الاسم": b.name || "-", "رقم الواتساب": b.phone || "-", "الإيميل": b.email || "-",
+        "المحافظة": b.gov || "-", "مين": b.role || "-", "الدرجة من 20": b.score == null ? "-" : String(b.score),
+        "موافق على الرسائل": "نعم", "رقم الجهاز": b.vid,
+      };
+      tasks.push(fetch("https://formsubmit.co/ajax/" + MAIL, {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail),
+      }).then((r) => { if (!r.ok) throw new Error("mail"); }));
+    }
+    if (ENDPOINT) tasks.push(post(b));
+    return Promise.all(tasks);
+  }
   function post(obj) {
     if (!ENDPOINT) return Promise.resolve();
     const body = JSON.stringify(obj);
@@ -163,7 +180,7 @@
     if (body.website) return;
     const btn = f.querySelector("button[type=submit]"); btn.disabled = true;
     try {
-      await post(body);
+      await sendLead(body);
       localStorage.setItem("barwa_lead", "1");
       f.classList.add("hidden"); $("leadDone").classList.remove("hidden");
     } catch (x) { err.textContent = "النت فصل، جرّب تاني."; btn.disabled = false; }
