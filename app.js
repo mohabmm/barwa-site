@@ -123,12 +123,28 @@
     // نص عادي عشان المتصفح ما يعملش طلب استئذان قبله
     return fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true });
   }
-  const COUNTED = { visit: 1, start: 1, finish: 1, share: 1, talk: 1, tofas: 1, group: 1, form_view: 1, form_start: 1, form_submit: 1 };
+  const COUNTED = { lesson: 1, lesson_yt: 1, visit: 1, start: 1, finish: 1, share: 1, talk: 1, tofas: 1, group: 1, form_view: 1, form_start: 1, form_submit: 1 };
   function track(type, extra) {
     if (COUNTED[type]) bump(type);
     try { post(Object.assign({ kind: "event", type, vid }, extra || {})).catch(() => {}); } catch (e) {}
   }
   track("visit", { src });
+  // أول مرة الصفحة تتقفل أو يسيبها: بنعدّ المدة (في خانات) والشاشة اللي كان فيها
+  const OPENED = Date.now();
+  let leftCounted = false;
+  function onLeave() {
+    if (leftCounted) return; leftCounted = true;
+    try {
+      const m = (Date.now() - OPENED) / 60000;
+      bump(m < 1 ? "time_0_1" : m < 5 ? "time_1_5" : m < 15 ? "time_5_15" : m < 30 ? "time_15_30" : "time_30p");
+      const scr = ["home", "exam", "gate", "result"].filter((id) => { const x = document.getElementById(id); return x && !x.classList.contains("hidden"); })[0] || "home";
+      bump("left_" + scr);
+    } catch (e) {}
+  }
+  try {
+    window.addEventListener("pagehide", onLeave);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") onLeave(); });
+  } catch (e) {}
   bump("visit_" + srcGroup(src));
   bump("host_" + HOST);
   if (!LS.getItem("barwa_counted")) { LS.setItem("barwa_counted", "1"); bump("visitor"); }
@@ -333,6 +349,7 @@
         const a = d.querySelector(".lesson"); a.textContent = "راجع الدرس ده: " + L[0]; a.href = L[1];
         d.querySelector(".yt").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent("شرح " + L[2] + " بالعربي");
         a.onclick = () => track("lesson", { ref: q.ref });
+        d.querySelector(".yt").onclick = () => track("lesson_yt");
       }
       rv.appendChild(d);
     });

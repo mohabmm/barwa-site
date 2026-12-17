@@ -36,6 +36,31 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
   <div class="box"><b data-k="form_view">–</b><span>وصلوا للفورم بعد الامتحان</span></div>
 </div>
 
+<h2>قعدوا قد إيه (لحد أول مرة قفلوا أو سابوا الصفحة)</h2>
+<div class="grid">
+  <div class="box"><b data-k="time_0_1">–</b><span>أقل من دقيقة</span></div>
+  <div class="box"><b data-k="time_1_5">–</b><span>من ١ لـ ٥ دقايق</span></div>
+  <div class="box"><b data-k="time_5_15">–</b><span>من ٥ لـ ١٥ دقيقة</span></div>
+  <div class="box"><b data-k="time_15_30">–</b><span>من ١٥ لـ ٣٠ دقيقة</span></div>
+  <div class="box"><b data-k="time_30p">–</b><span>أكتر من ٣٠ دقيقة</span></div>
+</div>
+
+<h2>سابوا الموقع وهم فين</h2>
+<div class="grid">
+  <div class="box"><b data-k="left_home">–</b><span>في الصفحة الأولى</span></div>
+  <div class="box"><b data-k="left_exam">–</b><span>في نص الامتحان</span></div>
+  <div class="box"><b data-k="left_gate">–</b><span>عند الفورم في الآخر</span></div>
+  <div class="box"><b data-k="left_result">–</b><span>بعد ما شاف درجته</span></div>
+</div>
+
+<h2>الشرح والمشاركة</h2>
+<div class="grid">
+  <div class="box"><b data-k="share">–</b><span>داسوا مشاركة</span></div>
+  <div class="box"><b data-k="lesson">–</b><span>فتحوا لينك الشرح</span></div>
+  <div class="box"><b data-k="lesson_yt">–</b><span>فتحوا فيديوهات يوتيوب</span></div>
+</div>
+<p class="sub">الوقت ومكان الخروج ولينكات الشرح بيتعدّوا من الساعة ٣:٣٠ العصر بس.</p>
+
 <h2>الفورم</h2>
 <div class="grid">
   <div class="box"><b data-k="form_start">–</b><span>بدأوا يكتبوا</span></div>
@@ -91,7 +116,6 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
 
 <h2>الزراير</h2>
 <div class="grid">
-  <div class="box"><b data-k="share">–</b><span>مشاركة</span></div>
   <div class="box"><b data-k="group">–</b><span>دخول الجروب</span></div>
   <div class="box"><b data-k="tofas">–</b><span>طلب إجابات توفاس</span></div>
   <div class="box"><b data-k="talk">–</b><span>كلّمني على واتساب</span></div>
@@ -112,7 +136,7 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
 <p class="note">العدّ بدأ ١٧ ديسمبر الساعة ٢ الضهر تقريباً، فاللي دخلوا قبل كده مش محسوبين. من الساعة ٣ الضهر الفورم بقى بعد الامتحان وقبل الدرجة. وعدّ الوصول للأسئلة بدأ الساعة ٣:٢٠ العصر. الأرقام دي عدد بس، من غير أي بيانات شخصية. الأسماء والأرقام نفسها بتوصل على إيميلك.</p>
 <button id="again" type="button">حدّث الأرقام</button>
 
-<script src="config.js?v=20"></script>
+<script src="config.js?v=21"></script>
 <script>
 (function () {
   var NS = window.BARWA_COUNT_NS || "";
@@ -130,7 +154,7 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
       .then(function (r) { if (r.status === 404) return 0; if (!r.ok) throw new Error("x"); return r.json().then(function (j) { return j.value || 0; }); });
   }
   // الأهم الأول
-  var FIRST = ["visitor", "start", "q2", "q5", "q10", "q15", "q20", "finish", "form_view", "form_start", "form_submit", "mail_ok_reg", "mail_fail_reg"];
+  var FIRST = ["visitor", "start", "q2", "q5", "q10", "q15", "q20", "finish", "form_view", "form_start", "form_submit", "mail_ok_reg", "mail_fail_reg", "share", "lesson", "lesson_yt", "time_0_1", "time_1_5", "time_5_15", "time_15_30", "time_30p", "left_home", "left_exam", "left_gate", "left_result"];
   function rank(k) { var i = FIRST.indexOf(k); return i >= 0 ? i : k.indexOf("why_") === 0 ? 50 : 100; }
   function paint(el, v, old) {
     el.textContent = ar(v);
