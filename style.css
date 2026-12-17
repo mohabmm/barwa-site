@@ -69,8 +69,9 @@ form input:not([type=radio]):not([type=checkbox]),form select{display:block;widt
 .rv.right{border-inline-start-color:var(--green)}
 .rv .code{font-size:14px}
 .rv .a{margin:4px 0;font-size:15px}
-.rv .why{background:#f6f8fc;border-radius:8px;padding:8px 10px;font-size:14.5px;margin-top:8px}
+.rv .why{background:#f6f8fc;border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.8;margin-top:8px;white-space:pre-line}
 .tag{font-size:13px;font-weight:700}
 .rv .tag{color:var(--red)}
 .rv.right .tag{color:var(--green)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50}
+.rv .why::before{content:"الشرح";display:block;font-weight:700;margin-bottom:2px}
