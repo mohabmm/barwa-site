@@ -101,7 +101,7 @@
         _subject: stage === "نتيجة" ? `بروفة البرمجة: نتيجة ${b.name || ""} ${b.score}/20` : `بروفة البرمجة: تسجيل جديد ${b.name || ""}` + (b.score == null ? "" : ` ${b.score}/20`),
         _template: "table",
         "النوع": stage, "الاسم": b.name || "-", "مين": b.role || "-", "رقم الواتساب": b.phone || "-",
-        "رقم ولي الأمر": b.parent || "-", "المحافظة": b.gov || "-", "الإيميل": b.email || "-",
+        "المحافظة": b.gov || "-", "الإيميل": b.email || "-",
         "الدرجة من 20": b.score == null ? "-" : String(b.score),
         "موافق على الرسائل": "نعم", "جاي منين": src, "رقم الجهاز": vid, "اللينك": HOST === "vc" ? "Vercel" : HOST === "gh" ? "GitHub" : (location.hostname || "-"),
         "ملاحظة": b.flag || "-",
@@ -124,7 +124,7 @@
     // نص عادي عشان المتصفح ما يعملش طلب استئذان قبله
     return fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true });
   }
-  const COUNTED = { lesson: 1, lesson_yt: 1, visit: 1, start: 1, finish: 1, share: 1, talk: 1, tofas: 1, group: 1, form_view: 1, form_start: 1, form_submit: 1 };
+  const COUNTED = { sol_wa: 1, lesson: 1, lesson_yt: 1, visit: 1, start: 1, finish: 1, share: 1, talk: 1, tofas: 1, group: 1, form_view: 1, form_start: 1, form_submit: 1 };
   function track(type, extra) {
     if (COUNTED[type]) bump(type);
   }
@@ -137,7 +137,7 @@
     try {
       const m = (Date.now() - OPENED) / 60000;
       bump(m < 1 ? "time_0_1" : m < 5 ? "time_1_5" : m < 15 ? "time_5_15" : m < 30 ? "time_15_30" : "time_30p");
-      const scr = ["home", "exam", "gate", "result"].filter((id) => { const x = document.getElementById(id); return x && !x.classList.contains("hidden"); })[0] || "home";
+      const scr = ["home", "exam", "result"].filter((id) => { const x = document.getElementById(id); return x && !x.classList.contains("hidden"); })[0] || "home";
       bump("left_" + scr);
     } catch (e) {}
   }
@@ -155,33 +155,11 @@
   function load() { try { return JSON.parse(LS.getItem(KEY)); } catch (e) { return null; } }
   function save() { try { LS.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  function show(id) { ["home", "exam", "gate", "result"].forEach((s) => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); }
+  function show(id) { ["home", "exam", "result"].forEach((s) => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); }
 
   // عدد الأسئلة من كل درس في كل امتحان، بترتيب المنهج (المجموع ٢٠)
   const QUOTA = [["basics", 2], ["vars", 2], ["math", 2], ["strings", 2], ["if", 3], ["loops", 3], ["arrays", 2], ["functions", 2], ["html", 1], ["css", 1]];
-  // روابط شرح بالعربي لكل درس (اتراجعت واحدة واحدة إنها عربي وبتشرح الدرس ده)
-  const D = "https://coddy.tech/docs/ar/";
-  const LESSONS = {
-    console: ["الطباعة بـ console.log", D + "javascript/console-and-devtools", "console.log جافاسكريبت"],
-    comments: ["التعليقات", D + "javascript/comments", "التعليقات في جافاسكريبت"],
-    vars: ["المتغيرات let و const", D + "javascript/let-const-var", "المتغيرات let const جافاسكريبت"],
-    ops: ["العمليات الحسابية والمقارنة و && و ||", D + "javascript/operators", "العمليات الحسابية والمنطقية جافاسكريبت"],
-    strings: ["النصوص ولزقها بعلامة +", D + "javascript/strings-and-templates", "النصوص في جافاسكريبت"],
-    types: ["أنواع البيانات و typeof", D + "javascript/primitive-types", "أنواع البيانات typeof جافاسكريبت"],
-    ifelse: ["الشروط if و else if و else", D + "javascript/if-else", "if else جافاسكريبت"],
-    for: ["اللفة for", D + "javascript/for-loops", "for loop جافاسكريبت"],
-    while: ["اللفة while", D + "javascript/while-loops", "while loop جافاسكريبت"],
-    arrays: ["المصفوفات", D + "javascript/arrays", "المصفوفات في جافاسكريبت"],
-    functions: ["الدوال و return", D + "javascript/function-declarations", "الدوال function جافاسكريبت"],
-    html_tags: ["وسوم HTML", D + "html/tags", "وسوم HTML للمبتدئين"],
-    html_headings: ["العناوين h1 لحد h6", D + "html/headings", "العناوين h1 في HTML"],
-    html_links: ["اللينكات a و href", D + "html/links", "اللينكات a href في HTML"],
-    css_rules: ["طريقة كتابة قاعدة CSS", D + "css/selectors", "أساسيات CSS للمبتدئين"],
-    css_color: ["لون الكلام color", D + "css/text-color", "color في CSS"],
-    css_bg: ["لون الخلفية background-color", D + "css/background-color", "background-color في CSS"],
-    css_font: ["حجم الخط font-size", D + "css/font-size", "font-size في CSS"],
-    css_size: ["العرض والطول width و height", D + "css/width-height", "width height في CSS"],
-  };
+
   const MIN_OUT = 15;
   const SEEN_KEY = "barwa_seen";
   const isOut = (q) => ["out", "lines", "code"].includes(q.check) || q.kind === "out";
@@ -314,14 +292,8 @@
     state.done = true; state.timeUp = !!timeUp; state.score = scoreOf(); save();
     track("finish", { score: state.score });
     const p = profile();
-    if (p) { safeSend(Object.assign({}, p, { score: state.score }), "نتيجة"); renderResult(); }
-    else showGate();
-  }
-  // الفورم بييجي بعد الامتحان وقبل الدرجة
-  function showGate() {
-    show("gate");
-    if (!showGate.seen) { showGate.seen = true; track("form_view"); }
-    updateGo();
+    if (p) safeSend(Object.assign({}, p, { score: state.score }), "نتيجة");
+    renderResult();
   }
 
   function renderResult() {
@@ -330,35 +302,57 @@
     const sc = state.score;
     $("scoreNum").textContent = ar(sc);
     $("timeUpNote").textContent = state.timeUp ? "الوقت خلص، واتسلمت إجاباتك لوحدها." : "";
-    $("scoreMsg").textContent = sc >= 17 ? "ممتاز، إنت جاهز للامتحان." : sc >= 12 ? "كويس، راجع الأسئلة اللي غلطت فيها تحت." : sc >= 8 ? "محتاج تراجع شوية، الشرح تحت هيساعدك." : "ولا يهمك، راجع الشرح تحت وجرب امتحان جديد.";
+    $("scoreMsg").textContent = sc >= 17 ? "ممتاز، إنت جاهز للامتحان." : sc >= 12 ? "كويس، فاضلك شوية وتبقى جاهز." : sc >= 8 ? "محتاج تراجع شوية، والحل بالشرح هيساعدك." : "ولا يهمك، الحل بالشرح هيفرق معاك، وبعده جرّب امتحان جديد.";
+    syncLead();
+    // بنوريله إجابته وهل هي صح ولا غلط بس. الإجابة الصح والشرح بيوصلوه على الواتساب
     const rv = $("review"); rv.innerHTML = "";
     state.ids.forEach((id, i) => {
       const q = byId[id], mine = state.answers[i], ok = mine === q.answer;
       const d = document.createElement("div"); d.className = "rv" + (ok ? " right" : "");
-      d.innerHTML = `<div class="tag"></div><p class="q"></p><pre class="code" dir="ltr"></pre><p class="a mine"></p><p class="a right-a"></p><div class="why"></div><div class="learn hidden"><a class="lesson" target="_blank" rel="noopener"></a><a class="yt" target="_blank" rel="noopener">فيديوهات شرح على يوتيوب</a></div>`;
-      d.querySelector(".tag").textContent = `سؤال ${ar(i + 1)}: ` + (ok ? "صح" : mine === null ? "ما اتجاوبش" : "غلط");
+      d.innerHTML = `<div class="tag"></div><p class="q"></p><pre class="code" dir="ltr"></pre><p class="a mine"></p>`;
+      d.querySelector(".tag").textContent = `سؤال رقم ${ar(q.id)}: ` + (ok ? "صح" : mine === null ? "ما اتجاوبش" : "غلط");
       d.querySelector(".q").textContent = q.q;
       showCode(d.querySelector(".code"), q);
       if (q.codeOpts) d.querySelectorAll(".a").forEach((x) => x.classList.add("codea"));
       d.querySelector(".mine").textContent = "إجابتك: " + (mine === null ? "ما جاوبتش" : q.options[mine]);
-      d.querySelector(".right-a").textContent = ok ? "" : "الإجابة الصح: " + q.options[q.answer];
-      d.querySelector(".why").textContent = q.why;
-      const L = LESSONS[q.ref];
-      if (L && !ok) {
-        d.querySelector(".learn").classList.remove("hidden");
-        const a = d.querySelector(".lesson"); a.textContent = "راجع الدرس ده: " + L[0]; a.href = L[1];
-        d.querySelector(".yt").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent("شرح " + L[2] + " بالعربي");
-        a.onclick = () => track("lesson", { ref: q.ref });
-        d.querySelector(".yt").onclick = () => track("lesson_yt");
-      }
       rv.appendChild(d);
     });
   }
+  // أرقام الأسئلة اللي غلط فيها (رقمها في بنك الأسئلة، نفس الرقم اللي في صفحة الحلول)
+  function wrongIds() { return state.ids.filter((id, i) => state.answers[i] !== byId[id].answer).sort((x, y) => x - y); }
+  function solMsg() {
+    const p = profile(), w = wrongIds();
+    let m = "أهلاً، خلصت الامتحان التجريبي في بروفة البرمجة";
+    if (p && p.name) m += `، واسمي ${p.name}`;
+    m += `، وجبت ${ar(state.score)} من ٢٠.\nعايز الحل بالشرح للأسئلة اللي غلطت فيها، وامتحان تاني قبل يوم الأحد.`;
+    if (w.length) m += `\nأرقام الأسئلة اللي غلطت فيها: ${w.map((id) => ar(id)).join("، ")}`;
+    return m;
+  }
+  $("solWa").onclick = () => {
+    if (!WA) return;
+    track("sol_wa"); bump("sol_wa_" + HOST);
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(solMsg()), "_blank", "noopener");
+  };
+  // خانة "سيب رقمك" اختيارية تحت زرار الواتساب
+  function syncLead() {
+    const p = profile();
+    $("solWa").classList.toggle("hidden", !WA);
+    $("leaveNum").classList.toggle("hidden", !!p || !WA);
+    $("regBox").classList.toggle("hidden", !!p || !!WA);
+    $("regDone").classList.toggle("hidden", !p);
+    if (!p && !WA && !syncLead.seen) { syncLead.seen = true; track("form_view"); }
+  }
+  $("leaveNum").onclick = () => {
+    $("leaveNum").classList.add("hidden"); $("regBox").classList.remove("hidden");
+    if (!syncLead.seen) { syncLead.seen = true; track("form_view"); }
+    updateGo();
+    const f = rf.elements.name; if (f && f.focus) f.focus();
+  };
 
   $("retryBtn").onclick = () => { newExam(); cur = 0; openExam(); };
   const siteLink = (src) => `${location.origin}${location.pathname}?src=${src}`;
-  const homeText = (src) => `امتحان تجريبي مجاني في البرمجة لأولى ثانوي، بنفس شكل الامتحان: ٢٠ سؤال في ٤٠ دقيقة، ونتيجتك وشرح كل سؤال على طول.\n${siteLink(src)}`;
-  const scoreText = (src) => `جبت ${ar(state.score)} من ٢٠ في امتحان البرمجة التجريبي لأولى ثانوي. جرّب إنت كمان، ٢٠ سؤال في ٤٠ دقيقة ونتيجتك والشرح على طول:\n${siteLink(src)}`;
+  const homeText = (src) => `امتحان تجريبي مجاني في البرمجة لأولى ثانوي، بنفس شكل الامتحان: ٢٠ سؤال في ٤٠ دقيقة، ودرجتك على طول.\n${siteLink(src)}`;
+  const scoreText = (src) => `جبت ${ar(state.score)} من ٢٠ في امتحان البرمجة التجريبي لأولى ثانوي. جرّب إنت كمان، ٢٠ سؤال في ٤٠ دقيقة ودرجتك على طول:\n${siteLink(src)}`;
   function toast(msg) {
     const t = $("toast"); t.textContent = msg; t.classList.remove("hidden");
     clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add("hidden"), 2500);
@@ -413,12 +407,21 @@
   const toEn = (v) => String(v).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
     .replace(/[\s\-().]/g, "").replace(/^(\+|00)20(?=1)/, "0");
   const phoneOk = (v) => /^01[0125]\d{8}$/.test(v);
+  // أرقام شكلها مش حقيقي: نفس الرقم متكرر، أو رقمين بيتكرروا، أو أرقام ورا بعض
+  function phoneFake(v) {
+    const t = v.slice(3);
+    if (new Set(t.split("")).size <= 2) return true;
+    if ("0123456789012345678".indexOf(t.slice(0, 7)) >= 0 || "9876543210987654321".indexOf(t.slice(0, 7)) >= 0) return true;
+    if ("0123456789012345678".indexOf(t.slice(-7)) >= 0 || "9876543210987654321".indexOf(t.slice(-7)) >= 0) return true;
+    return false;
+  }
   function phoneMsg(v, who) {
     if (!v) return `اكتب ${who}.`;
     if (!/^\d+$/.test(v)) return "الرقم لازم يكون أرقام بس.";
     if (v[0] !== "0") return "الرقم لازم يبدأ بـ 0، زي 01012345678.";
     if (!/^01[0125]/.test(v)) return "الرقم لازم يبدأ بـ 010 أو 011 أو 012 أو 015.";
     if (v.length !== 11) return `الرقم لازم يكون ١١ رقم، وإنت كاتب ${ar(v.length)}.`;
+    if (phoneFake(v)) return "الرقم ده شكله مش حقيقي. اكتب رقمك الحقيقي عشان الحل يوصلك.";
     return "";
   }
   const cleanName = (v) => String(v).replace(/\s+/g, " ").trim();
@@ -426,26 +429,19 @@
     name: (el) => {
       const v = cleanName(el.name.value);
       if (!v) return "اكتب اسم الطالب.";
-      if (!/^[\u0621-\u064A\u0660-\u0669a-zA-Z\u064B-\u0652 ]+$/.test(v) || /[\u0660-\u0669]/.test(v)) return "الاسم يتكتب بحروف بس، من غير أرقام أو علامات.";
-      if (v.split(" ").filter((w) => w.length >= 2).length < 2) return "اكتب الاسم الأول واسم الأب على الأقل.";
+      if (!/^[\u0621-\u064A\u064B-\u0652 ]+$/.test(v)) return "اكتب الاسم بالحروف العربي بس، من غير أرقام أو علامات.";
+      const words = v.replace(/[\u064B-\u0652]/g, "").split(" ");
+      if (words.filter((w) => w.length >= 2).length < 2) return "اكتب الاسم الأول واسم الأب على الأقل.";
+      if (words.some((w) => /(.)\1\1/.test(w) || (w.length >= 3 && new Set(w.split("")).size === 1))) return "الاسم ده شكله مش حقيقي. اكتب اسمك الحقيقي.";
       return "";
     },
     phone: (el) => phoneMsg(toEn(el.phone.value), "رقم الواتساب"),
-    parent: (el) => {
-      if (el.role.value !== "طالب") return "";
-      const v = toEn(el.parent.value);
-      if (!v) return "";
-      const m = phoneMsg(v, "رقم ولي الأمر");
-      if (m) return m;
-      if (v === toEn(el.phone.value)) return "ده نفس رقم الواتساب اللي فوق. اكتب رقم ولي الأمر أو سيبه فاضي.";
-      return "";
-    },
-    gov: (el) => (el.gov.value ? "" : "اختار المحافظة."),
+    gov: () => "",
     email: (el) => {
       const v = el.email.value.trim();
       return !v || /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v) ? "" : "الإيميل مش مكتوب صح، زي name@gmail.com. لو مش عايز تكتبه سيبه فاضي.";
     },
-    consent: (el) => (el.consent.checked ? "" : "علّم على الموافقة عشان تقدر تبدأ."),
+    consent: (el) => (el.consent.checked ? "" : "علّم على الموافقة عشان نقدر نبعتلك."),
   };
   const ferr = {};
   function fieldErr(k) {
@@ -460,7 +456,6 @@
   function filled(k) {
     const f = rf.elements[k];
     if (k === "consent") return !!f.checked;
-    if (k === "parent" && rf.elements.role.value !== "طالب") return false;
     return String(f.value || "").trim() !== "";
   }
   function checkField(k) {
@@ -474,7 +469,7 @@
   function updateGo() {
     const left = Object.keys(CHECKS).filter((k) => CHECKS[k](rf.elements)).length;
     const goBtn = rf.querySelector("button[type=submit]"); if (goBtn && goBtn.classList) goBtn.classList.toggle("wait", left > 0);
-    $("regErr").textContent = left ? (left === 1 ? "فاضل خانة واحدة وتشوف درجتك." : left === 2 ? "فاضل خانتين وتشوف درجتك." : `فاضل ${ar(left)} خانات وتشوف درجتك.`) : "";
+    $("regErr").textContent = left ? (left === 1 ? "فاضل خانة واحدة." : left === 2 ? "فاضل خانتين." : `فاضل ${ar(left)} خانات.`) : "";
     $("regErr").classList.toggle("hint", left > 0);
   }
   function showHello() {
@@ -485,19 +480,17 @@
   const rf = $("regForm");
   let formStarted = false;
   ["input", "change", "focusin"].forEach((ev) => rf.addEventListener && rf.addEventListener(ev, () => { if (!formStarted) { formStarted = true; track("form_start"); } }));
-  function syncRole() { $("parentRow").classList.toggle("hidden", rf.elements.role.value !== "طالب"); }
-  rf.querySelectorAll("input[name=role]").forEach((r) => r.addEventListener("change", () => { syncRole(); checkField("parent"); updateGo(); }));
   Object.keys(CHECKS).forEach((k) => {
     const f = rf.elements[k]; if (!f || !f.addEventListener) return;
-    const run = () => { checkField(k); if (k === "phone" && filled("parent")) checkField("parent"); updateGo(); };
+    const run = () => { checkField(k); updateGo(); };
     ["input", "change", "blur"].forEach((ev) => f.addEventListener(ev, run));
   });
   // نوضّب شكل الرقم لما يخرج من الخانة
-  ["phone", "parent"].forEach((k) => { const f = rf.elements[k]; if (f && f.addEventListener) f.addEventListener("blur", () => { const v = toEn(f.value); if (/^\d+$/.test(v)) f.value = v; }); });
+  ["phone"].forEach((k) => { const f = rf.elements[k]; if (f && f.addEventListener) f.addEventListener("blur", () => { const v = toEn(f.value); if (/^\d+$/.test(v)) f.value = v; }); });
   // مش إنت؟ بنمسح البيانات المحفوظة، والفورم يظهر تاني بعد الامتحان الجاي
   $("editReg").onclick = () => { try { LS.removeItem(PKEY); } catch (e) {} showHello(); };
   function submitReg() {
-    if ($("gate").classList.contains("hidden") || !state || !state.done) return;
+    if ($("result").classList.contains("hidden") || $("regBox").classList.contains("hidden") || !state || !state.done) return;
     const el = rf.elements, err = $("regErr"); err.textContent = ""; err.classList.remove("hint");
     const bad = Object.keys(CHECKS).filter((k) => checkField(k));
     if (bad.length) {
@@ -509,7 +502,7 @@
     }
     const b = {
       name: cleanName(el.name.value), role: el.role.value, phone: toEn(el.phone.value),
-      parent: el.role.value === "طالب" ? toEn(el.parent.value) : "", gov: el.gov.value, email: el.email.value.trim(),
+      gov: el.gov.value, email: el.email.value.trim(),
     };
     try { LS.setItem(PKEY, JSON.stringify(b)); } catch (e) {}
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -518,7 +511,7 @@
     const sb = Object.assign({ score: state.score }, b);
     if (el.website && el.website.value) sb.flag = "مشكوك فيه";
     safeSend(sb, "تسجيل");
-    renderResult();
+    syncLead();
   }
   rf.onsubmit = (e) => { e.preventDefault(); submitReg(); };
   // على الموبايل: لما الكيبورد يقفل الصفحة بتتحرك، فالضغطة ساعات ما تتحسبش. بنحسبها من لمسة الصباع نفسها
@@ -541,8 +534,7 @@
   // لو فيه امتحان شغال أو خلصان قبل كده
   if (state && !state.done && remaining() > 0) $("resumeNote").classList.remove("hidden");
   else if (state && !state.done && remaining() <= 0) { state.done = true; state.timeUp = true; state.score = scoreOf(); save(); }
-  if (state && state.done && !state.seenResult && !profile()) showGate();
-  else if (state && state.done && location.hash === "#result") renderResult();
+  if (state && state.done && (!state.seenResult || location.hash === "#result")) renderResult();
   } catch (err) {
     // لو حصل أي خطأ، الصفحة الأولى بتفضل ظاهرة، وبنقوله يفتحها تاني
     try { document.getElementById("jsFail").classList.remove("hidden"); } catch (e) {}

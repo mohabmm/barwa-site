@@ -40,9 +40,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <title>بروفة البرمجة | امتحان تجريبي لأولى ثانوي</title>
-  <meta name="description" content="امتحان تجريبي مجاني في البرمجة والذكاء الاصطناعي لطلاب أولى ثانوي: ٢٠ سؤال اختيار من متعدد في ٤٠ دقيقة، ونتيجتك والشرح على طول.">
+  <meta name="description" content="امتحان تجريبي مجاني في البرمجة والذكاء الاصطناعي لطلاب أولى ثانوي: ٢٠ سؤال اختيار من متعدد في ٤٠ دقيقة، ونتيجتك على طول، والحل بالشرح على الواتساب.">
   <meta property="og:title" content="بروفة البرمجة: امتحان تجريبي لأولى ثانوي">
-  <meta property="og:description" content="٢٠ سؤال في ٤٠ دقيقة بنفس شكل الامتحان، ونتيجتك والشرح على طول. مجاني.">
+  <meta property="og:description" content="٢٠ سؤال في ٤٠ دقيقة بنفس شكل الامتحان، ونتيجتك على طول، والحل بالشرح على الواتساب. مجاني.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#1f4fd8">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -137,6 +137,10 @@ pre,.code,img,table,select,input,textarea,button{max-width:100%}
 .reg-title{margin:14px 0 0;font-size:19px}
 .linkbtn{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
 .privacy{font-size:12.5px}
+.solcard h3{margin:0 0 4px}
+.solcard form{text-align:start}
+.private{font-size:14px;font-weight:700;color:var(--green);margin:10px 0 0}
+.review-note{margin:0 4px}
 .learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .learn a{font-size:14px;font-weight:700;text-decoration:none;border-radius:10px;padding:8px 12px}
 .learn .lesson{background:#eef2ff;color:var(--blue)}
@@ -167,9 +171,9 @@ form input.good,form select.good{border-color:var(--green)}
 .group .btn{display:block;text-decoration:none;margin-top:10px}
 .btn.wait{opacity:.6}
   </style>
-  <script defer src="config.js?v=23"></script>
-  <script defer src="questions.js?v=23"></script>
-  <script defer src="app.js?v=23"></script>
+  <script defer src="config.js?v=24"></script>
+  <script defer src="questions.js?v=24"></script>
+  <script defer src="app.js?v=24"></script>
 </head>
 <body>
   <div id="jsFail" class="card center hidden" style="margin:16px">لو الصفحة مش شغالة كويس، اقفلها وافتحها تاني.<br><button class="btn primary" onclick="location.reload()">افتح الصفحة تاني</button></div>
@@ -185,7 +189,7 @@ form input.good,form select.good{border-color:var(--green)}
         <li><b>٢٠</b> سؤال اختيار من متعدد، زي الامتحان الحقيقي</li>
         <li><b>٤٠</b> دقيقة، والمؤقت بيبدأ أول ما تدوس ابدأ</li>
         <li>تقدر تسيب سؤال وترجعله من قايمة الأسئلة</li>
-        <li>نتيجتك وشرح كل سؤال أول ما تخلص</li>
+        <li>درجتك أول ما تخلص، والحل بالشرح على الواتساب</li>
       </ul>
       <div class="more-box">
         <b>عايز تتمرن أكتر أو تحل أسئلة تانية؟</b>
@@ -260,11 +264,20 @@ form input.good,form select.good{border-color:var(--green)}
     </div>
   </div>
 
-  <!-- البيانات بعد الامتحان وقبل النتيجة -->
-  <section id="gate" class="screen hidden">
-    <div class="card">
-      <div id="regBox">
-        <h3 class="reg-title">خلصت! اكتب بياناتك وشوف درجتك وشرح كل سؤال</h3>
+  <!-- النتيجة -->
+  <section id="result" class="screen hidden">
+    <div class="card center">
+      <p class="hint" id="timeUpNote"></p>
+      <div class="score"><span id="scoreNum">٠</span><small>من ٢٠</small></div>
+      <p id="scoreMsg" class="msg"></p>
+    </div>
+    <div class="card center solcard">
+      <h3>عايز الحل بالشرح لكل سؤال غلطت فيه؟</h3>
+      <p class="hint">ابعتلي على واتساب، وهبعتلك الحل بالشرح وامتحان تاني قبل يوم الأحد.</p>
+      <button id="solWa" class="btn wa big">ابعتلي على واتساب</button>
+      <p class="private">درجتك ليك انت بس، ومش هتتبعت لحد.</p>
+      <button id="leaveNum" class="linkbtn">مش عارف تبعت دلوقتي؟ سيب اسمك ورقمك وأنا هبعتلك</button>
+      <div id="regBox" class="hidden">
         <form id="regForm" novalidate>
           <label>اسم الطالب<input name="name" maxlength="60" autocomplete="name" placeholder="مثلاً: يوسف أحمد"></label>
           <div class="radios">
@@ -272,30 +285,23 @@ form input.good,form select.good{border-color:var(--green)}
             <label><input type="radio" name="role" value="ولي أمر"> أنا ولي الأمر</label>
           </div>
           <label>رقم الواتساب<input name="phone" type="tel" inputmode="tel" dir="ltr" maxlength="17" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
-          <label id="parentRow">رقم ولي الأمر (اختياري)<input name="parent" type="tel" inputmode="tel" dir="ltr" maxlength="17" placeholder="01xxxxxxxxx"></label>
-          <label>المحافظة
+          <label>المحافظة (اختياري)
           <select name="gov">
-            <option value="">اختار</option>
+            <option value="">اختار (اختياري)</option>
             <option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الغربية</option><option>كفر الشيخ</option><option>الإسماعيلية</option><option>البحر الأحمر</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الإسكندرية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>دمياط</option><option>بورسعيد</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>مطروح</option><option>الوادي الجديد</option><option>أخرى</option>
           </select>
           </label>
           <label>الإيميل (اختياري)<input name="email" type="email" inputmode="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
-          <label class="check"><input type="checkbox" name="consent"> أنا ولي الأمر، أو ولي أمري موافق، إنكم تحتفظوا بالبيانات دي وتبعتولي على الرقم ده امتحانات تجريبية جديدة وأخبار عن خدمات تعليمية منكم</label>
+          <label class="check"><input type="checkbox" name="consent"> أنا ولي الأمر، أو ولي أمري موافق، إنكم تحتفظوا بالبيانات دي وتبعتولي على الرقم ده الحل بالشرح وامتحانات تجريبية جديدة وأخبار عن خدمات تعليمية منكم</label>
           <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p id="regErr" class="err"></p>
-          <button class="btn primary big" type="submit">اعرض درجتي</button>
+          <button class="btn primary big" type="submit">ابعتلي الحل على الرقم ده</button>
         </form>
         <p class="hint privacy">بنحتفظ بالاسم والأرقام والإيميل والمحافظة ودرجة الامتحان بس، ومش بنبيعهم ولا بنديهم لحد. وبنعدّ عدد الزيارات بس من غير أي بيانات شخصية. ولو عايز تتشال من القايمة، رد بكلمة "احذفني" على أي رسالة توصلك مننا.</p>
       </div>
+      <p id="regDone" class="msg hidden">تمام، هبعتلك الحل على رقمك.</p>
     </div>
-  </section>
-
-  <!-- النتيجة -->
-  <section id="result" class="screen hidden">
     <div class="card center">
-      <p class="hint" id="timeUpNote"></p>
-      <div class="score"><span id="scoreNum">٠</span><small>من ٢٠</small></div>
-      <p id="scoreMsg" class="msg"></p>
       <div class="more-box">
         <b>عايز تتمرن أكتر أو تحل أسئلة تانية؟</b>
         <p>دوس "امتحان جديد" وهنجيبلك ٢٠ سؤال مختلفين في ٤٠ دقيقة.</p>
@@ -314,10 +320,11 @@ form input.good,form select.good{border-color:var(--green)}
       <button class="btn wa big" data-where="result">ابعتلي على واتساب</button>
     </div>
 
-    <h3 class="review-title">مراجعة الإجابات</h3>
+    <h3 class="review-title">إجاباتك</h3>
+    <p class="hint review-note">الإجابة الصح والشرح بيوصلوك على الواتساب.</p>
     <div id="review"></div>
     <div class="card center endcard">
-      <h3>خلصت المراجعة؟ ابعت الامتحان لصحابك</h3>
+      <h3>ابعت الامتحان لصحابك</h3>
       <div class="row">
         <button class="btn wa js-share-wa">ابعت درجتك على واتساب</button>
         <button class="btn js-share-any">شير في أي حتة</button>

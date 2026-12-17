@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>الحل بالشرح | بروفة البرمجة</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>
+  // عدّاد زوار Vercel: بيشتغل على Vercel بس
+  (function () {
+    try {
+      if (!/\.vercel\.app$/i.test(location.hostname)) return;
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js";
+      document.head.appendChild(s);
+    } catch (e) {}
+  })();
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#1f4fd8;--bg:#f3f5fb;--ink:#172033;--muted:#5b6478;--line:#dde2ee;--green:#18a058;--red:#d03050}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;font-size:17px;line-height:1.6}
+body{position:relative;width:100%;max-width:640px;margin:0 auto;padding:0 16px 40px;overflow-x:hidden;word-break:break-word;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.hero{text-align:center;padding:24px 8px 4px}
+.logo{width:56px;height:56px;margin:0 auto 8px;border-radius:14px;background:var(--blue);color:#fff;font:700 22px/56px monospace}
+h1{margin:0;font-size:25px}
+.sub{margin:4px 0 0;color:var(--muted)}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hint{color:var(--muted);font-size:14px;margin:6px 0}
+.btn{display:inline-block;text-align:center;text-decoration:none;font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.btn.wa{background:#25d366;border-color:#25d366;color:#fff;font-weight:700}
+.btn.big{display:block;width:100%;margin-top:10px;font-size:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row>*{flex:1 1 auto}
+input{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:6px}
+h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
+.q{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border-inline-start:5px solid var(--green)}
+.q .num{font-size:13px;font-weight:700;color:var(--green)}
+.q .text{margin:4px 0 8px;font-weight:600}
+.code{background:#0f1729;color:#e6edf7;border-radius:12px;padding:12px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;text-align:left;white-space:pre;margin:0 0 10px}
+.code:empty{display:none}
+.code.want{text-align:start;white-space:pre-wrap}
+.code.want::before{content:"الناتج المطلوب:";display:block;color:#9fb3d9;font-size:13px;font-family:inherit;margin-bottom:4px}
+.opts{list-style:none;padding:0;margin:0}
+.opts li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px;unicode-bidi:plaintext}
+.opts li.ok{border:2px solid var(--green);background:#ecfaf2}
+.opts li.ok::after{content:"  ← الإجابة الصح";color:var(--green);font-weight:700;font-family:system-ui,sans-serif}
+.opts.codeo li{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;direction:ltr;text-align:left}
+.opts.codeo li.ok::after{content:"\A✓ الإجابة الصح";white-space:pre;direction:rtl;display:block;text-align:right}
+.why{background:#f6f8fc;border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.8;margin-top:8px;white-space:pre-line}
+.why::before{content:"الشرح";display:block;font-weight:700;margin-bottom:2px}
+.learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.learn a{font-size:14px;font-weight:700;text-decoration:none;border-radius:10px;padding:8px 12px}
+.learn .lesson{background:#eef2ff;color:var(--blue)}
+.learn .yt{background:#fff0f0;color:#c4302b}
+#status{font-weight:700;margin:8px 0 0}
+.disclaimer{color:var(--muted);font-size:12.5px;text-align:center;margin:18px 8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="logo">{ }</div>
+  <h1>الحل بالشرح</h1>
+  <p class="sub">امتحان البرمجة التجريبي لأولى ثانوي</p>
+</div>
+
+<div class="card">
+  <b>عايز تشوف أسئلتك بس؟</b>
+  <p class="hint">اكتب أرقام الأسئلة اللي غلطت فيها، زي ما هي مكتوبة في رسالتك على الواتساب.</p>
+  <input id="nums" inputmode="numeric" placeholder="مثلاً: ١٢، ٤٥، ٦٧">
+  <div class="row">
+    <button id="showMine" class="btn primary">اعرض أسئلتي</button>
+    <button id="showAll" class="btn">اعرض كل الأسئلة</button>
+  </div>
+  <button id="lastExam" class="btn big hidden">اعرض الأسئلة اللي غلطت فيها في آخر امتحان</button>
+  <p id="status" class="hint"></p>
+</div>
+
+<div id="list"></div>
+
+<div class="card">
+  <b>جاهز تجرب تاني؟</b>
+  <p class="hint">امتحان جديد فيه ٢٠ سؤال مختلفين في ٤٠ دقيقة.</p>
+  <a class="btn primary big" href="./?src=sol">امتحان جديد</a>
+  <a id="group" class="btn wa big hidden" target="_blank" rel="noopener">ادخل جروب الواتساب</a>
+</div>
+<p class="disclaimer">موقع تدريب مستقل ومجاني. مش تابع لوزارة التربية والتعليم ولا للمنصة الرسمية للامتحان.</p>
+
+<script src="config.js?v=24"></script>
+<script src="questions.js?v=24"></script>
+<script>
+(function () {
+  var digits = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return digits[d]; }); }
+  function en(v) { return String(v).replace(/[٠-٩]/g, function (d) { return digits.indexOf(d); }).replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); }); }
+  var NS = window.BARWA_COUNT_NS || "";
+  function bump(key) {
+    if (!NS || typeof fetch !== "function") return;
+    try { fetch("https://abacus.jasoncameron.dev/hit/" + NS + "/" + key, { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  bump("sol_view");
+  // روابط شرح بالعربي لكل درس (اتراجعت واحدة واحدة إنها عربي وبتشرح الدرس ده)
+  var D = "https://coddy.tech/docs/ar/";
+  var LESSONS = {
+    console: ["الطباعة بـ console.log", D + "javascript/console-and-devtools", "console.log جافاسكريبت"],
+    comments: ["التعليقات", D + "javascript/comments", "التعليقات في جافاسكريبت"],
+    vars: ["المتغيرات let و const", D + "javascript/let-const-var", "المتغيرات let const جافاسكريبت"],
+    ops: ["العمليات الحسابية والمقارنة و && و ||", D + "javascript/operators", "العمليات الحسابية والمنطقية جافاسكريبت"],
+    strings: ["النصوص ولزقها بعلامة +", D + "javascript/strings-and-templates", "النصوص في جافاسكريبت"],
+    types: ["أنواع البيانات و typeof", D + "javascript/primitive-types", "أنواع البيانات typeof جافاسكريبت"],
+    ifelse: ["الشروط if و else if و else", D + "javascript/if-else", "if else جافاسكريبت"],
+    for: ["اللفة for", D + "javascript/for-loops", "for loop جافاسكريبت"],
+    while: ["اللفة while", D + "javascript/while-loops", "while loop جافاسكريبت"],
+    arrays: ["المصفوفات", D + "javascript/arrays", "المصفوفات في جافاسكريبت"],
+    functions: ["الدوال و return", D + "javascript/function-declarations", "الدوال function جافاسكريبت"],
+    html_tags: ["وسوم HTML", D + "html/tags", "وسوم HTML للمبتدئين"],
+    html_headings: ["العناوين h1 لحد h6", D + "html/headings", "العناوين h1 في HTML"],
+    html_links: ["اللينكات a و href", D + "html/links", "اللينكات a href في HTML"],
+    css_rules: ["طريقة كتابة قاعدة CSS", D + "css/selectors", "أساسيات CSS للمبتدئين"],
+    css_color: ["لون الكلام color", D + "css/text-color", "color في CSS"],
+    css_bg: ["لون الخلفية background-color", D + "css/background-color", "background-color في CSS"],
+    css_font: ["حجم الخط font-size", D + "css/font-size", "font-size في CSS"],
+    css_size: ["العرض والطول width و height", D + "css/width-height", "width height في CSS"],
+  };
+  var TOPICS = [["basics", "الطباعة والتعليقات"], ["vars", "المتغيرات"], ["math", "العمليات الحسابية"], ["strings", "النصوص"], ["if", "الشروط"], ["loops", "اللفات"], ["arrays", "المصفوفات"], ["functions", "الدوال"], ["html", "HTML"], ["css", "CSS"]];
+  var Q = window.QUESTIONS || [];
+  var byId = {}; Q.forEach(function (q) { byId[q.id] = q; });
+  var list = document.getElementById("list");
+
+  function card(q) {
+    var d = document.createElement("div"); d.className = "q"; d.id = "q" + q.id;
+    d.innerHTML = '<div class="num"></div><p class="text"></p><pre class="code" dir="ltr"></pre><ul class="opts"></ul><div class="why"></div><div class="learn"><a class="lesson" target="_blank" rel="noopener"></a><a class="yt" target="_blank" rel="noopener">فيديوهات شرح على يوتيوب</a></div>';
+    d.querySelector(".num").textContent = "سؤال رقم " + ar(q.id);
+    d.querySelector(".text").textContent = q.q;
+    var c = d.querySelector(".code");
+    c.textContent = q.want ? q.want : (q.code || "");
+    if (q.want) { c.classList.add("want"); c.setAttribute("dir", "auto"); }
+    var ul = d.querySelector(".opts"); if (q.codeOpts) ul.classList.add("codeo");
+    q.options.forEach(function (o, i) {
+      var li = document.createElement("li"); li.textContent = o; li.setAttribute("dir", q.codeOpts ? "ltr" : "auto");
+      if (i === q.answer) li.className = "ok";
+      ul.appendChild(li);
+    });
+    d.querySelector(".why").textContent = q.why;
+    var L = LESSONS[q.ref];
+    if (L) {
+      var a = d.querySelector(".lesson"); a.textContent = "اقرا شرح الدرس: " + L[0]; a.href = L[1];
+      a.onclick = function () { bump("lesson"); bump("sol_lesson"); };
+      var y = d.querySelector(".yt"); y.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent("شرح " + L[2] + " بالعربي");
+      y.onclick = function () { bump("lesson_yt"); bump("sol_lesson_yt"); };
+    } else d.querySelector(".learn").classList.add("hidden");
+    return d;
+  }
+
+  function render(ids) {
+    list.innerHTML = "";
+    var want = ids ? ids.filter(function (id) { return byId[id]; }) : null;
+    TOPICS.forEach(function (t) {
+      var qs = Q.filter(function (q) { return q.topic === t[0] && (!want || want.indexOf(q.id) >= 0); });
+      if (!qs.length) return;
+      var h = document.createElement("h2"); h.className = "topic"; h.textContent = t[1]; list.appendChild(h);
+      qs.forEach(function (q) { list.appendChild(card(q)); });
+    });
+    var st = document.getElementById("status");
+    if (want && want.length) st.textContent = "بنعرض " + ar(want.length) + " سؤال من أسئلتك. عايز الكل؟ دوس \"اعرض كل الأسئلة\".";
+    else if (want) st.textContent = "مش لاقيين الأرقام دي. اكتبها زي ما هي في رسالتك، أو اعرض كل الأسئلة.";
+    else st.textContent = "بنعرض كل الأسئلة (" + ar(Q.length) + " سؤال)، متقسمة على الدروس.";
+  }
+  function parse(v) {
+    return en(v).split(/[^0-9]+/).filter(Boolean).map(Number).filter(function (n, i, a) { return a.indexOf(n) === i; });
+  }
+  var box = document.getElementById("nums");
+  document.getElementById("showMine").onclick = function () {
+    var ids = parse(box.value);
+    if (!ids.length) { document.getElementById("status").textContent = "اكتب أرقام أسئلتك الأول."; return; }
+    render(ids); bump("sol_filter");
+  };
+  document.getElementById("showAll").onclick = function () { box.value = ""; render(null); };
+
+  // لو فتح الصفحة على نفس الموبايل اللي امتحن عليه، نقدر نجيب أسئلة آخر امتحان على طول
+  try {
+    var st = JSON.parse(localStorage.getItem("barwa_exam_v1") || "null");
+    if (st && st.done && st.ids) {
+      var wrong = st.ids.filter(function (id, i) { return byId[id] && st.answers[i] !== byId[id].answer; });
+      if (wrong.length) {
+        var b = document.getElementById("lastExam"); b.classList.remove("hidden");
+        b.onclick = function () { box.value = wrong.map(ar).join("، "); render(wrong); bump("sol_last"); };
+      }
+    }
+  } catch (e) {}
+
+  var GROUP = String(window.BARWA_GROUP || "").trim().split("?")[0];
+  if (/^https:\/\/(chat\.whatsapp\.com\/|(www\.)?whatsapp\.com\/channel\/)[A-Za-z0-9]+\/?$/.test(GROUP)) {
+    var g = document.getElementById("group"); g.href = GROUP; g.classList.remove("hidden"); g.onclick = function () { bump("group"); };
+  }
+
+  var start = null;
+  try { start = new URLSearchParams(location.search).get("q"); } catch (e) {}
+  if (start && parse(start).length) { box.value = parse(start).map(ar).join("، "); render(parse(start)); }
+  else render(null);
+})();
+</script>
+</body>
+</html>
