@@ -16,14 +16,14 @@ function doPost(e) {
     if (b.kind === "event" && TYPES.indexOf(b.type) >= 0) {
       const score = b.type === "finish" && Number.isInteger(b.score) && b.score >= 0 && b.score <= 20 ? b.score : "";
       const src = typeof b.src === "string" ? b.src.slice(0, 40).replace(/[^\w\-.]/g, "") : "";
-      ss.getSheetByName("Events").appendRow([now, b.type, vid, score, src]);
+      ss.getSheetByName("الزيارات").appendRow([now, b.type, vid, score, src]);
     }
 
     if (b.kind === "lead" && !b.website && b.consent === true) {
       const phone = /^01[0125]\d{8}$/.test(b.phone || "") ? b.phone : "";
       const email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email || "") ? String(b.email).slice(0, 80).toLowerCase() : "";
       if (phone || email) {
-        const sh = ss.getSheetByName("Leads");
+        const sh = ss.getSheetByName("التسجيلات");
         const rows = sh.getLastRow() > 1 ? sh.getRange(2, 3, sh.getLastRow() - 1, 2).getValues() : [];
         const dup = rows.some(r => (phone && String(r[0]).replace(/^'/, "") === phone) || (email && r[1] === email));
         if (!dup) {
