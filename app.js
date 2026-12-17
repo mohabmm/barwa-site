@@ -46,6 +46,47 @@
     if (s.indexOf("github.io") >= 0 || s.indexOf("vercel.app") >= 0) return "direct";
     return "other";
   }
+  // بيبعت إيميل واحد على FormSubmit ويرجّع true لو وصل فعلاً
+  function mailSend(mail, tag) {
+    return fetch("https://formsubmit.co/ajax/" + MAIL, {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail), keepalive: true,
+    }).then((r) => r.json().catch(() => ({})).then((j) => {
+      const ok = r.ok && String(j.success) === "true";
+      if (ok) { bump("mail_ok_" + tag); bump("mail_ok_" + HOST); return true; }
+      if (/activat/i.test(String(j.message || ""))) { bump("mail_activate"); bump("mail_activate_" + HOST); }
+      bump("mail_fail_" + HOST); bump("mail_fail_" + tag);
+      return false;
+    }), () => { bump("mail_fail_" + tag); bump("mail_fail_" + HOST); return false; });
+  }
+  // اللي فشل بيتحفظ على الجهاز ويتبعت تاني لما الصفحة تفتح، عشان ما يضيعش
+  const OUTBOX = "barwa_outbox";
+  function readBox() { try { const v = JSON.parse(LS.getItem(OUTBOX) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function queueMail(mail) {
+    try { const box = readBox(); box.push({ mail, n: 0 }); LS.setItem(OUTBOX, JSON.stringify(box.slice(-20))); } catch (e) {}
+  }
+  let flushing = false;
+  function flushOutbox() {
+    if (flushing || !MAIL || typeof fetch !== "function") return;
+    const box = readBox(); if (!box.length) return;
+    flushing = true;
+    try { LS.setItem(OUTBOX, "[]"); } catch (e) {}
+    const left = [];
+    let chain = Promise.resolve();
+    box.forEach((it) => {
+      chain = chain.then(() => {
+        const m = Object.assign({}, it.mail, { "ملاحظة": "اتبعت تاني بعد ما فشل أول مرة" });
+        return mailSend(m, m["النوع"] === "نتيجة" ? "score" : "reg").then((ok) => {
+          if (ok) bump("mail_resent_ok"); else if (it.n < 30) left.push({ mail: it.mail, n: it.n + 1 });
+        });
+      });
+    });
+    chain.catch(() => {}).then(() => {
+      flushing = false;
+      if (left.length) { try { LS.setItem(OUTBOX, JSON.stringify(readBox().concat(left).slice(-20))); } catch (e) {} }
+    });
+  }
+  setTimeout(() => { try { flushOutbox(); } catch (e) {} }, 3000);
+  setTimeout(() => { try { flushOutbox(); } catch (e) {} }, 45000);
   // stage: "تسجيل" أول ما يبدأ، و"نتيجة" لما يخلص
   function sendLead(b, stage) {
     const tasks = [];
@@ -59,17 +100,7 @@
         "موافق على الرسائل": "نعم", "جاي منين": src, "رقم الجهاز": vid, "اللينك": HOST === "vc" ? "Vercel" : HOST === "gh" ? "GitHub" : (location.hostname || "-"),
         "ملاحظة": b.flag || "-",
       };
-      tasks.push(fetch("https://formsubmit.co/ajax/" + MAIL, {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail), keepalive: true,
-      }).then((r) => r.json().catch(() => ({})).then((j) => {
-        const tag = stage === "نتيجة" ? "score" : "reg";
-        const ok = r.ok && String(j.success) === "true";
-        if (ok) { bump("mail_ok_" + tag); bump("mail_ok_" + HOST); return; }
-        if (/activat/i.test(String(j.message || ""))) { bump("mail_activate"); bump("mail_activate_" + HOST); }
-        bump("mail_fail_" + HOST);
-        bump("mail_fail_" + tag);
-        throw new Error("mail");
-      }), () => { bump("mail_fail_" + (stage === "نتيجة" ? "score" : "reg")); throw new Error("mail"); }));
+      tasks.push(mailSend(mail, stage === "نتيجة" ? "score" : "reg").then((ok) => { if (!ok) { queueMail(mail); throw new Error("mail"); } }));
     }
     if (ENDPOINT) tasks.push(post(Object.assign({ kind: "lead", stage, vid, src }, b)));
     return Promise.all(tasks);
