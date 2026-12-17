@@ -6,4 +6,4 @@ window.BARWA_ENDPOINT = "";
 // رقم واتساب صاحب الموقع لقسم "كلّمني" في آخر الصفحة، بالشكل الدولي من غير + ولا مسافات (مثال: 2010xxxxxxxx). لو فاضي، القسم مش بيظهر.
 window.BARWA_WA = "201156039209";
 // لينك جروب أو قناة الواتساب. لو فاضي، زرار الجروب مش هيظهر.
-window.BARWA_GROUP = "";
+window.BARWA_GROUP = "https://chat.whatsapp.com/Bx483xvIIo24mcxGcqL8iF";
