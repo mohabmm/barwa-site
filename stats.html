@@ -18,6 +18,7 @@ h2{font-size:16px;margin:20px 0 8px;color:#3d4a63}
 .box span{font-size:14px;color:#5a6478}
 .box.big{grid-column:1/-1}
 .box.ok b{color:#0a7a3d}.box.bad b{color:#c62828}
+.box b.old{color:#9aa3b5}
 .note{background:#fff7e0;border:1px solid #f1d68a;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:14px}
 button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;background:#2b59c3;color:#fff;font-size:16px}
 #msg{color:#c62828;font-size:14px;min-height:20px}
@@ -117,36 +118,58 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
   var NS = window.BARWA_COUNT_NS || "";
   var digits = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/\d/g, function (d) { return digits[d]; }); }
+  var CK = "barwa_stats_cache";
+  var cache = {};
+  try { cache = JSON.parse(localStorage.getItem(CK) || "{}") || {}; } catch (e) { cache = {}; }
+  function keep() { try { localStorage.setItem(CK, JSON.stringify(cache)); } catch (e) {} }
+  function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   function get(k) {
-    return fetch("https://abacus.jasoncameron.dev/get/" + NS + "/" + k, { cache: "no-store" })
-      .then(function (r) { if (r.status === 404) return 0; if (r.status === 429) throw new Error("busy"); if (!r.ok) throw new Error("x"); return r.json().then(function (j) { return j.value || 0; }); });
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    if (ctl) setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 8000);
+    return fetch("https://abacus.jasoncameron.dev/get/" + NS + "/" + k, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (r.status === 404) return 0; if (!r.ok) throw new Error("x"); return r.json().then(function (j) { return j.value || 0; }); });
   }
-  // العدّاد بيقبل ٣٠ طلب كل ١٠ ثواني، فبنجيب الأرقام على دفعات
-  function batch(els, flags) {
-    return Promise.all(els.map(function (el) {
-      return get(el.getAttribute("data-k")).then(function (v) { el.textContent = ar(v); }, function (e) { if (e.message === "busy") flags.busy = true; else flags.fail = true; el.textContent = "؟"; });
-    }));
+  // الأهم الأول
+  var FIRST = ["visitor", "start", "q2", "q5", "q10", "q15", "q20", "finish", "form_view", "form_start", "form_submit", "mail_ok_reg", "mail_fail_reg"];
+  function rank(k) { var i = FIRST.indexOf(k); return i >= 0 ? i : k.indexOf("why_") === 0 ? 50 : 100; }
+  function paint(el, v, old) {
+    el.textContent = ar(v);
+    el.className = old ? "old" : "";
+  }
+  // كل رقم بيتجاب لوحده، ولو فشل بنستنى ونجرب تاني لحد ٤ مرات
+  function one(el) {
+    var k = el.getAttribute("data-k");
+    function attempt(n) {
+      return get(k).then(function (v) { cache[k] = v; paint(el, v, false); return true; }, function () {
+        if (n >= 4) return false;
+        return wait(3000 * (n + 1)).then(function () { return attempt(n + 1); });
+      });
+    }
+    return attempt(0);
   }
   var loading = false;
   function load() {
     if (loading) return; loading = true;
     var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+    els.sort(function (a, b) { return rank(a.getAttribute("data-k")) - rank(b.getAttribute("data-k")); });
     var msg = document.getElementById("msg"); msg.textContent = "";
-    var flags = { busy: false, fail: false };
-    var groups = []; for (var i = 0; i < els.length; i += 24) groups.push(els.slice(i, i + 24));
+    els.forEach(function (el) { var k = el.getAttribute("data-k"); if (cache[k] != null) paint(el, cache[k], true); });
+    var done = 0, missed = 0, total = els.length;
+    function show() { msg.textContent = done < total ? "بيحمّل الأرقام… " + ar(done) + " من " + ar(total) : ""; }
+    show();
+    // ٨ أرقام كل ٤ ثواني عشان العدّاد ما يرفضش
+    var groups = []; for (var i = 0; i < els.length; i += 8) groups.push(els.slice(i, i + 8));
     var chain = Promise.resolve();
     groups.forEach(function (g, n) {
-      chain = chain.then(function () {
-        if (!n) return batch(g, flags);
-        msg.textContent = "بيحمّل باقي الأرقام…";
-        return new Promise(function (ok) { setTimeout(ok, 10500); }).then(function () { return batch(g, flags); });
+      chain = chain.then(function () { return n ? wait(4000) : null; }).then(function () {
+        return Promise.all(g.map(function (el) { return one(el).then(function (ok) { done++; if (!ok) missed++; show(); }); }));
       });
     });
-    chain.then(function () {}).then(function () {
-      loading = false;
+    chain.then(function () {
+      loading = false; keep();
       var d = new Date();
       document.getElementById("when").textContent = "آخر تحديث: " + ar(d.getHours()) + ":" + ar(("0" + d.getMinutes()).slice(-2));
-      msg.textContent = flags.busy ? "حدّثت بسرعة، استنى ١٠ ثواني وحدّث تاني." : flags.fail ? "في أرقام ما وصلتش، حدّث تاني بعد شوية." : "";
+      msg.textContent = missed ? (missed === 1 ? "في رقم واحد ما اتحدثش" : "في " + ar(missed) + " أرقام ما اتحدثتش") + "، واللي باللون الرمادي آخر رقم اتجاب قبل كده. حدّث تاني بعد دقيقة." : "";
     });
   }
   document.getElementById("again").onclick = load;
