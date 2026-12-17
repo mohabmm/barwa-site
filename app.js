@@ -53,8 +53,42 @@
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function show(id) { ["home", "exam", "result"].forEach((s) => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); }
 
+  // عدد الأسئلة من كل درس في كل امتحان، بترتيب المنهج (المجموع ٢٠)
+  const QUOTA = [["basics", 2], ["vars", 2], ["math", 2], ["strings", 2], ["if", 3], ["loops", 3], ["arrays", 2], ["functions", 2], ["html", 1], ["css", 1]];
+  // روابط شرح بالعربي لكل درس (اتراجعت واحدة واحدة إنها عربي وبتشرح الدرس ده)
+  const D = "https://coddy.tech/docs/ar/";
+  const LESSONS = {
+    console: ["الطباعة بـ console.log", D + "javascript/console-and-devtools", "console.log جافاسكريبت"],
+    comments: ["التعليقات", D + "javascript/comments", "التعليقات في جافاسكريبت"],
+    vars: ["المتغيرات let و const", D + "javascript/let-const-var", "المتغيرات let const جافاسكريبت"],
+    ops: ["العمليات الحسابية والمقارنة و && و ||", D + "javascript/operators", "العمليات الحسابية والمنطقية جافاسكريبت"],
+    strings: ["النصوص ولزقها بعلامة +", D + "javascript/strings-and-templates", "النصوص في جافاسكريبت"],
+    types: ["أنواع البيانات و typeof", D + "javascript/primitive-types", "أنواع البيانات typeof جافاسكريبت"],
+    ifelse: ["الشروط if و else if و else", D + "javascript/if-else", "if else جافاسكريبت"],
+    for: ["اللفة for", D + "javascript/for-loops", "for loop جافاسكريبت"],
+    while: ["اللفة while", D + "javascript/while-loops", "while loop جافاسكريبت"],
+    arrays: ["المصفوفات", D + "javascript/arrays", "المصفوفات في جافاسكريبت"],
+    functions: ["الدوال و return", D + "javascript/function-declarations", "الدوال function جافاسكريبت"],
+    html_tags: ["وسوم HTML", D + "html/tags", "وسوم HTML للمبتدئين"],
+    html_headings: ["العناوين h1 لحد h6", D + "html/headings", "العناوين h1 في HTML"],
+    html_links: ["اللينكات a و href", D + "html/links", "اللينكات a href في HTML"],
+    css_rules: ["طريقة كتابة قاعدة CSS", D + "css/selectors", "أساسيات CSS للمبتدئين"],
+    css_color: ["لون الكلام color", D + "css/text-color", "color في CSS"],
+    css_bg: ["لون الخلفية background-color", D + "css/background-color", "background-color في CSS"],
+    css_font: ["حجم الخط font-size", D + "css/font-size", "font-size في CSS"],
+    css_size: ["العرض والطول width و height", D + "css/width-height", "width height في CSS"],
+  };
+  function pickIds() {
+    const byTopic = {};
+    window.QUESTIONS.forEach((q) => (byTopic[q.topic] = byTopic[q.topic] || []).push(q.id));
+    let ids = [];
+    QUOTA.forEach(([t, n]) => { ids = ids.concat(shuffle((byTopic[t] || []).slice()).slice(0, n)); });
+    if (ids.length < N) ids = ids.concat(shuffle(window.QUESTIONS.map((q) => q.id).filter((id) => !ids.includes(id))).slice(0, N - ids.length));
+    return ids.slice(0, N);
+  }
+
   function newExam() {
-    const ids = shuffle(window.QUESTIONS.map((q) => q.id)).slice(0, N);
+    const ids = pickIds();
     state = { ids, answers: Array(N).fill(null), startedAt: Date.now(), done: false };
     save(); track("start");
   }
@@ -150,13 +184,20 @@
     state.ids.forEach((id, i) => {
       const q = byId[id], mine = state.answers[i], ok = mine === q.answer;
       const d = document.createElement("div"); d.className = "rv" + (ok ? " right" : "");
-      d.innerHTML = `<div class="tag"></div><p class="q"></p><pre class="code" dir="ltr"></pre><p class="a mine"></p><p class="a right-a"></p><div class="why"></div>`;
+      d.innerHTML = `<div class="tag"></div><p class="q"></p><pre class="code" dir="ltr"></pre><p class="a mine"></p><p class="a right-a"></p><div class="why"></div><div class="learn hidden"><a class="lesson" target="_blank" rel="noopener"></a><a class="yt" target="_blank" rel="noopener">فيديوهات شرح على يوتيوب</a></div>`;
       d.querySelector(".tag").textContent = `سؤال ${ar(i + 1)}: ` + (ok ? "صح" : mine === null ? "ما اتجاوبش" : "غلط");
       d.querySelector(".q").textContent = q.q;
       d.querySelector(".code").textContent = q.code || "";
       d.querySelector(".mine").textContent = "إجابتك: " + (mine === null ? "ما جاوبتش" : q.options[mine]);
       d.querySelector(".right-a").textContent = ok ? "" : "الإجابة الصح: " + q.options[q.answer];
       d.querySelector(".why").textContent = q.why;
+      const L = LESSONS[q.ref];
+      if (L && !ok) {
+        d.querySelector(".learn").classList.remove("hidden");
+        const a = d.querySelector(".lesson"); a.textContent = "راجع الدرس ده: " + L[0]; a.href = L[1];
+        d.querySelector(".yt").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent("شرح " + L[2] + " بالعربي");
+        a.onclick = () => track("lesson", { ref: q.ref });
+      }
       rv.appendChild(d);
     });
   }
