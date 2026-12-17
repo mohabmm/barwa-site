@@ -24,13 +24,25 @@
   const MAIL = window.BARWA_MAIL || "";
   // عدّاد مخفي: أرقام بس من غير أي بيانات شخصية. لو العدّاد واقع، الموقع بيكمل عادي
   const COUNT_NS = window.BARWA_COUNT_NS || "";
+  // أجهزتنا (صاحب الموقع واللي بيجرّب) ما بتتعدّش: ?me=1 أو فتح صفحة الأرقام بيعلّم الجهاز، و?me=0 بيشيل العلامة
+  let ME = false;
+  try {
+    const mp = new URLSearchParams(location.search).get("me");
+    if (mp === "1") LS.setItem("barwa_me", "1"); else if (mp === "0") LS.removeItem("barwa_me");
+    ME = LS.getItem("barwa_me") === "1";
+  } catch (e) {}
   function bump(key) {
-    if (!COUNT_NS || typeof fetch !== "function") return;
+    if (ME || !COUNT_NS || typeof fetch !== "function") return;
     try {
       const ctl = typeof AbortController === "function" ? new AbortController() : null;
       if (ctl) setTimeout(() => { try { ctl.abort(); } catch (e) {} }, 4000);
       fetch("https://abacus.jasoncameron.dev/hit/" + COUNT_NS + "/" + key, { mode: "no-cors", cache: "no-store", keepalive: true, signal: ctl ? ctl.signal : undefined }).catch(() => {});
     } catch (e) {}
+  }
+  // عدّ مرة واحدة بس لكل جهاز، عشان الضغط المتكرر أو إعادة الامتحان ما تكبّرش الرقم
+  function once(key) {
+    try { if (LS.getItem("barwa_once_" + key)) return; LS.setItem("barwa_once_" + key, "1"); } catch (e) { return; }
+    bump(key);
   }
   let HOST = "other";
   try { const h = location.hostname || ""; HOST = h.indexOf("github.io") >= 0 ? "gh" : h.indexOf("vercel.app") >= 0 ? "vc" : "other"; } catch (e) {}
@@ -109,7 +121,7 @@
       tasks.push(mailSend(mail, stage === "نتيجة" ? "score" : "reg").then((ok) => { if (ok !== true) { queueMail(mail, ok === "net"); throw new Error("mail"); } }));
     }
     // الشيت بياخد التسجيلات بس (كل طالب مرة واحدة بدرجته)
-    if (ENDPOINT && stage === "تسجيل") tasks.push(post(Object.assign({ kind: "lead", stage, vid, src, host: HOST, time: new Date().toISOString() }, b)).catch(() => {}));
+    if (ENDPOINT && stage === "تسجيل") tasks.push(post(Object.assign({ kind: "lead", stage, vid, src, host: HOST, time: new Date().toISOString() }, b)).then(() => bump("sheet_ok"), () => bump("sheet_fail")));
     return Promise.all(tasks);
   }
   // الإرسال بيحصل في الخلفية، ومهما حصل فيه الامتحان مش بيستناه ولا بيقف بسببه
@@ -125,8 +137,11 @@
     return fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true });
   }
   const COUNTED = { sol_wa: 1, lesson: 1, lesson_yt: 1, visit: 1, start: 1, finish: 1, share: 1, talk: 1, tofas: 1, group: 1, form_view: 1, form_start: 1, form_submit: 1 };
+  // دول بيتعدّوا كمان مرة واحدة لكل جهاز (u_)
+  const UNIQUE = { start: 1, finish: 1, sol_wa: 1, talk: 1, tofas: 1, group: 1, form_submit: 1, share: 1 };
   function track(type, extra) {
     if (COUNTED[type]) bump(type);
+    if (UNIQUE[type]) once("u_" + type);
   }
   track("visit", { src });
   // أول مرة الصفحة تتقفل أو يسيبها: بنعدّ المدة (في خانات) والشاشة اللي كان فيها
