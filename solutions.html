@@ -29,7 +29,7 @@ h1{margin:0;font-size:25px}
 .sub{margin:4px 0 0;color:var(--muted)}
 .card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .hint{color:var(--muted);font-size:14px;margin:6px 0}
-.btn{display:inline-block;text-align:center;text-decoration:none;font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+.btn{display:inline-block;text-align:center;text-decoration:none;font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px;-webkit-appearance:none;touch-action:manipulation}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
 .btn.wa{background:#25d366;border-color:#25d366;color:#fff;font-weight:700}
 .btn.big{display:block;width:100%;margin-top:10px;font-size:17px}
@@ -72,10 +72,10 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
   <p class="hint">اكتب أرقام الأسئلة اللي غلطت فيها، زي ما هي مكتوبة في رسالتك على الواتساب.</p>
   <input id="nums" inputmode="numeric" placeholder="مثلاً: ١٢، ٤٥، ٦٧">
   <div class="row">
-    <button id="showMine" class="btn primary">اعرض أسئلتي</button>
-    <button id="showAll" class="btn">اعرض كل الأسئلة</button>
+    <button type="button" id="showMine" class="btn primary">اعرض أسئلتي</button>
+    <button type="button" id="showAll" class="btn">اعرض كل الأسئلة</button>
   </div>
-  <button id="lastExam" class="btn big hidden">اعرض الأسئلة اللي غلطت فيها في آخر امتحان</button>
+  <button type="button" id="lastExam" class="btn big hidden">اعرض الأسئلة اللي غلطت فيها في آخر امتحان</button>
   <p id="status" class="hint"></p>
 </div>
 
@@ -176,9 +176,20 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
   document.getElementById("showMine").onclick = function () {
     var ids = parse(box.value);
     if (!ids.length) { document.getElementById("status").textContent = "اكتب أرقام أسئلتك الأول."; return; }
-    render(ids); bump("sol_filter");
+    render(ids); goList(); bump("sol_filter");
   };
-  document.getElementById("showAll").onclick = function () { box.value = ""; render(null); };
+  // بعد أي زرار: نقفل الكيبورد وننزل لأول سؤال، عشان الطالب يشوف إن الأسئلة اتعرضت
+  function goList() {
+    try { box.blur(); } catch (e) {}
+    setTimeout(function () {
+      var y = list.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 8;
+      window.scrollTo(0, y > 0 ? y : 0);
+    }, 60);
+  }
+  document.getElementById("showAll").onclick = function () {
+    box.value = ""; render(null); goList();
+    try { if (location.search && history.replaceState) history.replaceState(null, "", location.pathname); } catch (e) {}
+  };
 
   // لو فتح الصفحة على نفس الموبايل اللي امتحن عليه، نقدر نجيب أسئلة آخر امتحان على طول
   try {
@@ -187,7 +198,7 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
       var wrong = st.ids.filter(function (id, i) { return byId[id] && st.answers[i] !== byId[id].answer; });
       if (wrong.length) {
         var b = document.getElementById("lastExam"); b.classList.remove("hidden");
-        b.onclick = function () { box.value = wrong.map(ar).join("، "); render(wrong); bump("sol_last"); };
+        b.onclick = function () { box.value = wrong.map(ar).join("، "); render(wrong); goList(); bump("sol_last"); };
       }
     }
   } catch (e) {}
@@ -198,7 +209,8 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
   }
 
   var start = null;
-  try { start = new URLSearchParams(location.search).get("q"); } catch (e) {}
+  var m = /[?&]q=([^&#]*)/.exec(location.search || "");
+  if (m) { try { start = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { start = m[1]; } }
   if (start && parse(start).length) { box.value = parse(start).map(ar).join("، "); render(parse(start)); }
   else render(null);
 })();
