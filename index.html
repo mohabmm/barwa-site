@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <title>بروفة البرمجة | امتحان تجريبي لأولى ثانوي</title>
   <meta name="description" content="امتحان تجريبي مجاني في البرمجة والذكاء الاصطناعي لطلاب أولى ثانوي: ٢٠ سؤال اختيار من متعدد في ٤٠ دقيقة، ونتيجتك والشرح على طول.">
   <meta property="og:title" content="بروفة البرمجة: امتحان تجريبي لأولى ثانوي">
@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 :root{--blue:#1f4fd8;--bg:#f3f5fb;--ink:#172033;--muted:#5b6478;--line:#dde2ee;--green:#18a058;--red:#d03050}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;font-size:17px;line-height:1.6}
-body{max-width:640px;margin:0 auto;padding:0 0 env(safe-area-inset-bottom)}
+body{position:relative;width:100%;max-width:640px;margin:0 auto;padding:0 0 env(safe-area-inset-bottom);overflow-x:hidden;word-break:break-word;overflow-wrap:anywhere}
 .hidden{display:none!important}
 .center{text-align:center}
 .screen{padding:16px}
@@ -77,6 +77,9 @@ form input:not([type=radio]):not([type=checkbox]),form select{display:block;widt
 .check input{margin-top:6px}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);opacity:0;pointer-events:none;white-space:nowrap}
 html,body{overflow-x:hidden}
+.row>*,.opt>*,.chips>*,.radios>*{min-width:0}
+pre,.code,img,table,select,input,textarea,button{max-width:100%}
+.code,.opt.codeopt .t{overflow-wrap:normal;word-break:normal}
 .err{color:var(--red);font-size:14px;line-height:1.5;min-height:1.5em}
 .ok{color:var(--green);font-weight:700}
 .review-title{margin:22px 4px 6px}
@@ -88,7 +91,7 @@ html,body{overflow-x:hidden}
 .tag{font-size:13px;font-weight:700}
 .rv .tag{color:var(--red)}
 .rv.right .tag{color:var(--green)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:calc(100% - 32px);text-align:center}
 .rv .why::before{content:"الشرح";display:block;font-weight:700;margin-bottom:2px}
 .talk{text-align:center;border:2px dashed #25d366;background:#f3fdf6}
 .talk-icon{font-size:34px;line-height:1}
@@ -128,9 +131,9 @@ form input.good,form select.good{border-color:var(--green)}
 .group .btn{display:block;text-decoration:none;margin-top:10px}
 .btn.wait{opacity:.6}
   </style>
-  <script defer src="config.js?v=14"></script>
-  <script defer src="questions.js?v=14"></script>
-  <script defer src="app.js?v=14"></script>
+  <script defer src="config.js?v=15"></script>
+  <script defer src="questions.js?v=15"></script>
+  <script defer src="app.js?v=15"></script>
 </head>
 <body>
   <div id="jsFail" class="card center hidden" style="margin:16px">لو الصفحة مش شغالة كويس، اقفلها وافتحها تاني.<br><button class="btn primary" onclick="location.reload()">افتح الصفحة تاني</button></div>
