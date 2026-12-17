@@ -49,20 +49,26 @@
   // بيبعت إيميل واحد على FormSubmit ويرجّع true لو وصل فعلاً
   function mailSend(mail, tag) {
     return fetch("https://formsubmit.co/ajax/" + MAIL, {
-      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail), keepalive: true,
-    }).then((r) => r.json().catch(() => ({})).then((j) => {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail),
+    }).then((r) => r.json().catch(() => ({ __nojson: true })).then((j) => {
       const ok = r.ok && String(j.success) === "true";
       if (ok) { bump("mail_ok_" + tag); bump("mail_ok_" + HOST); return true; }
-      if (/activat/i.test(String(j.message || ""))) { bump("mail_activate"); bump("mail_activate_" + HOST); }
+      const msg = String(j.message || "");
+      if (/activat/i.test(msg)) { bump("mail_activate"); bump("mail_activate_" + HOST); }
       bump("mail_fail_" + HOST); bump("mail_fail_" + tag);
+      // سبب الفشل: كود الرد ونوع الرسالة (العدّاد بيحفظ أرقام بس، فبنحوّل السبب لنوع معروف)
+      const st = [200, 400, 403, 404, 405, 422, 429, 500, 502, 503].indexOf(r.status) >= 0 ? String(r.status) : "x";
+      bump("why_s" + st);
+      bump("why_" + (j.__nojson ? "notjson" : /activat/i.test(msg) ? "activate" : /spam/i.test(msg) ? "spam" : /limit|too many|exceed/i.test(msg) ? "limit" : /referer|referrer|web server|origin|domain/i.test(msg) ? "referer" : /invalid|valid email/i.test(msg) ? "invalid" : msg ? "other" : "empty"));
       return false;
-    }), () => { bump("mail_fail_" + tag); bump("mail_fail_" + HOST); return false; });
+    }), () => { bump("why_net"); bump("mail_fail_" + tag); bump("mail_fail_" + HOST); return "net"; });
   }
   // اللي فشل بيتحفظ على الجهاز ويتبعت تاني لما الصفحة تفتح، عشان ما يضيعش
   const OUTBOX = "barwa_outbox";
   function readBox() { try { const v = JSON.parse(LS.getItem(OUTBOX) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-  function queueMail(mail) {
-    try { const box = readBox(); box.push({ mail, n: 0 }); LS.setItem(OUTBOX, JSON.stringify(box.slice(-20))); } catch (e) {}
+  // لو الخطأ من الشبكة، ممكن الإيميل يكون وصل فعلاً، فبنعيده مرتين بس عشان ما يتكررش كتير
+  function queueMail(mail, net) {
+    try { const box = readBox(); box.push({ mail, n: net ? 29 : 0 }); LS.setItem(OUTBOX, JSON.stringify(box.slice(-20))); } catch (e) {}
   }
   let flushing = false;
   function flushOutbox() {
@@ -76,7 +82,7 @@
       chain = chain.then(() => {
         const m = Object.assign({}, it.mail, { "ملاحظة": "اتبعت تاني بعد ما فشل أول مرة" });
         return mailSend(m, m["النوع"] === "نتيجة" ? "score" : "reg").then((ok) => {
-          if (ok) bump("mail_resent_ok"); else if (it.n < 30) left.push({ mail: it.mail, n: it.n + 1 });
+          if (ok === true) bump("mail_resent_ok"); else if (it.n < 30) left.push({ mail: it.mail, n: it.n + 1 });
         });
       });
     });
@@ -92,15 +98,15 @@
     const tasks = [];
     if (MAIL) {
       const mail = {
-        _subject: stage === "نتيجة" ? `بروفة البرمجة: نتيجة ${b.name || ""} ${b.score}/20` : `بروفة البرمجة: تسجيل جديد ${b.name || ""}`,
+        _subject: stage === "نتيجة" ? `بروفة البرمجة: نتيجة ${b.name || ""} ${b.score}/20` : `بروفة البرمجة: تسجيل جديد ${b.name || ""}` + (b.score == null ? "" : ` ${b.score}/20`),
         _template: "table",
         "النوع": stage, "الاسم": b.name || "-", "مين": b.role || "-", "رقم الواتساب": b.phone || "-",
         "رقم ولي الأمر": b.parent || "-", "المحافظة": b.gov || "-", "الإيميل": b.email || "-",
-        "الدرجة من 20": b.score == null ? "لسه بيمتحن" : String(b.score),
+        "الدرجة من 20": b.score == null ? "-" : String(b.score),
         "موافق على الرسائل": "نعم", "جاي منين": src, "رقم الجهاز": vid, "اللينك": HOST === "vc" ? "Vercel" : HOST === "gh" ? "GitHub" : (location.hostname || "-"),
         "ملاحظة": b.flag || "-",
       };
-      tasks.push(mailSend(mail, stage === "نتيجة" ? "score" : "reg").then((ok) => { if (!ok) { queueMail(mail); throw new Error("mail"); } }));
+      tasks.push(mailSend(mail, stage === "نتيجة" ? "score" : "reg").then((ok) => { if (ok !== true) { queueMail(mail, ok === "net"); throw new Error("mail"); } }));
     }
     if (ENDPOINT) tasks.push(post(Object.assign({ kind: "lead", stage, vid, src }, b)));
     return Promise.all(tasks);
@@ -133,7 +139,7 @@
   function load() { try { return JSON.parse(LS.getItem(KEY)); } catch (e) { return null; } }
   function save() { try { LS.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  function show(id) { ["home", "exam", "result"].forEach((s) => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); }
+  function show(id) { ["home", "exam", "gate", "result"].forEach((s) => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); }
 
   // عدد الأسئلة من كل درس في كل امتحان، بترتيب المنهج (المجموع ٢٠)
   const QUOTA = [["basics", 2], ["vars", 2], ["math", 2], ["strings", 2], ["if", 3], ["loops", 3], ["arrays", 2], ["functions", 2], ["html", 1], ["css", 1]];
@@ -281,12 +287,19 @@
     state.done = true; state.timeUp = !!timeUp; state.score = scoreOf(); save();
     track("finish", { score: state.score });
     const p = profile();
-    if (p) safeSend(Object.assign({}, p, { score: state.score }), "نتيجة");
-    renderResult();
+    if (p) { safeSend(Object.assign({}, p, { score: state.score }), "نتيجة"); renderResult(); }
+    else showGate();
+  }
+  // الفورم بييجي بعد الامتحان وقبل الدرجة
+  function showGate() {
+    show("gate");
+    if (!showGate.seen) { showGate.seen = true; track("form_view"); }
+    updateGo();
   }
 
   function renderResult() {
     show("result");
+    if (state && !state.seenResult) { state.seenResult = true; save(); }
     const sc = state.score;
     $("scoreNum").textContent = ar(sc);
     $("timeUpNote").textContent = state.timeUp ? "الوقت خلص، واتسلمت إجاباتك لوحدها." : "";
@@ -433,14 +446,13 @@
   function updateGo() {
     const left = Object.keys(CHECKS).filter((k) => CHECKS[k](rf.elements)).length;
     const goBtn = rf.querySelector("button[type=submit]"); if (goBtn && goBtn.classList) goBtn.classList.toggle("wait", left > 0);
-    $("regErr").textContent = left ? (left === 1 ? "فاضل خانة واحدة وتبدأ." : left === 2 ? "فاضل خانتين وتبدأ." : `فاضل ${ar(left)} خانات وتبدأ.`) : "";
+    $("regErr").textContent = left ? (left === 1 ? "فاضل خانة واحدة وتشوف درجتك." : left === 2 ? "فاضل خانتين وتشوف درجتك." : `فاضل ${ar(left)} خانات وتشوف درجتك.`) : "";
     $("regErr").classList.toggle("hint", left > 0);
   }
-  function showReg(on) {
-    $("regBox").classList.toggle("hidden", !on); $("readyBox").classList.toggle("hidden", on);
+  function showHello() {
     const p = profile();
-    if (!on && p) $("hello").textContent = `أهلاً ${p.name}، جاهز؟`;
-    if (on && !showReg.seen) { showReg.seen = true; track("form_view"); }
+    $("hello").textContent = p && p.name ? `أهلاً ${p.name}، جاهز؟` : "جاهز؟ دوس ابدأ وادخل على الأسئلة على طول.";
+    $("editReg").classList.toggle("hidden", !p);
   }
   const rf = $("regForm");
   let formStarted = false;
@@ -454,15 +466,10 @@
   });
   // نوضّب شكل الرقم لما يخرج من الخانة
   ["phone", "parent"].forEach((k) => { const f = rf.elements[k]; if (f && f.addEventListener) f.addEventListener("blur", () => { const v = toEn(f.value); if (/^\d+$/.test(v)) f.value = v; }); });
-  $("editReg").onclick = () => {
-    const p = profile() || {}, el = rf.elements;
-    ["name", "phone", "parent", "email", "gov"].forEach((k) => { el[k].value = p[k] || ""; });
-    if (p.role) el.role.value = p.role;
-    syncRole(); showReg(true);
-    Object.keys(CHECKS).forEach((k) => { if (filled(k)) checkField(k); }); updateGo();
-  };
+  // مش إنت؟ بنمسح البيانات المحفوظة، والفورم يظهر تاني بعد الامتحان الجاي
+  $("editReg").onclick = () => { try { LS.removeItem(PKEY); } catch (e) {} showHello(); };
   function submitReg() {
-    if (!$("exam").classList.contains("hidden")) return;
+    if ($("gate").classList.contains("hidden") || !state || !state.done) return;
     const el = rf.elements, err = $("regErr"); err.textContent = ""; err.classList.remove("hint");
     const bad = Object.keys(CHECKS).filter((k) => checkField(k));
     if (bad.length) {
@@ -478,11 +485,12 @@
     };
     try { LS.setItem(PKEY, JSON.stringify(b)); } catch (e) {}
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-    showReg(false);
-    beginExam();
     track("form_submit");
-    // الخانة المخفية: لو اتملت (ساعات الموبايل بيملاها لوحده) بنبعت برضه ونعلّم عليها بس
-    safeSend(el.website && el.website.value ? Object.assign({ flag: "مشكوك فيه" }, b) : b, "تسجيل");
+    // رسالة واحدة فيها البيانات والدرجة. الخانة المخفية لو اتملت بنبعت برضه ونعلّم عليها بس
+    const sb = Object.assign({ score: state.score }, b);
+    if (el.website && el.website.value) sb.flag = "مشكوك فيه";
+    safeSend(sb, "تسجيل");
+    renderResult();
   }
   rf.onsubmit = (e) => { e.preventDefault(); submitReg(); };
   // على الموبايل: لما الكيبورد يقفل الصفحة بتتحرك، فالضغطة ساعات ما تتحسبش. بنحسبها من لمسة الصباع نفسها
@@ -498,14 +506,15 @@
   }
   firmTap(rf.querySelector("button[type=submit]"), submitReg);
   firmTap($("startBtn"), () => beginExam());
-  showReg(!profile());
+  showHello();
   updateGo();
   document.querySelectorAll(".bank-count").forEach((x) => (x.textContent = ar(window.QUESTIONS.length)));
 
   // لو فيه امتحان شغال أو خلصان قبل كده
   if (state && !state.done && remaining() > 0) $("resumeNote").classList.remove("hidden");
   else if (state && !state.done && remaining() <= 0) { state.done = true; state.timeUp = true; state.score = scoreOf(); save(); }
-  if (state && state.done && location.hash === "#result") renderResult();
+  if (state && state.done && !state.seenResult && !profile()) showGate();
+  else if (state && state.done && location.hash === "#result") renderResult();
   } catch (err) {
     // لو حصل أي خطأ، الصفحة الأولى بتفضل ظاهرة، وبنقوله يفتحها تاني
     try { document.getElementById("jsFail").classList.remove("hidden"); } catch (e) {}

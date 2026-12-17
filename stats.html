@@ -32,13 +32,13 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
 <div class="grid">
   <div class="box big"><b data-k="visitor">–</b><span>أجهزة مختلفة دخلت الموقع</span></div>
   <div class="box"><b data-k="visit">–</b><span>كل الزيارات</span></div>
-  <div class="box"><b data-k="form_view">–</b><span>شافوا الفورم</span></div>
+  <div class="box"><b data-k="form_view">–</b><span>وصلوا للفورم بعد الامتحان</span></div>
 </div>
 
 <h2>الفورم</h2>
 <div class="grid">
   <div class="box"><b data-k="form_start">–</b><span>بدأوا يكتبوا</span></div>
-  <div class="box"><b data-k="form_submit">–</b><span>سجّلوا وبدأوا</span></div>
+  <div class="box"><b data-k="form_submit">–</b><span>سجّلوا وشافوا درجتهم</span></div>
   <div class="box ok"><b data-k="mail_ok_reg">–</b><span>إيميل تسجيل وصل</span></div>
   <div class="box bad"><b data-k="mail_fail_reg">–</b><span>إيميل تسجيل فشل</span></div>
   <div class="box ok big"><b data-k="mail_resent_ok">–</b><span>إيميلات فشلت أول مرة ووصلت لما اتبعتت تاني</span></div>
@@ -53,6 +53,26 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
   <div class="box ok"><b data-k="mail_ok_vc">–</b><span>إيميلات وصلت من Vercel</span></div>
   <div class="box bad"><b data-k="mail_activate_gh">–</b><span>مستني تفعيل من GitHub</span></div>
   <div class="box bad"><b data-k="mail_activate_vc">–</b><span>مستني تفعيل من Vercel</span></div>
+</div>
+
+<h2>ليه الإيميل فشل</h2>
+<div class="grid">
+  <div class="box bad"><b data-k="why_net">–</b><span>الطلب ما وصلش أو اترفض من المتصفح</span></div>
+  <div class="box bad"><b data-k="why_activate">–</b><span>مستني التفعيل</span></div>
+  <div class="box bad"><b data-k="why_notjson">–</b><span>FormSubmit رد بصفحة مش رد عادي</span></div>
+  <div class="box bad"><b data-k="why_referer">–</b><span>مرفوض بسبب الموقع اللي بعت</span></div>
+  <div class="box bad"><b data-k="why_spam">–</b><span>اتعلم عليه رسالة مزعجة</span></div>
+  <div class="box bad"><b data-k="why_limit">–</b><span>رسايل كتير في وقت قصير</span></div>
+  <div class="box bad"><b data-k="why_invalid">–</b><span>الإيميل مش مقبول</span></div>
+  <div class="box bad"><b data-k="why_other">–</b><span>سبب تاني</span></div>
+  <div class="box bad"><b data-k="why_empty">–</b><span>رد فاضي</span></div>
+  <div class="box bad"><b data-k="why_s200">–</b><span>كود الرد ٢٠٠</span></div>
+  <div class="box bad"><b data-k="why_s403">–</b><span>كود الرد ٤٠٣</span></div>
+  <div class="box bad"><b data-k="why_s404">–</b><span>كود الرد ٤٠٤</span></div>
+  <div class="box bad"><b data-k="why_s422">–</b><span>كود الرد ٤٢٢</span></div>
+  <div class="box bad"><b data-k="why_s429">–</b><span>كود الرد ٤٢٩</span></div>
+  <div class="box bad"><b data-k="why_s500">–</b><span>كود الرد ٥٠٠</span></div>
+  <div class="box bad"><b data-k="why_sx">–</b><span>كود رد تاني</span></div>
 </div>
 
 <h2>الامتحان</h2>
@@ -83,10 +103,10 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
   <div class="box"><b data-k="visit_other">–</b><span>أماكن تانية</span></div>
 </div>
 
-<p class="note">العدّ بدأ من ١٧ ديسمبر الضهر، فاللي دخلوا قبل كده مش محسوبين. الأرقام دي عدد بس، من غير أي بيانات شخصية. الأسماء والأرقام نفسها بتوصل على إيميلك.</p>
+<p class="note">العدّ بدأ ١٧ ديسمبر الساعة ٢ الضهر تقريباً، فاللي دخلوا قبل كده مش محسوبين. من الساعة ٣ الضهر الفورم بقى بعد الامتحان وقبل الدرجة. الأرقام دي عدد بس، من غير أي بيانات شخصية. الأسماء والأرقام نفسها بتوصل على إيميلك.</p>
 <button id="again" type="button">حدّث الأرقام</button>
 
-<script src="config.js?v=17"></script>
+<script src="config.js?v=19"></script>
 <script>
 (function () {
   var NS = window.BARWA_COUNT_NS || "";
@@ -108,12 +128,16 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
     var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
     var msg = document.getElementById("msg"); msg.textContent = "";
     var flags = { busy: false, fail: false };
-    var first = els.slice(0, 24), rest = els.slice(24);
-    batch(first, flags).then(function () {
-      if (!rest.length) return;
-      msg.textContent = "بيحمّل باقي الأرقام…";
-      return new Promise(function (ok) { setTimeout(ok, 10500); }).then(function () { return batch(rest, flags); });
-    }).then(function () {
+    var groups = []; for (var i = 0; i < els.length; i += 24) groups.push(els.slice(i, i + 24));
+    var chain = Promise.resolve();
+    groups.forEach(function (g, n) {
+      chain = chain.then(function () {
+        if (!n) return batch(g, flags);
+        msg.textContent = "بيحمّل باقي الأرقام…";
+        return new Promise(function (ok) { setTimeout(ok, 10500); }).then(function () { return batch(g, flags); });
+      });
+    });
+    chain.then(function () {}).then(function () {
       loading = false;
       var d = new Date();
       document.getElementById("when").textContent = "آخر تحديث: " + ar(d.getHours()) + ":" + ar(("0" + d.getMinutes()).slice(-2));

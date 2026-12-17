@@ -135,9 +135,9 @@ form input.good,form select.good{border-color:var(--green)}
 .group .btn{display:block;text-decoration:none;margin-top:10px}
 .btn.wait{opacity:.6}
   </style>
-  <script defer src="config.js?v=18"></script>
-  <script defer src="questions.js?v=18"></script>
-  <script defer src="app.js?v=18"></script>
+  <script defer src="config.js?v=19"></script>
+  <script defer src="questions.js?v=19"></script>
+  <script defer src="app.js?v=19"></script>
 </head>
 <body>
   <div id="jsFail" class="card center hidden" style="margin:16px">لو الصفحة مش شغالة كويس، اقفلها وافتحها تاني.<br><button class="btn primary" onclick="location.reload()">افتح الصفحة تاني</button></div>
@@ -160,31 +160,7 @@ form input.good,form select.good{border-color:var(--green)}
         <p>عندنا <span class="bank-count">٨٠</span> سؤال. كل امتحان بيجيبلك ٢٠ سؤال منهم في ٤٠ دقيقة، زي الامتحان الحقيقي. وبعد ما تخلص، دوس "امتحان جديد" وهنجيبلك امتحان جديد بأسئلة مختلفة.</p>
       </div>
       <p class="hint">الأسئلة على جزء البرمجة في منهج الترم الأول: الطباعة، المتغيرات، العمليات الحسابية، الشروط، اللفات، المصفوفات، الدوال، ومقدمة HTML و CSS.</p>
-      <div id="regBox">
-        <h3 class="reg-title">اكتب بياناتك وابدأ</h3>
-        <form id="regForm" novalidate>
-          <label>اسم الطالب<input name="name" maxlength="60" autocomplete="name" placeholder="مثلاً: يوسف أحمد"></label>
-          <div class="radios">
-            <label><input type="radio" name="role" value="طالب" checked> أنا الطالب</label>
-            <label><input type="radio" name="role" value="ولي أمر"> أنا ولي الأمر</label>
-          </div>
-          <label>رقم الواتساب<input name="phone" type="tel" inputmode="tel" dir="ltr" maxlength="17" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
-          <label id="parentRow">رقم ولي الأمر (اختياري)<input name="parent" type="tel" inputmode="tel" dir="ltr" maxlength="17" placeholder="01xxxxxxxxx"></label>
-          <label>المحافظة
-          <select name="gov">
-            <option value="">اختار</option>
-            <option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الغربية</option><option>كفر الشيخ</option><option>الإسماعيلية</option><option>البحر الأحمر</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الإسكندرية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>دمياط</option><option>بورسعيد</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>مطروح</option><option>الوادي الجديد</option><option>أخرى</option>
-          </select>
-          </label>
-          <label>الإيميل (اختياري)<input name="email" type="email" inputmode="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
-          <label class="check"><input type="checkbox" name="consent"> أنا ولي الأمر، أو ولي أمري موافق، إنكم تحتفظوا بالبيانات دي وتبعتولي على الرقم ده امتحانات تجريبية جديدة وأخبار عن خدمات تعليمية منكم</label>
-          <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p id="regErr" class="err"></p>
-          <button class="btn primary big" type="submit">ابدأ الامتحان</button>
-        </form>
-        <p class="hint privacy">بنحتفظ بالاسم والأرقام والإيميل والمحافظة ودرجة الامتحان بس، ومش بنبيعهم ولا بنديهم لحد. وبنعدّ عدد الزيارات بس من غير أي بيانات شخصية. ولو عايز تتشال من القايمة، رد بكلمة "احذفني" على أي رسالة توصلك مننا.</p>
-      </div>
-      <div id="readyBox" class="hidden">
+      <div id="readyBox">
         <p id="hello" class="msg center"></p>
         <button id="startBtn" class="btn primary big">ابدأ الامتحان</button>
         <button id="editReg" class="linkbtn">مش إنت؟ غيّر البيانات</button>
@@ -251,6 +227,36 @@ form input.good,form select.good{border-color:var(--green)}
       </div>
     </div>
   </div>
+
+  <!-- البيانات بعد الامتحان وقبل النتيجة -->
+  <section id="gate" class="screen hidden">
+    <div class="card">
+      <div id="regBox">
+        <h3 class="reg-title">خلصت! اكتب بياناتك وشوف درجتك وشرح كل سؤال</h3>
+        <form id="regForm" novalidate>
+          <label>اسم الطالب<input name="name" maxlength="60" autocomplete="name" placeholder="مثلاً: يوسف أحمد"></label>
+          <div class="radios">
+            <label><input type="radio" name="role" value="طالب" checked> أنا الطالب</label>
+            <label><input type="radio" name="role" value="ولي أمر"> أنا ولي الأمر</label>
+          </div>
+          <label>رقم الواتساب<input name="phone" type="tel" inputmode="tel" dir="ltr" maxlength="17" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+          <label id="parentRow">رقم ولي الأمر (اختياري)<input name="parent" type="tel" inputmode="tel" dir="ltr" maxlength="17" placeholder="01xxxxxxxxx"></label>
+          <label>المحافظة
+          <select name="gov">
+            <option value="">اختار</option>
+            <option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الغربية</option><option>كفر الشيخ</option><option>الإسماعيلية</option><option>البحر الأحمر</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الإسكندرية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>دمياط</option><option>بورسعيد</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>مطروح</option><option>الوادي الجديد</option><option>أخرى</option>
+          </select>
+          </label>
+          <label>الإيميل (اختياري)<input name="email" type="email" inputmode="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
+          <label class="check"><input type="checkbox" name="consent"> أنا ولي الأمر، أو ولي أمري موافق، إنكم تحتفظوا بالبيانات دي وتبعتولي على الرقم ده امتحانات تجريبية جديدة وأخبار عن خدمات تعليمية منكم</label>
+          <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p id="regErr" class="err"></p>
+          <button class="btn primary big" type="submit">اعرض درجتي</button>
+        </form>
+        <p class="hint privacy">بنحتفظ بالاسم والأرقام والإيميل والمحافظة ودرجة الامتحان بس، ومش بنبيعهم ولا بنديهم لحد. وبنعدّ عدد الزيارات بس من غير أي بيانات شخصية. ولو عايز تتشال من القايمة، رد بكلمة "احذفني" على أي رسالة توصلك مننا.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- النتيجة -->
   <section id="result" class="screen hidden">
