@@ -133,7 +133,7 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
   function card(q) {
     var d = document.createElement("div"); d.className = "q"; d.id = "q" + q.id;
     d.innerHTML = '<div class="num"></div><p class="text"></p><pre class="code" dir="ltr"></pre><ul class="opts"></ul><div class="why"></div><div class="learn"><a class="lesson" target="_blank" rel="noopener"></a><a class="yt" target="_blank" rel="noopener">فيديوهات شرح على يوتيوب</a></div>';
-    d.querySelector(".num").textContent = "سؤال رقم " + ar(q.id);
+    d.querySelector(".num").textContent = "سؤال رقم " + ar(q.id) + (TNAME[q.topic] ? "  ·  " + TNAME[q.topic] : "");
     d.querySelector(".text").textContent = q.q;
     var c = d.querySelector(".code");
     c.textContent = q.want ? q.want : (q.code || "");
@@ -155,19 +155,17 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
     return d;
   }
 
+  var TNAME = {}; TOPICS.forEach(function (t) { TNAME[t[0]] = t[1]; });
   function render(ids) {
     list.innerHTML = "";
     var want = ids ? ids.filter(function (id) { return byId[id]; }) : null;
-    TOPICS.forEach(function (t) {
-      var qs = Q.filter(function (q) { return q.topic === t[0] && (!want || want.indexOf(q.id) >= 0); });
-      if (!qs.length) return;
-      var h = document.createElement("h2"); h.className = "topic"; h.textContent = t[1]; list.appendChild(h);
-      qs.forEach(function (q) { list.appendChild(card(q)); });
-    });
+    Q.filter(function (q) { return !want || want.indexOf(q.id) >= 0; })
+      .sort(function (a, b) { return a.id - b.id; })
+      .forEach(function (q) { list.appendChild(card(q)); });
     var st = document.getElementById("status");
     if (want && want.length) st.textContent = "بنعرض " + ar(want.length) + " سؤال من أسئلتك. عايز الكل؟ دوس \"اعرض كل الأسئلة\".";
     else if (want) st.textContent = "مش لاقيين الأرقام دي. اكتبها زي ما هي في رسالتك، أو اعرض كل الأسئلة.";
-    else st.textContent = "بنعرض كل الأسئلة (" + ar(Q.length) + " سؤال)، متقسمة على الدروس.";
+    else st.textContent = "بنعرض كل الأسئلة (" + ar(Q.length) + " سؤال)، بالترتيب من أول سؤال لآخر سؤال.";
   }
   function parse(v) {
     return en(v).split(/[^0-9]+/).filter(Boolean).map(Number).filter(function (n, i, a) { return a.indexOf(n) === i; });
