@@ -31,13 +31,13 @@
       <div id="regBox">
         <h3 class="reg-title">اكتب بياناتك وابدأ</h3>
         <form id="regForm" novalidate>
-          <label>اسم الطالب<input name="name" maxlength="40" autocomplete="name" placeholder="الاسم"></label>
+          <label>اسم الطالب<input name="name" maxlength="60" autocomplete="name" placeholder="مثلاً: يوسف أحمد"></label>
           <div class="radios">
             <label><input type="radio" name="role" value="طالب" checked> أنا الطالب</label>
             <label><input type="radio" name="role" value="ولي أمر"> أنا ولي الأمر</label>
           </div>
-          <label>رقم الواتساب<input name="phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
-          <label id="parentRow">رقم ولي الأمر (اختياري)<input name="parent" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
+          <label>رقم الواتساب<input name="phone" type="tel" inputmode="tel" dir="ltr" maxlength="17" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+          <label id="parentRow">رقم ولي الأمر (اختياري)<input name="parent" type="tel" inputmode="tel" dir="ltr" maxlength="17" placeholder="01xxxxxxxxx"></label>
           <label>المحافظة
           <select name="gov">
             <option value="">اختار</option>

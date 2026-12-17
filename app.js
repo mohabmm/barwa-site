@@ -232,8 +232,60 @@
   $("shareAny").onclick = () => shareAny(scoreText("share").split("\n")[0], siteLink("share"));
 
   // ---------- التسجيل قبل الامتحان ----------
-  const toEn = (v) => v.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[\s\-]/g, "").replace(/^\+?20/, "0");
+  // الأرقام: بنقبل الأرقام العربي والمسافات و +20 و 0020، وبنحوّلها لشكل 01xxxxxxxxx
+  const toEn = (v) => String(v).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[\s\-().]/g, "").replace(/^(\+|00)20(?=1)/, "0");
   const phoneOk = (v) => /^01[0125]\d{8}$/.test(v);
+  function phoneMsg(v, who) {
+    if (!v) return `اكتب ${who}.`;
+    if (!/^\d+$/.test(v)) return "الرقم لازم يكون أرقام بس.";
+    if (v[0] !== "0") return "الرقم لازم يبدأ بـ 0، زي 01012345678.";
+    if (!/^01[0125]/.test(v)) return "الرقم لازم يبدأ بـ 010 أو 011 أو 012 أو 015.";
+    if (v.length !== 11) return `الرقم لازم يكون ١١ رقم، وإنت كاتب ${ar(v.length)}.`;
+    return "";
+  }
+  const cleanName = (v) => String(v).replace(/\s+/g, " ").trim();
+  const CHECKS = {
+    name: (el) => {
+      const v = cleanName(el.name.value);
+      if (!v) return "اكتب اسم الطالب.";
+      if (!/^[\u0621-\u064A\u0660-\u0669a-zA-Z\u064B-\u0652 ]+$/.test(v) || /[\u0660-\u0669]/.test(v)) return "الاسم يتكتب بحروف بس، من غير أرقام أو علامات.";
+      if (v.split(" ").filter((w) => w.length >= 2).length < 2) return "اكتب الاسم الأول واسم الأب على الأقل.";
+      return "";
+    },
+    phone: (el) => phoneMsg(toEn(el.phone.value), "رقم الواتساب"),
+    parent: (el) => {
+      if (el.role.value !== "طالب") return "";
+      const v = toEn(el.parent.value);
+      if (!v) return "";
+      const m = phoneMsg(v, "رقم ولي الأمر");
+      if (m) return m;
+      if (v === toEn(el.phone.value)) return "ده نفس رقم الواتساب اللي فوق. اكتب رقم ولي الأمر أو سيبه فاضي.";
+      return "";
+    },
+    gov: (el) => (el.gov.value ? "" : "اختار المحافظة."),
+    email: (el) => {
+      const v = el.email.value.trim();
+      return !v || /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v) ? "" : "الإيميل مش مكتوب صح، زي name@gmail.com. لو مش عايز تكتبه سيبه فاضي.";
+    },
+    consent: (el) => (el.consent.checked ? "" : "علّم على الموافقة عشان تقدر تبدأ."),
+  };
+  const ferr = {};
+  function fieldErr(k) {
+    if (!ferr[k]) {
+      const f = rf.elements[k]; const host = f.closest ? f.closest("label") : null;
+      const sp = document.createElement("small"); sp.className = "ferr";
+      if (host && host.parentNode) host.parentNode.insertBefore(sp, host.nextSibling);
+      ferr[k] = sp;
+    }
+    return ferr[k];
+  }
+  function checkField(k) {
+    const m = CHECKS[k](rf.elements);
+    const sp = fieldErr(k); sp.textContent = m;
+    const f = rf.elements[k]; if (f.classList) f.classList.toggle("bad", !!m);
+    return m;
+  }
   function showReg(on) {
     $("regBox").classList.toggle("hidden", !on); $("readyBox").classList.toggle("hidden", on);
     const p = profile();
@@ -242,7 +294,14 @@
   }
   const rf = $("regForm");
   function syncRole() { $("parentRow").classList.toggle("hidden", rf.elements.role.value !== "طالب"); }
-  rf.querySelectorAll("input[name=role]").forEach((r) => r.addEventListener("change", syncRole));
+  rf.querySelectorAll("input[name=role]").forEach((r) => r.addEventListener("change", () => { syncRole(); if (ferr.parent) checkField("parent"); }));
+  Object.keys(CHECKS).forEach((k) => {
+    const f = rf.elements[k]; if (!f || !f.addEventListener) return;
+    f.addEventListener(k === "gov" || k === "consent" ? "change" : "blur", () => checkField(k));
+    f.addEventListener("input", () => { if (ferr[k] && ferr[k].textContent) checkField(k); });
+  });
+  // نوضّب شكل الرقم لما يخرج من الخانة
+  ["phone", "parent"].forEach((k) => { const f = rf.elements[k]; if (f && f.addEventListener) f.addEventListener("blur", () => { const v = toEn(f.value); if (/^\d+$/.test(v)) f.value = v; }); });
   $("editReg").onclick = () => {
     const p = profile() || {}, el = rf.elements;
     ["name", "phone", "parent", "email", "gov"].forEach((k) => { el[k].value = p[k] || ""; });
@@ -252,16 +311,16 @@
   rf.onsubmit = (e) => {
     e.preventDefault();
     const el = rf.elements, err = $("regErr"); err.textContent = "";
+    const bad = Object.keys(CHECKS).filter((k) => checkField(k));
+    if (bad.length) {
+      err.textContent = bad.length === 1 ? "صلّح الخانة اللي باللون الأحمر." : bad.length === 2 ? "صلّح الخانتين اللي باللون الأحمر." : `صلّح الـ ${ar(bad.length)} خانات اللي باللون الأحمر.`;
+      if (rf.elements[bad[0]].focus) rf.elements[bad[0]].focus();
+      return;
+    }
     const b = {
-      name: el.name.value.trim(), role: el.role.value, phone: toEn(el.phone.value.trim()),
-      parent: el.role.value === "طالب" ? toEn(el.parent.value.trim()) : "", gov: el.gov.value, email: el.email.value.trim(),
+      name: cleanName(el.name.value), role: el.role.value, phone: toEn(el.phone.value),
+      parent: el.role.value === "طالب" ? toEn(el.parent.value) : "", gov: el.gov.value, email: el.email.value.trim(),
     };
-    if (b.name.length < 2) { err.textContent = "اكتب اسم الطالب."; el.name.focus(); return; }
-    if (!phoneOk(b.phone)) { err.textContent = "اكتب رقم واتساب مصري صحيح من ١١ رقم."; el.phone.focus(); return; }
-    if (b.parent && !phoneOk(b.parent)) { err.textContent = "رقم ولي الأمر مش صحيح، صلّحه أو سيبه فاضي."; el.parent.focus(); return; }
-    if (!b.gov) { err.textContent = "اختار المحافظة."; el.gov.focus(); return; }
-    if (b.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email)) { err.textContent = "الإيميل مش صحيح، صلّحه أو سيبه فاضي."; el.email.focus(); return; }
-    if (!el.consent.checked) { err.textContent = "علّم على الموافقة عشان تبدأ."; return; }
     localStorage.setItem(PKEY, JSON.stringify(b));
     if (!el.website.value) sendLead(b, "تسجيل").catch(() => {});
     showReg(false);

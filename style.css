@@ -87,3 +87,6 @@ form input:not([type=radio]):not([type=checkbox]),form select{display:block;widt
 .learn a{font-size:14px;font-weight:700;text-decoration:none;border-radius:10px;padding:8px 12px}
 .learn .lesson{background:#eef2ff;color:var(--blue)}
 .learn .yt{background:#fff0f0;color:#c4302b}
+.ferr{display:block;color:var(--red);font-size:13.5px;margin:-6px 0 6px;min-height:0}
+.ferr:empty{display:none}
+form input.bad,form select.bad{border-color:var(--red);background:#fff6f7}
