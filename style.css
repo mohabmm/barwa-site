@@ -101,3 +101,5 @@ form input.good,form select.good{border-color:var(--green)}
 .code.want::before{content:"الناتج المطلوب:";display:block;color:#9fb3d9;font-size:13px;font-family:inherit;margin-bottom:4px}
 .opt.codeopt .t{min-width:0;flex:1;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;text-align:left;overflow-x:auto;direction:ltr;unicode-bidi:normal}
 .rv .a.codea{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+.endcard h3{margin:0 0 10px}
+.endcard .tofas-mini{margin-bottom:10px}

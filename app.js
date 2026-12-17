@@ -264,6 +264,10 @@
   $("homeShare").onclick = () => shareAny(homeText("share").split("\n")[0], siteLink("share"));
   $("shareBtn").onclick = () => toWhatsApp(scoreText("wa"));
   $("shareAny").onclick = () => shareAny(scoreText("share").split("\n")[0], siteLink("share"));
+  // نفس أزرار المشاركة في آخر الصفحة بعد المراجعة، عشان محدش يضطر يطلع لفوق
+  document.querySelectorAll(".js-share-wa").forEach((b) => (b.onclick = () => toWhatsApp(scoreText("wa_end"))));
+  document.querySelectorAll(".js-share-any").forEach((b) => (b.onclick = () => shareAny(scoreText("share_end").split("\n")[0], siteLink("share_end"))));
+  document.querySelectorAll(".js-retry").forEach((b) => (b.onclick = () => $("retryBtn").onclick()));
 
   // ---------- التسجيل قبل الامتحان ----------
   // الأرقام: بنقبل الأرقام العربي والمسافات و +20 و 0020، وبنحوّلها لشكل 01xxxxxxxxx
