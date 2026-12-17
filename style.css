@@ -90,3 +90,6 @@ form input:not([type=radio]):not([type=checkbox]),form select{display:block;widt
 .ferr{display:block;color:var(--red);font-size:13.5px;margin:-6px 0 6px;min-height:0}
 .ferr:empty{display:none}
 form input.bad,form select.bad{border-color:var(--red);background:#fff6f7}
+.tofas{text-align:center;border:2px solid #25d366;background:#f3fdf6}
+.tofas h3{margin:0 0 4px}
+.tofas-mini{width:100%;margin-top:10px;font-size:14.5px;font-weight:700;color:#128c4a;border-color:#25d366;background:#f3fdf6}

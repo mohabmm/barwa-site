@@ -226,6 +226,20 @@
       b.onclick = () => { track("talk"); window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(b.dataset.msg), "_blank", "noopener"); };
     });
   });
+  // زرار حل امتحان توفاس: رسالة جاهزة على واتساب صاحب الموقع
+  function tofasMsg() {
+    const p = profile();
+    let m = "أهلاً، عايز حل امتحان توفاس اللي اتعمل في المحافظات.";
+    if (p && p.name) m += ` اسمي ${p.name}`;
+    if (p && p.gov) m += ` من ${p.gov}`;
+    if (state && state.done && state.score != null) m += `، وجبت ${state.score} من 20 في الامتحان التجريبي`;
+    return m + ".";
+  }
+  if (WA) document.querySelectorAll(".tofas, .tofas-mini").forEach((box) => {
+    box.classList.remove("hidden");
+    const btn = box.matches && box.matches("button") ? box : box.querySelector("button");
+    btn.onclick = () => { track("tofas", { where: btn.dataset.where }); window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(tofasMsg()), "_blank", "noopener"); };
+  });
   $("homeWa").onclick = () => toWhatsApp(homeText("wa"));
   $("homeShare").onclick = () => shareAny(homeText("share").split("\n")[0], siteLink("share"));
   $("shareBtn").onclick = () => toWhatsApp(scoreText("wa"));
