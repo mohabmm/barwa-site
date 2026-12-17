@@ -4,11 +4,19 @@
   const $ = (id) => document.getElementById(id);
   const ar = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
   const LETTERS = ["أ", "ب", "ج", "د"];
-  const byId = Object.fromEntries(window.QUESTIONS.map((q) => [q.id, q]));
+  const byId = {};
+  window.QUESTIONS.forEach((q) => { byId[q.id] = q; });
+  // بعض المتصفحات اللي جوه التطبيقات بتقفل التخزين، فبنستخدم بديل في الذاكرة بدل ما الموقع كله يقف
+  const LS = (function () {
+    try { const k = "__barwa_t"; window.localStorage.setItem(k, k); window.localStorage.removeItem(k); return window.localStorage; } catch (e) {
+      const m = {};
+      return { getItem: (k) => (Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } };
+    }
+  })();
 
   // رقم عشوائي للجهاز عشان نعد الطلاب من غير ما نعرف هما مين
-  let vid = localStorage.getItem("barwa_vid");
-  if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("barwa_vid", vid); }
+  let vid = LS.getItem("barwa_vid");
+  if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); LS.setItem("barwa_vid", vid); }
   const ENDPOINT = window.BARWA_ENDPOINT || "";
   let src = "direct";
   try { src = new URLSearchParams(location.search).get("src") || (document.referrer ? new URL(document.referrer).hostname : "direct"); } catch (e) {}
@@ -32,8 +40,12 @@
     if (ENDPOINT) tasks.push(post(Object.assign({ kind: "lead", stage, vid, src }, b)));
     return Promise.all(tasks);
   }
+  // الإرسال بيحصل في الخلفية، ومهما حصل فيه الامتحان مش بيستناه ولا بيقف بسببه
+  function safeSend(b, stage) {
+    setTimeout(() => { try { sendLead(b, stage).catch(() => {}); } catch (e) {} }, 0);
+  }
   const PKEY = "barwa_profile";
-  function profile() { try { return JSON.parse(localStorage.getItem(PKEY)); } catch (e) { return null; } }
+  function profile() { try { return JSON.parse(LS.getItem(PKEY)); } catch (e) { return null; } }
   function post(obj) {
     if (!ENDPOINT) return Promise.resolve();
     const body = JSON.stringify(obj);
@@ -48,8 +60,8 @@
   let state = load();
   let cur = 0, tick = null;
 
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
-  function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+  function load() { try { return JSON.parse(LS.getItem(KEY)); } catch (e) { return null; } }
+  function save() { try { LS.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function show(id) { ["home", "exam", "result"].forEach((s) => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); }
 
@@ -86,7 +98,7 @@
     window.QUESTIONS.forEach((q) => (byTopic[q.topic] = byTopic[q.topic] || []).push(q.id));
     // الأسئلة اللي ظهرتله قبل كده بتيجي في الآخر، عشان كل امتحان جديد يبقى فيه أسئلة مختلفة
     let seen = [];
-    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || "[]"); } catch (e) {}
+    try { seen = JSON.parse(LS.getItem(SEEN_KEY) || "[]"); } catch (e) {}
     // اللي ما ظهرش خالص الأول، وبعده اللي ظهر من زمان
     const age = (id) => seen.lastIndexOf(id);
     const fresh = (arr) => shuffle(arr.slice()).sort((x, y) => age(x) - age(y));
@@ -103,7 +115,7 @@
       if (alt) { ids[i] = alt; outs++; }
     });
     seen = seen.filter((id) => !ids.includes(id)).concat(ids).slice(-200);
-    localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+    LS.setItem(SEEN_KEY, JSON.stringify(seen));
     return ids;
   }
 
@@ -172,7 +184,8 @@
   const closeModal = (id) => $(id).classList.add("hidden");
 
   function beginExam() {
-    if (!state || state.done || remaining() <= 0) newExam();
+    const broken = !state || !state.ids || !state.answers || state.ids.some((id) => !byId[id]);
+    if (broken || state.done || remaining() <= 0) newExam();
     cur = state.answers.findIndex((a) => a === null); if (cur < 0) cur = 0;
     openExam();
   }
@@ -198,7 +211,7 @@
     state.done = true; state.timeUp = !!timeUp; state.score = scoreOf(); save();
     track("finish", { score: state.score });
     const p = profile();
-    if (p) sendLead(Object.assign({}, p, { score: state.score }), "نتيجة").catch(() => {});
+    if (p) safeSend(Object.assign({}, p, { score: state.score }), "نتيجة");
     renderResult();
   }
 
@@ -349,7 +362,7 @@
   // زرار البدء بيفضل مقفول لحد ما كل الخانات المطلوبة تبقى صح
   function updateGo() {
     const left = Object.keys(CHECKS).filter((k) => CHECKS[k](rf.elements)).length;
-    const goBtn = rf.querySelector("button[type=submit]"); if (goBtn) goBtn.disabled = left > 0;
+    const goBtn = rf.querySelector("button[type=submit]"); if (goBtn && goBtn.classList) goBtn.classList.toggle("wait", left > 0);
     $("regErr").textContent = left ? (left === 1 ? "فاضل خانة واحدة وتبدأ." : left === 2 ? "فاضل خانتين وتبدأ." : `فاضل ${ar(left)} خانات وتبدأ.`) : "";
     $("regErr").classList.toggle("hint", left > 0);
   }
@@ -376,24 +389,41 @@
     syncRole(); showReg(true);
     Object.keys(CHECKS).forEach((k) => { if (filled(k)) checkField(k); }); updateGo();
   };
-  rf.onsubmit = (e) => {
-    e.preventDefault();
-    const el = rf.elements, err = $("regErr"); err.textContent = "";
+  function submitReg() {
+    if (!$("exam").classList.contains("hidden")) return;
+    const el = rf.elements, err = $("regErr"); err.textContent = ""; err.classList.remove("hint");
     const bad = Object.keys(CHECKS).filter((k) => checkField(k));
     if (bad.length) {
       err.textContent = bad.length === 1 ? "صلّح الخانة اللي باللون الأحمر." : bad.length === 2 ? "صلّح الخانتين اللي باللون الأحمر." : `صلّح الـ ${ar(bad.length)} خانات اللي باللون الأحمر.`;
-      if (rf.elements[bad[0]].focus) rf.elements[bad[0]].focus();
+      const f = rf.elements[bad[0]];
+      if (f.scrollIntoView) f.scrollIntoView({ block: "center" });
+      if (f.focus && bad[0] !== "gov" && bad[0] !== "consent") f.focus();
       return;
     }
     const b = {
       name: cleanName(el.name.value), role: el.role.value, phone: toEn(el.phone.value),
       parent: el.role.value === "طالب" ? toEn(el.parent.value) : "", gov: el.gov.value, email: el.email.value.trim(),
     };
-    localStorage.setItem(PKEY, JSON.stringify(b));
-    if (!el.website.value) sendLead(b, "تسجيل").catch(() => {});
+    try { LS.setItem(PKEY, JSON.stringify(b)); } catch (e) {}
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     showReg(false);
     beginExam();
-  };
+    if (!el.website.value) safeSend(b, "تسجيل");
+  }
+  rf.onsubmit = (e) => { e.preventDefault(); submitReg(); };
+  // على الموبايل: لما الكيبورد يقفل الصفحة بتتحرك، فالضغطة ساعات ما تتحسبش. بنحسبها من لمسة الصباع نفسها
+  function firmTap(btn, fn) {
+    if (!btn || !btn.addEventListener) return;
+    let sx = 0, sy = 0;
+    btn.addEventListener("touchstart", (e) => { const t = e.touches && e.touches[0]; if (t) { sx = t.clientX; sy = t.clientY; } }, { passive: true });
+    btn.addEventListener("touchend", (e) => {
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t || Math.abs(t.clientX - sx) > 12 || Math.abs(t.clientY - sy) > 12) return;
+      e.preventDefault(); fn();
+    });
+  }
+  firmTap(rf.querySelector("button[type=submit]"), submitReg);
+  firmTap($("startBtn"), () => beginExam());
   showReg(!profile());
   updateGo();
   document.querySelectorAll(".bank-count").forEach((x) => (x.textContent = ar(window.QUESTIONS.length)));

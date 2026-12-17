@@ -62,7 +62,7 @@ form input:not([type=radio]):not([type=checkbox]),form select{display:block;widt
 .radios label,.check{display:flex;gap:8px;align-items:flex-start}
 .check input{margin-top:6px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.err{color:var(--red);font-size:14px;min-height:1em}
+.err{color:var(--red);font-size:14px;line-height:1.5;min-height:1.5em}
 .ok{color:var(--green);font-weight:700}
 .review-title{margin:22px 4px 6px}
 .rv{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border-inline-start:5px solid var(--red)}
@@ -111,3 +111,4 @@ form input.good,form select.good{border-color:var(--green)}
 .group{text-align:center;border:2px solid #25d366}
 .group h3{margin:0 0 4px}
 .group .btn{display:block;text-decoration:none;margin-top:10px}
+.btn.wait{opacity:.6}
