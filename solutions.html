@@ -75,12 +75,10 @@ h2.head{font-size:20px;margin:18px 4px 2px}
   <p class="sub">امتحان البرمجة التجريبي لأولى ثانوي</p>
 </div>
 
-<a id="lastExam" class="btn primary big hidden" style="margin-top:14px"></a>
-
 <h2 id="head" class="head"></h2>
 <p id="status" class="hint"></p>
 <div id="list"></div>
-<a id="seeAll" class="btn big hidden" href="solutions.html">شوف كل الأسئلة</a>
+<a id="seeAll" class="btn big hidden" href="solutions.html?all=1">شوف كل الأسئلة</a>
 
 <div class="card">
   <b>جاهز تجرب تاني؟</b>
@@ -165,18 +163,32 @@ h2.head{font-size:20px;margin:18px 4px 2px}
     try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return m[1]; }
   }
 
-  // لو اللينك فيه q: نعرض أسئلته بس، وإجابته بالأحمر والصح بالأخضر. من غير q: كل الأسئلة
-  var qs = param("q"), as = param("a");
-  var mine = null;
+  // ١) لينك فيه q (و a): الأسئلة دي بس، وإجابته بالأحمر والصح بالأخضر
+  // ٢) لينك عادي على نفس الموبايل اللي امتحن عليه: غلطات آخر امتحان خلصه
+  // ٣) غير كده، أو all=1: كل الأسئلة
+  var qs = param("q"), as = param("a"), mine = null, fromLast = false, perfect = false;
+  function add(id, c, hasPick) {
+    id = Number(id); if (!byId[id] || mine.hasOwnProperty(id)) return;
+    mine[id] = !hasPick ? undefined : (c !== null && c !== "" && !isNaN(c) && Number(c) >= 0 && Number(c) < byId[id].options.length ? Number(c) : null);
+  }
   if (qs) {
     var ids = nums(qs), picks = nums(as);
     mine = {};
-    ids.forEach(function (x, i) {
-      var id = Number(x); if (!x || !byId[id] || mine.hasOwnProperty(id)) return;
-      var p = picks[i], c = p === "" || p === undefined ? null : Number(p);
-      mine[id] = as === null ? undefined : (c !== null && c >= 0 && c < byId[id].options.length ? c : null);
-    });
+    ids.forEach(function (x, i) { if (x) add(x, picks[i] === undefined ? null : picks[i], as !== null); });
     if (!Object.keys(mine).length) mine = null;
+  } else if (param("all") === null) {
+    try {
+      var ex = JSON.parse(localStorage.getItem("barwa_last_done") || "null");
+      if (!ex) { ex = JSON.parse(localStorage.getItem("barwa_exam_v1") || "null"); if (ex && !ex.done) ex = null; }
+      if (ex && ex.ids && ex.answers) {
+        mine = {};
+        ex.ids.forEach(function (id, i) {
+          if (byId[id] && ex.answers[i] !== byId[id].answer) add(id, ex.answers[i] === null || ex.answers[i] === undefined ? null : ex.answers[i], true);
+        });
+        if (Object.keys(mine).length) { fromLast = true; bump("sol_last"); }
+        else { mine = null; perfect = true; }
+      }
+    } catch (e) { mine = null; }
   }
   var head = document.getElementById("head"), st = document.getElementById("status");
   Q.filter(function (q) { return !mine || mine.hasOwnProperty(q.id); })
@@ -193,32 +205,14 @@ h2.head{font-size:20px;margin:18px 4px 2px}
     });
   if (mine) {
     var n = Object.keys(mine).length;
-    head.textContent = "الأسئلة اللي غلطت فيها (" + ar(n) + ")";
-    st.textContent = as === null ? "الإجابة الصح باللون الأخضر، وتحت كل سؤال الشرح." : "إجابتك باللون الأحمر، والإجابة الصح باللون الأخضر، وتحت كل سؤال الشرح.";
+    head.textContent = (fromLast ? "الأسئلة اللي غلطت فيها في آخر امتحان (" : "الأسئلة اللي غلطت فيها (") + ar(n) + ")";
+    st.textContent = as === null && !fromLast ? "الإجابة الصح باللون الأخضر، وتحت كل سؤال الشرح." : "إجابتك باللون الأحمر، والإجابة الصح باللون الأخضر، وتحت كل سؤال الشرح.";
     document.getElementById("seeAll").classList.remove("hidden");
     document.getElementById("seeAll").onclick = function () { bump("sol_all"); };
-    bump("sol_mine");
+    if (!fromLast) bump("sol_mine");
   } else {
     head.textContent = "كل الأسئلة (" + ar(Q.length) + ")";
-    st.textContent = "الإجابة الصح باللون الأخضر، وتحت كل سؤال الشرح.";
-    // لو فتح الصفحة على نفس الموبايل اللي امتحن عليه: زرار يوديه لغلطاته في آخر امتحان
-    try {
-      var ex = JSON.parse(localStorage.getItem("barwa_exam_v1") || "null");
-      if (ex && ex.done && ex.ids && ex.answers) {
-        var w = [], ch = [];
-        ex.ids.forEach(function (id, i) {
-          if (byId[id] && ex.answers[i] !== byId[id].answer) { w.push(id); ch.push(ex.answers[i] === null || ex.answers[i] === undefined ? "-" : ex.answers[i]); }
-        });
-        if (w.length) {
-          var order = w.map(function (id, i) { return i; }).sort(function (x, y) { return w[x] - w[y]; });
-          var b = document.getElementById("lastExam");
-          b.textContent = "شوف الأسئلة اللي غلطت فيها في آخر امتحان (" + ar(w.length) + ")";
-          b.href = "solutions.html?q=" + order.map(function (i) { return w[i]; }).join(",") + "&a=" + order.map(function (i) { return ch[i]; }).join(",");
-          b.classList.remove("hidden");
-          b.onclick = function () { bump("sol_last"); };
-        }
-      }
-    } catch (e) {}
+    st.textContent = (perfect ? "جبت الدرجة النهائية في آخر امتحان، برافو. " : "") + "الإجابة الصح باللون الأخضر، وتحت كل سؤال الشرح.";
   }
 
   var GROUP = String(window.BARWA_GROUP || "").trim().split("?")[0];

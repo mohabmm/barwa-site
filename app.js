@@ -153,7 +153,13 @@
   let cur = 0, tick = null;
 
   function load() { try { return JSON.parse(LS.getItem(KEY)); } catch (e) { return null; } }
-  function save() { try { LS.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function save() {
+    try {
+      LS.setItem(KEY, JSON.stringify(state));
+      // نسخة من آخر امتحان خلص، عشان صفحة الحل تعرض غلطاته حتى لو بدأ امتحان جديد
+      if (state && state.done) LS.setItem("barwa_last_done", JSON.stringify({ ids: state.ids, answers: state.answers, at: Date.now() }));
+    } catch (e) {}
+  }
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function show(id) { ["home", "exam", "result"].forEach((s) => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); }
 
@@ -320,19 +326,12 @@
   }
   // أرقام الأسئلة اللي غلط فيها (رقمها في بنك الأسئلة، نفس الرقم اللي في صفحة الحلول)
   function wrongIds() { return state.ids.filter((id, i) => state.answers[i] !== byId[id].answer).sort((x, y) => x - y); }
-  // لينك الحل الخاص بالطالب: أرقام الأسئلة اللي غلط فيها (q) والاختيار اللي اختاره في كل واحد (a، و "-" لو ما جاوبش)
-  function solLink() {
-    const w = wrongIds();
-    if (!w.length) return "";
-    const pick = (id) => { const a = state.answers[state.ids.indexOf(id)]; return a === null || a === undefined ? "-" : a; };
-    return location.origin + location.pathname.replace(/[^\/]*$/, "") + "solutions.html?q=" + w.join(",") + "&a=" + w.map(pick).join(",");
-  }
   function solMsg() {
     const p = profile(), w = wrongIds();
     let m = "أهلاً، خلصت الامتحان التجريبي في بروفة البرمجة";
     if (p && p.name) m += `، واسمي ${p.name}`;
-    m += `، وجبت ${ar(state.score)} من ٢٠.\nعايز الحل بالشرح للأسئلة اللي غلطت فيها، وامتحان تاني قبل يوم الأحد.`;
-    if (w.length) m += `\nأرقام الأسئلة اللي غلطت فيها: ${w.map((id) => ar(id)).join("، ")}\nلينك أسئلتي بالحل: ${solLink()}`;
+    m += `، وجبت ${ar(state.score)} من ٢٠.\nعايز الحل بالشرح للأسئلة اللي غلطت فيها.`;
+    if (w.length) m += `\nأرقام الأسئلة اللي غلطت فيها: ${w.map((id) => ar(id)).join("، ")}`;
     return m;
   }
   $("solWa").onclick = () => {
