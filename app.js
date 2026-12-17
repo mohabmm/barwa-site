@@ -209,7 +209,18 @@
   }
 
   // ---------- الامتحان ----------
+  // بنعدّ مرة واحدة في كل امتحان لما الطالب يوصل للسؤال ٢ و٥ و١٠ و١٥ و٢٠
+  function markProgress() {
+    try {
+      if (!state || state.done) return;
+      const got = state.reach || (state.reach = {});
+      let changed = false;
+      [2, 5, 10, 15, 20].forEach((n) => { if (cur + 1 >= n && !got[n]) { got[n] = 1; changed = true; bump("q" + n); } });
+      if (changed) save();
+    } catch (e) {}
+  }
   function renderQ() {
+    markProgress();
     const q = byId[state.ids[cur]];
     $("qCounter").textContent = `سؤال ${ar(cur + 1)} من ${ar(N)}`;
     $("qText").textContent = q.q;
