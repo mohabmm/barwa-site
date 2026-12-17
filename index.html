@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>بروفة البرمجة | امتحان تجريبي لأولى ثانوي</title>
+  <meta name="description" content="امتحان تجريبي مجاني في البرمجة والذكاء الاصطناعي لطلاب أولى ثانوي: ٢٠ سؤال اختيار من متعدد في ٤٠ دقيقة، ونتيجتك والشرح على طول.">
+  <meta property="og:title" content="بروفة البرمجة: امتحان تجريبي لأولى ثانوي">
+  <meta property="og:description" content="٢٠ سؤال في ٤٠ دقيقة بنفس شكل الامتحان، ونتيجتك والشرح على طول. مجاني.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1f4fd8">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- شاشة البداية -->
+  <section id="home" class="screen">
+    <div class="hero">
+      <div class="logo">{ }</div>
+      <h1>بروفة البرمجة</h1>
+      <p class="sub">امتحان تجريبي في البرمجة والذكاء الاصطناعي لأولى ثانوي</p>
+    </div>
+    <div class="card">
+      <ul class="facts">
+        <li><b>٢٠</b> سؤال اختيار من متعدد</li>
+        <li><b>٤٠</b> دقيقة، والمؤقت بيبدأ أول ما تدوس ابدأ</li>
+        <li>تقدر تسيب سؤال وترجعله من قايمة الأسئلة</li>
+        <li>نتيجتك وشرح كل سؤال أول ما تخلص</li>
+      </ul>
+      <p class="hint">الأسئلة على جزء البرمجة في منهج الترم الأول: الطباعة، المتغيرات، العمليات الحسابية، الشروط، اللفات، المصفوفات، الدوال، ومقدمة HTML و CSS.</p>
+      <button id="startBtn" class="btn primary big">ابدأ الامتحان</button>
+      <p id="resumeNote" class="hint center hidden">عندك امتحان لسه ما خلصش، هيكمل من مكان ما وقفت.</p>
+    </div>
+    <p class="disclaimer">موقع تدريب مستقل ومجاني. مش تابع لوزارة التربية والتعليم ولا للمنصة الرسمية للامتحان. الأسئلة مكتوبة من عندنا على نفس المنهج وبنفس شكل الامتحان، ومش أسئلة الامتحان الحقيقي.</p>
+  </section>
+
+  <!-- شاشة الامتحان -->
+  <section id="exam" class="screen hidden">
+    <header class="bar">
+      <button id="listBtn" class="icon-btn" aria-label="قايمة الأسئلة">☰</button>
+      <div id="qCounter" class="counter">سؤال ١ من ٢٠</div>
+      <div id="timer" class="timer" dir="ltr">40:00</div>
+    </header>
+    <div class="progress"><div id="progressFill"></div></div>
+    <main class="qwrap">
+      <h2 id="qText" class="qtext"></h2>
+      <pre id="qCode" class="code" dir="ltr"></pre>
+      <div id="qOptions" class="options" role="radiogroup"></div>
+    </main>
+    <footer class="nav">
+      <button id="prevBtn" class="btn">السابق</button>
+      <button id="nextBtn" class="btn primary">التالي</button>
+    </footer>
+  </section>
+
+  <!-- قايمة الأسئلة -->
+  <div id="listModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="sheet-head"><b>قايمة الأسئلة</b><button id="closeList" class="icon-btn" aria-label="قفل">✕</button></div>
+      <p class="hint"><span class="dot done"></span> اتجاوب &nbsp; <span class="dot"></span> لسه</p>
+      <div id="grid" class="grid"></div>
+      <p id="unansweredNote" class="hint"></p>
+      <button id="finishBtn" class="btn danger big">إنهاء الامتحان</button>
+    </div>
+  </div>
+
+  <!-- تأكيد الإنهاء -->
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="sheet small">
+      <p><b>متأكد إنك عايز تنهي الامتحان؟</b></p>
+      <p id="confirmText" class="hint"></p>
+      <div class="row">
+        <button id="confirmNo" class="btn">ارجع</button>
+        <button id="confirmYes" class="btn danger">أيوه، إنهاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- النتيجة -->
+  <section id="result" class="screen hidden">
+    <div class="card center">
+      <p class="hint" id="timeUpNote"></p>
+      <div class="score"><span id="scoreNum">٠</span><small>من ٢٠</small></div>
+      <p id="scoreMsg" class="msg"></p>
+      <div class="row">
+        <button id="retryBtn" class="btn">امتحان جديد</button>
+        <button id="shareBtn" class="btn wa">ابعته لصحابك</button>
+      </div>
+    </div>
+
+    <div id="leadCard" class="card">
+      <h3>عايز امتحان تجريبي جديد قبل امتحان الترم التاني؟</h3>
+      <p class="hint">سيب رقم واتساب أو إيميل (ويفضّل رقم ولي الأمر) وهنبعتلك لما ننزل امتحانات تجريبية جديدة.</p>
+      <form id="leadForm" novalidate>
+        <label>الاسم (اختياري)<input name="name" maxlength="40" autocomplete="given-name"></label>
+        <label>رقم الواتساب<input name="phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+        <label>الإيميل (اختياري)<input name="email" type="email" inputmode="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
+        <label>المحافظة
+          <select name="gov">
+            <option value="">اختار</option>
+            <option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الغربية</option><option>كفر الشيخ</option><option>الإسماعيلية</option><option>البحر الأحمر</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الإسكندرية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>دمياط</option><option>بورسعيد</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>مطروح</option><option>الوادي الجديد</option><option>أخرى</option>
+          </select>
+        </label>
+        <div class="radios">
+          <label><input type="radio" name="role" value="طالب" checked> أنا طالب</label>
+          <label><input type="radio" name="role" value="ولي أمر"> أنا ولي أمر</label>
+        </div>
+        <label class="check"><input type="checkbox" name="consent"> أنا ولي الأمر، أو ولي أمري موافق، وموافق إنكم تبعتولي على الرقم أو الإيميل ده امتحانات تجريبية جديدة وأخبار عن خدمات تعليمية منكم</label>
+        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p id="leadErr" class="err"></p>
+        <button class="btn primary big" type="submit">ابعتلي الامتحان الجاي</button>
+      </form>
+      <p id="leadDone" class="ok hidden">تمام، هنبعتلك أول ما ينزل امتحان جديد.</p>
+      <p class="hint privacy">بنحتفظ بالاسم والرقم والإيميل والمحافظة ودرجة الامتحان بس، ومش بنبيعهم ولا بنديهم لحد. ولو عايز تتشال من القايمة، رد بكلمة "احذفني" على أي رسالة توصلك مننا.</p>
+    </div>
+
+    <h3 class="review-title">مراجعة الإجابات</h3>
+    <div id="review"></div>
+    <p class="disclaimer">موقع تدريب مستقل ومجاني. مش تابع لوزارة التربية والتعليم ولا للمنصة الرسمية للامتحان.</p>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
