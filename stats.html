@@ -44,6 +44,16 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
   <div class="box bad big"><b data-k="mail_activate">–</b><span>مرات الإيميل اترفض لأن FormSubmit مستني التفعيل</span></div>
 </div>
 
+<h2>حسب اللينك</h2>
+<div class="grid">
+  <div class="box"><b data-k="host_gh">–</b><span>زيارات لينك GitHub</span></div>
+  <div class="box"><b data-k="host_vc">–</b><span>زيارات لينك Vercel</span></div>
+  <div class="box ok"><b data-k="mail_ok_gh">–</b><span>إيميلات وصلت من GitHub</span></div>
+  <div class="box ok"><b data-k="mail_ok_vc">–</b><span>إيميلات وصلت من Vercel</span></div>
+  <div class="box bad"><b data-k="mail_activate_gh">–</b><span>مستني تفعيل من GitHub</span></div>
+  <div class="box bad"><b data-k="mail_activate_vc">–</b><span>مستني تفعيل من Vercel</span></div>
+</div>
+
 <h2>الامتحان</h2>
 <div class="grid">
   <div class="box"><b data-k="start">–</b><span>امتحانات بدأت</span></div>
@@ -75,7 +85,7 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
 <p class="note">العدّ بدأ من ١٧ ديسمبر الضهر، فاللي دخلوا قبل كده مش محسوبين. الأرقام دي عدد بس، من غير أي بيانات شخصية. الأسماء والأرقام نفسها بتوصل على إيميلك.</p>
 <button id="again" type="button">حدّث الأرقام</button>
 
-<script src="config.js?v=16"></script>
+<script src="config.js?v=17"></script>
 <script>
 (function () {
   var NS = window.BARWA_COUNT_NS || "";
@@ -85,17 +95,28 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
     return fetch("https://abacus.jasoncameron.dev/get/" + NS + "/" + k, { cache: "no-store" })
       .then(function (r) { if (r.status === 404) return 0; if (r.status === 429) throw new Error("busy"); if (!r.ok) throw new Error("x"); return r.json().then(function (j) { return j.value || 0; }); });
   }
+  // العدّاد بيقبل ٣٠ طلب كل ١٠ ثواني، فبنجيب الأرقام على دفعات
+  function batch(els, flags) {
+    return Promise.all(els.map(function (el) {
+      return get(el.getAttribute("data-k")).then(function (v) { el.textContent = ar(v); }, function (e) { if (e.message === "busy") flags.busy = true; else flags.fail = true; el.textContent = "؟"; });
+    }));
+  }
+  var loading = false;
   function load() {
+    if (loading) return; loading = true;
     var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
     var msg = document.getElementById("msg"); msg.textContent = "";
-    var busy = false, fail = false;
-    Promise.all(els.map(function (el) {
-      return get(el.getAttribute("data-k")).then(function (v) { el.textContent = ar(v); }, function (e) { if (e.message === "busy") busy = true; else fail = true; el.textContent = "؟"; });
-    })).then(function () {
+    var flags = { busy: false, fail: false };
+    var first = els.slice(0, 24), rest = els.slice(24);
+    batch(first, flags).then(function () {
+      if (!rest.length) return;
+      msg.textContent = "بيحمّل باقي الأرقام…";
+      return new Promise(function (ok) { setTimeout(ok, 10500); }).then(function () { return batch(rest, flags); });
+    }).then(function () {
+      loading = false;
       var d = new Date();
       document.getElementById("when").textContent = "آخر تحديث: " + ar(d.getHours()) + ":" + ar(("0" + d.getMinutes()).slice(-2));
-      if (busy) msg.textContent = "حدّثت بسرعة، استنى ١٠ ثواني وحدّث تاني.";
-      else if (fail) msg.textContent = "في أرقام ما وصلتش، حدّث تاني بعد شوية.";
+      msg.textContent = flags.busy ? "حدّثت بسرعة، استنى ١٠ ثواني وحدّث تاني." : flags.fail ? "في أرقام ما وصلتش، حدّث تاني بعد شوية." : "";
     });
   }
   document.getElementById("again").onclick = load;

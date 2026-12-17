@@ -32,6 +32,8 @@
       fetch("https://abacus.jasoncameron.dev/hit/" + COUNT_NS + "/" + key, { mode: "no-cors", cache: "no-store", keepalive: true, signal: ctl ? ctl.signal : undefined }).catch(() => {});
     } catch (e) {}
   }
+  let HOST = "other";
+  try { const h = location.hostname || ""; HOST = h.indexOf("github.io") >= 0 ? "gh" : h.indexOf("vercel.app") >= 0 ? "vc" : "other"; } catch (e) {}
   function srcGroup(s) {
     s = String(s || "").toLowerCase();
     if (!s || s === "direct") return "direct";
@@ -54,15 +56,17 @@
         "النوع": stage, "الاسم": b.name || "-", "مين": b.role || "-", "رقم الواتساب": b.phone || "-",
         "رقم ولي الأمر": b.parent || "-", "المحافظة": b.gov || "-", "الإيميل": b.email || "-",
         "الدرجة من 20": b.score == null ? "لسه بيمتحن" : String(b.score),
-        "موافق على الرسائل": "نعم", "جاي منين": src, "رقم الجهاز": vid,
+        "موافق على الرسائل": "نعم", "جاي منين": src, "رقم الجهاز": vid, "اللينك": HOST === "vc" ? "Vercel" : HOST === "gh" ? "GitHub" : (location.hostname || "-"),
+        "ملاحظة": b.flag || "-",
       };
       tasks.push(fetch("https://formsubmit.co/ajax/" + MAIL, {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail), keepalive: true,
       }).then((r) => r.json().catch(() => ({})).then((j) => {
         const tag = stage === "نتيجة" ? "score" : "reg";
         const ok = r.ok && String(j.success) === "true";
-        if (ok) { bump("mail_ok_" + tag); return; }
-        if (/activat/i.test(String(j.message || ""))) bump("mail_activate");
+        if (ok) { bump("mail_ok_" + tag); bump("mail_ok_" + HOST); return; }
+        if (/activat/i.test(String(j.message || ""))) { bump("mail_activate"); bump("mail_activate_" + HOST); }
+        bump("mail_fail_" + HOST);
         bump("mail_fail_" + tag);
         throw new Error("mail");
       }), () => { bump("mail_fail_" + (stage === "نتيجة" ? "score" : "reg")); throw new Error("mail"); }));
@@ -89,6 +93,7 @@
   }
   track("visit", { src });
   bump("visit_" + srcGroup(src));
+  bump("host_" + HOST);
   if (!LS.getItem("barwa_counted")) { LS.setItem("barwa_counted", "1"); bump("visitor"); }
 
   let state = load();
@@ -444,7 +449,9 @@
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     showReg(false);
     beginExam();
-    if (!el.website.value) { track("form_submit"); safeSend(b, "تسجيل"); }
+    track("form_submit");
+    // الخانة المخفية: لو اتملت (ساعات الموبايل بيملاها لوحده) بنبعت برضه ونعلّم عليها بس
+    safeSend(el.website && el.website.value ? Object.assign({ flag: "مشكوك فيه" }, b) : b, "تسجيل");
   }
   rf.onsubmit = (e) => { e.preventDefault(); submitReg(); };
   // على الموبايل: لما الكيبورد يقفل الصفحة بتتحرك، فالضغطة ساعات ما تتحسبش. بنحسبها من لمسة الصباع نفسها
