@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  try {
   const N = 20, DURATION = 40 * 60 * 1000, KEY = "barwa_exam_v1";
   const $ = (id) => document.getElementById(id);
   const ar = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
@@ -432,4 +433,8 @@
   if (state && !state.done && remaining() > 0) $("resumeNote").classList.remove("hidden");
   else if (state && !state.done && remaining() <= 0) { state.done = true; state.timeUp = true; state.score = scoreOf(); save(); }
   if (state && state.done && location.hash === "#result") renderResult();
+  } catch (err) {
+    // لو حصل أي خطأ، الصفحة الأولى بتفضل ظاهرة، وبنقوله يفتحها تاني
+    try { document.getElementById("jsFail").classList.remove("hidden"); } catch (e) {}
+  }
 })();
