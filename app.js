@@ -155,14 +155,14 @@
       // أرقام نظيفة من ٨ بالليل ١٧ ديسمبر: كل زيارة اتقفلت، واللي منها اتقفلت في أقل من دقيقة
       bump("n_left"); if (m < 1) bump("n_left_fast");
       const scr = ["home", "exam", "result"].filter((id) => { const x = document.getElementById(id); return x && !x.classList.contains("hidden"); })[0] || "home";
-      bump("left_" + scr);
+      bump("left_" + scr); bump("n_left_" + scr);
     } catch (e) {}
   }
   try {
     window.addEventListener("pagehide", onLeave);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") onLeave(); });
   } catch (e) {}
-  bump("visit_" + srcGroup(src));
+  bump("visit_" + srcGroup(src)); bump("n_visit_" + srcGroup(src));
   bump("host_" + HOST);
   if (!LS.getItem("barwa_counted")) { LS.setItem("barwa_counted", "1"); bump("visitor"); }
   once("u_visit");
@@ -233,7 +233,7 @@
       if (!state || state.done) return;
       const got = state.reach || (state.reach = {});
       let changed = false;
-      [2, 5, 10, 15, 20].forEach((n) => { if (cur + 1 >= n && !got[n]) { got[n] = 1; changed = true; bump("q" + n); } });
+      [2, 5, 10, 15, 20].forEach((n) => { if (cur + 1 >= n && !got[n]) { got[n] = 1; changed = true; bump("q" + n); bump("n_q" + n); } });
       if (changed) save();
     } catch (e) {}
   }

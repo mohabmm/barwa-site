@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>الأرقام</title>
+<script>
+// صفحة الأرقام الوحيدة على لينك Vercel، عشان جهازك يتعلّم هناك وما يتعدّش
+try { if (location.hostname.indexOf("github.io") >= 0) location.replace("https://qureo-practice-zeyo.vercel.app/stats.html" + location.search); } catch (e) {}
+</script>
 <style>
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:hidden}
@@ -29,101 +33,57 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
 <h1>أرقام الموقع</h1>
 <p class="sub" id="when">بيحمّل…</p>
 <p id="msg"></p>
-
-<h2>ملخص نظيف (من ٨ بالليل ١٧ ديسمبر، كل جهاز مرة، من غير أجهزتنا)</h2>
+<p class="note">كل الأرقام هنا حقيقية بس: من الساعة ٨ بالليل يوم ١٧ ديسمبر، من غير أي جهاز من أجهزتنا (أي جهاز يفتح الصفحة دي بيتشال من العدّ). الأرقام اللي قبل ٨ بالليل كانت مخلوطة بتجاربنا، فشيلناها.</p>
+<h2>الملخص</h2>
 <div class="grid">
-  <div class="box big"><b data-k="u_visit">–</b><span>أجهزة مختلفة دخلت الموقع</span></div>
+  <div class="box big"><b data-k="u_visit">–</b><span>طلاب دخلوا الموقع (كل جهاز مرة)</span></div>
   <div class="box"><b data-k="u_start">–</b><span>بدأوا امتحان</span></div>
   <div class="box"><b data-k="u_finish">–</b><span>خلّصوا امتحان</span></div>
-  <div class="box"><b id="rFinish">–</b><span>نسبة اللي خلّصوا من اللي بدأوا</span></div>
   <div class="box"><b id="rStart">–</b><span>نسبة اللي بدأوا من اللي دخلوا</span></div>
-  <div class="box ok"><b data-k="u_sol_wa">–</b><span>فتحوا الواتساب عشان يطلبوا الحل</span></div>
-  <div class="box bad"><b id="rFast">–</b><span>نسبة الزيارات اللي مشيت في أقل من دقيقة</span></div>
+  <div class="box"><b id="rFinish">–</b><span>نسبة اللي خلّصوا من اللي بدأوا</span></div>
+  <div class="box bad big"><b id="rFast">–</b><span>نسبة الزيارات اللي مشيت في أقل من دقيقة</span></div>
 </div>
-<div class="hidden"><b data-k="n_left"></b><b data-k="n_left_fast"></b></div>
 <p class="sub" id="sumNote">النسب بتتحسب لما الأرقام تخلص تحميل.</p>
-<p class="note">قبل ٨ بالليل العدّ ما كانش بيفرّق بين الطلاب وأجهزتنا، ولا بيعدّ كل طالب مرة. تقدير الفترة من ٢ الضهر لـ ٨ بالليل: حوالي ٩٠ جهاز طلاب دخلوا، وحوالي ٥ لـ ٧ امتحانات طلاب خلصت. ومن الصبح لحد ٢ الضهر ما كانش فيه عدّ خالص.</p>
-<h2>تفاصيل من ٨ بالليل: كل جهاز بيتعدّ مرة واحدة</h2>
+<div class="hidden"><b data-k="n_left"></b><b data-k="n_left_fast"></b></div>
+<h2>زراير الواتساب (كل جهاز مرة)</h2>
 <div class="grid">
-  <div class="box"><b data-k="u_start">–</b><span>أجهزة بدأت امتحان</span></div>
-  <div class="box"><b data-k="u_finish">–</b><span>أجهزة خلّصت امتحان</span></div>
-  <div class="box big ok"><b data-k="u_sol_wa">–</b><span>أجهزة فتحت الواتساب عشان تطلب الحل</span></div>
-  <div class="box"><b data-k="u_form_submit">–</b><span>أجهزة سابت الاسم والرقم (بيتسجلوا في الشيت)</span></div>
-  <div class="box"><b data-k="u_sol_view">–</b><span>أجهزة فتحت صفحة الحلول</span></div>
-  <div class="box"><b data-k="u_share">–</b><span>أجهزة داست مشاركة</span></div>
-  <div class="box"><b data-k="u_talk">–</b><span>أجهزة فتحت الواتساب من زرار كلّمني</span></div>
-  <div class="box"><b data-k="u_group">–</b><span>أجهزة فتحت لينك الجروب</span></div>
+  <div class="box ok"><b data-k="u_sol_wa">–</b><span>فتحوا الواتساب عشان يطلبوا الحل</span></div>
+  <div class="box"><b data-k="u_talk">–</b><span>فتحوا الواتساب من زرار كلّمني</span></div>
+  <div class="box"><b data-k="u_tofas">–</b><span>فتحوا الواتساب عشان حل امتحان توفاس</span></div>
+  <div class="box"><b data-k="u_group">–</b><span>فتحوا لينك الجروب</span></div>
 </div>
-<p class="sub">الأرقام دي بدأت من الساعة ٨ بالليل يوم ١٧ ديسمبر، ومن غير أجهزتنا. زرار الواتساب بيفتح الواتساب بس، ومش معناه إن الطالب بعت فعلاً. اللي بعتوا فعلاً بتشوفهم في الواتساب عندك.</p>
-<h2>الزيارات</h2>
-<div class="grid">
-  <div class="box big"><b data-k="visitor">–</b><span>أجهزة مختلفة دخلت الموقع</span></div>
-  <div class="box"><b data-k="visit">–</b><span>مرات فتح الموقع (الجهاز الواحد ممكن يفتح أكتر من مرة)</span></div>
-  <div class="box"><b data-k="host_vc">–</b><span>مرات فتح لينك Vercel</span></div>
-  <div class="box"><b data-k="host_gh">–</b><span>مرات فتح لينك GitHub (قبل ما يتحوّل على Vercel)</span></div>
-</div>
-<h2>كل المرات من أول يوم (فيها تجاربي وتجاربك لحد ٨ بالليل)</h2>
-<div class="grid">
-  <div class="box"><b data-k="start">–</b><span>مرات بدء امتحان (الطالب ممكن يعيد)</span></div>
-  <div class="box"><b data-k="finish">–</b><span>مرات تخليص امتحان</span></div>
-  <div class="box"><b data-k="sol_wa">–</b><span>مرات فتح الواتساب من زرار طلب الحل</span></div>
-  <div class="box"><b data-k="sol_view">–</b><span>مرات فتح صفحة الحلول</span></div>
-  <div class="box"><b data-k="talk">–</b><span>مرات فتح الواتساب من زرار كلّمني (مش رسايل وصلتك)</span></div>
-  <div class="box"><b data-k="tofas">–</b><span>مرات فتح الواتساب من زرار إجابات توفاس</span></div>
-  <div class="box"><b data-k="group">–</b><span>مرات فتح لينك الجروب</span></div>
-  <div class="box"><b data-k="share">–</b><span>مرات الضغط على مشاركة</span></div>
-  <div class="box"><b data-k="lesson">–</b><span>مرات فتح لينك شرح درس</span></div>
-  <div class="box"><b data-k="lesson_yt">–</b><span>مرات فتح فيديو يوتيوب</span></div>
-</div>
+<p class="sub">الزرار بيفتح الواتساب برسالة جاهزة بس. لو الطالب ما داسش إرسال، الرسالة ما بتوصلكش. فالرسايل اللي وصلت فعلاً بتشوفها في الواتساب عندك.</p>
 <h2>وصلوا لحد فين في الامتحان (كل امتحان مرة)</h2>
 <div class="grid">
-  <div class="box"><b data-k="q2">–</b><span>وصلوا للسؤال ٢</span></div>
-  <div class="box"><b data-k="q5">–</b><span>وصلوا للسؤال ٥</span></div>
-  <div class="box"><b data-k="q10">–</b><span>وصلوا للسؤال ١٠</span></div>
-  <div class="box"><b data-k="q15">–</b><span>وصلوا للسؤال ١٥</span></div>
-  <div class="box"><b data-k="q20">–</b><span>وصلوا للسؤال ٢٠</span></div>
-  <div class="box"><b data-k="finish">–</b><span>خلّصوا وشافوا الدرجة</span></div>
-</div>
-<p class="sub">عدّ الوصول للأسئلة بدأ الساعة ٣:٢٠ العصر، فالامتحانات اللي قبلها مش فيه.</p>
-<h2>فورم الاسم والرقم (اختياري من ٤:٣٠ العصر)</h2>
-<div class="grid">
-  <div class="box"><b data-k="form_view">–</b><span>مرات فتح الفورم</span></div>
-  <div class="box"><b data-k="form_start">–</b><span>مرات بدأوا يكتبوا</span></div>
-  <div class="box"><b data-k="form_submit">–</b><span>مرات بعتوا الفورم</span></div>
-  <div class="box ok"><b data-k="sheet_ok">–</b><span>اتبعتوا للشيت (من ٨ بالليل)</span></div>
-  <div class="box bad"><b data-k="sheet_fail">–</b><span>فشلوا يتبعتوا للشيت (من ٨ بالليل)</span></div>
-  <div class="box ok"><b data-k="mail_ok_reg">–</b><span>إيميل تسجيل وصل</span></div>
-  <div class="box bad"><b data-k="mail_fail_reg">–</b><span>إيميل تسجيل فشل</span></div>
-  <div class="box bad"><b data-k="mail_fail_score">–</b><span>إيميل نتيجة فشل</span></div>
-</div>
-<p class="sub">قبل الساعة ٤ العصر ما كانش فيه شيت، فالتسجيلات اللي قبلها راحت على الإيميل بس.</p>
-<h2>قعدوا قد إيه (لحد أول مرة قفلوا أو سابوا الصفحة)</h2>
-<div class="grid">
-  <div class="box"><b data-k="time_0_1">–</b><span>أقل من دقيقة</span></div>
-  <div class="box"><b data-k="time_1_5">–</b><span>من ١ لـ ٥ دقايق</span></div>
-  <div class="box"><b data-k="time_5_15">–</b><span>من ٥ لـ ١٥ دقيقة</span></div>
-  <div class="box"><b data-k="time_15_30">–</b><span>من ١٥ لـ ٣٠ دقيقة</span></div>
-  <div class="box"><b data-k="time_30p">–</b><span>أكتر من ٣٠ دقيقة</span></div>
+  <div class="box"><b data-k="n_q2">–</b><span>وصلوا للسؤال ٢</span></div>
+  <div class="box"><b data-k="n_q5">–</b><span>وصلوا للسؤال ٥</span></div>
+  <div class="box"><b data-k="n_q10">–</b><span>وصلوا للسؤال ١٠</span></div>
+  <div class="box"><b data-k="n_q15">–</b><span>وصلوا للسؤال ١٥</span></div>
+  <div class="box"><b data-k="n_q20">–</b><span>وصلوا للسؤال ٢٠</span></div>
 </div>
 <h2>سابوا الموقع وهم فين</h2>
 <div class="grid">
-  <div class="box"><b data-k="left_home">–</b><span>في الصفحة الأولى</span></div>
-  <div class="box"><b data-k="left_exam">–</b><span>في نص الامتحان</span></div>
-  <div class="box"><b data-k="left_result">–</b><span>بعد ما شاف درجته</span></div>
+  <div class="box"><b data-k="n_left_home">–</b><span>في الصفحة الأولى</span></div>
+  <div class="box"><b data-k="n_left_exam">–</b><span>في نص الامتحان</span></div>
+  <div class="box"><b data-k="n_left_result">–</b><span>بعد ما شافوا الدرجة</span></div>
 </div>
-<p class="sub">الوقت ومكان الخروج بيتعدّوا من الساعة ٣:٣٠ العصر بس.</p>
-<h2>جايين منين</h2>
+<h2>حاجات تانية (كل جهاز مرة)</h2>
 <div class="grid">
-  <div class="box"><b data-k="visit_fb">–</b><span>فيسبوك</span></div>
-  <div class="box"><b data-k="visit_ig">–</b><span>إنستجرام</span></div>
-  <div class="box"><b data-k="visit_tiktok">–</b><span>تيك توك</span></div>
-  <div class="box"><b data-k="visit_x">–</b><span>إكس</span></div>
-  <div class="box"><b data-k="visit_wa">–</b><span>لينك واتساب</span></div>
-  <div class="box"><b data-k="visit_share">–</b><span>طالب شاركه</span></div>
-  <div class="box"><b data-k="visit_direct">–</b><span>من غير مصدر معروف (زي لينك من الواتساب أو منسوخ)</span></div>
-  <div class="box"><b data-k="visit_other">–</b><span>أماكن تانية</span></div>
+  <div class="box"><b data-k="u_share">–</b><span>داسوا مشاركة</span></div>
+  <div class="box"><b data-k="u_form_submit">–</b><span>سابوا الاسم والرقم (بيتسجلوا في الشيت)</span></div>
+  <div class="box"><b data-k="u_sol_view">–</b><span>فتحوا صفحة الحلول</span></div>
 </div>
-<p class="note">العدّ بدأ ١٧ ديسمبر الساعة ٢ الضهر تقريباً. من الساعة ٨ بالليل، أي جهاز يفتح صفحة الأرقام دي ما بيتعدّش في الموقع بعد كده، فتجاربك من نفس الموبايل مش هتبوّظ الأرقام. الأرقام دي عدد بس، من غير أي بيانات شخصية. الأسماء والأرقام نفسها بتوصل الشيت والإيميل.</p>
+<h2>جايين منين (كل زيارة)</h2>
+<div class="grid">
+  <div class="box"><b data-k="n_visit_fb">–</b><span>فيسبوك</span></div>
+  <div class="box"><b data-k="n_visit_wa">–</b><span>لينك واتساب</span></div>
+  <div class="box"><b data-k="n_visit_share">–</b><span>طالب شاركه</span></div>
+  <div class="box"><b data-k="n_visit_ig">–</b><span>إنستجرام</span></div>
+  <div class="box"><b data-k="n_visit_tiktok">–</b><span>تيك توك</span></div>
+  <div class="box"><b data-k="n_visit_direct">–</b><span>من غير مصدر معروف (غالباً لينك من الواتساب أو منسوخ)</span></div>
+  <div class="box"><b data-k="n_visit_other">–</b><span>أماكن تانية</span></div>
+</div>
+<p class="note">قبل ٨ بالليل العدّ ما كانش بيفرّق بين الطلاب وأجهزتنا. تقديري للفترة من ٢ الضهر لـ ٨ بالليل: حوالي ٩٠ جهاز طلاب دخلوا، وحوالي ٥ لـ ٧ امتحانات طلاب خلصت. ومن الصبح لحد ٢ الضهر ما كانش فيه عدّ. الأرقام عدد بس، من غير أي بيانات شخصية.</p>
 <button id="again" type="button">حدّث الأرقام</button>
 
 <script src="config.js?v=25"></script>
@@ -146,7 +106,7 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
       .then(function (r) { if (r.status === 404) return 0; if (!r.ok) throw new Error("x"); return r.json().then(function (j) { return j.value || 0; }); });
   }
   // الأهم الأول
-  var FIRST = ["u_visit", "n_left", "n_left_fast", "u_start", "u_finish", "u_sol_wa", "u_form_submit", "u_sol_view", "u_share", "u_talk", "u_group", "visitor", "visit", "host_vc", "host_gh", "start", "finish", "sol_wa", "sol_view", "talk", "tofas", "group", "share"];
+  var FIRST = ["u_visit", "u_start", "u_finish", "n_left", "n_left_fast", "u_sol_wa", "u_talk", "u_tofas", "u_group"];
   function rank(k) { var i = FIRST.indexOf(k); return i >= 0 ? i : 100; }
   function paint(el, v, old) {
     el.textContent = ar(v);
