@@ -39,6 +39,7 @@ input{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);bor
 h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
 .q{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border-inline-start:5px solid var(--green)}
 .q .num{font-size:13px;font-weight:700;color:var(--green)}
+.q.wrong .num{color:var(--red)}
 .q .num .tag{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:999px;background:#eef2ff;color:var(--blue);font-weight:600}
 .q .text{margin:4px 0 8px;font-weight:600}
 .code{background:#0f1729;color:#e6edf7;border-radius:12px;padding:12px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;text-align:left;white-space:pre;margin:0 0 10px}
@@ -51,6 +52,12 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
 .opts li.ok::after{content:"  ← الإجابة الصح";color:var(--green);font-weight:700;font-family:system-ui,sans-serif}
 .opts.codeo li{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;direction:ltr;text-align:left}
 .opts.codeo li.ok::after{content:"\A✓ الإجابة الصح";white-space:pre;direction:rtl;display:block;text-align:right}
+.opts li.mine{border:2px solid var(--red);background:#fff0f2}
+.opts li.mine::after{content:"  ← إجابتك";color:var(--red);font-weight:700;font-family:system-ui,sans-serif}
+.opts.codeo li.mine::after{content:"\A✗ إجابتك";white-space:pre;direction:rtl;display:block;text-align:right}
+.q.wrong{border-inline-start-color:var(--red)}
+.skip{color:var(--red);font-weight:700;font-size:14px;margin:6px 0 0}
+h2.head{font-size:20px;margin:18px 4px 2px}
 .why{background:#f6f8fc;border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.8;margin-top:8px;white-space:pre-line}
 .why::before{content:"الشرح";display:block;font-weight:700;margin-bottom:2px}
 .learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -68,19 +75,12 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
   <p class="sub">امتحان البرمجة التجريبي لأولى ثانوي</p>
 </div>
 
-<div class="card">
-  <b>عايز تشوف أسئلتك بس؟</b>
-  <p class="hint">اكتب أرقام الأسئلة اللي غلطت فيها، زي ما هي مكتوبة في رسالتك على الواتساب.</p>
-  <input id="nums" inputmode="numeric" placeholder="مثلاً: ١٢، ٤٥، ٦٧">
-  <div class="row">
-    <button type="button" id="showMine" class="btn">اعرض أسئلتي</button>
-    <button type="button" id="showAll" class="btn">اعرض كل الأسئلة</button>
-  </div>
-  <button type="button" id="lastExam" class="btn big hidden">اعرض الأسئلة اللي غلطت فيها في آخر امتحان</button>
-  <p id="status" class="hint"></p>
-</div>
+<a id="lastExam" class="btn primary big hidden" style="margin-top:14px"></a>
 
+<h2 id="head" class="head"></h2>
+<p id="status" class="hint"></p>
 <div id="list"></div>
+<a id="seeAll" class="btn big hidden" href="solutions.html">شوف كل الأسئلة</a>
 
 <div class="card">
   <b>جاهز تجرب تاني؟</b>
@@ -158,69 +158,74 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
   }
 
   var TNAME = {}; TOPICS.forEach(function (t) { TNAME[t[0]] = t[1]; });
-  // زي التابات: زرار واحد بس ملون، وهو اللي بيوضح الطالب شايف إيه دلوقتي
-  function setActive(id) {
-    ["showMine", "showAll", "lastExam"].forEach(function (b) {
-      var el = document.getElementById(b);
-      if (el) { if (b === id) el.classList.add("primary"); else el.classList.remove("primary"); }
-    });
+  function nums(v) { return en(v || "").split(/[,،]/).map(function (x) { return x.replace(/\D/g, ""); }); }
+  function param(k) {
+    var m = new RegExp("[?&]" + k + "=([^&#]*)").exec(location.search || "");
+    if (!m) return null;
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return m[1]; }
   }
-  function render(ids, from) {
-    list.innerHTML = "";
-    setActive(ids ? (from || "showMine") : "showAll");
-    var want = ids ? ids.filter(function (id) { return byId[id]; }) : null;
-    Q.filter(function (q) { return !want || want.indexOf(q.id) >= 0; })
-      .sort(function (a, b) { return a.id - b.id; })
-      .forEach(function (q) { list.appendChild(card(q)); });
-    var st = document.getElementById("status");
-    if (want && want.length) st.textContent = "بنعرض " + ar(want.length) + " سؤال من أسئلتك. عايز الكل؟ دوس \"اعرض كل الأسئلة\".";
-    else if (want) st.textContent = "مش لاقيين الأرقام دي. اكتبها زي ما هي في رسالتك، أو اعرض كل الأسئلة.";
-    else st.textContent = "بنعرض كل الأسئلة (" + ar(Q.length) + " سؤال)، بالترتيب من أول سؤال لآخر سؤال.";
-  }
-  function parse(v) {
-    return en(v).split(/[^0-9]+/).filter(Boolean).map(Number).filter(function (n, i, a) { return a.indexOf(n) === i; });
-  }
-  var box = document.getElementById("nums");
-  document.getElementById("showMine").onclick = function () {
-    var ids = parse(box.value);
-    if (!ids.length) { document.getElementById("status").textContent = "اكتب أرقام أسئلتك الأول."; return; }
-    render(ids); goList(); bump("sol_filter");
-  };
-  // بعد أي زرار: نقفل الكيبورد وننزل لأول سؤال، عشان الطالب يشوف إن الأسئلة اتعرضت
-  function goList() {
-    try { box.blur(); } catch (e) {}
-    setTimeout(function () {
-      var y = list.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 8;
-      window.scrollTo(0, y > 0 ? y : 0);
-    }, 60);
-  }
-  document.getElementById("showAll").onclick = function () {
-    box.value = ""; render(null); goList();
-    try { if (location.search && history.replaceState) history.replaceState(null, "", location.pathname); } catch (e) {}
-  };
 
-  // لو فتح الصفحة على نفس الموبايل اللي امتحن عليه، نقدر نجيب أسئلة آخر امتحان على طول
-  try {
-    var st = JSON.parse(localStorage.getItem("barwa_exam_v1") || "null");
-    if (st && st.done && st.ids) {
-      var wrong = st.ids.filter(function (id, i) { return byId[id] && st.answers[i] !== byId[id].answer; });
-      if (wrong.length) {
-        var b = document.getElementById("lastExam"); b.classList.remove("hidden");
-        b.onclick = function () { box.value = wrong.map(ar).join("، "); render(wrong, "lastExam"); goList(); bump("sol_last"); };
+  // لو اللينك فيه q: نعرض أسئلته بس، وإجابته بالأحمر والصح بالأخضر. من غير q: كل الأسئلة
+  var qs = param("q"), as = param("a");
+  var mine = null;
+  if (qs) {
+    var ids = nums(qs), picks = nums(as);
+    mine = {};
+    ids.forEach(function (x, i) {
+      var id = Number(x); if (!x || !byId[id] || mine.hasOwnProperty(id)) return;
+      var p = picks[i], c = p === "" || p === undefined ? null : Number(p);
+      mine[id] = as === null ? undefined : (c !== null && c >= 0 && c < byId[id].options.length ? c : null);
+    });
+    if (!Object.keys(mine).length) mine = null;
+  }
+  var head = document.getElementById("head"), st = document.getElementById("status");
+  Q.filter(function (q) { return !mine || mine.hasOwnProperty(q.id); })
+    .sort(function (x, y) { return x.id - y.id; })
+    .forEach(function (q) {
+      var d = card(q);
+      if (mine) {
+        d.classList.add("wrong");
+        var c = mine[q.id], lis = d.querySelectorAll(".opts li");
+        if (typeof c === "number" && c !== q.answer && lis[c]) lis[c].classList.add("mine");
+        else if (c === null) { var n = document.createElement("p"); n.className = "skip"; n.textContent = "ما جاوبتش على السؤال ده."; d.querySelector(".opts").parentNode.insertBefore(n, d.querySelector(".why")); }
       }
-    }
-  } catch (e) {}
+      list.appendChild(d);
+    });
+  if (mine) {
+    var n = Object.keys(mine).length;
+    head.textContent = "الأسئلة اللي غلطت فيها (" + ar(n) + ")";
+    st.textContent = as === null ? "الإجابة الصح باللون الأخضر، وتحت كل سؤال الشرح." : "إجابتك باللون الأحمر، والإجابة الصح باللون الأخضر، وتحت كل سؤال الشرح.";
+    document.getElementById("seeAll").classList.remove("hidden");
+    document.getElementById("seeAll").onclick = function () { bump("sol_all"); };
+    bump("sol_mine");
+  } else {
+    head.textContent = "كل الأسئلة (" + ar(Q.length) + ")";
+    st.textContent = "الإجابة الصح باللون الأخضر، وتحت كل سؤال الشرح.";
+    // لو فتح الصفحة على نفس الموبايل اللي امتحن عليه: زرار يوديه لغلطاته في آخر امتحان
+    try {
+      var ex = JSON.parse(localStorage.getItem("barwa_exam_v1") || "null");
+      if (ex && ex.done && ex.ids && ex.answers) {
+        var w = [], ch = [];
+        ex.ids.forEach(function (id, i) {
+          if (byId[id] && ex.answers[i] !== byId[id].answer) { w.push(id); ch.push(ex.answers[i] === null || ex.answers[i] === undefined ? "-" : ex.answers[i]); }
+        });
+        if (w.length) {
+          var order = w.map(function (id, i) { return i; }).sort(function (x, y) { return w[x] - w[y]; });
+          var b = document.getElementById("lastExam");
+          b.textContent = "شوف الأسئلة اللي غلطت فيها في آخر امتحان (" + ar(w.length) + ")";
+          b.href = "solutions.html?q=" + order.map(function (i) { return w[i]; }).join(",") + "&a=" + order.map(function (i) { return ch[i]; }).join(",");
+          b.classList.remove("hidden");
+          b.onclick = function () { bump("sol_last"); };
+        }
+      }
+    } catch (e) {}
+  }
 
   var GROUP = String(window.BARWA_GROUP || "").trim().split("?")[0];
   if (/^https:\/\/(chat\.whatsapp\.com\/|(www\.)?whatsapp\.com\/channel\/)[A-Za-z0-9]+\/?$/.test(GROUP)) {
     var g = document.getElementById("group"); g.href = GROUP; g.classList.remove("hidden"); g.onclick = function () { bump("group"); };
   }
 
-  var start = null;
-  var m = /[?&]q=([^&#]*)/.exec(location.search || "");
-  if (m) { try { start = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { start = m[1]; } }
-  if (start && parse(start).length) { box.value = parse(start).map(ar).join("، "); render(parse(start)); }
-  else render(null);
 })();
 </script>
 </body>

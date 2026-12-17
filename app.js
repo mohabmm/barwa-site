@@ -320,12 +320,19 @@
   }
   // أرقام الأسئلة اللي غلط فيها (رقمها في بنك الأسئلة، نفس الرقم اللي في صفحة الحلول)
   function wrongIds() { return state.ids.filter((id, i) => state.answers[i] !== byId[id].answer).sort((x, y) => x - y); }
+  // لينك الحل الخاص بالطالب: أرقام الأسئلة اللي غلط فيها (q) والاختيار اللي اختاره في كل واحد (a، و "-" لو ما جاوبش)
+  function solLink() {
+    const w = wrongIds();
+    if (!w.length) return "";
+    const pick = (id) => { const a = state.answers[state.ids.indexOf(id)]; return a === null || a === undefined ? "-" : a; };
+    return location.origin + location.pathname.replace(/[^\/]*$/, "") + "solutions.html?q=" + w.join(",") + "&a=" + w.map(pick).join(",");
+  }
   function solMsg() {
     const p = profile(), w = wrongIds();
     let m = "أهلاً، خلصت الامتحان التجريبي في بروفة البرمجة";
     if (p && p.name) m += `، واسمي ${p.name}`;
     m += `، وجبت ${ar(state.score)} من ٢٠.\nعايز الحل بالشرح للأسئلة اللي غلطت فيها، وامتحان تاني قبل يوم الأحد.`;
-    if (w.length) m += `\nأرقام الأسئلة اللي غلطت فيها: ${w.map((id) => ar(id)).join("، ")}`;
+    if (w.length) m += `\nأرقام الأسئلة اللي غلطت فيها: ${w.map((id) => ar(id)).join("، ")}\nلينك أسئلتي بالحل: ${solLink()}`;
     return m;
   }
   $("solWa").onclick = () => {
