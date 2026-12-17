@@ -80,3 +80,6 @@ form input:not([type=radio]):not([type=checkbox]),form select{display:block;widt
 .talk h3{margin:8px 0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
 .chip{font:inherit;font-size:14px;border:1px solid #25d366;background:#fff;color:#128c4a;border-radius:999px;padding:7px 14px;cursor:pointer}
+.reg-title{margin:14px 0 0;font-size:19px}
+.linkbtn{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.privacy{font-size:12.5px}

@@ -28,7 +28,35 @@
         <li>نتيجتك وشرح كل سؤال أول ما تخلص</li>
       </ul>
       <p class="hint">الأسئلة على جزء البرمجة في منهج الترم الأول: الطباعة، المتغيرات، العمليات الحسابية، الشروط، اللفات، المصفوفات، الدوال، ومقدمة HTML و CSS.</p>
-      <button id="startBtn" class="btn primary big">ابدأ الامتحان</button>
+      <div id="regBox">
+        <h3 class="reg-title">اكتب بياناتك وابدأ</h3>
+        <form id="regForm" novalidate>
+          <label>اسم الطالب<input name="name" maxlength="40" autocomplete="name" placeholder="الاسم"></label>
+          <div class="radios">
+            <label><input type="radio" name="role" value="طالب" checked> أنا الطالب</label>
+            <label><input type="radio" name="role" value="ولي أمر"> أنا ولي الأمر</label>
+          </div>
+          <label>رقم الواتساب<input name="phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+          <label id="parentRow">رقم ولي الأمر (اختياري)<input name="parent" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
+          <label>المحافظة
+          <select name="gov">
+            <option value="">اختار</option>
+            <option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الغربية</option><option>كفر الشيخ</option><option>الإسماعيلية</option><option>البحر الأحمر</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الإسكندرية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>دمياط</option><option>بورسعيد</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>مطروح</option><option>الوادي الجديد</option><option>أخرى</option>
+          </select>
+          </label>
+          <label>الإيميل (اختياري)<input name="email" type="email" inputmode="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
+          <label class="check"><input type="checkbox" name="consent"> أنا ولي الأمر، أو ولي أمري موافق، إنكم تحتفظوا بالبيانات دي وتبعتولي على الرقم ده امتحانات تجريبية جديدة وأخبار عن خدمات تعليمية منكم</label>
+          <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p id="regErr" class="err"></p>
+          <button class="btn primary big" type="submit">ابدأ الامتحان</button>
+        </form>
+        <p class="hint privacy">بنحتفظ بالاسم والأرقام والإيميل والمحافظة ودرجة الامتحان بس، ومش بنبيعهم ولا بنديهم لحد. ولو عايز تتشال من القايمة، رد بكلمة "احذفني" على أي رسالة توصلك مننا.</p>
+      </div>
+      <div id="readyBox" class="hidden">
+        <p id="hello" class="msg center"></p>
+        <button id="startBtn" class="btn primary big">ابدأ الامتحان</button>
+        <button id="editReg" class="linkbtn">مش إنت؟ غيّر البيانات</button>
+      </div>
       <div class="row">
         <button id="homeWa" class="btn wa">ابعته على واتساب</button>
         <button id="homeShare" class="btn">شير في أي حتة</button>
@@ -106,31 +134,6 @@
       </div>
     </div>
 
-    <div id="leadCard" class="card">
-      <h3>عايز امتحان تجريبي جديد قبل امتحان الترم التاني؟</h3>
-      <p class="hint">سيب رقم واتساب أو إيميل (ويفضّل رقم ولي الأمر) وهنبعتلك لما ننزل امتحانات تجريبية جديدة.</p>
-      <form id="leadForm" novalidate>
-        <label>الاسم (اختياري)<input name="name" maxlength="40" autocomplete="given-name"></label>
-        <label>رقم الواتساب<input name="phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
-        <label>الإيميل (اختياري)<input name="email" type="email" inputmode="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
-        <label>المحافظة
-          <select name="gov">
-            <option value="">اختار</option>
-            <option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الغربية</option><option>كفر الشيخ</option><option>الإسماعيلية</option><option>البحر الأحمر</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الإسكندرية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>دمياط</option><option>بورسعيد</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>مطروح</option><option>الوادي الجديد</option><option>أخرى</option>
-          </select>
-        </label>
-        <div class="radios">
-          <label><input type="radio" name="role" value="طالب" checked> أنا طالب</label>
-          <label><input type="radio" name="role" value="ولي أمر"> أنا ولي أمر</label>
-        </div>
-        <label class="check"><input type="checkbox" name="consent"> أنا ولي الأمر، أو ولي أمري موافق، وموافق إنكم تبعتولي على الرقم أو الإيميل ده امتحانات تجريبية جديدة وأخبار عن خدمات تعليمية منكم</label>
-        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p id="leadErr" class="err"></p>
-        <button class="btn primary big" type="submit">ابعتلي الامتحان الجاي</button>
-      </form>
-      <p id="leadDone" class="ok hidden">تمام، هنبعتلك أول ما ينزل امتحان جديد.</p>
-      <p class="hint privacy">بنحتفظ بالاسم والرقم والإيميل والمحافظة ودرجة الامتحان بس، ومش بنبيعهم ولا بنديهم لحد. ولو عايز تتشال من القايمة، رد بكلمة "احذفني" على أي رسالة توصلك مننا.</p>
-    </div>
 
     <h3 class="review-title">مراجعة الإجابات</h3>
     <div id="review"></div>

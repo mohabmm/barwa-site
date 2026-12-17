@@ -10,23 +10,30 @@
   let vid = localStorage.getItem("barwa_vid");
   if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("barwa_vid", vid); }
   const ENDPOINT = window.BARWA_ENDPOINT || "";
+  let src = "direct";
+  try { src = new URLSearchParams(location.search).get("src") || (document.referrer ? new URL(document.referrer).hostname : "direct"); } catch (e) {}
   const MAIL = window.BARWA_MAIL || "";
-  function sendLead(b) {
+  // stage: "تسجيل" أول ما يبدأ، و"نتيجة" لما يخلص
+  function sendLead(b, stage) {
     const tasks = [];
     if (MAIL) {
       const mail = {
-        _subject: "بروفة البرمجة: تسجيل جديد", _template: "table",
-        "الاسم": b.name || "-", "رقم الواتساب": b.phone || "-", "الإيميل": b.email || "-",
-        "المحافظة": b.gov || "-", "مين": b.role || "-", "الدرجة من 20": b.score == null ? "-" : String(b.score),
-        "موافق على الرسائل": "نعم", "رقم الجهاز": b.vid,
+        _subject: stage === "نتيجة" ? `بروفة البرمجة: نتيجة ${b.name || ""} ${b.score}/20` : `بروفة البرمجة: تسجيل جديد ${b.name || ""}`,
+        _template: "table",
+        "النوع": stage, "الاسم": b.name || "-", "مين": b.role || "-", "رقم الواتساب": b.phone || "-",
+        "رقم ولي الأمر": b.parent || "-", "المحافظة": b.gov || "-", "الإيميل": b.email || "-",
+        "الدرجة من 20": b.score == null ? "لسه بيمتحن" : String(b.score),
+        "موافق على الرسائل": "نعم", "جاي منين": src, "رقم الجهاز": vid,
       };
       tasks.push(fetch("https://formsubmit.co/ajax/" + MAIL, {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail),
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail), keepalive: true,
       }).then((r) => { if (!r.ok) throw new Error("mail"); }));
     }
-    if (ENDPOINT) tasks.push(post(b));
+    if (ENDPOINT) tasks.push(post(Object.assign({ kind: "lead", stage, vid, src }, b)));
     return Promise.all(tasks);
   }
+  const PKEY = "barwa_profile";
+  function profile() { try { return JSON.parse(localStorage.getItem(PKEY)); } catch (e) { return null; } }
   function post(obj) {
     if (!ENDPOINT) return Promise.resolve();
     const body = JSON.stringify(obj);
@@ -36,7 +43,6 @@
   function track(type, extra) {
     try { post(Object.assign({ kind: "event", type, vid }, extra || {})).catch(() => {}); } catch (e) {}
   }
-  const src = new URLSearchParams(location.search).get("src") || (document.referrer ? new URL(document.referrer).hostname : "direct");
   track("visit", { src });
 
   let state = load();
@@ -103,11 +109,12 @@
   const openModal = (id) => $(id).classList.remove("hidden");
   const closeModal = (id) => $(id).classList.add("hidden");
 
-  $("startBtn").onclick = () => {
+  function beginExam() {
     if (!state || state.done || remaining() <= 0) newExam();
     cur = state.answers.findIndex((a) => a === null); if (cur < 0) cur = 0;
     openExam();
-  };
+  }
+  $("startBtn").onclick = beginExam;
   $("prevBtn").onclick = () => { if (cur > 0) { cur--; renderQ(); } };
   $("nextBtn").onclick = () => { if (cur < N - 1) { cur++; renderQ(); } else { renderGrid(); openModal("listModal"); } };
   $("listBtn").onclick = () => { renderGrid(); openModal("listModal"); };
@@ -128,6 +135,8 @@
     clearInterval(tick);
     state.done = true; state.timeUp = !!timeUp; state.score = scoreOf(); save();
     track("finish", { score: state.score });
+    const p = profile();
+    if (p) sendLead(Object.assign({}, p, { score: state.score }), "نتيجة").catch(() => {});
     renderResult();
   }
 
@@ -150,9 +159,6 @@
       d.querySelector(".why").textContent = q.why;
       rv.appendChild(d);
     });
-    const sent = localStorage.getItem("barwa_lead") === "1";
-    $("leadForm").classList.toggle("hidden", sent); $("leadDone").classList.toggle("hidden", !sent);
-    if (!sent) track("form_view");
   }
 
   $("retryBtn").onclick = () => { newExam(); cur = 0; openExam(); };
@@ -184,28 +190,43 @@
   $("shareBtn").onclick = () => toWhatsApp(scoreText("wa"));
   $("shareAny").onclick = () => shareAny(scoreText("share").split("\n")[0], siteLink("share"));
 
-  $("leadForm").onsubmit = async (e) => {
-    e.preventDefault();
-    const f = e.target, el = f.elements, err = $("leadErr"); err.textContent = "";
-    const body = {
-      kind: "lead", vid, name: el.name.value.trim(), phone: el.phone.value.trim(), email: el.email.value.trim(),
-      gov: el.gov.value, role: el.role.value, consent: el.consent.checked, website: el.website.value, score: state && state.score,
-    };
-    const phone = body.phone.replace(/[\s\-]/g, "").replace(/^\+?20/, "0").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email);
-    if (!phone && !body.email) { err.textContent = "اكتب رقم واتساب أو إيميل."; return; }
-    if (phone && !/^01[0125]\d{8}$/.test(phone)) { err.textContent = "اكتب رقم موبايل مصري صحيح من ١١ رقم."; return; }
-    if (body.email && !emailOk) { err.textContent = "اكتب إيميل صحيح."; return; }
-    if (!body.consent) { err.textContent = "علّم على الموافقة الأول."; return; }
-    body.phone = phone;
-    if (body.website) return;
-    const btn = f.querySelector("button[type=submit]"); btn.disabled = true;
-    try {
-      await sendLead(body);
-      localStorage.setItem("barwa_lead", "1");
-      f.classList.add("hidden"); $("leadDone").classList.remove("hidden");
-    } catch (x) { err.textContent = "النت فصل، جرّب تاني."; btn.disabled = false; }
+  // ---------- التسجيل قبل الامتحان ----------
+  const toEn = (v) => v.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[\s\-]/g, "").replace(/^\+?20/, "0");
+  const phoneOk = (v) => /^01[0125]\d{8}$/.test(v);
+  function showReg(on) {
+    $("regBox").classList.toggle("hidden", !on); $("readyBox").classList.toggle("hidden", on);
+    const p = profile();
+    if (!on && p) $("hello").textContent = `أهلاً ${p.name}، جاهز؟`;
+    if (on) track("form_view");
+  }
+  const rf = $("regForm");
+  function syncRole() { $("parentRow").classList.toggle("hidden", rf.elements.role.value !== "طالب"); }
+  rf.querySelectorAll("input[name=role]").forEach((r) => r.addEventListener("change", syncRole));
+  $("editReg").onclick = () => {
+    const p = profile() || {}, el = rf.elements;
+    ["name", "phone", "parent", "email", "gov"].forEach((k) => { el[k].value = p[k] || ""; });
+    if (p.role) el.role.value = p.role;
+    syncRole(); showReg(true);
   };
+  rf.onsubmit = (e) => {
+    e.preventDefault();
+    const el = rf.elements, err = $("regErr"); err.textContent = "";
+    const b = {
+      name: el.name.value.trim(), role: el.role.value, phone: toEn(el.phone.value.trim()),
+      parent: el.role.value === "طالب" ? toEn(el.parent.value.trim()) : "", gov: el.gov.value, email: el.email.value.trim(),
+    };
+    if (b.name.length < 2) { err.textContent = "اكتب اسم الطالب."; el.name.focus(); return; }
+    if (!phoneOk(b.phone)) { err.textContent = "اكتب رقم واتساب مصري صحيح من ١١ رقم."; el.phone.focus(); return; }
+    if (b.parent && !phoneOk(b.parent)) { err.textContent = "رقم ولي الأمر مش صحيح، صلّحه أو سيبه فاضي."; el.parent.focus(); return; }
+    if (!b.gov) { err.textContent = "اختار المحافظة."; el.gov.focus(); return; }
+    if (b.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email)) { err.textContent = "الإيميل مش صحيح، صلّحه أو سيبه فاضي."; el.email.focus(); return; }
+    if (!el.consent.checked) { err.textContent = "علّم على الموافقة عشان تبدأ."; return; }
+    localStorage.setItem(PKEY, JSON.stringify(b));
+    if (!el.website.value) sendLead(b, "تسجيل").catch(() => {});
+    showReg(false);
+    beginExam();
+  };
+  showReg(!profile());
 
   // لو فيه امتحان شغال أو خلصان قبل كده
   if (state && !state.done && remaining() > 0) $("resumeNote").classList.remove("hidden");
