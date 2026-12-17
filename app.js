@@ -273,6 +273,12 @@
   $("homeShare").onclick = () => shareAny(homeText("share").split("\n")[0], siteLink("share"));
   $("shareBtn").onclick = () => toWhatsApp(scoreText("wa"));
   $("shareAny").onclick = () => shareAny(scoreText("share").split("\n")[0], siteLink("share"));
+  // زرار جروب الواتساب: بيظهر بس لو فيه لينك جروب أو قناة واتساب في config.js
+  const GROUP = String(window.BARWA_GROUP || "").trim().split("?")[0];
+  if (/^https:\/\/(chat\.whatsapp\.com\/|(www\.)?whatsapp\.com\/channel\/)[A-Za-z0-9]+\/?$/.test(GROUP)) document.querySelectorAll(".group").forEach((card) => {
+    card.classList.remove("hidden");
+    const a = card.querySelector(".group-go"); a.href = GROUP; a.onclick = () => track("group");
+  });
   // نفس أزرار المشاركة في آخر الصفحة بعد المراجعة، عشان محدش يضطر يطلع لفوق
   document.querySelectorAll(".js-share-wa").forEach((b) => (b.onclick = () => toWhatsApp(scoreText("wa_end"))));
   document.querySelectorAll(".js-share-any").forEach((b) => (b.onclick = () => shareAny(scoreText("share_end").split("\n")[0], siteLink("share_end"))));

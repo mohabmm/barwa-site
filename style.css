@@ -108,3 +108,6 @@ form input.good,form select.good{border-color:var(--green)}
 .more-box p{margin:0 0 10px;font-size:15px}
 .more-box p:last-child{margin:0}
 .more-box .btn{width:100%}
+.group{text-align:center;border:2px solid #25d366}
+.group h3{margin:0 0 4px}
+.group .btn{display:block;text-decoration:none;margin-top:10px}
