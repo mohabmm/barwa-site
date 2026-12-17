@@ -108,7 +108,8 @@
       };
       tasks.push(mailSend(mail, stage === "نتيجة" ? "score" : "reg").then((ok) => { if (ok !== true) { queueMail(mail, ok === "net"); throw new Error("mail"); } }));
     }
-    if (ENDPOINT) tasks.push(post(Object.assign({ kind: "lead", stage, vid, src }, b)));
+    // الشيت بياخد التسجيلات بس (كل طالب مرة واحدة بدرجته)
+    if (ENDPOINT && stage === "تسجيل") tasks.push(post(Object.assign({ kind: "lead", stage, vid, src, host: HOST, time: new Date().toISOString() }, b)).catch(() => {}));
     return Promise.all(tasks);
   }
   // الإرسال بيحصل في الخلفية، ومهما حصل فيه الامتحان مش بيستناه ولا بيقف بسببه
@@ -126,7 +127,6 @@
   const COUNTED = { lesson: 1, lesson_yt: 1, visit: 1, start: 1, finish: 1, share: 1, talk: 1, tofas: 1, group: 1, form_view: 1, form_start: 1, form_submit: 1 };
   function track(type, extra) {
     if (COUNTED[type]) bump(type);
-    try { post(Object.assign({ kind: "event", type, vid }, extra || {})).catch(() => {}); } catch (e) {}
   }
   track("visit", { src });
   // أول مرة الصفحة تتقفل أو يسيبها: بنعدّ المدة (في خانات) والشاشة اللي كان فيها
