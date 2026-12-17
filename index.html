@@ -75,7 +75,8 @@ form input:not([type=radio]):not([type=checkbox]),form select{display:block;widt
 .radios{display:flex;gap:18px}
 .radios label,.check{display:flex;gap:8px;align-items:flex-start}
 .check input{margin-top:6px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);opacity:0;pointer-events:none;white-space:nowrap}
+html,body{overflow-x:hidden}
 .err{color:var(--red);font-size:14px;line-height:1.5;min-height:1.5em}
 .ok{color:var(--green);font-weight:700}
 .review-title{margin:22px 4px 6px}
@@ -127,9 +128,9 @@ form input.good,form select.good{border-color:var(--green)}
 .group .btn{display:block;text-decoration:none;margin-top:10px}
 .btn.wait{opacity:.6}
   </style>
-  <script defer src="config.js?v=13"></script>
-  <script defer src="questions.js?v=13"></script>
-  <script defer src="app.js?v=13"></script>
+  <script defer src="config.js?v=14"></script>
+  <script defer src="questions.js?v=14"></script>
+  <script defer src="app.js?v=14"></script>
 </head>
 <body>
   <div id="jsFail" class="card center hidden" style="margin:16px">لو الصفحة مش شغالة كويس، اقفلها وافتحها تاني.<br><button class="btn primary" onclick="location.reload()">افتح الصفحة تاني</button></div>
