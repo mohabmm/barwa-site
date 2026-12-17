@@ -39,6 +39,7 @@ input{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);bor
 h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
 .q{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border-inline-start:5px solid var(--green)}
 .q .num{font-size:13px;font-weight:700;color:var(--green)}
+.q .num .tag{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:999px;background:#eef2ff;color:var(--blue);font-weight:600}
 .q .text{margin:4px 0 8px;font-weight:600}
 .code{background:#0f1729;color:#e6edf7;border-radius:12px;padding:12px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;text-align:left;white-space:pre;margin:0 0 10px}
 .code:empty{display:none}
@@ -133,7 +134,8 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
   function card(q) {
     var d = document.createElement("div"); d.className = "q"; d.id = "q" + q.id;
     d.innerHTML = '<div class="num"></div><p class="text"></p><pre class="code" dir="ltr"></pre><ul class="opts"></ul><div class="why"></div><div class="learn"><a class="lesson" target="_blank" rel="noopener"></a><a class="yt" target="_blank" rel="noopener">فيديوهات شرح على يوتيوب</a></div>';
-    d.querySelector(".num").textContent = "سؤال رقم " + ar(q.id) + (TNAME[q.topic] ? "  ·  " + TNAME[q.topic] : "");
+    d.querySelector(".num").textContent = "سؤال رقم " + ar(q.id);
+    if (TNAME[q.topic]) { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "درس " + TNAME[q.topic]; d.querySelector(".num").appendChild(tg); }
     d.querySelector(".text").textContent = q.q;
     var c = d.querySelector(".code");
     c.textContent = q.want ? q.want : (q.code || "");
