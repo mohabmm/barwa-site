@@ -78,13 +78,24 @@
     css_font: ["حجم الخط font-size", D + "css/font-size", "font-size في CSS"],
     css_size: ["العرض والطول width و height", D + "css/width-height", "width height في CSS"],
   };
+  const MIN_OUT = 15;
+  const isOut = (q) => ["out", "lines", "code"].includes(q.check) || q.kind === "out";
   function pickIds() {
     const byTopic = {};
     window.QUESTIONS.forEach((q) => (byTopic[q.topic] = byTopic[q.topic] || []).push(q.id));
     let ids = [];
     QUOTA.forEach(([t, n]) => { ids = ids.concat(shuffle((byTopic[t] || []).slice()).slice(0, n)); });
     if (ids.length < N) ids = ids.concat(shuffle(window.QUESTIONS.map((q) => q.id).filter((id) => !ids.includes(id))).slice(0, N - ids.length));
-    return ids.slice(0, N);
+    ids = ids.slice(0, N);
+    // نخلّي أغلب الامتحان أسئلة فيها كود ونسأل هيطبع إيه، زي امتحان توفاس
+    let outs = ids.filter((id) => isOut(byId[id])).length;
+    shuffle(ids.map((id, i) => i)).forEach((i) => {
+      if (outs >= MIN_OUT || isOut(byId[ids[i]])) return;
+      const t = byId[ids[i]].topic;
+      const alt = shuffle(byTopic[t].filter((id) => isOut(byId[id]) && !ids.includes(id)))[0];
+      if (alt) { ids[i] = alt; outs++; }
+    });
+    return ids;
   }
 
   function newExam() {
@@ -93,12 +104,19 @@
     save(); track("start");
   }
 
+  // لو السؤال بيدّي الناتج والاختيارات أكواد، بنعرض الناتج المطلوب في المربع
+  function showCode(box, q) {
+    box.textContent = q.want ? q.want : (q.code || "");
+    box.classList.toggle("want", !!q.want);
+    box.setAttribute("dir", q.want ? "auto" : "ltr");
+  }
+
   // ---------- الامتحان ----------
   function renderQ() {
     const q = byId[state.ids[cur]];
     $("qCounter").textContent = `سؤال ${ar(cur + 1)} من ${ar(N)}`;
     $("qText").textContent = q.q;
-    $("qCode").textContent = q.code || "";
+    showCode($("qCode"), q);
     const box = $("qOptions"); box.innerHTML = "";
     q.options.forEach((o, i) => {
       const b = document.createElement("button");
@@ -106,6 +124,7 @@
       b.setAttribute("role", "radio"); b.setAttribute("aria-checked", state.answers[cur] === i);
       b.innerHTML = `<span class="k">${LETTERS[i]}</span><span class="t" dir="auto"></span>`;
       b.querySelector(".t").textContent = o;
+      if (q.codeOpts) { b.classList.add("codeopt"); b.querySelector(".t").setAttribute("dir", "ltr"); }
       b.onclick = () => { state.answers[cur] = i; save(); renderQ(); };
       box.appendChild(b);
     });
@@ -187,7 +206,8 @@
       d.innerHTML = `<div class="tag"></div><p class="q"></p><pre class="code" dir="ltr"></pre><p class="a mine"></p><p class="a right-a"></p><div class="why"></div><div class="learn hidden"><a class="lesson" target="_blank" rel="noopener"></a><a class="yt" target="_blank" rel="noopener">فيديوهات شرح على يوتيوب</a></div>`;
       d.querySelector(".tag").textContent = `سؤال ${ar(i + 1)}: ` + (ok ? "صح" : mine === null ? "ما اتجاوبش" : "غلط");
       d.querySelector(".q").textContent = q.q;
-      d.querySelector(".code").textContent = q.code || "";
+      showCode(d.querySelector(".code"), q);
+      if (q.codeOpts) d.querySelectorAll(".a").forEach((x) => x.classList.add("codea"));
       d.querySelector(".mine").textContent = "إجابتك: " + (mine === null ? "ما جاوبتش" : q.options[mine]);
       d.querySelector(".right-a").textContent = ok ? "" : "الإجابة الصح: " + q.options[q.answer];
       d.querySelector(".why").textContent = q.why;
@@ -294,11 +314,25 @@
     }
     return ferr[k];
   }
+  function filled(k) {
+    const f = rf.elements[k];
+    if (k === "consent") return !!f.checked;
+    if (k === "parent" && rf.elements.role.value !== "طالب") return false;
+    return String(f.value || "").trim() !== "";
+  }
   function checkField(k) {
-    const m = CHECKS[k](rf.elements);
-    const sp = fieldErr(k); sp.textContent = m;
-    const f = rf.elements[k]; if (f.classList) f.classList.toggle("bad", !!m);
+    const m = CHECKS[k](rf.elements), good = !m && filled(k);
+    const sp = fieldErr(k); sp.textContent = m || (good ? "✓ تمام" : "");
+    sp.classList.toggle("good", good);
+    const f = rf.elements[k]; if (f.classList) { f.classList.toggle("bad", !!m); f.classList.toggle("good", good); }
     return m;
+  }
+  // زرار البدء بيفضل مقفول لحد ما كل الخانات المطلوبة تبقى صح
+  function updateGo() {
+    const left = Object.keys(CHECKS).filter((k) => CHECKS[k](rf.elements)).length;
+    const goBtn = rf.querySelector("button[type=submit]"); if (goBtn) goBtn.disabled = left > 0;
+    $("regErr").textContent = left ? (left === 1 ? "فاضل خانة واحدة وتبدأ." : left === 2 ? "فاضل خانتين وتبدأ." : `فاضل ${ar(left)} خانات وتبدأ.`) : "";
+    $("regErr").classList.toggle("hint", left > 0);
   }
   function showReg(on) {
     $("regBox").classList.toggle("hidden", !on); $("readyBox").classList.toggle("hidden", on);
@@ -308,11 +342,11 @@
   }
   const rf = $("regForm");
   function syncRole() { $("parentRow").classList.toggle("hidden", rf.elements.role.value !== "طالب"); }
-  rf.querySelectorAll("input[name=role]").forEach((r) => r.addEventListener("change", () => { syncRole(); if (ferr.parent) checkField("parent"); }));
+  rf.querySelectorAll("input[name=role]").forEach((r) => r.addEventListener("change", () => { syncRole(); checkField("parent"); updateGo(); }));
   Object.keys(CHECKS).forEach((k) => {
     const f = rf.elements[k]; if (!f || !f.addEventListener) return;
-    f.addEventListener(k === "gov" || k === "consent" ? "change" : "blur", () => checkField(k));
-    f.addEventListener("input", () => { if (ferr[k] && ferr[k].textContent) checkField(k); });
+    const run = () => { checkField(k); if (k === "phone" && filled("parent")) checkField("parent"); updateGo(); };
+    ["input", "change", "blur"].forEach((ev) => f.addEventListener(ev, run));
   });
   // نوضّب شكل الرقم لما يخرج من الخانة
   ["phone", "parent"].forEach((k) => { const f = rf.elements[k]; if (f && f.addEventListener) f.addEventListener("blur", () => { const v = toEn(f.value); if (/^\d+$/.test(v)) f.value = v; }); });
@@ -321,6 +355,7 @@
     ["name", "phone", "parent", "email", "gov"].forEach((k) => { el[k].value = p[k] || ""; });
     if (p.role) el.role.value = p.role;
     syncRole(); showReg(true);
+    Object.keys(CHECKS).forEach((k) => { if (filled(k)) checkField(k); }); updateGo();
   };
   rf.onsubmit = (e) => {
     e.preventDefault();
@@ -341,6 +376,7 @@
     beginExam();
   };
   showReg(!profile());
+  updateGo();
 
   // لو فيه امتحان شغال أو خلصان قبل كده
   if (state && !state.done && remaining() > 0) $("resumeNote").classList.remove("hidden");

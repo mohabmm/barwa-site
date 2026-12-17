@@ -93,3 +93,11 @@ form input.bad,form select.bad{border-color:var(--red);background:#fff6f7}
 .tofas{text-align:center;border:2px solid #25d366;background:#f3fdf6}
 .tofas h3{margin:0 0 4px}
 .tofas-mini{width:100%;margin-top:10px;font-size:14.5px;font-weight:700;color:#128c4a;border-color:#25d366;background:#f3fdf6}
+.ferr.good{color:var(--green);font-weight:700}
+form input.good,form select.good{border-color:var(--green)}
+.err.hint{color:var(--muted)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.code.want{text-align:start;white-space:pre-wrap}
+.code.want::before{content:"الناتج المطلوب:";display:block;color:#9fb3d9;font-size:13px;font-family:inherit;margin-bottom:4px}
+.opt.codeopt .t{min-width:0;flex:1;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;text-align:left;overflow-x:auto;direction:ltr;unicode-bidi:normal}
+.rv .a.codea{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
