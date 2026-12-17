@@ -156,12 +156,26 @@
   }
 
   $("retryBtn").onclick = () => { newExam(); cur = 0; openExam(); };
-  $("shareBtn").onclick = () => {
+  const siteLink = (src) => `${location.origin}${location.pathname}?src=${src}`;
+  const homeText = (src) => `امتحان تجريبي مجاني في البرمجة لأولى ثانوي، بنفس شكل الامتحان: ٢٠ سؤال في ٤٠ دقيقة، ونتيجتك وشرح كل سؤال على طول.\n${siteLink(src)}`;
+  const scoreText = (src) => `جبت ${ar(state.score)} من ٢٠ في امتحان البرمجة التجريبي لأولى ثانوي. جرّب إنت كمان، ٢٠ سؤال في ٤٠ دقيقة ونتيجتك والشرح على طول:\n${siteLink(src)}`;
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.remove("hidden");
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add("hidden"), 2500);
+  }
+  function toWhatsApp(text) { track("share"); window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener"); }
+  async function shareAny(text, url) {
     track("share");
-    const text = `جبت ${ar(state.score)} من ٢٠ في امتحان البرمجة التجريبي لأولى ثانوي. جرّب إنت كمان، ٢٠ سؤال في ٤٠ دقيقة: ${location.origin}${location.pathname}?src=wa`;
-    if (navigator.share) navigator.share({ text }).catch(() => {});
-    else location.href = "https://wa.me/?text=" + encodeURIComponent(text);
-  };
+    if (navigator.share) { try { await navigator.share({ title: "بروفة البرمجة", text, url }); } catch (e) {} return; }
+    let copied = false;
+    try { await navigator.clipboard.writeText(text + "\n" + url); copied = true; } catch (e) {}
+    if (copied) toast("اتنسخ، الزقه في أي حتة.");
+    else window.prompt("انسخ اللينك ده:", url);
+  }
+  $("homeWa").onclick = () => toWhatsApp(homeText("wa"));
+  $("homeShare").onclick = () => shareAny(homeText("share").split("\n")[0], siteLink("share"));
+  $("shareBtn").onclick = () => toWhatsApp(scoreText("wa"));
+  $("shareAny").onclick = () => shareAny(scoreText("share").split("\n")[0], siteLink("share"));
 
   $("leadForm").onsubmit = async (e) => {
     e.preventDefault();

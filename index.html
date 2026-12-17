@@ -29,6 +29,10 @@
       </ul>
       <p class="hint">الأسئلة على جزء البرمجة في منهج الترم الأول: الطباعة، المتغيرات، العمليات الحسابية، الشروط، اللفات، المصفوفات، الدوال، ومقدمة HTML و CSS.</p>
       <button id="startBtn" class="btn primary big">ابدأ الامتحان</button>
+      <div class="row">
+        <button id="homeWa" class="btn wa">ابعته على واتساب</button>
+        <button id="homeShare" class="btn">شير في أي حتة</button>
+      </div>
       <p id="resumeNote" class="hint center hidden">عندك امتحان لسه ما خلصش، هيكمل من مكان ما وقفت.</p>
     </div>
     <p class="disclaimer">موقع تدريب مستقل ومجاني. مش تابع لوزارة التربية والتعليم ولا للمنصة الرسمية للامتحان. الأسئلة مكتوبة من عندنا على نفس المنهج وبنفس شكل الامتحان، ومش أسئلة الامتحان الحقيقي.</p>
@@ -84,7 +88,10 @@
       <p id="scoreMsg" class="msg"></p>
       <div class="row">
         <button id="retryBtn" class="btn">امتحان جديد</button>
-        <button id="shareBtn" class="btn wa">ابعته لصحابك</button>
+      </div>
+      <div class="row">
+        <button id="shareBtn" class="btn wa">ابعت درجتك على واتساب</button>
+        <button id="shareAny" class="btn">شير في أي حتة</button>
       </div>
     </div>
 
@@ -119,7 +126,8 @@
     <p class="disclaimer">موقع تدريب مستقل ومجاني. مش تابع لوزارة التربية والتعليم ولا للمنصة الرسمية للامتحان.</p>
   </section>
 
-  <script src="config.js"></script>
+  <div id="toast" class="toast hidden"></div>
+<script src="config.js"></script>
   <script src="questions.js"></script>
   <script src="app.js"></script>
 </body>

@@ -73,3 +73,4 @@ form input:not([type=radio]):not([type=checkbox]),form select{display:block;widt
 .tag{font-size:13px;font-weight:700}
 .rv .tag{color:var(--red)}
 .rv.right .tag{color:var(--green)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50}
