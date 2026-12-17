@@ -152,6 +152,8 @@
     try {
       const m = (Date.now() - OPENED) / 60000;
       bump(m < 1 ? "time_0_1" : m < 5 ? "time_1_5" : m < 15 ? "time_5_15" : m < 30 ? "time_15_30" : "time_30p");
+      // أرقام نظيفة من ٨ بالليل ١٧ ديسمبر: كل زيارة اتقفلت، واللي منها اتقفلت في أقل من دقيقة
+      bump("n_left"); if (m < 1) bump("n_left_fast");
       const scr = ["home", "exam", "result"].filter((id) => { const x = document.getElementById(id); return x && !x.classList.contains("hidden"); })[0] || "home";
       bump("left_" + scr);
     } catch (e) {}
@@ -163,6 +165,7 @@
   bump("visit_" + srcGroup(src));
   bump("host_" + HOST);
   if (!LS.getItem("barwa_counted")) { LS.setItem("barwa_counted", "1"); bump("visitor"); }
+  once("u_visit");
 
   let state = load();
   let cur = 0, tick = null;

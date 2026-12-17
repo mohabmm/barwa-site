@@ -21,6 +21,7 @@ h2{font-size:16px;margin:20px 0 8px;color:#3d4a63}
 .box b.old{color:#9aa3b5}
 .note{background:#fff7e0;border:1px solid #f1d68a;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:14px}
 button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;background:#2b59c3;color:#fff;font-size:16px}
+.hidden{display:none}
 #msg{color:#c62828;font-size:14px;min-height:20px}
 </style>
 </head>
@@ -29,7 +30,20 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
 <p class="sub" id="when">بيحمّل…</p>
 <p id="msg"></p>
 
-<h2>الأهم: كل جهاز بيتعدّ مرة واحدة</h2>
+<h2>ملخص نظيف (من ٨ بالليل ١٧ ديسمبر، كل جهاز مرة، من غير أجهزتنا)</h2>
+<div class="grid">
+  <div class="box big"><b data-k="u_visit">–</b><span>أجهزة مختلفة دخلت الموقع</span></div>
+  <div class="box"><b data-k="u_start">–</b><span>بدأوا امتحان</span></div>
+  <div class="box"><b data-k="u_finish">–</b><span>خلّصوا امتحان</span></div>
+  <div class="box"><b id="rFinish">–</b><span>نسبة اللي خلّصوا من اللي بدأوا</span></div>
+  <div class="box"><b id="rStart">–</b><span>نسبة اللي بدأوا من اللي دخلوا</span></div>
+  <div class="box ok"><b data-k="u_sol_wa">–</b><span>فتحوا الواتساب عشان يطلبوا الحل</span></div>
+  <div class="box bad"><b id="rFast">–</b><span>نسبة الزيارات اللي مشيت في أقل من دقيقة</span></div>
+</div>
+<div class="hidden"><b data-k="n_left"></b><b data-k="n_left_fast"></b></div>
+<p class="sub" id="sumNote">النسب بتتحسب لما الأرقام تخلص تحميل.</p>
+<p class="note">قبل ٨ بالليل العدّ ما كانش بيفرّق بين الطلاب وأجهزتنا، ولا بيعدّ كل طالب مرة. تقدير الفترة من ٢ الضهر لـ ٨ بالليل: حوالي ٩٠ جهاز طلاب دخلوا، وحوالي ٥ لـ ٧ امتحانات طلاب خلصت. ومن الصبح لحد ٢ الضهر ما كانش فيه عدّ خالص.</p>
+<h2>تفاصيل من ٨ بالليل: كل جهاز بيتعدّ مرة واحدة</h2>
 <div class="grid">
   <div class="box"><b data-k="u_start">–</b><span>أجهزة بدأت امتحان</span></div>
   <div class="box"><b data-k="u_finish">–</b><span>أجهزة خلّصت امتحان</span></div>
@@ -132,7 +146,7 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
       .then(function (r) { if (r.status === 404) return 0; if (!r.ok) throw new Error("x"); return r.json().then(function (j) { return j.value || 0; }); });
   }
   // الأهم الأول
-  var FIRST = ["u_start", "u_finish", "u_sol_wa", "u_form_submit", "u_sol_view", "u_share", "u_talk", "u_group", "visitor", "visit", "host_vc", "host_gh", "start", "finish", "sol_wa", "sol_view", "talk", "tofas", "group", "share"];
+  var FIRST = ["u_visit", "n_left", "n_left_fast", "u_start", "u_finish", "u_sol_wa", "u_form_submit", "u_sol_view", "u_share", "u_talk", "u_group", "visitor", "visit", "host_vc", "host_gh", "start", "finish", "sol_wa", "sol_view", "talk", "tofas", "group", "share"];
   function rank(k) { var i = FIRST.indexOf(k); return i >= 0 ? i : 100; }
   function paint(el, v, old) {
     el.textContent = ar(v);
@@ -148,6 +162,15 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
       });
     }
     return attempt(0);
+  }
+  // النسب من الأرقام اللي اتجابت
+  function pct(a, b) { return b ? ar(Math.round(a * 100 / b)) + "٪" : "–"; }
+  function rates() {
+    var v = cache.u_visit || 0, st = cache.u_start || 0, fi = cache.u_finish || 0, lf = cache.n_left || 0, fa = cache.n_left_fast || 0;
+    document.getElementById("rFinish").textContent = pct(fi, st);
+    document.getElementById("rStart").textContent = pct(st, v);
+    document.getElementById("rFast").textContent = pct(fa, lf);
+    document.getElementById("sumNote").textContent = "النسب محسوبة من الأرقام اللي فوق. اللي مكتوب قدامها شَرطة لسه ما فيهوش أرقام كفاية.";
   }
   var loading = false;
   function load() {
@@ -169,7 +192,7 @@ button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;backg
       });
     });
     chain.then(function () {
-      loading = false; keep();
+      loading = false; keep(); rates();
       var d = new Date();
       document.getElementById("when").textContent = "آخر تحديث: " + ar(d.getHours()) + ":" + ar(("0" + d.getMinutes()).slice(-2));
       msg.textContent = missed ? (missed === 1 ? "في رقم واحد ما اتحدثش" : "في " + ar(missed) + " أرقام ما اتحدثتش") + "، واللي باللون الرمادي آخر رقم اتجاب قبل كده. حدّث تاني بعد دقيقة." : "";
