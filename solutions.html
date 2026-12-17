@@ -73,7 +73,7 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
   <p class="hint">اكتب أرقام الأسئلة اللي غلطت فيها، زي ما هي مكتوبة في رسالتك على الواتساب.</p>
   <input id="nums" inputmode="numeric" placeholder="مثلاً: ١٢، ٤٥، ٦٧">
   <div class="row">
-    <button type="button" id="showMine" class="btn primary">اعرض أسئلتي</button>
+    <button type="button" id="showMine" class="btn">اعرض أسئلتي</button>
     <button type="button" id="showAll" class="btn">اعرض كل الأسئلة</button>
   </div>
   <button type="button" id="lastExam" class="btn big hidden">اعرض الأسئلة اللي غلطت فيها في آخر امتحان</button>
@@ -158,8 +158,16 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
   }
 
   var TNAME = {}; TOPICS.forEach(function (t) { TNAME[t[0]] = t[1]; });
-  function render(ids) {
+  // زي التابات: زرار واحد بس ملون، وهو اللي بيوضح الطالب شايف إيه دلوقتي
+  function setActive(id) {
+    ["showMine", "showAll", "lastExam"].forEach(function (b) {
+      var el = document.getElementById(b);
+      if (el) { if (b === id) el.classList.add("primary"); else el.classList.remove("primary"); }
+    });
+  }
+  function render(ids, from) {
     list.innerHTML = "";
+    setActive(ids ? (from || "showMine") : "showAll");
     var want = ids ? ids.filter(function (id) { return byId[id]; }) : null;
     Q.filter(function (q) { return !want || want.indexOf(q.id) >= 0; })
       .sort(function (a, b) { return a.id - b.id; })
@@ -198,7 +206,7 @@ h2.topic{font-size:19px;margin:26px 4px 4px;color:var(--blue)}
       var wrong = st.ids.filter(function (id, i) { return byId[id] && st.answers[i] !== byId[id].answer; });
       if (wrong.length) {
         var b = document.getElementById("lastExam"); b.classList.remove("hidden");
-        b.onclick = function () { box.value = wrong.map(ar).join("، "); render(wrong); goList(); bump("sol_last"); };
+        b.onclick = function () { box.value = wrong.map(ar).join("، "); render(wrong, "lastExam"); goList(); bump("sol_last"); };
       }
     }
   } catch (e) {}
