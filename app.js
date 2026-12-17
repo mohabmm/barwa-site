@@ -344,12 +344,11 @@
   }
   // أرقام الأسئلة اللي غلط فيها (رقمها في بنك الأسئلة، نفس الرقم اللي في صفحة الحلول)
   function wrongIds() { return state.ids.filter((id, i) => state.answers[i] !== byId[id].answer).sort((x, y) => x - y); }
+  // رسالة قصيرة من غير الدرجة ولا الاسم: بس أرقام الأسئلة اللي غلط فيها
   function solMsg() {
-    const p = profile(), w = wrongIds();
-    let m = "أهلاً، خلصت الامتحان التجريبي في بروفة البرمجة";
-    if (p && p.name) m += `، واسمي ${p.name}`;
-    m += `، وجبت ${ar(state.score)} من ٢٠.\nعايز الحل بالشرح للأسئلة اللي غلطت فيها.`;
-    if (w.length) m += `\nأرقام الأسئلة اللي غلطت فيها: ${w.map((id) => ar(id)).join("، ")}`;
+    const w = wrongIds();
+    let m = "أهلاً، خلصت الامتحان التجريبي وعايز الحل بالشرح.";
+    if (w.length) m += `\nالأسئلة اللي غلطت فيها: ${w.map((id) => ar(id)).join("، ")}`;
     return m;
   }
   $("solWa").onclick = () => {
@@ -498,7 +497,8 @@
   }
   function showHello() {
     const p = profile();
-    $("hello").textContent = p && p.name ? `أهلاً ${p.name}، جاهز؟` : "جاهز؟ دوس ابدأ وادخل على الأسئلة على طول.";
+    $("hello").textContent = p && p.name ? `أهلاً ${p.name}، جاهز؟` : "";
+    $("hello").classList.toggle("hidden", !(p && p.name));
     $("editReg").classList.toggle("hidden", !p);
   }
   const rf = $("regForm");

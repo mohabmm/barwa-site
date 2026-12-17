@@ -55,7 +55,8 @@ body{position:relative;width:100%;max-width:640px;margin:0 auto;padding:0 0 env(
 .hidden{display:none!important}
 .center{text-align:center}
 .screen{padding:16px}
-.hero{text-align:center;padding:24px 8px 8px}
+.hero{text-align:center;padding:14px 8px 4px}
+.quick{text-align:center;font-size:17px;line-height:1.7;margin:0 0 6px}
 .logo{width:64px;height:64px;margin:0 auto 8px;border-radius:16px;background:var(--blue);color:#fff;font:700 26px/64px monospace}
 h1{margin:0;font-size:28px}
 .sub{margin:4px 0 0;color:var(--muted)}
@@ -173,7 +174,7 @@ form input.good,form select.good{border-color:var(--green)}
   </style>
   <script defer src="config.js?v=25"></script>
   <script defer src="questions.js?v=24"></script>
-  <script defer src="app.js?v=29"></script>
+  <script defer src="app.js?v=30"></script>
 </head>
 <body>
   <div id="jsFail" class="card center hidden" style="margin:16px">لو الصفحة مش شغالة كويس، اقفلها وافتحها تاني.<br><button class="btn primary" onclick="location.reload()">افتح الصفحة تاني</button></div>
@@ -185,28 +186,30 @@ form input.good,form select.good{border-color:var(--green)}
       <p class="sub">امتحان تجريبي في البرمجة والذكاء الاصطناعي لأولى ثانوي</p>
     </div>
     <div class="card">
-      <ul class="facts">
-        <li><b>٢٠</b> سؤال اختيار من متعدد، زي الامتحان الحقيقي</li>
-        <li><b>٤٠</b> دقيقة، والمؤقت بيبدأ أول ما تدوس ابدأ</li>
-        <li>تقدر تسيب سؤال وترجعله من قايمة الأسئلة</li>
-        <li>درجتك أول ما تخلص، والحل بالشرح على الواتساب</li>
-      </ul>
-      <div class="more-box">
-        <b>عايز تتمرن أكتر أو تحل أسئلة تانية؟</b>
-        <p>عندنا <span class="bank-count">٨٠</span> سؤال. كل امتحان بيجيبلك ٢٠ سؤال منهم في ٤٠ دقيقة، زي الامتحان الحقيقي. وبعد ما تخلص، دوس "امتحان جديد" وهنجيبلك امتحان جديد بأسئلة مختلفة.</p>
-      </div>
-      <p class="hint">الأسئلة على جزء البرمجة في منهج الترم الأول: الطباعة، المتغيرات، العمليات الحسابية، الشروط، اللفات، المصفوفات، الدوال، ومقدمة HTML و CSS.</p>
+      <p class="quick">٢٠ سؤال في ٤٠ دقيقة، زي الامتحان الحقيقي.<br>ببلاش، ودرجتك تظهر أول ما تخلص.</p>
       <div id="readyBox">
         <p id="hello" class="msg center"></p>
         <button id="startBtn" class="btn primary big">ابدأ الامتحان</button>
         <button id="editReg" class="linkbtn">مش إنت؟ غيّر البيانات</button>
+      </div>
+      <p id="resumeNote" class="hint center hidden">عندك امتحان لسه ما خلصش، هيكمل من مكان ما وقفت.</p>
+    </div>
+    <div class="card">
+      <ul class="facts">
+        <li>تقدر تسيب سؤال وترجعله من قايمة الأسئلة</li>
+        <li>المؤقت بيبدأ أول ما تدوس ابدأ</li>
+        <li>الحل بالشرح على الواتساب بعد ما تخلص</li>
+      </ul>
+      <p class="hint">الأسئلة على جزء البرمجة في منهج الترم الأول: الطباعة، المتغيرات، العمليات الحسابية، الشروط، اللفات، المصفوفات، الدوال، ومقدمة HTML و CSS.</p>
+      <div class="more-box">
+        <b>عايز تتمرن أكتر أو تحل أسئلة تانية؟</b>
+        <p>عندنا <span class="bank-count">٨٠</span> سؤال. كل امتحان بيجيبلك ٢٠ سؤال منهم في ٤٠ دقيقة، زي الامتحان الحقيقي. وبعد ما تخلص، دوس "امتحان جديد" وهنجيبلك امتحان جديد بأسئلة مختلفة.</p>
       </div>
       <div class="row">
         <button id="homeWa" class="btn wa">ابعته على واتساب</button>
         <button id="homeShare" class="btn">شير في أي حتة</button>
       </div>
       <button class="btn tofas-mini hidden" data-where="home">عايز حل امتحان توفاس اللي اتعمل في المحافظات؟ ابعتلي على واتساب</button>
-      <p id="resumeNote" class="hint center hidden">عندك امتحان لسه ما خلصش، هيكمل من مكان ما وقفت.</p>
     </div>
     <div class="card talk hidden">
       <div class="talk-icon">💬</div>
@@ -273,7 +276,7 @@ form input.good,form select.good{border-color:var(--green)}
     </div>
     <div class="card center solcard">
       <h3>عايز الحل بالشرح لكل سؤال غلطت فيه؟</h3>
-      <p class="hint">ابعتلي على واتساب، وهبعتلك الحل بالشرح لكل سؤال غلطت فيه.</p>
+      <p class="hint">دوس الزرار وابعت الرسالة الجاهزة، وهبعتلك الحل بالشرح. الرسالة فيها أرقام الأسئلة بس، من غير درجتك.</p>
       <button id="solWa" class="btn wa big">ابعتلي على واتساب</button>
       <p class="private">درجتك ليك انت بس، ومش هتتبعت لحد.</p>
       <button id="leaveNum" class="linkbtn">مش عارف تبعت دلوقتي؟ سيب اسمك ورقمك وأنا هبعتلك</button>
