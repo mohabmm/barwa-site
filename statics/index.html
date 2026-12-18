@@ -222,7 +222,7 @@ h2.sec{font-family:var(--display);font-weight:400;font-size:24px;margin:24px 0 1
 .arq{font-family:"Readex Pro",system-ui,sans-serif;font-weight:700;unicode-bidi:isolate}
 .fb h4 .arq{font-size:19px}
 .qfig{margin:10px 0 2px;background:var(--card);border:2.5px solid var(--edge);border-radius:var(--r);box-shadow:3px 3px 0 var(--shadow);padding:6px;display:grid;place-items:center}
-.fsvg{width:100%;max-width:280px;height:auto;display:block;overflow:visible}
+.fsvg{width:100%;max-width:300px;max-height:200px;height:auto;display:block;overflow:visible}
 .vfig{width:100%;display:grid;place-items:center}
 .vfig .fsvg{max-width:230px}
 .fsvg .axis{stroke:var(--dot);stroke-width:1.5;stroke-dasharray:3 4}
@@ -260,25 +260,40 @@ function arrow(x1,y1,x2,y2,c,w){
  return `<line x1="${x1}" y1="${y1}" x2="${x2-3*Math.cos(a)}" y2="${y2-3*Math.sin(a)}" style="stroke:${s}" stroke-width="${w||3.2}" stroke-linecap="round"/><polygon points="${x2},${y2} ${p1} ${p2}" style="fill:${s}"/>`;
 }
 /* f: [angleDeg (0 = right, counter-clockwise), length 0..1, colour key, label]; arc: [fromDeg, toDeg, label] */
-function fig(f, arcs, extra){
- const ox = 120, oy = 82, R = 66;
- let s = `<svg class="fsvg" viewBox="0 0 240 164" role="img" aria-label="force diagram">`;
- s += `<line x1="20" y1="${oy}" x2="220" y2="${oy}" class="axis"/><line x1="${ox}" y1="10" x2="${ox}" y2="154" class="axis"/>`;
- (arcs||[]).forEach(([a1,a2,t])=>{
-  const r = 20, x1 = ox+r*Math.cos(rad(a1)), y1 = oy-r*Math.sin(rad(a1)), x2 = ox+r*Math.cos(rad(a2)), y2 = oy-r*Math.sin(rad(a2));
-  const big = Math.abs(a2-a1)>180 ? 1 : 0, mid = rad((a1+a2)/2);
-  s += `<path d="M${x1} ${y1} A${r} ${r} 0 ${big} 0 ${x2} ${y2}" class="arc"/><text x="${ox+34*Math.cos(mid)}" y="${oy-34*Math.sin(mid)+4}" class="flab sm" text-anchor="middle">${t}</text>`;
+function fig(f, arcs, extra, keep){
+ const ox = 120, oy = 82, R = 70;
+ const pts = [[ox,oy]];
+ let body = '';
+ (arcs||[]).forEach(([a1,a2,t,la])=>{
+  const r = 18, x1 = ox+r*Math.cos(rad(a1)), y1 = oy-r*Math.sin(rad(a1)), x2 = ox+r*Math.cos(rad(a2)), y2 = oy-r*Math.sin(rad(a2));
+  const mid = rad(la!==undefined ? la : (a1+a2)/2);
+  if(Math.abs(a2-a1)===90){ // right angle: small square
+   const k = 11, ux = Math.cos(rad(a1)), uy = -Math.sin(rad(a1)), vx = Math.cos(rad(a2)), vy = -Math.sin(rad(a2));
+   body += `<path d="M${ox+k*ux} ${oy+k*uy} L${ox+k*ux+k*vx} ${oy+k*uy+k*vy} L${ox+k*vx} ${oy+k*vy}" class="arc"/>`;
+  } else {
+   const big = Math.abs(a2-a1)>180 ? 1 : 0;
+   body += `<path d="M${x1} ${y1} A${r} ${r} 0 ${big} 0 ${x2} ${y2}" class="arc"/>`;
+   const lx = ox+32*Math.cos(mid), ly = oy-32*Math.sin(mid)+4;
+   body += `<text x="${lx}" y="${ly}" class="flab sm" text-anchor="middle">${t}</text>`; pts.push([lx-12,ly-10],[lx+12,ly+4]);
+  }
  });
  f.forEach(([a,L,c,t])=>{
   const x = ox+R*L*Math.cos(rad(a)), y = oy-R*L*Math.sin(rad(a));
-  s += arrow(ox,oy,x,y,COL[c]||c, c==='g'?2.4:3.2);
-  if(t){ const lx = ox+(R*L+15)*Math.cos(rad(a)), ly = oy-(R*L+15)*Math.sin(rad(a))+4; s += `<text x="${lx}" y="${ly}" class="flab" text-anchor="middle">${t}</text>`; }
+  body += arrow(ox,oy,x,y,COL[c]||c, c==='g'?2.4:3.4); pts.push([x,y]);
+  if(t){ const lx = ox+(R*L+16)*Math.cos(rad(a)), ly = oy-(R*L+16)*Math.sin(rad(a))+5, w = t.length*4.6+4;
+   body += `<text x="${lx}" y="${ly}" class="flab" text-anchor="middle">${t}</text>`; pts.push([lx-w,ly-13],[lx+w,ly+3]); }
  });
- s += `<circle cx="${ox}" cy="${oy}" r="4.5" class="dotk"/>${extra||''}</svg>`;
- return s;
+ body += (extra||'') + `<circle cx="${ox}" cy="${oy}" r="4.5" class="dotk"/>`;
+ (keep||[]).forEach(q=>pts.push(q));
+ const pad = 10;
+ let x0 = Math.min(...pts.map(q=>q[0]))-pad, x1 = Math.max(...pts.map(q=>q[0]))+pad, y0 = Math.min(...pts.map(q=>q[1]))-pad, y1 = Math.max(...pts.map(q=>q[1]))+pad;
+ if(x1-x0 < 120){ const c = (x0+x1)/2; x0 = c-60; x1 = c+60; }
+ if(y1-y0 < 70){ const c = (y0+y1)/2; y0 = c-35; y1 = c+35; }
+ const axes = `<line x1="${x0}" y1="${oy}" x2="${x1}" y2="${oy}" class="axis"/><line x1="${ox}" y1="${y0}" x2="${ox}" y2="${y1}" class="axis"/>`;
+ return `<svg class="fsvg" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" style="aspect-ratio:${(x1-x0)}/${(y1-y0)}" role="img" aria-label="force diagram">${axes}${body}</svg>`;
 }
 /* dashed components for a force: a, L */
-const comps = (a,L) => { const ox=120, oy=82, R=66, x=ox+R*L*Math.cos(rad(a)), y=oy-R*L*Math.sin(rad(a));
+const comps = (a,L) => { const ox=120, oy=82, R=70, x=ox+R*L*Math.cos(rad(a)), y=oy-R*L*Math.sin(rad(a));
  return `<line x1="${x}" y1="${y}" x2="${x}" y2="${oy}" class="dash"/><line x1="${x}" y1="${y}" x2="${ox}" y2="${y}" class="dash"/>`; };
 function incline(){
  return `<svg class="fsvg" viewBox="0 0 240 164" role="img" aria-label="box on a smooth inclined plane">
@@ -296,7 +311,7 @@ const MISSIONS = [
   {t:'mc', q:'Two forces, 3 N and 4 N, act at the same point at a right angle. What is their resultant?', fig:()=>fig([[0,.6,'b','3 N'],[90,.8,'c','4 N'],[53.1,1,'k','R']],[[0,90,'90°']]), o:['5 N','7 N','1 N','12 N'], exp:'R² = 3² + 4² + 2(3)(4)cos 90° = 9 + 16 + 0 = 25, so R = 5 N. At 90° the cos term disappears and it is just Pythagoras.'},
   {t:'tf', q:'1 newton = 10⁵ dyne.', a:true, exp:'Absolute units: 1 N = 10⁵ dyne. Gravitational units: 1 kg.wt = 9.8 N and 1 gm.wt = 980 dyne.'},
   {t:'order', q:'Two forces of 5 N each. Order the angle between them from the BIGGEST resultant to the SMALLEST.', items:['θ = 0°','θ = 60°','θ = 90°','θ = 120°','θ = 180°'], exp:'The bigger the angle, the smaller the resultant: 10 N, 5√3 N, 5√2 N, 5 N, then 0. Same direction gives the maximum (F₁ + F₂); opposite directions give the minimum (F₁ − F₂).'},
-  {t:'mc', q:'Two equal forces, 6 N each, with 120° between them. The resultant is…', fig:()=>fig([[0,.75,'b','6'],[120,.75,'c','6'],[60,.75,'k','R']],[[0,120,'120°']]), o:['6 N','12 N','6√3 N','0 N'], exp:'For two equal forces, R = 2F cos(θ/2) = 2 × 6 × cos 60° = 6 N, and R bisects the angle between them.'},
+  {t:'mc', q:'Two equal forces, 6 N each, with 120° between them. The resultant is…', fig:()=>fig([[0,.75,'b','6'],[120,.75,'c','6'],[60,.75,'k','R']],[[0,120,'120°',98]]), o:['6 N','12 N','6√3 N','0 N'], exp:'For two equal forces, R = 2F cos(θ/2) = 2 × 6 × cos 60° = 6 N, and R bisects the angle between them.'},
   {t:'mc', q:'Which of these can NOT be the resultant of a 5 N force and a 12 N force?', o:['18 N','7 N','13 N','17 N'], exp:'The resultant always lies between F₂ − F₁ and F₁ + F₂, so between 7 N and 17 N. 18 N is out of range.'}
  ]},
  {id:'m2', n:'1-2', color:'#FFD23F', title:'Break it down', topic:'Resolution of forces', q:[
@@ -337,7 +352,7 @@ const EXPLAIN = {
   {h:'Special cases', v:()=>V.vs(['Same direction','R = F₁ + F₂ (max)'],['Opposite','R = F₁ − F₂ (min)']), p:'At 90°: R = √(F₁² + F₂²). Two equal forces: R = 2F cos(θ/2), and R splits the angle in half.'}
  ],
  m2:[
-  {h:'One force, two parts', v:()=>V.fig(fig([[35,1,'k','F'],[0,.82,'b','F cos θ'],[90,.57,'c','F sin θ']],[[0,35,'θ']],comps(35,1))), p:'Any force splits into a part along x and a part along y.'},
+  {h:'One force, two parts', v:()=>V.fig(fig([[35,1,'k','F'],[0,.82,'b','F cos θ'],[90,.57,'c','F sin θ']],[[0,35,'θ',20]],comps(35,1))), p:'Any force splits into a part along x and a part along y.'},
   {h:'Back together', v:()=>V.formula(['F = √(X² + Y²)','tan θ = Y / X']), p:'Components are at 90°, so Pythagoras rebuilds the force.'},
   {h:'On a smooth slope', v:()=>V.vs(['Along the plane','W sin θ'],['Perpendicular','W cos θ']), p:'θ is the angle of the slope. This one shows up in exams a lot.'}
  ],
