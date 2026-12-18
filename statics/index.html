@@ -9,7 +9,7 @@
 <meta property="og:description" content="4 missions, 5 minutes each. Forces, resultant, resolution, equilibrium.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: light;
@@ -235,6 +235,14 @@ h2.sec{font-family:var(--display);font-weight:400;font-size:24px;margin:24px 0 1
 .fsvg .box{fill:#FFD23F;stroke:#141622;stroke-width:2.5}
 .vform{display:grid;gap:8px;width:100%}
 .vform div{background:var(--card);border:2px solid var(--edge);border-radius:10px;padding:10px;text-align:center;font-weight:700;font-size:15px;line-height:1.5;direction:ltr}
+
+html[lang=ar]{--display:"Lalezar","Readex Pro",system-ui,sans-serif}
+html[lang=ar] .disp{letter-spacing:0}
+[dir=rtl] .i.fx{transform:scaleX(-1)}
+[dir=rtl] .field{text-align:right}
+.fsvg,.qfig,.vfig{direction:ltr}
+bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.langb{font-weight:700;font-size:14px;padding-inline:10px;background:var(--yellow);color:#141622}
 </style>
 
 </head>
@@ -305,8 +313,10 @@ function incline(){
  </svg>`;
 }
 
-/* ============ Content: ministry book «Mathematics Applications», 2nd secondary, first term, Unit 1: Statics ============ */
-const MISSIONS = [
+/* ============ Content: ministry book «Mathematics Applications» / «تطبيقات الرياضيات», 2nd secondary, first term, Unit 1: Statics ============
+   Math stays in the same symbols in both languages (R, F, θ, cos…), like the diagrams.
+   In Arabic text, $…$ marks a piece of math that must read left to right. */
+const MISSIONS_EN = [
  {id:'m1', n:'1-1', color:'#2E5BFF', title:'Two forces, one result', topic:'Forces and the resultant of two forces', q:[
   {t:'mc', q:'Two forces, 3 N and 4 N, act at the same point at a right angle. What is their resultant?', fig:()=>fig([[0,.6,'b','3 N'],[90,.8,'c','4 N'],[53.1,1,'k','R']],[[0,90,'90°']]), o:['5 N','7 N','1 N','12 N'], exp:'R² = 3² + 4² + 2(3)(4)cos 90° = 9 + 16 + 0 = 25, so R = 5 N. At 90° the cos term disappears and it is just Pythagoras.'},
   {t:'tf', q:'1 newton = 10⁵ dyne.', a:true, exp:'Absolute units: 1 N = 10⁵ dyne. Gravitational units: 1 kg.wt = 9.8 N and 1 gm.wt = 980 dyne.'},
@@ -337,78 +347,214 @@ const MISSIONS = [
  ]}
 ];
 
+const MISSIONS_AR_RAW = [
+ {n:'١-١', title:'قوتين ونتيجة واحدة', topic:'القوة ومحصلة قوتين', q:[
+  {q:'قوتان مقدارهما 3 و4 نيوتن بيأثروا في نقطة واحدة والزاوية بينهم قائمة. مقدار المحصلة كام؟', o:['5 نيوتن','7 نيوتن','1 نيوتن','12 نيوتن'], exp:'$R² = 3² + 4² + 2(3)(4) cos 90° = 25$، يعني المحصلة 5 نيوتن. عند الزاوية القائمة جتا الزاوية بصفر، فهي فيثاغورث عادي.'},
+  {q:'النيوتن الواحد = $10⁵$ داين.', exp:'الوحدات المطلقة: النيوتن = $10⁵$ داين. ووحدات الثقل: ث كجم = $9.8$ نيوتن، وث جم = 980 داين.'},
+  {q:'قوتان كل واحدة 5 نيوتن. رتّب الزاوية بينهم من أكبر محصلة لأصغر محصلة', items:['$θ = 0°$','$θ = 60°$','$θ = 90°$','$θ = 120°$','$θ = 180°$'], exp:'كل ما الزاوية تكبر المحصلة تصغر: 10، و$5√3$، و$5√2$، و5، وبعدين صفر. نفس الاتجاه بيدي أكبر محصلة (مجموع القوتين)، وعكس بعض بيدي أصغر محصلة (الفرق بينهم).'},
+  {q:'قوتان متساويتان، كل واحدة 6 نيوتن، والزاوية بينهم $120°$. المحصلة =', o:['6 نيوتن','12 نيوتن','$6√3$ نيوتن','صفر'], exp:'للقوتين المتساويتين: $R = 2F cos(θ/2) = 2 × 6 × cos 60° = 6$ نيوتن، والمحصلة بتنصّف الزاوية بينهم.'},
+  {q:'أنهي رقم ما ينفعش يكون محصلة قوتين مقدارهما 5 و12 نيوتن؟', o:['18 نيوتن','7 نيوتن','13 نيوتن','17 نيوتن'], exp:'المحصلة دايمًا بين الفرق والمجموع، يعني من 7 لـ 17 نيوتن. والـ 18 برّه الحدود.'}
+ ]},
+ {n:'١-٢', title:'فكّكها', topic:'تحليل القوى', q:[
+  {q:'قوة 10 نيوتن بتميل بزاوية $30°$ على الأفقي. مركبتها الأفقية كام؟', o:['$5√3$ نيوتن','5 نيوتن','10 نيوتن','$10√3$ نيوتن'], exp:'المركبة الأفقية = $F cos θ = 10 cos 30° = 5√3 ≈ 8.66$ نيوتن، والرأسية = $F sin θ = 5$ نيوتن.'},
+  {q:'ممكن مركبة من المركبتين المتعامدتين لقوة تبقى أكبر من القوة نفسها.', exp:'كل مركبة = $F cos θ$ أو $F sin θ$، والجيب وجيب التمام عمرهم ما يعدّوا الواحد. يعني أقصى حاجة المركبة تساوي القوة.'},
+  {q:'قوة مركبتها على محور السينات 8 نيوتن وعلى محور الصادات 6 نيوتن. مقدار القوة؟', o:['10 نيوتن','14 نيوتن','2 نيوتن','48 نيوتن'], exp:'القوة = $√(8² + 6²) = √100 = 10$ نيوتن. المركبتين متعامدتين، ففيثاغورث بيرجّعهم قوة واحدة.'},
+  {q:'قوة 20 نيوتن بتعمل زاوية θ مع محور السينات. وصّل كل زاوية بمركبتيها', pairs:[['$θ = 0°$','$x = 20 , y = 0$'],['$θ = 90°$','$x = 0 , y = 20$'],['$θ = 60°$','$x = 10 , y = 10√3$']], exp:'$x = 20 cos θ$ و$y = 20 sin θ$. عند $60°$: $20 × ½ = 10$ و$20 × (√3/2) = 10√3$.'},
+  {q:'صندوق وزنه 40 نيوتن على مستوى أملس مائل بزاوية $30°$. مركبة وزنه في اتجاه المستوى =', o:['20 نيوتن','$20√3$ نيوتن','40 نيوتن','صفر'], exp:'في اتجاه المستوى: $W sin θ = 40 sin 30° = 20$ نيوتن. وعمودي على المستوى: $W cos θ = 20√3$ نيوتن.'}
+ ]},
+ {n:'١-٣', title:'جيش قوى', topic:'محصلة عدة قوى مستوية متلاقية في نقطة', q:[
+  {q:'عندك كذا قوة متلاقية في نقطة. رتّب خطوات إيجاد المحصلة', items:['حلّل كل قوة لمركبتين على السينات والصادات','اجمع كل مركبات السينات يطلع $X$','اجمع كل مركبات الصادات يطلع $Y$','$R = √(X² + Y²)$','$tan α = Y / X$ بتديك الاتجاه'], exp:'حلّل، اجمع، ركّب، وبعدين الاتجاه. الدرس كله في 5 حركات.'},
+  {q:'قوى 4 نيوتن شرقًا، و3 نيوتن شمالًا، و4 نيوتن غربًا متلاقية في نقطة. المحصلة =', o:['3 نيوتن شمالًا','11 نيوتن','5 نيوتن شمال شرق','صفر'], exp:'الشرق والغرب لغوا بعض، يعني $X = 0$ و$Y = 3$. المحصلة 3 نيوتن ناحية الشمال.'},
+  {q:'بعد ما جمعت المركبات طلع $X = 5$ و$Y = 5$. المحصلة بتعمل زاوية كام مع الاتجاه الموجب لمحور السينات؟', o:['$45°$','$30°$','$60°$','$90°$'], exp:'$tan α = Y / X = 5 / 5 = 1$، يعني $α = 45°$. ومقدار المحصلة $5√2$ نيوتن.'},
+  {q:'لو $X = 0$ و$Y = 0$ يبقى محصلة القوى بصفر.', exp:'$R = √(0 + 0) = 0$. خليها في دماغك: ده بالظبط شرط الاتزان في المهمة الجاية.'},
+  {q:'تلات قوى متساوية، كل واحدة 10 نيوتن، متلاقية في نقطة والزاوية بين كل اتنين $120°$. المحصلة =', o:['صفر','10 نيوتن','30 نيوتن','$10√3$ نيوتن'], exp:'بالتماثل بيلغوا بعض: $X = 0$ و$Y = 0$، يعني المحصلة صفر. القوى المتساوية الموزعة بالتساوي حوالين نقطة دايمًا متزنة.'}
+ ]},
+ {n:'١-٤', title:'توازن مظبوط', topic:'الاتزان تحت تأثير قوى مستوية متلاقية في نقطة', q:[
+  {q:'لو جسم متزن تحت تأثير قوتين بس، يبقى القوتين متساويتين في المقدار ومتضادتين في الاتجاه.', exp:'القوتين يتزنوا بس لو متساويتين ومتضادتين وعلى خط عمل واحد.'},
+  {q:'ثقل 20 نيوتن متعلق ومتزن بخيط رأسي. الشد في الخيط =', o:['20 نيوتن','10 نيوتن','40 نيوتن','صفر'], exp:'قوتين متزنتين: الشد لفوق = الوزن لتحت، يعني $T = 20$ نيوتن.'},
+  {q:'قاعدة لامي: لو تلات قوى متزنة، كل قوة بتتناسب مع…', o:['جيب الزاوية المحصورة بين القوتين التانيين','جيب تمام الزاوية المحصورة بين القوتين التانيين','قياس الزاوية المحصورة بين القوتين التانيين','جيب زاويتها هي مع الأفقي'], exp:'$F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃$، و$θ₁$ هي الزاوية المحصورة بين القوتين التانيين.'},
+  {q:'ثقل 10 نيوتن متعلق بخيطين، كل خيط بيميل بزاوية $60°$ على الرأسي. الشد في كل خيط =', o:['10 نيوتن','5 نيوتن','20 نيوتن','$5√3$ نيوتن'], exp:'رأسيًا: $2T cos 60° = 10$، يعني $T = 10$ نيوتن. وبقاعدة لامي: التلات زوايا $120°$، فالتلات قوى متساوية.'},
+  {q:'وصّل كل فكرة بمعناها', pairs:[['$ΣX = 0$','مفيش شد ولا زق صافي يمين أو شمال'],['$ΣY = 0$','مفيش شد ولا زق صافي لفوق أو لتحت'],['مثلث القوى','تلات قوى متزنة بيقفلوا مثلث']], exp:'شرط اتزان الجسيم: $ΣX = 0$ و$ΣY = 0$. ولو تلات قوى، ترسمهم ورا بعض يقفلوا مثلث، وده مثلث القوى.'}
+ ]}
+];
+
 /* Quick explanation before each mission: 3 swipe cards, under 10 seconds each */
 const V = {
  fig:(svg)=>`<div class="vfig">${svg}</div>`,
  formula:(a)=>`<div class="vform">${a.map(x=>`<div>${x}</div>`).join('')}</div>`,
- steps:(a,c)=>`<ol class="vsteps">${a.map((x,k)=>`<li><b style="background:${c}">${k+1}</b>${x}</li>`).join('')}</ol>`,
+ steps:(a,c)=>`<ol class="vsteps">${a.map((x,k)=>`<li><b style="background:${c}">${num(k+1)}</b>${x}</li>`).join('')}</ol>`,
  vs:(a,b)=>`<div class="vvs"><div><b>${a[0]}</b>${a[1]}</div><div><b>${b[0]}</b>${b[1]}</div></div>`,
  chips:(a)=>`<div class="vchips">${a.map(x=>`<span>${x}</span>`).join('')}</div>`
 };
-const EXPLAIN = {
+const FIGS = {
+ split:()=>fig([[35,1,'k','F'],[0,.82,'b','F cos θ'],[90,.57,'c','F sin θ']],[[0,35,'θ',20]],comps(35,1)),
+ cancel:()=>fig([[90,.75,'b'],[210,.75,'c'],[330,.75,'m']]),
+ two:()=>fig([[90,.8,'b','T'],[270,.8,'k','W']])
+};
+const F_RES = ['R² = F₁² + F₂² + 2F₁F₂ cos θ','tan α = F₂ sin θ / (F₁ + F₂ cos θ)'];
+const F_BACK = ['F = √(X² + Y²)','tan θ = Y / X'];
+const F_LAMI = ['F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃'];
+const EXPLAIN_EN = {
  m1:[
   {h:'A force has 3 things', v:()=>V.chips(['Magnitude','Direction','Point of action']), p:'Units: 1 N = 10⁵ dyne, 1 kg.wt = 9.8 N, 1 gm.wt = 980 dyne.'},
-  {h:'The resultant formula', v:()=>V.formula(['R² = F₁² + F₂² + 2F₁F₂ cos θ','tan α = F₂ sin θ / (F₁ + F₂ cos θ)']), p:'θ is the angle between the two forces, α is the angle between R and F₁.'},
+  {h:'The resultant formula', v:()=>V.formula(F_RES), p:'θ is the angle between the two forces, α is the angle between R and F₁.'},
   {h:'Special cases', v:()=>V.vs(['Same direction','R = F₁ + F₂ (max)'],['Opposite','R = F₁ − F₂ (min)']), p:'At 90°: R = √(F₁² + F₂²). Two equal forces: R = 2F cos(θ/2), and R splits the angle in half.'}
  ],
  m2:[
-  {h:'One force, two parts', v:()=>V.fig(fig([[35,1,'k','F'],[0,.82,'b','F cos θ'],[90,.57,'c','F sin θ']],[[0,35,'θ',20]],comps(35,1))), p:'Any force splits into a part along x and a part along y.'},
-  {h:'Back together', v:()=>V.formula(['F = √(X² + Y²)','tan θ = Y / X']), p:'Components are at 90°, so Pythagoras rebuilds the force.'},
+  {h:'One force, two parts', v:()=>V.fig(FIGS.split()), p:'Any force splits into a part along x and a part along y.'},
+  {h:'Back together', v:()=>V.formula(F_BACK), p:'Components are at 90°, so Pythagoras rebuilds the force.'},
   {h:'On a smooth slope', v:()=>V.vs(['Along the plane','W sin θ'],['Perpendicular','W cos θ']), p:'θ is the angle of the slope. This one shows up in exams a lot.'}
  ],
  m3:[
   {h:'Many forces, 4 moves', v:c=>V.steps(['Resolve each force','Add the x parts: X','Add the y parts: Y','R = √(X² + Y²)'],c), p:'Then the direction: tan α = Y / X.'},
   {h:'Signs matter', v:()=>V.vs(['Right / up','positive +'],['Left / down','negative −']), p:'A force pointing west gives a negative x part. Forget the sign and the whole answer breaks.'},
-  {h:'When it all cancels', v:()=>V.fig(fig([[90,.75,'b'],[210,.75,'c'],[330,.75,'m']])), p:'If X = 0 and Y = 0, the resultant is zero. That is the door to equilibrium.'}
+  {h:'When it all cancels', v:()=>V.fig(FIGS.cancel()), p:'If X = 0 and Y = 0, the resultant is zero. That is the door to equilibrium.'}
  ],
  m4:[
   {h:'Equilibrium = zero resultant', v:()=>V.formula(['ΣX = 0','ΣY = 0']), p:'A particle is in equilibrium when the forces on it have no resultant.'},
-  {h:'Two forces', v:()=>V.fig(fig([[90,.8,'b','T'],[270,.8,'k','W']])), p:'Equal, opposite, on the same line. A hanging weight: T = W.'},
-  {h:'Three forces: Lami', v:()=>V.formula(['F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃']), p:'θ₁ is the angle between the OTHER two forces. Or draw them head to tail: a closed triangle of forces.'}
+  {h:'Two forces', v:()=>V.fig(FIGS.two()), p:'Equal, opposite, on the same line. A hanging weight: T = W.'},
+  {h:'Three forces: Lami', v:()=>V.formula(F_LAMI), p:'θ₁ is the angle between the OTHER two forces. Or draw them head to tail: a closed triangle of forces.'}
  ]
 };
+const EXPLAIN_AR = {
+ m1:[
+  {h:'القوة ليها ٣ حاجات', v:()=>V.chips(['المقدار','الاتجاه','نقطة التأثير']), p:'الوحدات: النيوتن = $10⁵$ داين، وث كجم = $9.8$ نيوتن، وث جم = 980 داين.'},
+  {h:'قانون المحصلة', v:()=>V.formula(F_RES), p:'في الكتاب العربي: $R$ هي ح، و$F$ هي ق، و$cos$ هي جتا. θ الزاوية بين القوتين، وα زاوية المحصلة مع القوة الأولى.'},
+  {h:'حالات خاصة', v:()=>V.vs(['نفس الاتجاه','$R = F₁ + F₂$ أكبر قيمة'],['عكس بعض','$R = F₁ − F₂$ أصغر قيمة']), p:'عند الزاوية القائمة: $R = √(F₁² + F₂²)$. ولو القوتين متساويتين: $R = 2F cos(θ/2)$ والمحصلة بتنصّف الزاوية.'}
+ ],
+ m2:[
+  {h:'قوة واحدة، جزئين', v:()=>V.fig(FIGS.split()), p:'أي قوة تتحلل لمركبة على محور السينات ومركبة على محور الصادات. و$sin$ هي جا.'},
+  {h:'نرجّعهم تاني', v:()=>V.formula(F_BACK), p:'المركبتين متعامدتين، ففيثاغورث بيرجّع القوة. و$tan$ هي ظا.'},
+  {h:'على مستوى أملس مائل', v:()=>V.vs(['في اتجاه المستوى','$W sin θ$'],['عمودي على المستوى','$W cos θ$']), p:'θ زاوية ميل المستوى. السؤال ده بيتكرر في الامتحانات كتير.'}
+ ],
+ m3:[
+  {h:'قوى كتير، ٤ حركات', v:c=>V.steps(['حلّل كل قوة','اجمع السينات: $X$','اجمع الصادات: $Y$','$R = √(X² + Y²)$'],c), p:'وبعدين الاتجاه: $tan α = Y / X$.'},
+  {h:'الإشارة مهمة', v:()=>V.vs(['يمين / فوق','موجب +'],['شمال / تحت','سالب −']), p:'قوة رايحة ناحية الغرب مركبتها السينية بالسالب. لو نسيت الإشارة الإجابة كلها تبوظ.'},
+  {h:'لما كله يلغي بعضه', v:()=>V.fig(FIGS.cancel()), p:'لو $X = 0$ و$Y = 0$ المحصلة بصفر. وده باب الاتزان.'}
+ ],
+ m4:[
+  {h:'الاتزان = المحصلة صفر', v:()=>V.formula(['ΣX = 0','ΣY = 0']), p:'الجسيم يبقى متزن لما القوى اللي عليه ما يبقاش ليها محصلة.'},
+  {h:'قوتين', v:()=>V.fig(FIGS.two()), p:'متساويتين ومتضادتين وعلى خط عمل واحد. ثقل متعلق في خيط: $T = W$، يعني الشد = الوزن.'},
+  {h:'تلات قوى: قاعدة لامي', v:()=>V.formula(F_LAMI), p:'$θ₁$ هي الزاوية بين القوتين التانيين. أو ارسمهم ورا بعض: يقفلوا مثلث، وده مثلث القوى.'}
+ ]
+};
+/* $…$ → a left-to-right island inside Arabic text */
+const bidi = s => typeof s==='string' ? s.replace(/\$([^$]+)\$/g, '<bdi dir="ltr" class="m">$1</bdi>') : s;
+function deepBidi(o){ if(Array.isArray(o)) return o.map(deepBidi); if(o && typeof o==='object'){ const r = {}; for(const k in o) r[k] = typeof o[k]==='function' ? o[k] : deepBidi(o[k]); return r; } return bidi(o); }
+const MISSIONS_AR = MISSIONS_EN.map((m,i)=>{
+ const a = deepBidi(MISSIONS_AR_RAW[i]);
+ return {...m, n:a.n, title:a.title, topic:a.topic, q:m.q.map((q,j)=>({...q, ...a.q[j]}))};
+});
+const EX_AR = {}; for(const k in EXPLAIN_AR) EX_AR[k] = EXPLAIN_AR[k].map(c=>({...c, h:bidi(c.h), p:bidi(c.p)}));
+// steps/vs/chips content inside v() is bidi'd at render time
+const CONTENT = {en:{M:MISSIONS_EN, E:EXPLAIN_EN}, ar:{M:MISSIONS_AR, E:EX_AR}};
 
-/* Rivals are bots, so nobody is pretending to be a real student */
-const BOARD = [['Newton Bot',720,'#FF6A4B'],['Lami Bot',560,'#22C77F'],['Vector Bot',430,'#FFD23F'],['Sine Bot',310,'#2E5BFF'],['Cosine Bot',190,'#FF6A4B'],['Rookie Bot',90,'#22C77F']];
-const LEVELS = ['Rookie','Explorer','Gets it','Pro','Legend','Final boss'];
+/* ============ UI words in both languages ============ */
+const T = {
+ en:{
+  title:'Statics Run · Unit 1: Forces & Equilibrium', brand:'Statics Run', langBtn:'عربي', langAria:'Switch to Arabic',
+  streakT:'Streak: days in a row', ptsT:'Your points', mute:'Mute', soundOn:'Sound on',
+  capVidTag:'Explainer videos', capU2Tag:'Save your spot', capVidH:'Where do we send the videos when they drop?', capU2H:'Where do we send it when it drops?',
+  wa:'WhatsApp', email:'Email', waAria:'WhatsApp number', emAria:'Email', sendVid:'Send them to me', sendU2:'Save my spot',
+  privVid:'Just one message when the videos are ready. No spam, never shared.', privU2:'Just one message when it drops. No spam, never shared.', notNow:'Not now',
+  vok:'Video version is coming your way', vbtn:'Want this as a video?',
+  u2Saved:'Spot saved', u2SavedH:'Friction is coming to you first', u2SavedP:'Lessons 1-5 and 1-6: why the box doesn\'t slide, and the exact moment it does.', u2SavedVid:' Plus the videos when they\'re ready.',
+  nextUp:'Next up', u2H:'Part 2: Friction', u2LaterP:'Changed your mind? Save your spot anytime.', u2AskP:'Rough planes, μ, the angle of friction. The part everyone gets stuck on, made easy.', iWant:'I want it', later:'Later',
+  ctaAgain:'Play again for stars', ctaCont:n=>`Continue: mission ${n}`, ctaStart:"Let's go", locked:'Finish the one before to unlock', doneS:'Done. Replay it anytime', min5:' · 5 min',
+  heroTag:'Unit 1 · Statics', heroH:'Forces &amp; Equilibrium', heroP:'4 missions, 5 minutes each. Knock one out while you wait for the bus.', lvl:(l,n)=>`Level ${l} · ${n}`,
+  missions:'Missions', board:'You vs the bots', me:'You', note:'Your progress is saved on this phone. Based on the ministry book, 2nd secondary, Unit 1: Statics.',
+  back:'Back', mTag:(n,t)=>`Mission ${n} · ${t}`, swipe:n=>`${n} quick cards. Swipe through.`, ofN:(k,n)=>`${k} of ${n}`, cardA:k=>`Card ${k}`, expA:'Explanation',
+  q5:'5 questions', m5:'5 min', upTo:x=>`up to ${x} pts`, ready:"I'm ready",
+  TYPE:{mc:'Pick one', tf:'True or false?', order:'Put in order', match:'Match'}, KEYS:['A','B','C','D'], T:'True', F:'False',
+  ordHint:'Tap them in order. Tap again to undo.', match1:'1. Pick one', match2:'2. Tap its match', rightOrder:'Right order:', rightMatch:'Right matches:',
+  fast:'Fast +5', ref:n=>`Book: lesson ${n}`, seeScore:'See your score', next:'Next', lockIn:'Lock it in', finishFirst:'Finish first', exit:'Exit',
+  w3:'Flawless!', w2:'So clean!', w1:'Done!', s3:'Zero mistakes. Main character energy', s2:'Just one slip. Almost perfect', s1:"Replay it and you'll nail it",
+  teaser:"Heads up: after Unit 1 comes friction, the part everyone fears. We'll tell you about it at the end.", lvUp:(l,n)=>`Level up: ${l} · ${n}`,
+  correct:'correct', points:'points', streak:'streak', alive:'Streak alive. Come back tomorrow to keep it going', day1:'Day 1 of your streak. See you tomorrow',
+  nextM:'Next mission', replay:'Replay', home:'Home',
+  phoneErr:'Number should start with 01 and be 11 digits', emailErr:"That email looks like it's missing something",
+  tVid:"Done. The videos come to you the moment they're ready", tList:"You're on the list. The videos will reach you too", tLocked:'Finish the mission before it to unlock this one', tPick:'Pick one from the top first', tLang:'Switched to English',
+  LEVELS:['Rookie','Explorer','Gets it','Pro','Legend','Final boss'],
+  BOT:['Newton Bot','Lami Bot','Vector Bot','Sine Bot','Cosine Bot','Rookie Bot'],
+  YES:['عاش!','Big W','برنس والله','صح الصح','Locked in','مفيش كلام','Newton is proud'],
+  NO:['ولا يهمك','So close','دي بتلخبط ناس كتير','Now you know it','خليها عليك الجاية'],
+  COMBO:{3:'On fire', 4:'محدش قادر يوقفك', 5:'5 in a row. Legend'}
+ },
+ ar:{
+  title:'مشوار الاستاتيكا · الوحدة الأولى', brand:'مشوار الاستاتيكا', langBtn:'English', langAria:'التحويل للإنجليزي',
+  streakT:'الستريك: أيام ورا بعض', ptsT:'نقطك', mute:'اقفل الصوت', soundOn:'شغّل الصوت',
+  capVidTag:'فيديوهات الشرح', capU2Tag:'احجز مكانك', capVidH:'نبعتلك الفيديوهات فين أول ما تجهز؟', capU2H:'نبعتلك فين أول ما ينزل؟',
+  wa:'واتساب', email:'إيميل', waAria:'رقم الواتساب', emAria:'الإيميل', sendVid:'ابعتهولي', sendU2:'احجز مكاني',
+  privVid:'رسالة بس لما الفيديوهات تجهز. مفيش سبام، ومش هنديه لحد.', privU2:'رسالة واحدة بس لما ينزل. مفيش سبام، ومش هنديه لحد.', notNow:'مش دلوقتي',
+  vok:'الشرح فيديو هيوصلك أول ما يجهز', vbtn:'عايز الشرح ده فيديو؟',
+  u2Saved:'مكانك محجوز', u2SavedH:'الاحتكاك هيوصلك قبل أي حد', u2SavedP:'الدرسين الخامس والسادس: الصندوق ما بيتزحلقش ليه، وإمتى بالظبط يبدأ يتحرك.', u2SavedVid:' والفيديوهات كمان أول ما تجهز.',
+  nextUp:'الجزء الجاي', u2H:'الجزء التاني: الاحتكاك', u2LaterP:'لو غيرت رأيك، احجز مكانك في أي وقت.', u2AskP:'المستوى الخشن، ومعامل الاحتكاك، وزاوية الاحتكاك. الجزء اللي الناس كلها بتقف فيه، هنسهّله عليك.', iWant:'عايزه', later:'بعدين',
+  ctaAgain:'العب تاني وجمّع نجوم', ctaCont:n=>`كمّل: مهمة ${n}`, ctaStart:'يلا نبدأ', locked:'خلّص اللي قبلها وتتفتح', doneS:'تمام كده، تقدر تعيدها', min5:' · ٥ دقايق',
+  heroTag:'الوحدة ١ · الاستاتيكا', heroH:'القوى والاتزان', heroP:'٤ مهمات، كل واحدة ٥ دقايق. تخلّصها وانت مستني الميكروباص.', lvl:(l,n)=>`لفل ${l} · ${n}`,
+  missions:'المهمات', board:'انت ضد الروبوتات', me:'إنت', note:'تقدّمك محفوظ على الموبايل ده. مبني على كتاب الوزارة، تانية ثانوي، الوحدة الأولى: الاستاتيكا.',
+  back:'رجوع', mTag:(n,t)=>`مهمة ${n} · ${t}`, swipe:n=>`الشرح في ${n} كروت، اسحب وشوف`, ofN:(k,n)=>`${k} من ${n}`, cardA:k=>`كارت ${k}`, expA:'الشرح',
+  q5:'٥ أسئلة', m5:'٥ دقايق', upTo:x=>`لحد ${x} نقطة`, ready:'يلا بينا',
+  TYPE:{mc:'اختار', tf:'صح ولا غلط؟', order:'رتّب', match:'وصّل'}, KEYS:['أ','ب','ج','د'], T:'صح', F:'غلط',
+  ordHint:'دوس عليهم بالترتيب. غلطت؟ دوس تاني تشيلها', match1:'١. اختار من فوق', match2:'٢. دوس على اللي يناسبه', rightOrder:'الترتيب الصح:', rightMatch:'التوصيل الصح:',
+  fast:'سريع +٥', ref:n=>`درس ${n} في الكتاب`, seeScore:'شوف نتيجتك', next:'اللي بعده', lockIn:'تمام كده', finishFirst:'كمّل الأول', exit:'خروج',
+  w3:'قفلتها!', w2:'جامد أوي!', w1:'خلّصتها!', s3:'ولا غلطة. إنت كده أسطورة', s2:'غلطة واحدة بس، قرّبت من الكمال', s1:'عيدها وهتقفلها المرة الجاية',
+  teaser:'على فكرة: بعد الوحدة دي الاحتكاك، الجزء اللي الكل بيخاف منه. هنحكيلك عنه في الآخر.', lvUp:(l,n)=>`طلعت لفل ${l}: ${n}`,
+  correct:'صح', points:'نقطة', streak:'ستريك', alive:'الستريك شغال. تعالى بكرة عشان ما يتقطعش', day1:'أول يوم في الستريك. تعالى بكرة نكمّل',
+  nextM:'المهمة اللي بعدها', replay:'عيدها', home:'الرئيسية',
+  phoneErr:'الرقم لازم يبدأ بـ 01 ويبقى ١١ رقم', emailErr:'الإيميل شكله ناقص حاجة',
+  tVid:'تمام، أول ما الفيديوهات تجهز هتوصلك', tList:'انت معانا في القايمة، والفيديوهات هتوصلك كمان', tLocked:'خلّص المهمة اللي قبلها وتتفتحلك', tPick:'اختار من فوق الأول', tLang:'اتحولت للعربي',
+  LEVELS:['لسه بادئ','مستكشف','فاهمها','برنس','أسطورة','الأسطورة نفسها'],
+  BOT:['نيوتن بوت','لامي بوت','فيكتور بوت','ساين بوت','كوساين بوت','روكي بوت'],
+  YES:['عاش!','إيه الحلاوة دي','برنس والله','صح الصح','كده انت فاهمها','مفيش كلام','نيوتن فخور بيك'],
+  NO:['ولا يهمك','قرّبت أوي','دي بتلخبط ناس كتير','عادي، كده اتعلمناها','خليها عليك الجاية'],
+  COMBO:{3:'انت مولّعها', 4:'محدش قادر يوقفك', 5:'خمسة ورا بعض! أسطورة'}
+ }
+};
+const BOT_PTS = [[720,'#FF6A4B'],[560,'#22C77F'],[430,'#FFD23F'],[310,'#2E5BFF'],[190,'#FF6A4B'],[90,'#22C77F']];
 const PER_LVL = 150;
-const YES = ['عاش!','Big W','برنس والله','صح الصح','Locked in','مفيش كلام','Newton is proud'];
-const NO  = ['ولا يهمك','So close','دي بتلخبط ناس كتير','Now you know it','خليها عليك الجاية'];
-const COMBO = {3:'On fire', 4:'محدش قادر يوقفك', 5:'5 in a row. Legend'};
 const pick = a => a[Math.floor(Math.random()*a.length)];
 const isAr = s => /[\u0600-\u06FF]/.test(s);
-const quip = s => isAr(s) ? `<span class="arq" dir="rtl">${s}</span>` : s;
+const quip = s => (S.lang==='en' && isAr(s)) ? `<span class="arq" dir="rtl">${s}</span>` : s;
 
 /* ============ State & storage ============ */
 const KEY = 'statics-u1-v1';
-const def = () => ({xp:0, streak:0, last:null, done:{}, sound:true, u2:null, contact:false, cval:null, interests:{video:false, u2:false}, pending:[], dev:null, test:false});
+const def = () => ({xp:0, streak:0, last:null, done:{}, sound:true, u2:null, contact:false, cval:null, interests:{video:false, u2:false}, pending:[], dev:null, test:false, lang:null});
 let S = def(), run = null, u2step = null, cmode = 'phone';
 function fix(o){ o.interests = {...def().interests, ...(o.interests||{})}; return o; }
 function load(){ try{ const r = localStorage.getItem(KEY); if(r) return fix({...def(), ...JSON.parse(r)}); }catch(e){} return def(); }
 const interestStr = () => S.interests.video && S.interests.u2 ? 'both' : S.interests.video ? 'video' : S.interests.u2 ? 'u2' : '';
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const L = () => T[S.lang];
+const MISSIONS_ = () => CONTENT[S.lang].M;
+const num = n => S.lang==='ar' ? Number(n).toLocaleString('ar-EG') : String(n);
 const dkey = d => d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const today = () => dkey(new Date());
 const yesterday = () => { const d = new Date(); d.setDate(d.getDate()-1); return dkey(d); };
 const liveStreak = () => (S.last===today() || S.last===yesterday()) ? S.streak : 0;
 function bumpStreak(){ const t = today(); if(S.last===t) return false; S.streak = (S.last===yesterday()) ? S.streak+1 : 1; S.last = t; return true; }
 const lvl = xp => Math.floor(xp/PER_LVL)+1;
-const lvlName = l => LEVELS[Math.min(l-1, LEVELS.length-1)];
+const lvlName = l => L().LEVELS[Math.min(l-1, L().LEVELS.length-1)];
 const shuffle = a => { const b = a.slice(); for(let i=b.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
 const shuffleNot = n => { let s; do{ s = shuffle([...Array(n).keys()]); }while(n>1 && s.every((v,i)=>v===i)); return s; };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyLang(){
+ const h = document.documentElement;
+ h.lang = S.lang; h.dir = S.lang==='ar' ? 'rtl' : 'ltr';
+ document.title = L().title;
+}
 
 /* ============ Sending to the sheet ============ */
 function queue(kind, data){
- S.pending.push({kind, ...data, interests:interestStr(), m:Object.keys(S.done).length, at:new Date().toISOString()}); save(); flush();
+ S.pending.push({kind, ...data, interests:interestStr(), m:Object.keys(S.done).length, lang:S.lang, at:new Date().toISOString()}); save(); flush();
 }
 const INT_AR = {video:'فيديوهات الشرح', u2:'دروس الاحتكاك', both:'الفيديوهات ودروس الاحتكاك'};
 // Same row shape as the exam site's sign-ups, so it lands in the same sheet with no script change
 function leadRow(item){
  const em = item.type==='email';
+ const lang = item.lang==='ar' ? 'عربي' : 'إنجليزي';
  return {kind:'lead', stage:'من لعبة الاستاتيكا', name:'-', role:'طالب', phone: em?'':item.contact, parent:'', gov:'',
   email: em?item.contact:'', score:null, src:'لعبة الاستاتيكا', vid:S.dev,
-  flag:`لعبة الاستاتيكا · مهتم بـ ${INT_AR[item.interests]||'-'} · خلّص ${item.m||0} من ${MISSIONS.length} مهمات`};
+  flag:`لعبة الاستاتيكا · ${lang} · مهتم بـ ${INT_AR[item.interests]||'-'} · خلّص ${item.m||0} من ${MISSIONS_EN.length} مهمات`};
 }
 function flush(){
  const had = S.pending.length;
@@ -455,16 +601,15 @@ function confetti(n){
   document.body.appendChild(c); setTimeout(()=>c.remove(), 2000);
  }
 }
-
 /* ============ Icons & mascot ============ */
 const I = {
  bolt:'<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"/></svg>',
  flame:'<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2c.6 3.4 4.5 5.6 4.5 10.5A5 5 0 0 1 7 12.8c0-2.3 1.2-3.8 2.4-4.8.1 1.8.9 3 2.1 3.3-.4-3.4.1-6.6 1-9.3z"/></svg>',
  star:'<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.1l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z" stroke="#141622" stroke-width="1.4" stroke-linejoin="round"/></svg>',
  lock:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
- play:'<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13L18 12z"/></svg>',
- go:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>',
- back:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>',
+ play:'<svg class="i fx" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13L18 12z"/></svg>',
+ go:'<svg class="i fx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>',
+ back:'<svg class="i fx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>',
  x:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  check:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
  trophy:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 20h8"/></svg>',
@@ -493,101 +638,106 @@ const starsHtml = (n, cls) => `<div class="${cls||'stars'}">${[0,1,2].map(i=>I.s
 
 /* ============ Screens ============ */
 const app = document.getElementById('app');
-const unlocked = i => i===0 || !!S.done[MISSIONS[i-1].id];
-const nextIdx = () => { const i = MISSIONS.findIndex(m=>!S.done[m.id]); return i<0 ? 0 : i; };
-const allDone = () => MISSIONS.every(m=>S.done[m.id]);
+const unlocked = i => i===0 || !!S.done[MISSIONS_()[i-1].id];
+const nextIdx = () => { const i = MISSIONS_().findIndex(m=>!S.done[m.id]); return i<0 ? 0 : i; };
+const allDone = () => MISSIONS_().every(m=>S.done[m.id]);
 
 function header(){
+ const t = L();
  return `<header class="top">
-  <div class="logo">${mascot('idle','','width:34px;height:34px')}<span>Statics Run</span></div>
+  <div class="logo">${mascot('idle','','width:34px;height:34px')}<span>${t.brand}</span></div>
   <div class="pills">
-   <div class="pill" title="Streak: days in a row"><span class="fl">${I.flame}</span>${liveStreak()}</div>
-   <div class="pill" title="Your points"><span class="bo">${I.bolt}</span>${S.xp}</div>
-   <button class="pill snd" data-act="sound" aria-label="${S.sound?'Mute':'Sound on'}">${S.sound?I.on:I.off}</button>
+   <button class="pill langb" data-act="lang" aria-label="${t.langAria}" lang="${S.lang==='ar'?'en':'ar'}">${t.langBtn}</button>
+   <div class="pill" title="${t.streakT}"><span class="fl">${I.flame}</span>${num(liveStreak())}</div>
+   <div class="pill" title="${t.ptsT}"><span class="bo">${I.bolt}</span>${num(S.xp)}</div>
+   <button class="pill snd" data-act="sound" aria-label="${S.sound?t.mute:t.soundOn}">${S.sound?I.on:I.off}</button>
   </div></header>`;
 }
 
 /* One interest form: explainer videos or the friction lessons. The student is asked for a number once only */
 function capForm(reason){
- const vid = reason==='video';
- return `<section class="box next2 enter" id="${vid?'capv':'u2form'}" data-reason="${reason}"><span class="tag">${vid?'Explainer videos':'Save your spot'}</span>
-  <h3>${vid?'Where do we send the videos when they drop?':'Where do we send it when it drops?'}</h3>
-  <div class="seg"><button class="${cmode==='phone'?'on':''}" data-act="cm" data-v="phone">WhatsApp</button><button class="${cmode==='email'?'on':''}" data-act="cm" data-v="email">Email</button></div>
-  <input class="field" id="cfield" ${cmode==='phone'?'type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"':'type="email" inputmode="email" placeholder="name@gmail.com" autocomplete="email"'} aria-label="${cmode==='phone'?'WhatsApp number':'Email'}">
+ const vid = reason==='video', t = L();
+ return `<section class="box next2 enter" id="${vid?'capv':'u2form'}" data-reason="${reason}"><span class="tag">${vid?t.capVidTag:t.capU2Tag}</span>
+  <h3>${vid?t.capVidH:t.capU2H}</h3>
+  <div class="seg"><button class="${cmode==='phone'?'on':''}" data-act="cm" data-v="phone">${t.wa}</button><button class="${cmode==='email'?'on':''}" data-act="cm" data-v="email">${t.email}</button></div>
+  <input class="field" id="cfield" ${cmode==='phone'?'type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"':'type="email" inputmode="email" placeholder="name@gmail.com" autocomplete="email"'} aria-label="${cmode==='phone'?t.waAria:t.emAria}">
   <div class="err" id="cerr"></div>
-  <button class="btn b-yellow wide" data-act="u2send">${vid?'Send them to me':'Save my spot'}</button>
-  <div class="priv">${I.shield}<span>${vid?'Just one message when the videos are ready. No spam, never shared.':'Just one message when it drops. No spam, never shared.'}</span></div>
-  <button class="link" data-act="${vid?'capclose':'u2later'}">Not now</button></section>`;
+  <button class="btn b-yellow wide" data-act="u2send">${vid?t.sendVid:t.sendU2}</button>
+  <div class="priv">${I.shield}<span>${vid?t.privVid:t.privU2}</span></div>
+  <button class="link" data-act="${vid?'capclose':'u2later'}">${t.notNow}</button></section>`;
 }
 function vidSlot(){
- if(S.interests.video) return `<div class="vok">${I.check}<span>Video version is coming your way</span></div>`;
- return `<button class="vbtn" data-act="vwant">${I.play}<span>Want this as a video?</span></button>`;
+ if(S.interests.video) return `<div class="vok">${I.check}<span>${L().vok}</span></div>`;
+ return `<button class="vbtn" data-act="vwant">${I.play}<span>${L().vbtn}</span></button>`;
 }
 
 /* Next part card: one-tap question, then one optional field if no number yet */
 function u2card(){
- if(S.contact && S.interests.u2) return `<section class="box next2 enter"><span class="badge">${I.check}Spot saved</span>
-  <h3>Friction is coming to you first</h3><p>Lessons 1-5 and 1-6: why the box doesn't slide, and the exact moment it does.${S.interests.video?' Plus the videos when they\'re ready.':''}</p></section>`;
+ const t = L();
+ if(S.contact && S.interests.u2) return `<section class="box next2 enter"><span class="badge">${I.check}${t.u2Saved}</span>
+  <h3>${t.u2SavedH}</h3><p>${t.u2SavedP}${S.interests.video?t.u2SavedVid:''}</p></section>`;
  const step = u2step || (S.u2==='later' ? 'later' : 'ask');
- if(step==='later') return `<section class="box next2"><span class="tag">Next up</span>
-  <h3>Part 2: Friction</h3><p>Changed your mind? Save your spot anytime.</p>
-  <div class="row2" style="grid-template-columns:1fr"><button class="btn b-yellow" data-act="u2yes">Save my spot</button></div></section>`;
- if(step==='ask') return `<section class="box next2 enter"><span class="tag">Next up</span>
-  <h3>Part 2: Friction</h3>
-  <p>Rough planes, μ, the angle of friction. The part everyone gets stuck on, made easy.</p>
-  <div class="row2"><button class="btn b-yellow" data-act="u2yes">I want it</button><button class="btn b-ghost" data-act="u2later">Later</button></div></section>`;
+ if(step==='later') return `<section class="box next2"><span class="tag">${t.nextUp}</span>
+  <h3>${t.u2H}</h3><p>${t.u2LaterP}</p>
+  <div class="row2" style="grid-template-columns:1fr"><button class="btn b-yellow" data-act="u2yes">${t.sendU2}</button></div></section>`;
+ if(step==='ask') return `<section class="box next2 enter"><span class="tag">${t.nextUp}</span>
+  <h3>${t.u2H}</h3>
+  <p>${t.u2AskP}</p>
+  <div class="row2"><button class="btn b-yellow" data-act="u2yes">${t.iWant}</button><button class="btn b-ghost" data-act="u2later">${t.later}</button></div></section>`;
  return capForm('u2');
 }
 
 function home(){
+ const t = L(), M = MISSIONS_();
  const l = lvl(S.xp), p = Math.round((S.xp % PER_LVL)/PER_LVL*100);
  const ni = nextIdx();
  const started = Object.keys(S.done).length>0;
- const ctaLabel = allDone() ? 'Play again for stars' : started ? `Continue: mission ${MISSIONS[ni].n}` : "Let's go";
- const cards = MISSIONS.map((m,i)=>{
+ const ctaLabel = allDone() ? t.ctaAgain : started ? t.ctaCont(M[ni].n) : t.ctaStart;
+ const cards = M.map((m,i)=>{
   const ok = unlocked(i), d = S.done[m.id];
   const side = !ok ? `<span style="color:var(--muted)">${I.lock}</span>` : d ? starsHtml(d.stars) : `<span class="go">${I.go}</span>`;
   return `<button class="box mcard ${!ok?'locked':''} ${ok&&!d&&i===ni?'next':''}" data-act="${ok?'intro':'locked'}" data-i="${i}">
    <div class="mnum" style="background:${m.color};${i===0?'color:#fff':''}">${m.n}</div>
-   <div><h3>${m.title}</h3><small>${!ok?'Finish the one before to unlock':d?'Done. Replay it anytime':m.topic+' · 5 min'}</small></div>
+   <div><h3>${m.title}</h3><small>${!ok?t.locked:d?t.doneS:m.topic+t.min5}</small></div>
    ${side}</button>`;
  }).join('');
- const me = ['You', S.xp, '#FFD23F', true];
- const rows = [...BOARD, me].sort((a,b)=>b[1]-a[1]).map((r,i)=>`
-  <div class="row ${r[3]?'me':''}"><div class="rk">${i+1}</div>
+ const bots = BOT_PTS.map((b,k)=>[t.BOT[k], b[0], b[1]]);
+ const me = [t.me, S.xp, '#FFD23F', true];
+ const rows = [...bots, me].sort((a,b)=>b[1]-a[1]).map((r,i)=>`
+  <div class="row ${r[3]?'me':''}"><div class="rk">${num(i+1)}</div>
    <div><span class="av" style="background:${r[2]}">${r[0][0]}</span><b>${r[0]}</b></div>
-   <div style="display:flex;align-items:center;gap:4px;font-weight:700"><span class="${r[3]?'':'bo'}">${I.bolt}</span>${r[1]}</div></div>`).join('');
+   <div style="display:flex;align-items:center;gap:4px;font-weight:700"><span class="${r[3]?'':'bo'}">${I.bolt}</span>${num(r[1])}</div></div>`).join('');
  app.innerHTML = `${header()}
  <section class="box hero enter">
-  <div><span class="tag">Unit 1 · Statics</span><h1 class="disp">Forces &amp; Equilibrium</h1><p>4 missions, 5 minutes each. Knock one out while you wait for the bus.</p></div>
+  <div><span class="tag">${t.heroTag}</span><h1 class="disp">${t.heroH}</h1><p>${t.heroP}</p></div>
   <div>${mascot('idle','bob')}</div>
-  <div class="lvl"><span>Level ${l} · ${lvlName(l)}</span><div class="bar"><i style="width:${p}%"></i></div></div>
+  <div class="lvl"><span>${t.lvl(num(l), lvlName(l))}</span><div class="bar"><i style="width:${p}%"></i></div></div>
   <button class="btn b-yellow wide cta" data-act="intro" data-i="${allDone()?0:ni}">${I.play}${ctaLabel}</button>
  </section>
  ${allDone()?u2card():''}
- <h2 class="sec">Missions</h2>
+ <h2 class="sec">${t.missions}</h2>
  <div class="mlist">${cards}</div>
- <h2 class="sec"><span style="color:var(--coral)">${I.trophy}</span>You vs the bots</h2>
+ <h2 class="sec"><span style="color:var(--coral)">${I.trophy}</span>${t.board}</h2>
  <div class="box board">${rows}</div>
- <p class="note">Your progress is saved on this phone. Based on the ministry book, 2nd secondary, Unit 1: Statics.</p>`;
+ <p class="note">${t.note}</p>`;
  scrollTo(0,0);
 }
 
 function intro(i){
- const m = MISSIONS[i], cards = EXPLAIN[m.id], n = cards.length;
- app.innerHTML = `<button class="back" data-act="home">${I.back}Back</button>
+ const t = L(), m = MISSIONS_()[i], cards = CONTENT[S.lang].E[m.id], n = cards.length;
+ app.innerHTML = `<button class="back" data-act="home">${I.back}${t.back}</button>
  <div class="enter">
-  <span class="tag" style="margin:8px 0 4px">Mission ${m.n} · ${m.topic}</span>
+  <span class="tag" style="margin:8px 0 4px">${t.mTag(m.n, m.topic)}</span>
   <h1 class="disp" style="font-size:30px">${m.title}</h1>
-  <p style="color:var(--muted);margin-bottom:10px;font-size:14px">${n} quick cards. Swipe through.</p>
-  <div class="cards" id="cards" aria-label="Explanation">
-   ${cards.map((c,k)=>`<article class="ecard"><span class="cn">${k+1} of ${n}</span><h3>${c.h}</h3><div class="vis">${c.v(m.color)}</div><p>${c.p}</p></article>`).join('')}
+  <p style="color:var(--muted);margin-bottom:10px;font-size:14px">${t.swipe(num(n))}</p>
+  <div class="cards" id="cards" aria-label="${t.expA}">
+   ${cards.map((c,k)=>`<article class="ecard"><span class="cn">${t.ofN(num(k+1),num(n))}</span><h3>${c.h}</h3><div class="vis">${bidi(c.v(m.color))}</div><p>${c.p}</p></article>`).join('')}
   </div>
-  <div class="dots" id="dots">${cards.map((_,k)=>`<button data-act="dot" data-i="${k}" class="${k?'':'on'}" aria-label="Card ${k+1}"><i></i></button>`).join('')}</div>
+  <div class="dots" id="dots">${cards.map((_,k)=>`<button data-act="dot" data-i="${k}" class="${k?'':'on'}" aria-label="${t.cardA(num(k+1))}"><i></i></button>`).join('')}</div>
   <div id="vslot">${vidSlot()}</div>
   <div id="cap"></div>
-  <div class="facts"><span class="fact">5 questions</span><span class="fact">5 min</span><span class="fact">up to ${m.q.length*20+20} pts</span></div>
-  <div class="dock"><button class="btn b-blue wide" data-act="start" data-i="${i}">${I.play}I'm ready</button></div>
+  <div class="facts"><span class="fact">${t.q5}</span><span class="fact">${t.m5}</span><span class="fact">${t.upTo(num(m.q.length*20+20))}</span></div>
+  <div class="dock"><button class="btn b-blue wide" data-act="start" data-i="${i}">${I.play}${t.ready}</button></div>
  </div>`;
  const tr = document.getElementById('cards');
  if(tr) tr.addEventListener('scroll', ()=>{
@@ -614,73 +764,71 @@ function addInterest(k){
 }
 
 function start(i){
- run = {m:i, qi:0, ok:0, combo:0, best:0, gain:0, marks:[], lvlBefore:lvl(S.xp), replay:!!S.done[MISSIONS[i].id]};
+ run = {m:i, qi:0, ok:0, combo:0, best:0, gain:0, marks:[], lvlBefore:lvl(S.xp), replay:!!S.done[MISSIONS_()[i].id]};
  prepQ(); play();
 }
 function prepQ(){
- const q = MISSIONS[run.m].q[run.qi];
+ const q = MISSIONS_()[run.m].q[run.qi];
  run.ans = false; run.right = null; run.pick = null; run.fast = false; run.t0 = Date.now();
  if(q.t==='mc') run.order = shuffle([...q.o.keys()]);
  if(q.t==='order'){ run.order = shuffleNot(q.items.length); run.seq = []; }
  if(q.t==='match'){ run.order = shuffleNot(q.pairs.length); run.pairs = {}; run.sel = null; }
 }
-const TYPE = {mc:'Pick one', tf:'True or false?', order:'Put in order', match:'Match'};
-const KEYS = ['A','B','C','D'];
 
 function play(){
- const m = MISSIONS[run.m], q = m.q[run.qi];
+ const t = L(), m = MISSIONS_()[run.m], q = m.q[run.qi];
  const prog = m.q.map((_,i)=>`<i class="${run.marks[i]===true?'ok':run.marks[i]===false?'no':i===run.qi?'now':''}"></i>`).join('');
  const mood = !run.ans ? 'idle' : run.right ? 'happy' : 'oops';
  let body = '';
  if(q.t==='mc'){
   body = `<div class="opts">${run.order.map((oi,k)=>{
    let c = ''; if(run.ans){ c = oi===0 ? 'good' : oi===run.pick ? 'bad' : 'dim'; }
-   return `<button class="opt ${c}" data-act="mc" data-v="${oi}" ${run.ans?'disabled':''}><span class="k">${KEYS[k]}</span>${q.o[oi]}</button>`;
+   return `<button class="opt ${c}" data-act="mc" data-v="${oi}" ${run.ans?'disabled':''}><span class="k">${t.KEYS[k]}</span><span>${q.o[oi]}</span></button>`;
   }).join('')}</div>`;
  } else if(q.t==='tf'){
   body = `<div class="opts tf">${[true,false].map(v=>{
    let c=''; if(run.ans){ c = v===q.a ? 'good' : v===run.pick ? 'bad' : 'dim'; }
-   return `<button class="opt ${c}" data-act="tf" data-v="${v}" ${run.ans?'disabled':''}>${v?'True':'False'}</button>`;
+   return `<button class="opt ${c}" data-act="tf" data-v="${v}" ${run.ans?'disabled':''}>${v?t.T:t.F}</button>`;
   }).join('')}</div>`;
  } else if(q.t==='order'){
-  body = `<p class="lab">Tap them in order. Tap again to undo.</p><div class="opts">${run.order.map(ii=>{
+  body = `<p class="lab">${t.ordHint}</p><div class="opts">${run.order.map(ii=>{
    const pos = run.seq.indexOf(ii);
    let c = pos>=0 ? 'sel' : ''; if(run.ans) c = (pos===ii) ? 'good' : 'bad';
-   return `<button class="opt ${c}" data-act="ord" data-v="${ii}" ${run.ans?'disabled':''}><span class="k">${pos>=0?pos+1:''}</span>${q.items[ii]}</button>`;
+   return `<button class="opt ${c}" data-act="ord" data-v="${ii}" ${run.ans?'disabled':''}><span class="k">${pos>=0?num(pos+1):''}</span><span>${q.items[ii]}</span></button>`;
   }).join('')}</div>`;
  } else if(q.t==='match'){
-  const pairedBy = d => Object.keys(run.pairs).find(t=>run.pairs[t]===d);
-  body = `<p class="lab">1. Pick one</p><div class="chips">${q.pairs.map((p,ti)=>{
+  const pairedBy = d => Object.keys(run.pairs).find(x=>run.pairs[x]===d);
+  body = `<p class="lab">${t.match1}</p><div class="chips">${q.pairs.map((p,ti)=>{
     const paired = run.pairs[ti]!==undefined;
     return `<button class="chip ${run.sel===ti?'sel':''}" data-act="mt" data-v="${ti}" ${run.ans?'disabled':''}>${paired||run.sel===ti?`<span class="dot c${ti}"></span>`:''}${p[0]}</button>`;
    }).join('')}</div>
-   <p class="lab">2. Tap its match</p><div class="opts">${run.order.map(di=>{
-    const t = pairedBy(di);
-    let c = ''; if(run.ans) c = (t!==undefined && +t===di) ? 'good' : 'bad';
-    return `<button class="opt ${c}" data-act="md" data-v="${di}" ${run.ans?'disabled':''}><span class="k">${t!==undefined?`<span class="dot c${t}"></span>`:''}</span>${q.pairs[di][1]}</button>`;
+   <p class="lab">${t.match2}</p><div class="opts">${run.order.map(di=>{
+    const x = pairedBy(di);
+    let c = ''; if(run.ans) c = (x!==undefined && +x===di) ? 'good' : 'bad';
+    return `<button class="opt ${c}" data-act="md" data-v="${di}" ${run.ans?'disabled':''}><span class="k">${x!==undefined?`<span class="dot c${x}"></span>`:''}</span><span>${q.pairs[di][1]}</span></button>`;
    }).join('')}</div>`;
  }
  let fb = '';
  if(run.ans){
-  const extra = q.t==='order' && !run.right ? `<p><b>Right order:</b></p><ol>${q.items.map(s=>`<li>${s}</li>`).join('')}</ol>`
-   : q.t==='match' && !run.right ? `<p><b>Right matches:</b></p><ol>${q.pairs.map(p=>`<li><b>${p[0]}</b>: ${p[1]}</li>`).join('')}</ol>` : '';
-  const fast = run.fast ? '<span class="mini">Fast +5</span>' : '';
-  const cm = run.right && COMBO[run.combo] ? `<span class="mini" style="background:var(--coral);color:#fff">${quip(COMBO[run.combo])}</span>` : '';
+  const extra = q.t==='order' && !run.right ? `<p><b>${t.rightOrder}</b></p><ol>${q.items.map(s=>`<li>${s}</li>`).join('')}</ol>`
+   : q.t==='match' && !run.right ? `<p><b>${t.rightMatch}</b></p><ol>${q.pairs.map(p=>`<li><b>${p[0]}</b>: ${p[1]}</li>`).join('')}</ol>` : '';
+  const fast = run.fast ? `<span class="mini">${t.fast}</span>` : '';
+  const cm = run.right && t.COMBO[run.combo] ? `<span class="mini" style="background:var(--coral);color:#fff">${quip(t.COMBO[run.combo])}</span>` : '';
   fb = `<div class="fb ${run.right?'good':'bad'} enter" id="fb">
    <h4>${run.right ? I.check : I.x}${quip(run.quip)}${fast}${cm}</h4>
-   ${extra}<p>${q.exp}</p><span class="ref">Book: lesson ${m.n}</span></div>`;
+   ${extra}<p>${q.exp}</p><span class="ref">${t.ref(m.n)}</span></div>`;
  }
  const needConfirm = (q.t==='order'||q.t==='match') && !run.ans;
  const ready = q.t==='order' ? run.seq.length===q.items.length : q.t==='match' ? Object.keys(run.pairs).length===q.pairs.length : false;
  const last = run.qi===m.q.length-1;
  const dock = run.ans
-  ? `<button class="btn b-blue wide" data-act="next">${last?'See your score':'Next'}${I.go}</button>`
-  : needConfirm ? `<button class="btn b-yellow wide" data-act="confirm" ${ready?'':'disabled'}>${ready?'Lock it in':'Finish first'}</button>` : '';
- app.innerHTML = `<div class="ptop"><button class="x" data-act="quit" aria-label="Exit">${I.x}</button><div class="prog">${prog}</div>
-  <div class="combo">${run.combo>=2?I.flame+'×'+run.combo:''}</div></div>
+  ? `<button class="btn b-blue wide" data-act="next">${last?t.seeScore:t.next}${I.go}</button>`
+  : needConfirm ? `<button class="btn b-yellow wide" data-act="confirm" ${ready?'':'disabled'}>${ready?t.lockIn:t.finishFirst}</button>` : '';
+ app.innerHTML = `<div class="ptop"><button class="x" data-act="quit" aria-label="${t.exit}">${I.x}</button><div class="prog">${prog}</div>
+  <div class="combo">${run.combo>=2?I.flame+'×'+num(run.combo):''}</div></div>
  <div class="qhead">${mascot(mood, run.ans&&!run.right?'shake':'')}
-  <div class="box bubble ${run.ans?'':'enter'}"><span class="tag">${TYPE[q.t]}</span><div class="qtext">${q.q}</div></div>
-  ${run.ans&&run.right&&run.lastGain?`<div class="xpfly">+${run.lastGain}</div>`:''}</div>
+  <div class="box bubble ${run.ans?'':'enter'}"><span class="tag">${t.TYPE[q.t]}</span><div class="qtext">${q.q}</div></div>
+  ${run.ans&&run.right&&run.lastGain?`<div class="xpfly">+${num(run.lastGain)}</div>`:''}</div>
  ${q.fig?`<div class="qfig">${q.fig()}</div>`:''}
  ${body}${fb}
  ${dock?`<div class="dock">${dock}</div>`:''}`;
@@ -688,7 +836,7 @@ function play(){
 }
 
 function answer(right){
- const q = MISSIONS[run.m].q[run.qi];
+ const q = MISSIONS_()[run.m].q[run.qi];
  run.ans = true; run.right = right; run.marks[run.qi] = right; run.lastGain = 0;
  if(right){
   run.ok++; run.combo++; run.best = Math.max(run.best, run.combo);
@@ -696,17 +844,17 @@ function answer(right){
   run.fast = (Date.now()-run.t0) < limit;
   run.lastGain = (run.replay?5:10) + (run.combo>=2?5:0) + (run.fast?5:0);
   run.gain += run.lastGain;
-  run.quip = pick(YES);
-  if(COMBO[run.combo]){ SFX.combo(); confetti(14); } else SFX.good();
+  run.quip = pick(L().YES);
+  if(L().COMBO[run.combo]){ SFX.combo(); confetti(14); } else SFX.good();
  } else {
-  run.combo = 0; run.quip = pick(NO); SFX.bad();
+  run.combo = 0; run.quip = pick(L().NO); SFX.bad();
   try{ if(navigator.vibrate) navigator.vibrate(60); }catch(e){}
  }
  play();
 }
 
 function finish(){
- const m = MISSIONS[run.m], n = m.q.length;
+ const t = L(), M = MISSIONS_(), m = M[run.m], n = m.q.length;
  const stars = run.ok===n ? 3 : run.ok>=n-1 ? 2 : 1;
  const prev = S.done[m.id];
  run.gain += prev ? 0 : 20;
@@ -715,34 +863,34 @@ function finish(){
  const newDay = bumpStreak();
  save();
  const l = lvl(S.xp), up = l > run.lvlBefore;
- const nxt = run.m+1 < MISSIONS.length ? run.m+1 : null;
- const words = stars===3 ? 'Flawless!' : stars===2 ? 'So clean!' : 'Done!';
- const sub = stars===3 ? 'Zero mistakes. Main character energy' : stars===2 ? 'Just one slip. Almost perfect' : 'Replay it and you\'ll nail it';
- const teaser = run.m===1 && !allDone() ? `<div class="teaser">${I.shield}<span>Heads up: after Unit 1 comes friction, the part everyone fears. We'll tell you about it at the end.</span></div>` : '';
+ const nxt = run.m+1 < M.length ? run.m+1 : null;
+ const words = stars===3 ? t.w3 : stars===2 ? t.w2 : t.w1;
+ const sub = stars===3 ? t.s3 : stars===2 ? t.s2 : t.s1;
+ const teaser = run.m===1 && !allDone() ? `<div class="teaser">${I.shield}<span>${t.teaser}</span></div>` : '';
  app.innerHTML = `<section class="box res enter">
   ${mascot(stars>=2?'happy':'idle','bob')}
   <h1 class="disp">${words}</h1>
   <p style="color:var(--muted);font-weight:600">${sub}</p>
   ${starsHtml(stars,'bigstars')}
-  ${up?`<div class="lvup">Level up: ${l} · ${lvlName(l)}</div>`:''}
+  ${up?`<div class="lvup">${t.lvUp(num(l), lvlName(l))}</div>`:''}
   <div class="grid3">
-   <div class="stat"><b>${run.ok}/${n}</b><small>correct</small></div>
-   <div class="stat"><b style="color:var(--gold)">+<span id="cnt">0</span></b><small>points</small></div>
-   <div class="stat"><b style="color:var(--coral)">${liveStreak()}</b><small>streak</small></div>
+   <div class="stat"><b>${num(run.ok)}/${num(n)}</b><small>${t.correct}</small></div>
+   <div class="stat"><b style="color:var(--gold)">+<span id="cnt">${num(0)}</span></b><small>${t.points}</small></div>
+   <div class="stat"><b style="color:var(--coral)">${num(liveStreak())}</b><small>${t.streak}</small></div>
   </div>
-  ${newDay&&S.streak>1?`<p style="font-weight:700">Streak alive. Come back tomorrow to keep it going</p>`:newDay?`<p style="font-weight:700">Day 1 of your streak. See you tomorrow</p>`:''}
+  ${newDay&&S.streak>1?`<p style="font-weight:700">${t.alive}</p>`:newDay?`<p style="font-weight:700">${t.day1}</p>`:''}
   ${teaser}
   <div class="stack">
-   ${nxt!==null?`<button class="btn b-yellow wide" data-act="intro" data-i="${nxt}">${I.play}Next mission</button>`:''}
-   <button class="btn b-plain wide" data-act="start" data-i="${run.m}">Replay</button>
-   <button class="btn b-plain wide" data-act="home">Home</button>
+   ${nxt!==null?`<button class="btn b-yellow wide" data-act="intro" data-i="${nxt}">${I.play}${t.nextM}</button>`:''}
+   <button class="btn b-plain wide" data-act="start" data-i="${run.m}">${t.replay}</button>
+   <button class="btn b-plain wide" data-act="home">${t.home}</button>
   </div></section>
   ${nxt===null?u2card():''}`;
  scrollTo(0,0);
  SFX.win(); confetti(stars===3?36:22);
  const target = run.gain, el = document.getElementById('cnt'), t0 = performance.now();
- const step = now => { const k = Math.min(1,(now-t0)/700); if(el) el.textContent = Math.round(target*k); if(k<1) requestAnimationFrame(step); };
- if(reduced || !window.requestAnimationFrame) el.textContent = target; else requestAnimationFrame(step);
+ const step = now => { const k = Math.min(1,(now-t0)/700); if(el) el.textContent = num(Math.round(target*k)); if(k<1) requestAnimationFrame(step); };
+ if(reduced || !window.requestAnimationFrame) el.textContent = num(target); else requestAnimationFrame(step);
 }
 
 function rerenderU2(){
@@ -757,20 +905,20 @@ function sendContact(){
  let v = toLatin((f.value||'').trim());
  if(cmode==='phone'){
   v = v.replace(/[\s\-()]/g,'').replace(/^\+?20(?=1)/,'0');
-  if(!/^01[0125]\d{8}$/.test(v)){ e.textContent = 'Number should start with 01 and be 11 digits'; f.focus(); SFX.bad(); return; }
- } else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ e.textContent = 'That email looks like it\'s missing something'; f.focus(); SFX.bad(); return; }
+  if(!/^01[0125]\d{8}$/.test(v)){ e.textContent = L().phoneErr; f.focus(); SFX.bad(); return; }
+ } else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ e.textContent = L().emailErr; f.focus(); SFX.bad(); return; }
  const reason = (f.closest('[data-reason]')||{dataset:{}}).dataset.reason || 'u2';
  S.contact = true; S.cval = {type:cmode, v}; S.interests[reason] = true; if(reason==='u2') S.u2 = 'yes'; save();
  queue('reserve', {type:cmode, contact:v, from:reason});
  SFX.win(); confetti(30);
- if(reason==='video'){ closeCap(); toast('Done. The videos come to you the moment they\'re ready'); }
+ if(reason==='video'){ closeCap(); toast(L().tVid); }
  else { u2step = null; rerenderU2(); }
 }
 
 function toast(msg){
  const old = document.querySelector('.toast'); if(old) old.remove();
- const t = document.createElement('div'); t.className='toast'; t.textContent = msg;
- document.body.appendChild(t); setTimeout(()=>t.remove(), 2200);
+ const el = document.createElement('div'); el.className='toast'; el.textContent = msg;
+ document.body.appendChild(el); setTimeout(()=>el.remove(), 2200);
 }
 const focusField = () => setTimeout(()=>{ const f = document.getElementById('cfield'); if(f) f.focus(); }, 50);
 
@@ -778,15 +926,16 @@ const focusField = () => setTimeout(()=>{ const f = document.getElementById('cfi
 app.addEventListener('click', e=>{
  const b = e.target.closest('[data-act]'); if(!b) return;
  const act = b.dataset.act, v = b.dataset.v, i = +b.dataset.i;
- const q = run ? MISSIONS[run.m].q[run.qi] : null;
+ const q = run ? MISSIONS_()[run.m].q[run.qi] : null;
  switch(act){
   case 'home': SFX.tap(); home(); break;
-  case 'sound': S.sound = !S.sound; save(); SFX.tap(); b.innerHTML = S.sound?I.on:I.off; b.setAttribute('aria-label', S.sound?'Mute':'Sound on'); break;
-  case 'locked': SFX.bad(); toast('Finish the mission before it to unlock this one'); break;
+  case 'lang': SFX.tap(); S.lang = S.lang==='ar' ? 'en' : 'ar'; save(); applyLang(); home(); toast(L().tLang); break;
+  case 'sound': S.sound = !S.sound; save(); SFX.tap(); b.innerHTML = S.sound?I.on:I.off; b.setAttribute('aria-label', S.sound?L().mute:L().soundOn); break;
+  case 'locked': SFX.bad(); toast(L().tLocked); break;
   case 'intro': SFX.tap(); intro(i); break;
   case 'dot': { SFX.tap(); const tr = document.getElementById('cards'); const c = tr && tr.children[i]; if(c) tr.scrollTo({left: c.offsetLeft - tr.firstElementChild.offsetLeft, behavior: reduced?'auto':'smooth'}); break; }
   case 'vwant': SFX.tap();
-   if(S.contact){ addInterest('video'); SFX.good(); closeCap(); toast('You\'re on the list. The videos will reach you too'); }
+   if(S.contact){ addInterest('video'); SFX.good(); closeCap(); toast(L().tList); }
    else { showCap(); focusField(); }
    break;
   case 'capclose': SFX.tap(); closeCap(); break;
@@ -795,13 +944,13 @@ app.addEventListener('click', e=>{
   case 'mc': if(!run.ans){ run.pick = +v; answer(+v===0); } break;
   case 'tf': if(!run.ans){ const val = v==='true'; run.pick = val; answer(val===q.a); } break;
   case 'ord': { if(run.ans) break; SFX.tap(); const n = +v, p = run.seq.indexOf(n); if(p>=0) run.seq.splice(p,1); else run.seq.push(n); play(); break; }
-  case 'mt': { if(run.ans) break; SFX.tap(); const t = +v; if(run.pairs[t]!==undefined) delete run.pairs[t]; run.sel = run.sel===t ? null : t; play(); break; }
+  case 'mt': { if(run.ans) break; SFX.tap(); const x = +v; if(run.pairs[x]!==undefined) delete run.pairs[x]; run.sel = run.sel===x ? null : x; play(); break; }
   case 'md': {
    if(run.ans) break; const d = +v;
-   const owner = Object.keys(run.pairs).find(t=>run.pairs[t]===d);
+   const owner = Object.keys(run.pairs).find(x=>run.pairs[x]===d);
    if(owner!==undefined) delete run.pairs[owner];
    if(run.sel!==null){ run.pairs[run.sel] = d; run.sel = null; SFX.tap(); }
-   else if(owner===undefined){ toast('Pick one from the top first'); }
+   else if(owner===undefined){ toast(L().tPick); }
    play(); break;
   }
   case 'confirm': {
@@ -809,7 +958,7 @@ app.addEventListener('click', e=>{
    if(q.t==='match') answer(q.pairs.every((_,k)=>run.pairs[k]===k));
    break;
   }
-  case 'next': SFX.tap(); if(run.qi < MISSIONS[run.m].q.length-1){ run.qi++; prepQ(); play(); scrollTo(0,0); } else finish(); break;
+  case 'next': SFX.tap(); if(run.qi < MISSIONS_()[run.m].q.length-1){ run.qi++; prepQ(); play(); scrollTo(0,0); } else finish(); break;
   case 'u2yes': SFX.tap();
    if(S.contact){ addInterest('u2'); SFX.win(); confetti(24); u2step=null; rerenderU2(); }
    else { if(S.u2!=='yes'){ S.u2='yes'; save(); queue('interest', {answer:'u2-yes'}); } u2step='form'; rerenderU2(); focusField(); }
@@ -826,7 +975,11 @@ function boot(){
  S = load();
  if(!S.dev) S.dev = Math.random().toString(36).slice(2,10)+Date.now().toString(36);
  if(/[#&?]test\b/.test(location.hash+location.search)) S.test = true;
- save(); home(); flush();
+ // ?lang=ar or #ar in the link opens Arabic directly; otherwise English (the book's language) until the student switches
+ const want = (location.search+location.hash).match(/\blang=(ar|en)\b|#(ar|en)\b/);
+ if(want) S.lang = want[1]||want[2];
+ if(S.lang!=='ar' && S.lang!=='en') S.lang = 'en';
+ applyLang(); save(); home(); flush();
 }
 boot();
 }
