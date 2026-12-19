@@ -2092,7 +2092,7 @@ function rSize(){
 }
 function openRun(){
  runInit(); const d = document.getElementById('run'); d.hidden = false; d.dir = S.lang==='ar' ? 'rtl' : 'ltr';
- RUNON = true; rSize(); R = null; rMenu(); r3Init(); cancelAnimationFrame(rRAF); rLast = 0; rRAF = requestAnimationFrame(rLoop);
+ RUNON = true; rSize(); R = null; rMenu(); r3Init().then(()=>{ if(!R && S.test) rMenu(); }); cancelAnimationFrame(rRAF); rLast = 0; rRAF = requestAnimationFrame(rLoop);
 }
 function closeRun(){
  const d = document.getElementById('run'); if(d) d.hidden = true; RUNON = false; R = null; cancelAnimationFrame(rRAF);
@@ -2111,7 +2111,7 @@ function rMenu(){
  rScr(`<div class="rtop"><span class="rlogo">🏃</span><div><h2>${t.title}</h2><p>${t.sub}</p></div></div>
   <div class="rsts">${cards}</div>
   <div class="rrow"><button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>${WEEK?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
-  <div class="rrow small"><button class="rlink" data-ract="lang">${t.lang}</button><button class="rlink" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>`);
+  ${S.test && r3Init.err ? `<p style="font-size:11px;color:#888;direction:ltr">3d: ${String(r3Init.err).replace(/[<>&]/g,'')}</p>` : ''}  <div class="rrow small"><button class="rlink" data-ract="lang">${t.lang}</button><button class="rlink" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>`);
 }
 function runClick(e){
  const b = e.target.closest('[data-ract]'); if(!b) return; const a = b.dataset.ract, i = +b.dataset.i;
@@ -2600,7 +2600,7 @@ function r3Want(){ if(/\b2d\b/.test(location.search+location.hash)) return false
 function r3Init(){
  if(r3Init.p) return r3Init.p;
  r3Init.p = (async()=>{
-  if(!r3Want()) return false;
+  if(!r3Want()){ r3Init.err = 'no webgl'; return false; }
   try{
    const T = await import(T3URL);
    try{ await Promise.race([document.fonts.load('64px Lalezar'), document.fonts.load('64px "Lilita One"'), new Promise(r=>setTimeout(r,1500))]); }catch(e){}
@@ -2609,11 +2609,11 @@ function r3Init(){
    ren.setPixelRatio(Math.min(1.6, window.devicePixelRatio||1)); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap;
    ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
    const run = document.getElementById('run'); run.insertBefore(cv, run.querySelector('#rhud'));
-   G3 = {T, ren, cv, on:true, live:new Set(), pool:{}, mats:{}, tex:{}, frames:0, slow:0, q:1};
+   r3Init.err = 'ok'; G3 = {T, ren, cv, on:true, live:new Set(), pool:{}, mats:{}, tex:{}, frames:0, slow:0, q:1};
    r3Build(); r3Size(); window.addEventListener('resize', r3Size);
    document.getElementById('rc').style.display = 'none';
    return true;
-  }catch(e){ G3 = null; return false; }
+  }catch(e){ G3 = null; r3Init.err = String(e && (e.stack||e.message) || e).slice(0,300); return false; }
  })();
  return r3Init.p;
 }
