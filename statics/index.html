@@ -1323,7 +1323,7 @@ function carrow(c,x0,y0,x1,y1,col,w,lab,dash){
  const ux=(x1-x0)/d, uy=(y1-y0)/d, hx = x1-ux*9, hy = y1-uy*9;
  c.beginPath(); c.moveTo(x0,y0); c.lineTo(hx,hy); c.stroke(); c.setLineDash([]);
  c.beginPath(); c.moveTo(x1,y1); c.lineTo(hx-uy*5.5,hy+ux*5.5); c.lineTo(hx+uy*5.5,hy-ux*5.5); c.closePath(); c.fill();
- if(lab){ c.font='700 12px "Readex Pro",system-ui'; c.direction='ltr'; c.textAlign='center'; c.lineWidth=4; c.strokeStyle='rgba(255,255,255,.92)'; const lx = x1+ux*12-uy*0, ly = y1+uy*12+4; c.strokeText(lab,lx,ly); c.fillText(lab,lx,ly); }
+ if(lab){ c.font='700 12px "Readex Pro",system-ui'; c.direction=/[\u0600-\u06FF]/.test(lab)?'rtl':'ltr'; c.textAlign='center'; c.lineWidth=4; c.strokeStyle='rgba(255,255,255,.92)'; const lx = x1+ux*12-uy*0, ly = y1+uy*12+4; c.strokeText(lab,lx,ly); c.fillText(lab,lx,ly); }
  c.restore();
 }
 const ease = k => 1-Math.pow(1-k,3);
@@ -1340,7 +1340,7 @@ const SCN = {
  ramp:{p:{W:50,a:30,t:25}, v:{P:10}, ctl:[{k:'P',min:0,max:50,step:5,lab:'P',u:' N'}], btn:'release'},
  buoy:{p:{A:[6,0],B:[0,8],T:[0,10]}, v:{x:-2,y:-2}, ctl:[{k:'x',min:-10,max:10,step:1,lab:'X',u:' N'},{k:'y',min:-10,max:10,step:1,lab:'Y',u:' N'}], btn:'go'},
  buoy2:{p:{A:[6,0],B:[0,8],T:[0,0]}, v:{x:-6,y:2}, ctl:[{k:'x',min:-10,max:10,step:1,lab:'X',u:' N'},{k:'y',min:-10,max:10,step:1,lab:'Y',u:' N'}], btn:'go'},
- hang:{p:{W:10,lim:10,t:60}, v:{ph:40}, ctl:[{k:'ph',min:35,max:80,step:5,lab:'φ',u:'°'}], btn:'hang'},
+ hang:{p:{W:10,lim:10,t:60}, v:{ph:45}, ctl:[{k:'ph',min:40,max:80,step:5,lab:'φ',u:'°'}], btn:'hang'},
  swing:{p:{W:10,t:10}, v:{P:4}, ctl:[{k:'P',min:0,max:20,step:1,lab:'P',u:' N'}], btn:'release'}
 };
 function judge(key,v){
@@ -1392,7 +1392,7 @@ function drawScene(c,key,v,t,an){
   c.strokeStyle='#555'; c.lineWidth=1.6; c.beginPath(); c.moveTo(E.x,E.y); c.lineTo(E.x,0); c.stroke(); c.fillStyle='#FFD23F'; c.fillRect(E.x-8,E.y-8,16,10); c.strokeStyle='#141622'; c.strokeRect(E.x-8,E.y-8,16,10);
   c.strokeStyle='#5a3a1a'; c.lineWidth=2.2; c.beginPath(); c.moveTo(H.x,H.y); c.lineTo(E.x,E.y); c.stroke();
   if(!an){ carrow(c,H.x,H.y,H.x+fx*2,H.y,'#2E5BFF',3,'F cos θ'); carrow(c,H.x,H.y,H.x,H.y-fy*2,'#FF6A4B',3,'F sin θ',true); c.fillStyle='#FFD23F'; c.strokeStyle='#141622'; c.lineWidth=2.4; c.beginPath(); c.arc(E.x,E.y-4,9,0,7); c.fill(); c.stroke(); }
-  person(c,lineX+40,206,1,LOOK.sara,t,false,-1,res==='win'&&k>=1);
+  person(c,330,206,1,LOOK.sara,t,false,-1,res==='win'&&k>=1);
  }
  if(key==='ramp'){
   const g = c.createLinearGradient(0,0,0,240); g.addColorStop(0,'#BFE3FF'); g.addColorStop(1,'#F3E3C3'); c.fillStyle=g; c.fillRect(0,0,360,240);
@@ -1407,8 +1407,8 @@ function drawScene(c,key,v,t,an){
   if(!an){ const kk = 1.2; carrow(c,C.x,C.y,C.x,C.y+p.W*kk,'#141622',3,'W = 50'); carrow(c,C.x,C.y,C.x-u.x*25*kk*1.4,C.y-u.y*25*kk*1.4,'#FF6A4B',3,'W sin 30°',true); carrow(c,C.x,C.y,C.x-n.x*43*kk,C.y-n.y*43*kk,'#B06CFF',2.5,'W cos 30°',true); carrow(c,C.x,C.y,C.x+u.x*v.P*kk*1.4,C.y+u.y*v.P*kk*1.4,'#2E5BFF',3,'P'); }
  }
  if(key==='buoy'||key==='buoy2'){
-  water(c,t); const O = {x:150,y:150}, kk = 6;
-  c.strokeStyle='rgba(255,255,255,.12)'; c.lineWidth=1; for(let g=-10;g<=10;g+=2){ c.beginPath(); c.moveTo(O.x+g*kk,O.y-60); c.lineTo(O.x+g*kk,O.y+60); c.moveTo(O.x-60,O.y+g*kk); c.lineTo(O.x+60,O.y+g*kk); c.stroke(); }
+  water(c,t); const O = {x:160,y:150}, kk = 8;
+  c.strokeStyle='rgba(255,255,255,.12)'; c.lineWidth=1; for(let g=-10;g<=10;g+=2){ c.beginPath(); c.moveTo(O.x+g*kk,O.y-80); c.lineTo(O.x+g*kk,O.y+80); c.moveTo(O.x-80,O.y+g*kk); c.lineTo(O.x+80,O.y+g*kk); c.stroke(); }
   const X = p.A[0]+p.B[0]+v.x, Y = p.A[1]+p.B[1]+v.y;
   const fxp = O.x+p.T[0]*kk, fyp = O.y-p.T[1]*kk;
   if(key==='buoy'){ c.strokeStyle='#333'; c.lineWidth=2; c.beginPath(); c.moveTo(fxp,fyp); c.lineTo(fxp,fyp-24); c.stroke(); c.fillStyle='#FFD23F'; c.beginPath(); c.moveTo(fxp,fyp-24); c.lineTo(fxp+16,fyp-19); c.lineTo(fxp,fyp-14); c.fill(); }
@@ -1424,13 +1424,14 @@ function drawScene(c,key,v,t,an){
  if(key==='hang'){
   c.fillStyle='#F3E3C3'; c.fillRect(0,0,360,240);
   for(let y=0;y<240;y+=16) for(let x=0;x<40;x+=24){ c.fillStyle=((y/16)%2)?'#C9A06A':'#B98D57'; c.fillRect(x+((y/16)%2)*12,y,22,14); c.fillRect(320+x+((y/16)%2)*12,y,22,14); }
-  const ph = v.ph*D2R, ly0 = 36+140/Math.tan(ph), Tn = p.W/(2*Math.cos(ph)), snap = res==='long';
+  c.fillStyle='#6B4A2A'; c.fillRect(38,32,24,7); c.fillRect(298,32,24,7);
+  const ph = v.ph*D2R, ly0 = 36+120/Math.tan(ph), Tn = p.W/(2*Math.cos(ph)), snap = res==='long';
   const ly = snap ? ly0 + (214-ly0)*Math.min(1,Math.max(0,(k-.35)/.65))**2 : ly0, lx = 180;
-  if(!(snap && k>.35)){ c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(40,36); c.lineTo(lx,ly-16); c.lineTo(320,36); c.stroke(); }
-  else { c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(40,36); c.lineTo(80,60); c.moveTo(320,36); c.lineTo(280,60); c.stroke(); }
+  if(!(snap && k>.35)){ c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(60,36); c.lineTo(lx,ly-16); c.lineTo(300,36); c.stroke(); }
+  else { c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(60,36); c.lineTo(95,62); c.moveTo(300,36); c.lineTo(265,62); c.stroke(); }
   fanoos(c,lx,ly,t,(res==='win'&&k>=1)||S.done.m4);
   person(c,300,236,1.05,LOOK.fathy,t,false,-1,snap&&k>=1);
-  if(!an){ const kk = 4.4; carrow(c,lx,ly-16,lx-Math.sin(ph)*Tn*kk,ly-16-Math.cos(ph)*Tn*kk,Tn>p.lim+.01?'#E8453C':'#2E5BFF',3,'T'); carrow(c,lx,ly-16,lx+Math.sin(ph)*Tn*kk,ly-16-Math.cos(ph)*Tn*kk,Tn>p.lim+.01?'#E8453C':'#2E5BFF',3,'T'); carrow(c,lx,ly+18,lx,ly+18+p.W*kk*.8,'#141622',3,'W'); }
+  if(!an){ const kk = 6; carrow(c,lx,ly-16,lx-Math.sin(ph)*Tn*kk,ly-16-Math.cos(ph)*Tn*kk,Tn>p.lim+.01?'#E8453C':'#2E5BFF',3,'T'); carrow(c,lx,ly-16,lx+Math.sin(ph)*Tn*kk,ly-16-Math.cos(ph)*Tn*kk,Tn>p.lim+.01?'#E8453C':'#2E5BFF',3,'T'); carrow(c,lx,ly+18,lx,ly+18+26,'#141622',3,'W'); }
  }
  if(key==='swing'){
   c.fillStyle='#F3E3C3'; c.fillRect(0,0,360,240); c.fillStyle='#8B5A2B'; c.fillRect(0,0,360,16);
@@ -1458,7 +1459,7 @@ function fanoos(c,x,y,t,lit){
 function dragScene(key,px,py,v){
  if(key==='boat'||key==='boat2'){ const a = Math.atan2(196-py, px-165)/D2R; const th = Math.max(0,Math.min(180,Math.round((a<-90?180:a<0?0:a)/5)*5)); return {th}; }
  if(key==='cart'){ const a = Math.atan2(176-py, px-82)/D2R; return {th:Math.max(0,Math.min(80,Math.round(Math.max(0,a)/5)*5))}; }
- if(key==='buoy'||key==='buoy2'){ return {x:Math.max(-10,Math.min(10,Math.round((px-150)/6))), y:Math.max(-10,Math.min(10,Math.round((150-py)/6)))}; }
+ if(key==='buoy'||key==='buoy2'){ return {x:Math.max(-10,Math.min(10,Math.round((px-160)/8))), y:Math.max(-10,Math.min(10,Math.round((150-py)/8)))}; }
  return null;
 }
 
