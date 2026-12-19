@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>حاسبة سبايك الدهب: بفلوسك تجيب كام جرام؟ وتخسر كام لو بعت؟</title>
-<meta name="description" content="اكتب المبلغ اللي معاك، نقولك تجيب سبيكة كام جرام بسعر النهارده، المصنعية كام، ولو بعت بكرة هتخسر كام. ومقارنة سريعة بين الدهب والشهادة.">
+<meta name="description" content="اكتب المبلغ اللي معاك، نقولك تجيب سبيكة كام جرام بسعر النهارده، المصنعية كام، ولو بعت بكرة هتخسر كام. ومقارنة سريعة بين الدهب والشهادات الإسلامية.">
 <meta property="og:title" content="بفلوسك تجيب سبيكة دهب كام جرام؟">
 <meta property="og:description" content="احسبها في ثانية: الجرامات، المصنعية، وهتخسر كام لو بعت بكرة.">
 <meta property="og:type" content="website">
@@ -123,16 +123,17 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
  </section>
 
  <section class="card hide" id="cert">
-  <h2>الدهب ولا الشهادة؟</h2>
-  <p class="small" style="margin:0">البنك المركزي ثبّت الفايدة يوم 17 ديسمبر. اكتب عائد الشهادة اللي في بالك:</p>
-  <div class="ratein"><input type="text" id="rate" inputmode="decimal" value="20.5" maxlength="5" aria-label="عائد الشهادة في السنة"><span>% في السنة</span></div>
+  <h2>الدهب ولا الشهادة الإسلامية؟</h2>
+  <p class="small" style="margin:0">الشهادات والصكوك الإسلامية مالهاش فايدة ثابتة. ليها عائد متوقع من أرباح البنك، وممكن الربح الفعلي يزيد أو يقل. اكتب العائد المتوقع للشهادة اللي في بالك:</p>
+  <div class="ratein"><input type="text" id="rate" inputmode="decimal" value="15.25" maxlength="5" aria-label="العائد المتوقع في السنة"><span>% في السنة</span></div>
   <div class="chips" id="rchips" style="margin-top:4px">
-   <button class="chip" data-r="17.5">17.5%</button>
-   <button class="chip" data-r="20.5">20.5%</button>
-   <button class="chip" data-r="22">22%</button>
+   <button class="chip" data-r="13.5">13.5%</button>
+   <button class="chip" data-r="15.25">15.25%</button>
+   <button class="chip" data-r="19">19%</button>
   </div>
+  <p class="small" style="margin:4px 0 0">الأرقام دي عائد متوقع لصكوك 3 سنين بعائد سنوي، من نشرة مصرف أبوظبي الإسلامي مصر (من 1 نوفمبر 2026).</p>
   <div class="note" id="certOut" style="background:#2d2212"></div>
-  <p class="small">العائد قبل أي خصومات، وكل شهادة ليها شروطها. ده حساب تقريبي مش نصيحة استثمار.</p>
+  <p class="small">العائد المتوقع مش مضمون، البنك بيحدد الربح الفعلي وقت التوزيع، وكل شهادة ليها شروطها. ده حساب تقريبي مش نصيحة استثمار.</p>
  </section>
 
  <section class="card">
@@ -308,11 +309,11 @@ function certCalc(){
   if (!last || last.none) return;
   var r = toNum($("rate").value) / 100;
   var out = $("certOut");
-  if (!(r > 0 && r < 1)) { out.textContent = "اكتب العائد رقم، مثلا 20.5"; return; }
+  if (!(r > 0 && r < 1)) { out.textContent = "اكتب العائد رقم، مثلا 15.25"; return; }
   var gain = last.cost * r;
   var need = ((last.cost*(1+r) - last.cb)/last.g)/P.k24.buy - 1;
-  out.innerHTML = "لو حطيت نفس الـ " + fmt(last.cost) + " جنيه في شهادة بعائد " + pct(r) + "، هتاخد حوالي <b>" + fmt(gain) + " جنيه</b> في السنة.<br>" +
-    "عشان الدهب يكسب الشهادة، لازم الجرام يطلع أكتر من <b>" + pct(need) + "</b> في السنة دي (يعني يوصل لحوالي " + fmt(P.k24.buy*(1+need)) + " جنيه بيع للصاغة).";
+  out.innerHTML = "لو حطيت نفس الـ " + fmt(last.cost) + " جنيه في شهادة إسلامية بعائد متوقع " + (Math.round(r*10000)/100).toLocaleString("en-US") + "%" + "، المتوقع تاخد حوالي <b>" + fmt(gain) + " جنيه</b> في السنة.<br>" +
+    "عشان الدهب يكسب الشهادة دي، لازم الجرام يطلع أكتر من <b>" + pct(need) + "</b> في السنة دي (يعني يوصل لحوالي " + fmt(P.k24.buy*(1+need)) + " جنيه بيع للصاغة).";
 }
 function fillTable(){
   var s=P.k24.sell, buy=P.k24.buy, h="";
