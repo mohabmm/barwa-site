@@ -419,7 +419,7 @@ function exCalc(){
     if (cv > 0) cd = it.ct === "pct" ? v0 * Math.min(cv, 100) / 100 : Math.min(cv, v0);
     var v = v0 - cd;
     oT += v; oW += w; oCond += cd; oSpread += w*(sellK(it.k) - p);
-    if (L) L.innerHTML = (st > 0 ? "صافي الدهب " + g2(wg) + " − " + g2(st) + " = " + g2(w) + " جرام. " : "") + g2(w) + " جرام × " + fmt(p) + " = " + fmt(v0) + (cd > 0 ? " ناقص " + fmt(cd) + " (" + esc(reason(it)) + ")" : "") + " = <b>" + fmt(v) + " ج</b>";
+    if (L) L.innerHTML = (st > 0 ? "صافي الدهب " + g2(wg) + " − " + g2(st) + " = " + g2(w) + " جرام. " : "") + g2(w) + " جرام × " + fmt(p) + " = " + (cd > 0 ? fmt(v0) + " ناقص " + fmt(cd) + " (" + esc(reason(it)) + ") = " : "") + "<b>" + fmt(v) + " ج</b>";
     rows.push({t:"old", w:w, wg:wg, st:st, k:it.k, p:p, v0:v0, v:v, market:market, ded:ded, cd:cd, cv:cv, ct:it.ct, why:reason(it)});
   });
   NEW.forEach(function(it,i){
@@ -460,7 +460,7 @@ function exCalc(){
   else if (oW > 0) big.innerHTML = "دهبك القديم قيمته <em>" + fmt(oT) + " جنيه</em> بسعر دلوقتي";
   else big.innerHTML = "الجديد هيكلفك <em>" + fmt(nT) + " جنيه</em>";
   var nt = "";
-  if (oW > 0) nt += "دهبك القديم اتحسب بالجرام الصافي بسعر شرا المحل، مش سعر البيع، والمصنعية اللي اتدفعت فيه زمان ما بترجعش" + (S.vis.spread ? "، والفرق بينهم على الكمية دي " + fmt(oSpread) + " جنيه (هامش المحل والتكرير)" : "") + ". ";
+  if (oW > 0) nt += "دهبك القديم اتحسب بالجرام الصافي بسعر شرا المحل، مش سعر البيع" + (S.vis.spread ? "، والفرق بين السعرين على الكمية دي " + fmt(oSpread) + " جنيه (هامش المحل والتكرير)" : "") + ". والمصنعية اللي اتدفعت فيه زمان ما بترجعش. ";
   if (oCond > 0) nt += "وخصم حالة القطع " + fmt(oCond) + " جنيه، وسببه مكتوب قصاد كل قطعة. ";
   if (nW > 0) nt += "المصنعية في الجديد " + fmt(nMk) + " جنيه" + (nDisc > 0 ? " بعد تخفيض البدل " + fmt(nDisc) + " جنيه" : "") + ". ";
   var now = new Date(), hh = now.getHours(), mm = ("0"+now.getMinutes()).slice(-2);
