@@ -504,7 +504,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191735';
+const BUILD='12191745';
 {
 /* =========================================================
    Settings
@@ -2253,6 +2253,7 @@ function rStart(si){ { const sp = document.getElementById('rspd'); if(sp) sp.cla
  R = {si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v, t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
   fol:0, ok:0, done:0, nG:5, lv:1, used:new Set(), objs:[], parts:[], spawnZ:30, phase:'run', paused:false, shake:0, flash:0, combo:0, gate:null, q:null, fbT:0, camX:0, lean:0, won:false, chase:2.6, chaseT:3.2, ride:null, riding:null, earned:0, missed:[], log:{ok:0,n:0}, streakQ:0};
  gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0;
+ { const tr = S.test && (location.search+location.hash).match(/[?&#]ride=(scooter|skate|bike|hover|sand|plane)\b/); if(tr) R.ride = {kind:tr[1], from:22, to:22+RIDE_LEN[tr[1]], on:false}; } // test only: start with a ride
  document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true;
  if(!S.runHow){
   R.tut = {step:0, steps:[{k:'move', z:36}, {k:'jump', z:74}, {k:'duck', z:110}]};
@@ -3132,7 +3133,7 @@ function r3Burst(x,y,z,n,col){ let c = 0; G3.col.set(col); for(let k=0;k<G3.part
 /* compile every shader and upload every texture before the run starts, so nothing new appears mid-run */
 function r3Warm(){
  const T = G3.T, made = [];
- ['car','car','taxi','taxi','micro','tuk','tuk','cart','bar','bar','bar','ban','ban','ban','wall','pwheart','pwmagnet','pwsand','pwplane','pw'+(S.ride||'scooter')].forEach(k=>{ const g = r3Make({k}); g.position.set(0,0,-20); made.push([k,g]); });
+ ['car','car','taxi','taxi','micro','tuk','tuk','cart','bar','bar','bar','ban','ban','ban','wall','pwheart','pwmagnet','pwsand','pwplane','pwscooter','pwskate','pwbike','pwhover'].forEach(k=>{ const g = r3Make({k}); g.position.set(0,0,-20); made.push([k,g]); });
  const fin = r3Make({k:'fin'}); fin.position.set(0,0,-30); made.push(['fin'+S.lang, fin]);
  const fake = {lanes:[{lane:-1,txt:'A',ok:true},{lane:0,txt:'B',ok:false},{lane:1,txt:'C',ok:false}]}; const gm = r3Make({k:'gate', g:fake}); gm.position.z = -25;
  [G3.fac[0].day,G3.fac[1].day,G3.fac[2].day,G3.fac[0].night,G3.fac[1].night,G3.fac[2].night,G3.coinTex,G3.glowTex].forEach(t=>{ try{ G3.ren.initTexture(t); }catch(e){} });

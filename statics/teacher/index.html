@@ -60,7 +60,7 @@ const TX = {
  ar:{h1:'لوحة المدرس', sub:'نتايج طلبتك في لعبة الاستاتيكا', tName:'اسمك زي ما في لينك الطلبة', go:'افتح اللوحة',
   claimH:'اختار رقم سري للوحة', claimP:n=>`أول مرة تفتح اللوحة. اختار رقم من ٤ لـ ٨ أرقام، وهتحتاجه بعد كده بس لو فتحت من موبايل تاني.${n?` فيه ${n} طالب لعبوا لحد دلوقتي.`:''}`, pin:'الرقم السري', save:'حفظ وافتح',
   pinH:'اكتب الرقم السري', bad:'الرقم مش مظبوط', taken:'في حد اختار رقم للاسم ده قبل كده. اكتب الرقم.', shortPin:'الرقم لازم يكون من ٤ لـ ٨ أرقام',
-  setup:'اللوحة لسه بتتجهز. أول ما تتفتح هتلاقي نتايج كل طالب لعب من لينكك، حتى اللي لعبوا قبل كده.', fail:'مفيش اتصال دلوقتي. جرّب تاني كمان شوية.', slow:'محاولات كتير. استنى ربع ساعة وجرّب تاني.',
+  setup:'اللوحة لسه بتتجهز. أول ما تشتغل، أي طالب يلعب من لينكك هتلاقي نتيجته هنا.', fail:'مفيش اتصال دلوقتي. جرّب تاني كمان شوية.', slow:'محاولات كتير. استنى ربع ساعة وجرّب تاني.',
   kids:'طالب', qs:'سؤال اتجاوب', right:'إجابات صح', lessons:'مستوى الفصل في كل درس', students:'الطلبة',
   thName:'الطالب', thLast:'آخر مرة', thPct:'الصح', thWeak:'أضعف درس', thStages:'المراحل',
   noName:'من غير اسم', none:'لسه مفيش طلبة لعبوا من لينكك. ابعت لهم اللينك ده:', copy:'انسخ لينك الطلبة', copied:'اتنسخ ✓', refresh:'تحديث', out:'تغيير المدرس',
@@ -69,7 +69,7 @@ const TX = {
  en:{h1:'Teacher dashboard', sub:"Your students' results in the Statics game", tName:'Your name as in the student link', go:'Open dashboard',
   claimH:'Choose a PIN for your dashboard', claimP:n=>`First time here. Pick 4 to 8 digits; you only need it again on another phone.${n?` ${n} students have played so far.`:''}`, pin:'PIN', save:'Save and open',
   pinH:'Enter your PIN', bad:'Wrong PIN', taken:'A PIN was already set for this name. Enter it.', shortPin:'PIN must be 4 to 8 digits',
-  setup:'The dashboard is being set up. Once it is on, you will see every student who played from your link, including earlier plays.', fail:'No connection right now. Try again in a bit.', slow:'Too many tries. Wait 15 minutes.',
+  setup:'The dashboard is being set up. Once it is on, every student who plays from your link shows up here.', fail:'No connection right now. Try again in a bit.', slow:'Too many tries. Wait 15 minutes.',
   kids:'students', qs:'questions answered', right:'right answers', lessons:'Class level per lesson', students:'Students',
   thName:'Student', thLast:'Last played', thPct:'Right', thWeak:'Weakest lesson', thStages:'Stages',
   noName:'No name', none:'No students have played from your link yet. Send them this link:', copy:'Copy student link', copied:'Copied ✓', refresh:'Refresh', out:'Change teacher',
@@ -112,7 +112,7 @@ async function start(){
  if(r.why==='slow') return msg(`<p class="err">${T().slow}</p>`);
  msg(`<p class="err">${T().fail}</p>`);
 }
-function linkBox(){ return `<h2 style="margin-top:14px">${T().studLink}</h2><div class="link" id="sl">${esc(studentLink())}</div><button class="btn ghost" id="cp">${T().copy}</button>`; }
+function linkBox(){ return `<h2 style="margin-top:14px">${T().studLink}</h2><div class="link" id="sl">${esc(decodeURI(studentLink()))}</div><button class="btn ghost" id="cp">${T().copy}</button>`; }
 function wireCopy(){ const b = document.getElementById('cp'); if(!b) return; b.onclick = async () => { try{ await navigator.clipboard.writeText(studentLink()); }catch(e){ const r = document.createRange(); r.selectNode(document.getElementById('sl')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); } b.textContent = T().copied; }; }
 const cls = p => p < 50 ? 'weak' : p < 75 ? 'mid' : '';
 function render(){
