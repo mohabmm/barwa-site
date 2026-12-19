@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <script>/* دخول بكود المدرس: نسخة GitHub بتروح لـ Vercel، وعلى Vercel لو الجهاز مالوش كود شغال بيروح لصفحة الكود */(function(){var h=location.hostname;if(/github\.io$/i.test(h)){location.replace("https://qureo-practice-zeyo.vercel.app"+location.pathname.replace(/^\/qureo-practice/,"")+location.search+location.hash);return}if(!/\.vercel\.app$/i.test(h)||!window.fetch)return;fetch("/api/access?g=statics",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.ok===false)location.replace("/gate/?g=statics"+location.hash)}).catch(function(){})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pyramid Escape · Statics Run</title>
-<meta name="description" content="A 5-minute-a-mission game for 2nd secondary Statics (language schools): resultant of two forces, resolution, equilibrium and Lami's rule.">
-<meta property="og:title" content="Statics Run · Unit 1">
-<meta property="og:description" content="4 missions, 5 minutes each. Forces, resultant, resolution, equilibrium.">
+<title>Physics on the Street · Statics</title>
+<meta name="description" content="Walk an Egyptian street by the Nile and fix people's problems with forces: 2nd secondary Statics, lessons 1-1 to 1-4.">
+<meta property="og:title" content="Physics on the Street · Statics">
+<meta property="og:description" content="Help the street with forces, post the videos, collect followers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -323,6 +323,55 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .relics b{font-family:var(--display);font-weight:400;font-size:18px;white-space:nowrap} .relics span{display:flex;gap:6px;flex-wrap:wrap} .relics em{font-style:normal;font-size:13px;color:var(--muted)}
 .failm{margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFE4DD;color:#7A1F12;font-weight:700;font-size:14px}
 .ending{margin-top:16px;padding:16px;background:var(--yellow);color:#141622} .ending h2{font-size:24px} .ending p{margin-top:4px;font-weight:600}
+/* ===== Living street ===== */
+#wv{position:fixed;inset:0;overflow:hidden;background:#EEDFC0;touch-action:none;user-select:none;-webkit-user-select:none}
+#wc{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.whud{position:absolute;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 8px 0;pointer-events:none}
+.whud>*{pointer-events:auto}
+.wright{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.wpill{display:inline-flex;align-items:center;gap:4px;min-height:38px;min-width:38px;justify-content:center;padding:4px 9px;border-radius:12px;background:#fff;color:#141622;border:2.5px solid #141622;box-shadow:2px 2px 0 #141622;font-weight:700;font-size:14px}
+.wpill svg.i{width:18px;height:18px}
+.wbrand{font-family:var(--display);font-weight:400;font-size:15px;background:#141622;color:#FFD23F;white-space:nowrap}
+.wfol{background:#FFD23F}
+.wlv{position:absolute;top:calc(56px + env(safe-area-inset-top));inset-inline-start:8px;display:flex;align-items:center;gap:6px;background:rgba(20,22,34,.78);color:#fff;border-radius:10px;padding:3px 8px;font-size:12px;font-weight:700;pointer-events:none}
+.wlv i{display:block;width:54px;height:6px;border-radius:4px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.wlv i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--p);background:#22C77F}
+.wobj{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:10px;max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:10px;background:#fff;color:#141622;border:2.5px solid #141622;border-radius:16px;box-shadow:3px 3px 0 #141622;padding:8px 12px;font-weight:600;font-size:14.5px;line-height:1.45;pointer-events:none}
+.wobj .nav{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#B06CFF,#FF6AA8);color:#fff;font-weight:800;border:2px solid #141622}
+.wsheet{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,22,34,.35);overflow:auto;padding:70px 8px calc(8px + env(safe-area-inset-bottom));touch-action:pan-y;user-select:text;-webkit-user-select:text}
+.wsheet[hidden]{display:none}
+.wcard{width:100%;max-width:520px;background:var(--card);color:var(--ink);border:2.5px solid var(--edge);border-radius:22px;box-shadow:4px 4px 0 var(--shadow);padding:14px;margin-top:auto}
+.wcard .b-ghost{color:var(--ink);background:var(--card2)}
+.wbtns{display:flex;gap:8px;margin-top:14px}
+.wbtns .btn{flex:1}
+.wsay{display:flex;gap:10px;align-items:flex-start;margin:8px 0 4px}
+.wsay b{display:block;font-size:13.5px;color:var(--muted)}
+.wsay p{font-size:17px;font-weight:600;line-height:1.55;margin-top:2px}
+.pt{flex:0 0 56px;width:56px;height:56px;border-radius:50%;border:2.5px solid #141622}
+.pt.big{width:84px;height:84px;flex-basis:84px}
+.wchat .wchatH{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.wchat .wchatH b{display:block}.wchat .wchatH span{font-size:13px;color:var(--muted)}
+.wchat .msg{background:var(--card2);border-radius:16px;border-start-start-radius:4px;padding:10px 12px;margin:6px 0;font-size:16px;line-height:1.55;animation:pop .25s ease-out;width:fit-content;max-width:92%}
+.wtask{display:flex;gap:10px;align-items:flex-start}
+.wtask p{font-size:15.5px;font-weight:600;line-height:1.5;margin-top:4px}
+.scw{margin-top:10px;border:2.5px solid #141622;border-radius:16px;overflow:hidden;box-shadow:3px 3px 0 #141622;background:#3E95DB}
+#scv{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:none}
+#sread{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;direction:ltr;margin-top:10px}
+#sread span{display:inline-flex;gap:6px;align-items:baseline;padding:4px 10px;border-radius:999px;border:2px solid var(--edge);background:var(--card2);font-weight:700;font-size:14px}
+#sread i{font-style:normal;color:var(--muted);font-size:12.5px}
+#sctl{display:grid;gap:4px;margin-top:6px}
+#sctl .ctl{grid-template-columns:auto 1fr auto;align-items:center;gap:10px;direction:ltr}
+#sctl .ctl span{font-weight:800;color:var(--ink);min-width:16px}
+#sctl .ctl b{min-width:52px;text-align:end}
+.wq{margin-top:10px}
+.wpost{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:linear-gradient(135deg,#141622,#2B2F55);color:#fff}
+.wpost .stk{font-size:40px;width:64px;height:64px;display:grid;place-items:center;background:#fff;border-radius:16px;border:2.5px solid #FFD23F;transform:rotate(-6deg)}
+.wpost b{display:block;font-size:16px;line-height:1.45}.wpost span{font-size:13px;opacity:.8}
+.wh{font-size:28px}.wsub{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.wtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.wtabs button{min-height:40px;padding:4px 12px;border-radius:10px;border:2px solid var(--edge);background:var(--card2);font-weight:700;color:var(--ink)}
+.wtabs button.on{background:var(--yellow);color:#141622}
+.wcard .next2{margin-top:12px}
 </style>
 
 </head>
@@ -392,6 +441,7 @@ function incline(){
   ${arrow(132,92,105,108,COL.c)}<text x="80" y="104" class="flab" style="fill:${COL.c}">?</text>
  </svg>`;
 }
+
 
 /* ============ Content: ministry book «Mathematics Applications» / «تطبيقات الرياضيات», 2nd secondary, first term, Unit 1: Statics ============
    Math stays in the same symbols in both languages (R, F, θ, cos…), like the diagrams.
@@ -529,6 +579,7 @@ const EX_AR = {}; for(const k in EXPLAIN_AR) EX_AR[k] = EXPLAIN_AR[k].map(c=>({.
 // steps/vs/chips content inside v() is bidi'd at render time
 const CONTENT = {en:{M:MISSIONS_EN, E:EXPLAIN_EN}, ar:{M:MISSIONS_AR, E:EX_AR}};
 
+
 /* ============ UI words in both languages ============ */
 const T = {
  en:{
@@ -598,7 +649,7 @@ const quip = s => (S.lang==='en' && isAr(s)) ? `<span class="arq" dir="rtl">${s}
 
 /* ============ State & storage ============ */
 const KEY = 'statics-u1-v1';
-const def = () => ({xp:0, streak:0, last:null, done:{}, sound:true, u2:null, contact:false, cval:null, interests:{video:false, u2:false}, pending:[], dev:null, test:false, lang:null, seenIntro:false, daily:null, relics:{}});
+const def = () => ({xp:0, streak:0, last:null, done:{}, sound:true, u2:null, contact:false, cval:null, interests:{video:false, u2:false}, pending:[], dev:null, test:false, lang:null, seenIntro:false, px:null, py:null});
 let S = def(), run = null, u2step = null, cmode = 'phone';
 function fix(o){ o.interests = {...def().interests, ...(o.interests||{})}; return o; }
 function load(){ try{ const r = localStorage.getItem(KEY); if(r) return fix({...def(), ...JSON.parse(r)}); }catch(e){} return def(); }
@@ -682,296 +733,6 @@ function confetti(n){
  }
 }
 
-/* ============ Labs: learn by doing. Each lab = a scene you drag + goals that unlock in order ============ */
-const clamp = (x,a,b) => Math.max(a, Math.min(b, x));
-const snapTo = (x,s) => Math.round(x/s)*s;
-const fmt = n => { const r = Math.round(n*10)/10; return (Math.abs(r)<0.05 ? 0 : r).toString(); };
-const deg = r => r*180/Math.PI;
-const P = (x,y) => `${x.toFixed(1)},${y.toFixed(1)}`;
-const txt = (x,y,s,cls,extra) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${cls||'flab'}" text-anchor="middle" ${extra||''}>${s}</text>`;
-const handle = (x,y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="20" class="hring"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" class="hdl"/>`;
-const arcAt = (ox,oy,r,a1,a2) => { const x1=ox+r*Math.cos(rad(a1)), y1=oy-r*Math.sin(rad(a1)), x2=ox+r*Math.cos(rad(a2)), y2=oy-r*Math.sin(rad(a2)); return `<path d="M${P(x1,y1)} A${r} ${r} 0 ${Math.abs(a2-a1)>180?1:0} ${a2>a1?0:1} ${P(x2,y2)}" class="arc"/>`; };
-const VB = '0 0 320 220';
-const ankh = (x,y) => `<g class="glyphs"><ellipse cx="${x}" cy="${y}" rx="5" ry="7"/><line x1="${x}" y1="${y+7}" x2="${x}" y2="${y+26}"/><line x1="${x-9}" y1="${y+12}" x2="${x+9}" y2="${y+12}"/></g>`;
-const eye = (x,y) => `<g class="glyphs"><path d="M${x-14} ${y} q14 -12 28 0 q-14 12 -28 0z"/><circle cx="${x}" cy="${y}" r="3.5"/><path d="M${x-4} ${y+6} l-4 12 M${x+6} ${y+5} q6 8 12 6"/></g>`;
-const glyphs = () => ankh(36,30) + eye(268,52) + ankh(292,150);
-const camel = (x,y,dir) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${dir} 1)" class="camel"><ellipse cx="0" cy="0" rx="14" ry="8"/><circle cx="-2" cy="-8" r="6"/><path d="M12 -2 q8 -14 14 -16 l2 4 q-6 2 -10 14z"/><line x1="-8" y1="6" x2="-8" y2="16"/><line x1="8" y1="6" x2="8" y2="16"/></g>`;
-
-const LAB = {
- /* 1-1 Two tugboats pull a ship: angle between the ropes decides the resultant */
- tug:{
-  init:()=>({th:45}), ctl:[{k:'th',min:0,max:180,step:5,u:'°'}],
-  calc:(v,p)=>{ const r = rad(v.th); const R = Math.sqrt(p.F1*p.F1+p.F2*p.F2+2*p.F1*p.F2*Math.cos(r)); const al = R<1e-6?0:deg(Math.atan2(p.F2*Math.sin(r), p.F1+p.F2*Math.cos(r))); return {R, al}; },
-  read:(v,c,p)=>[['θ',v.th+'°'],['R',fmt(c.R)+' N'],['α',fmt(c.al)+'°']],
-  draw:(v,c,p)=>{
-   const ox=104, oy=134, s=Math.min(2.2, 160/(p.F1+p.F2));
-   const r = rad(v.th), f1=[ox+p.F1*s, oy], f2=[ox+p.F2*s*Math.cos(r), oy-p.F2*s*Math.sin(r)], rt=[f1[0]+f2[0]-ox, f1[1]+f2[1]-oy];
-   let g = `<rect x="0" y="0" width="320" height="220" class="wallbg"/>`;
-   for(let k=0;k<6;k++) g += `<line x1="0" y1="${18+k*32}" x2="320" y2="${18+k*32}" class="brick"/>`;
-   g += glyphs();
-   g += `<rect x="0" y="196" width="320" height="24" class="floor"/>`;
-   g += `<line x1="${f1[0].toFixed(1)}" y1="${f1[1].toFixed(1)}" x2="${rt[0].toFixed(1)}" y2="${rt[1].toFixed(1)}" class="dash"/>`;
-   g += `<line x1="${f2[0].toFixed(1)}" y1="${f2[1].toFixed(1)}" x2="${rt[0].toFixed(1)}" y2="${rt[1].toFixed(1)}" class="dash"/>`;
-   g += `<g transform="translate(${ox} ${oy})"><rect x="-34" y="-24" width="40" height="48" rx="3" class="stone"/><path d="M-26 -14h22M-26 -4h16M-26 6h22M-26 16h12" class="carve"/></g>`;
-   if(v.th>0) g += arcAt(ox,oy,24,0,v.th) + txt(ox+38*Math.cos(rad(v.th/2)), oy-38*Math.sin(rad(v.th/2))+5, 'θ', 'flab sm');
-   if(c.R>0.5) g += arrow(ox,oy,rt[0],rt[1],'ink',6);
-   g += arrow(ox,oy,f2[0],f2[1],COL.c,4.5) + arrow(ox,oy,f1[0],f1[1],COL.b,4.5);
-   g += camel(f1[0]+14, f1[1]+2, 1);
-   g += txt((ox+f1[0])/2+6, oy+24, `F₁ = ${p.F1}`, 'flab', `style="fill:${COL.b}"`);
-   const mx=(ox+f2[0])/2, my=(oy+f2[1])/2, ln=Math.hypot(f2[0]-ox,f2[1]-oy)||1, px=-(f2[1]-oy)/ln, py=(f2[0]-ox)/ln;
-   g += txt(clamp(mx-px*22,28,292), clamp(my-py*22+5,14,192), `F₂ = ${p.F2}`, 'flab', `style="fill:${COL.c}"`);
-   if(c.R>0.5){ const rl=Math.hypot(rt[0]-ox,rt[1]-oy)||1; const back=(rt[0]-ox)<-8&&Math.abs(rt[1]-oy)<30; g += back ? txt(clamp(rt[0]-34,40,286), rt[1]-22, `R = ${fmt(c.R)}`, 'flab big') : txt(clamp(rt[0]+(rt[0]-ox)/rl*30,34,286), clamp(rt[1]+(rt[1]-oy)/rl*20+5,14,192), `R = ${fmt(c.R)}`, 'flab big'); }
-   g += handle(f2[0], f2[1]);
-   return g;
-  },
-  drag:(x,y,v)=>{ let a = deg(Math.atan2(134-y, x-104)); if(a<0) a = a<-90 ? 180 : 0; return {th: clamp(snapTo(a,5),0,180)}; },
-  goals:[{ok:(v,c)=>v.th===90},{ok:(v,c)=>v.th===0},{ok:(v,c)=>v.th===180}]
- },
- /* 1-2 A crane rope: one force, two jobs */
- crane:{
-  init:()=>({th:15}), ctl:[{k:'th',min:0,max:90,step:5,u:'°'}],
-  calc:v=>({x:100*Math.cos(rad(v.th)), y:100*Math.sin(rad(v.th))}),
-  read:(v,c)=>[['θ',v.th+'°'],['F cos θ',fmt(c.x)+' N'],['F sin θ',fmt(c.y)+' N']],
-  draw:(v,c)=>{
-   const cx=92, cy=168, s=1.45, tx=cx+c.x*s, ty=cy-c.y*s;
-   let g = `<rect x="0" y="0" width="320" height="220" class="wallbg"/>`;
-   for(let k=0;k<6;k++) g += `<line x1="0" y1="${18+k*32}" x2="320" y2="${18+k*32}" class="brick"/>`;
-   g += `<rect x="0" y="186" width="320" height="34" class="floor"/>`;
-   g += `<rect x="${cx-62}" y="${cy-4}" width="78" height="22" rx="4" class="coffin"/><g transform="rotate(${(-Math.min(v.th,30)/6).toFixed(1)} ${cx} ${cy})"><rect x="${cx-64}" y="${cy-16}" width="82" height="14" rx="6" class="lid"/><circle cx="${cx-48}" cy="${cy-9}" r="5" class="lidface"/></g>`;
-   g += `<line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${cy}" class="dash"/><line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${cx}" y2="${ty.toFixed(1)}" class="dash"/>`;
-   if(c.x>0.5) g += arrow(cx,cy,tx,cy,COL.b,4);
-   if(c.y>0.5) g += arrow(cx,cy,cx,ty,COL.c,4);
-   g += arrow(cx,cy,tx,ty,'ink',5) + arcAt(cx,cy,24,0,v.th);
-   g += txt(clamp(tx,70,290), cy+30, `${fmt(c.x)} N`, 'flab', `style="fill:${COL.b}"`);
-   g += txt(cx-48, clamp(ty,24,140)+4, `${fmt(c.y)} N`, 'flab', `style="fill:${COL.c}"`);
-   g += txt(clamp(tx+(v.th>60?44:6),40,280), clamp(ty-14,16,200), 'F = 100 N', 'flab big');
-   g += handle(tx,ty);
-   return g;
-  },
-  drag:(x,y)=>{ let a = deg(Math.atan2(168-y, x-92)); return {th: clamp(snapTo(a,5),0,90)}; },
-  goals:[{ok:v=>v.th===30},{ok:v=>v.th===60},{ok:v=>v.th===90}]
- },
- /* 1-2 A box on a smooth ramp held by a rope that snaps above 20 N */
- ramp:{
-  init:()=>({th:10}), ctl:[{k:'th',min:0,max:60,step:5,u:'°'}],
-  calc:v=>({a:40*Math.sin(rad(v.th)), n:40*Math.cos(rad(v.th))}),
-  read:(v,c)=>[['θ',v.th+'°'],['W sin θ',fmt(c.a)+' N'],['W cos θ',fmt(c.n)+' N']],
-  draw:(v,c)=>{
-   const t = rad(v.th), Ax=24, Ay=196, Lr=196, Bx=Ax+Lr*Math.cos(t), Ty=Ay-Lr*Math.sin(t);
-   const d=96, Px=Ax+d*Math.cos(t), Py=Ay-d*Math.sin(t), nx=-Math.sin(t), ny=-Math.cos(t), Qx=Px+17*nx, Qy=Py+17*ny, s=1.3;
-   const snap = c.a>20.01;
-   let g = `<rect x="0" y="0" width="320" height="220" class="wallbg"/>`;
-   for(let k=0;k<6;k++) g += `<line x1="0" y1="${18+k*32}" x2="320" y2="${18+k*32}" class="brick"/>`;
-   g += `<polygon points="${P(Ax,Ay)} ${P(Bx,Ay)} ${P(Bx,Ty)}" class="rampf"/><rect x="0" y="196" width="320" height="24" class="floor"/>`;
-   g += `<circle cx="${Bx.toFixed(1)}" cy="${(Ty-4).toFixed(1)}" r="6" class="pulley"/>`;
-   const rx = Qx+16*Math.cos(t), ry = Qy-16*Math.sin(t);
-   if(!snap) g += `<line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${Bx.toFixed(1)}" y2="${(Ty-4).toFixed(1)}" class="rope"/>`;
-   else { const mx=(rx+Bx)/2, my=(ry+Ty-4)/2; g += `<line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(mx-8*Math.cos(t)).toFixed(1)}" y2="${(my+8*Math.sin(t)).toFixed(1)}" class="rope bad"/><line x1="${(mx+8*Math.cos(t)).toFixed(1)}" y1="${(my-8*Math.sin(t)).toFixed(1)}" x2="${Bx.toFixed(1)}" y2="${(Ty-4).toFixed(1)}" class="rope bad"/>`+txt(mx, my-16, '💥', 'flab big'); }
-   g += `<g transform="rotate(${(-v.th).toFixed(1)} ${Qx.toFixed(1)} ${Qy.toFixed(1)})"><rect x="${(Qx-11).toFixed(1)}" y="${(Qy-8).toFixed(1)}" width="22" height="25" rx="3" class="statue"/><path d="M${(Qx-12).toFixed(1)} ${(Qy-8).toFixed(1)} l12 -14 l12 14z" class="nemes"/><circle cx="${Qx.toFixed(1)}" cy="${(Qy-12).toFixed(1)}" r="5" class="statueface"/></g>`;
-   g += arrow(Qx,Qy,Qx,Qy+40*s,'ink',4);
-   if(c.a>0.5) g += arrow(Qx,Qy,Qx-c.a*s*Math.cos(t),Qy+c.a*s*Math.sin(t),COL.c,4);
-   g += arrow(Qx,Qy,Qx+c.n*s*Math.sin(t),Qy+c.n*s*Math.cos(t),COL.b,3);
-   g += txt(Qx+18, Qy+40*s+14, 'W = 40', 'flab');
-   g += arcAt(Ax,Ay,30,0,v.th);
-   g += `<g class="limit ${snap?'bad':''}"><rect x="216" y="10" width="96" height="26" rx="13"/>${txt(264,28,(snap?'✕ ':'')+'max 20 N','flab sm2')}</g>`;
-   g += handle(Bx, Ty);
-   return g;
-  },
-  drag:(x,y)=>{ let a = deg(Math.atan2(196-y, x-24)); return {th: clamp(snapTo(a,5),0,60)}; },
-  fail:(v,c)=>c.a>20.01,
-  goals:[{ok:v=>v.th===30}]
- },
- /* 1-3 A drone pulled by two cables: add your own thruster so it hovers */
- drone:{
-  init:()=>({x:0,y:0}), ctl:[{k:'x',min:-10,max:10,step:1,u:' N',lab:'X'},{k:'y',min:-10,max:10,step:1,u:' N',lab:'Y'}],
-  calc:v=>{ const X = 6+v.x, Y = 8+v.y; return {X, Y, R:Math.sqrt(X*X+Y*Y)}; },
-  read:(v,c)=>[['ΣX',fmt(c.X)+' N'],['ΣY',fmt(c.Y)+' N'],['R',fmt(c.R)+' N']],
-  draw:(v,c)=>{
-   const ox=150, oy=112, s=8, dx=clamp(c.X*3,-70,70), dy=clamp(-c.Y*3,-55,55), X0=ox+dx, Y0=oy+dy;
-   let g = `<rect x="0" y="0" width="320" height="220" class="wallbg"/><rect x="0" y="168" width="320" height="52" class="pit"/>`;
-   g += `<rect x="0" y="160" width="70" height="12" class="floor"/><rect x="250" y="160" width="70" height="12" class="floor"/>`;
-   for(let k=0;k<3;k++) g += `<path d="M${12+k*6} ${70+k*14} q10 -6 20 0 t20 0" class="wind"/>`;
-   g += `<rect x="0" y="60" width="10" height="50" class="vent"/><rect x="120" y="200" width="60" height="10" class="vent"/>`;
-   g += `<circle cx="${ox}" cy="${oy}" r="24" class="pad"/>`;
-   if(c.R>0.4){ const ln=Math.hypot(dx,dy)||1, ux=-dx/ln, uy=-dy/ln; for(let k=0;k<3;k++){ const ox2=X0+ux*(26+k*4)+(-uy)*(k-1)*8, oy2=Y0+uy*(26+k*4)+(ux)*(k-1)*8; g += `<line x1="${ox2.toFixed(1)}" y1="${oy2.toFixed(1)}" x2="${(ox2+ux*14).toFixed(1)}" y2="${(oy2+uy*14).toFixed(1)}" class="trail"/>`; } }
-   g += `<g class="scarab"><ellipse cx="${X0}" cy="${Y0}" rx="24" ry="9"/><path d="M${X0-14} ${Y0-6} q14 -14 28 0" /><line x1="${X0}" y1="${Y0-9}" x2="${X0}" y2="${Y0+9}"/></g>`;
-   g += arrow(X0,Y0,X0+6*s,Y0,COL.b,4.5) + arrow(X0,Y0,X0,Y0-8*s,COL.c,4.5);
-   if(v.x||v.y) g += arrow(X0,Y0,X0+v.x*s,Y0-v.y*s,COL.m,5);
-   g += txt(X0+6*s+12, Y0-10, '6 N', 'flab', `style="fill:${COL.b}"`) + txt(X0-22, Y0-8*s+4, '8 N', 'flab', `style="fill:${COL.c}"`);
-   g += handle(X0+v.x*s, Y0-v.y*s);
-   return g;
-  },
-  drag:(x,y,v,c)=>{ const X0=150+clamp(c.X*3,-70,70), Y0=112+clamp(-c.Y*3,-55,55); return {x: clamp(Math.round((x-X0)/8),-10,10), y: clamp(Math.round((Y0-y)/8),-10,10)}; },
-  goals:[{ok:(v,c)=>c.X===0},{ok:(v,c)=>c.X===0 && c.Y===0}]
- },
- /* 1-4 A café sign on two strings that snap above 10 N: Lami's rule and the triangle of forces */
- sign:{
-  init:()=>({ph:25}), ctl:[{k:'ph',min:0,max:75,step:5,u:'°'}],
-  calc:v=>({T:5/Math.cos(rad(v.ph))}),
-  read:(v,c)=>[['φ',v.ph+'°'],['T',fmt(c.T)+' N'],['W','10 N']],
-  draw:(v,c,p)=>{
-   const L=92, f=rad(v.ph), kx=128, ky=18+L*Math.cos(f), a1=kx-L*Math.sin(f), a2=kx+L*Math.sin(f), snap=c.T>10.01;
-   let g = `<rect x="0" y="0" width="320" height="220" class="wallbg"/><rect x="0" y="0" width="320" height="18" class="ceil"/><rect x="0" y="196" width="320" height="24" class="pit"/>`;
-   for(let k=0;k<16;k++) g += `<line x1="${k*20}" y1="18" x2="${k*20+10}" y2="8" class="hatch"/>`;
-   g += `<line x1="${a1.toFixed(1)}" y1="18" x2="${kx}" y2="${ky.toFixed(1)}" class="chain ${snap?'bad':''}"/>`;
-   if(!snap) g += `<line x1="${a2.toFixed(1)}" y1="18" x2="${kx}" y2="${ky.toFixed(1)}" class="chain"/>`;
-   else g += `<line x1="${a2.toFixed(1)}" y1="18" x2="${((a2*2+kx)/3).toFixed(1)}" y2="${((18*2+ky)/3).toFixed(1)}" class="chain bad"/>` + txt((a2+kx)/2+10, (18+ky)/2, '💥', 'flab big');
-   const key = (x,y,rot)=>`<g transform="rotate(${rot} ${x} ${y})" class="key"><circle cx="${x}" cy="${y+14}" r="11"/><circle cx="${x}" cy="${y+14}" r="4.5" class="hole"/><rect x="${x-3}" y="${y+24}" width="6" height="34" rx="2"/><rect x="${x+3}" y="${y+46}" width="9" height="5"/><rect x="${x+3}" y="${y+53}" width="6" height="5"/></g>`;
-   g += snap ? key(kx+20, 150, 70) : key(kx, ky, 0);
-   if(!snap){ g += arrow(kx+22, ky+30, kx+22, ky+70, 'ink', 3.4) + txt(kx+36, ky+64, 'W', 'flab'); }
-   g += txt((a1+kx)/2-24, (18+ky)/2+4, fmt(c.T)+' N', 'flab', `style="fill:${snap?'#E5484D':COL.b}"`);
-   if(!snap) g += txt((a2+kx)/2+24, (18+ky)/2+4, fmt(c.T)+' N', 'flab', `style="fill:${COL.b}"`);
-   if(v.ph>0) g += arcAt(kx,ky,22,90,90+v.ph) + txt(kx-10, ky-28, 'φ', 'flab sm');
-   const S0=[260,76], k=5, p1=[S0[0], S0[1]+10*k], p2=[p1[0]+Math.sin(f)*c.T*k, p1[1]-Math.cos(f)*c.T*k], p3=[p2[0]-Math.sin(f)*c.T*k, p2[1]-Math.cos(f)*c.T*k];
-   g += `<rect x="222" y="38" width="92" height="150" rx="10" class="inset"/>` + txt(268, 58, p.tri, 'flab sm');
-   if(!snap){ g += `<g class="tri">${arrow(S0[0],S0[1],p1[0],p1[1],'ink',3)}${arrow(p1[0],p1[1],p2[0]+(v.ph?0:6),p2[1],COL.b,3)}${arrow(p2[0]+(v.ph?0:6),p2[1],p3[0]+(v.ph?0:6),p3[1],COL.b,3)}</g>`; g += txt(S0[0]-12, (S0[1]+p1[1])/2+4, 'W', 'flab sm'); }
-   else g += txt(268, 120, '✕', 'flab big', 'style="fill:#E5484D"');
-   g += handle(a2, 18);
-   return g;
-  },
-  drag:(x)=>({ph: clamp(snapTo(deg(Math.asin(clamp((x-128)/92,0,0.999))),5),0,75)}),
-  fail:(v,c)=>c.T>10.01,
-  goals:[{ok:v=>v.ph===0},{ok:v=>v.ph===60}]
- }
-};
-
-/* Which steps each station has: story → lab(s) → notes → 3 exam-style checks */
-const JOURNEY = {
- m1:[{k:'story'},{k:'choice'},{k:'lab',id:'tug'},{k:'notes'},{k:'q',i:3},{k:'q',i:4},{k:'q',i:1}],
- m2:[{k:'story'},{k:'choice'},{k:'lab',id:'crane'},{k:'lab',id:'ramp'},{k:'notes'},{k:'q',i:0},{k:'q',i:2},{k:'q',i:3}],
- m3:[{k:'story'},{k:'choice'},{k:'lab',id:'drone'},{k:'notes'},{k:'q',i:0},{k:'q',i:1},{k:'q',i:4}],
- m4:[{k:'story'},{k:'choice'},{k:'lab',id:'sign'},{k:'notes'},{k:'q',i:2},{k:'q',i:3},{k:'q',i:4}]
-};
-/* Daily puzzle: new numbers every day, seeded by the date */
-function dailyParams(){
- const d = today(); let h = 0; for(const ch of d) h = (h*31 + ch.charCodeAt(0)) >>> 0;
- const pairs = [[30,40],[50,50],[20,20],[30,30],[40,40],[60,80],[50,120]], angs = [60,90,120];
- const [F1,F2] = pairs[h % pairs.length], th = angs[(h>>3) % angs.length];
- const R = Math.sqrt(F1*F1+F2*F2+2*F1*F2*Math.cos(rad(th)));
- return {F1, F2, th, R};
-}
-
-/* ============ Adventure words: Pyramid Escape with Zizo ============ */
-Object.assign(T.en, {
- title:'Pyramid Escape · Statics Run', brand:'Pyramid Escape',
- world:'Pyramid Escape', worldSub:'School trip · Unit 1 · Statics',
- heroP:'You fell into a secret chamber under the pyramid and the bus leaves at 4. Crack 4 force locks and get out.',
- ctaCont:n=>`Continue: ${n}`, ctaStart:'Enter chamber 1', ctaAgain:'Replay a chamber',
- introH:'School trip. Giza. You wandered off for ONE photo.', introP:'The floor opened and now you\'re in a secret chamber under the pyramid. Phone at 12%. Zizo, your phone\'s way-too-honest assistant, is awake. Every door here is locked by forces. Crack them before the bus leaves without you.', introGo:'Let\'s get out',
- ST:['The Camel Gate','The Coffin Room','Wind Bridge','The Golden Key'],
- BOSS:['Gate Guardian','The Awake Mummy','Bridge Bat','Mini Sphinx'],
- STORY:[
-  'Chamber 1. A massive stone door blocks the way. Two camels are tied to it with ropes. Zizo: "Bro, the resultant has to be exact or this door isn\'t moving." You pick the angle between the ropes.',
-  'Chamber 2. A coffin with a heavy lid, and the way out is inside it. The rope always pulls 100 N, but the angle decides how much lifts and how much drags. After that, a statue has to go up a ramp on a rope that snaps easily.',
-  'Chamber 3. A golden scarab platform floats over a pit. Two air vents push it, one east and one north, so it keeps drifting. Your phone has a fan (don\'t ask). Make the platform hover dead still, then cross.',
-  'Chamber 4. The last door. The golden key has to hang from two chains for the door to open. The pharaoh wanted it fancy, so the chains go wide. But each chain snaps above 10 N, and the key falls into the pit.'
- ],
- CHOICE:[
-  {q:'Before you start, there\'s a weird sound behind the wall.', a:['Go check it out','Ignore it, focus'], r:['It was a cat 😂 next to a tiny golden scarab. You took it.','Zizo: "Respect, focus mode." And you found an Eye of Horus on the floor.'], relic:['🪲','👁️']},
-  {q:'The coffin has hieroglyphs on it.', a:['Take a photo','Touch them'], r:['Zizo translated it: "Whoever gets components gets through." You found a pharaoh ring.','The floor shook a bit 😬 but an old papyrus fell out.'], relic:['💍','📜']},
-  {q:'Zizo: "Battery at 7%, chief."', a:['Turn off the flashlight','Move fast'], r:['Smart. Battery saved, and a battery-shaped amulet appeared? Weird. Took it.','Speedrun mode. You grabbed a sun disk on the way.'], relic:['🔋','☀️']},
-  {q:'Two chains in front of you: gold and copper.', a:['Gold, obviously','Copper'], r:['Fancy but heavy. You found a tiny crown.','Practical king. Inside a jar: a small treasure.'], relic:['👑','🏺']}
- ],
- relicsH:'Your treasures', noRelics:'Nothing yet. Every chamber hides one.',
- lesson:n=>`Book lesson ${n}`, letsGo:'Crack the lock', stationN:n=>`Chamber ${n}`, choiceGo:'Keep going',
- friction:'The Slide', frictionSub:'Friction · lessons 1-5 & 1-6 · soon', soon:'Soon',
- dragHint:'Drag the yellow handle, or use the slider', goalN:(k,n)=>`Lock ${k} of ${n}`, nextGoal:'Next lock', labDone:'Door open', tryMore:'Not yet.',
- hintPre:'Zizo: ', notesH:'Zizo\'s notes', notesP:'What you just did, in the book\'s words. Swipe. (Not cheating. It\'s literally the book.)', gotIt:'Got it. Bring the boss', checkTag:'Boss',
- bossIntro:n=>`${n} woke up! Answer right to hit it. Every mistake costs a heart.`, hit:'Hit! 💥', hurt:'You took a hit 💔', bossHp:'Boss HP', hearts:'Hearts',
- failMsg:'💥 It snapped! Zizo caught it last second. Try again, carefully.',
- w3:'Boss down!', w2:'Boss down!', w1:'You made it… barely 😅', s3:'Zero hearts lost. Not normal.', s2:'One heart gone. Still a W.', s1:'Replay it to take all 3 stars.',
- nextM:'Next chamber', replay:'Replay', home:'Map',
- endH:'You\'re OUT! The bus was literally leaving 🚌', endP:'But Zizo found a second tunnel… full of rough slopes and things that slide. Friction is next.',
- dailyH:'Pharaoh\'s daily riddle', dailyP:'New numbers every day. Keep the streak alive.', dailyDone:'Riddle done. New one tomorrow', dailyGo:'Play today\'s riddle', dailyWin:'Riddle cracked. See you tomorrow',
- u2H:'Part 2: The Slide', u2AskP:'A second secret tunnel: rough slopes, things sliding, μ everywhere. Want in first?', iWant:'Let me in', later:'Later', u2SavedH:'You\'re first in line for Part 2',
- capVidH:'Where do we send the videos when they drop?', privVid:'One message only. No spam, and we never sell your number. Promise.', privU2:'One message when it drops. No spam, promise.',
- LEVELS:['Tourist','Explorer','Tomb raider','Pharaoh\'s pick','Legend','Final boss'],
- BOT:['Ramses Bot','Nefertiti Bot','Tut Bot','Cleo Bot','Sphinx Bot','Rookie Bot'], board:'You vs the bots',
- YES:['W','Let him cook','Big brain','Clean.','Ate that','Zizo is shook','No way 🔥'],
- NO:['Ouch','So close, bro','Happens to legends','Shake it off','The boss is laughing rn'],
- COMBO:{3:'On fire 🔥', 4:'Nobody can stop you', 5:'5 in a row. Legend'},
- LAB:{
-  tug:{name:'Camel Gate', ctl:['Angle between the ropes θ'], goals:[
-   {ask:'The door needs exactly 50 N to move. Set the angle between the camels\' ropes.', hint:'Try a right angle, chief.', win:'The door moved! Right angle: R = √(30² + 40²) = 50 N. Pythagoras went to Giza.'},
-   {ask:'It got stuck halfway! We need the BIGGEST pull possible.', hint:'Both camels, same direction.', win:'BOOM. Same direction: R = F₁ + F₂ = 70 N. Can\'t get bigger than that.'},
-   {ask:'Zizo: "Wait, what if they pull against each other?" Try it.', hint:'Open the angle all the way.', win:'The camels are fighting 😂 Opposite: R = F₂ − F₁ = 10 N. The smallest it can be.'}]},
-  crane:{name:'Coffin lid', ctl:['Rope angle θ'], goals:[
-   {ask:'The lid only lifts with exactly 50 N going UP. Find the rope angle.', hint:'sin of which angle is ½? 👀', win:'Lid lifted! F sin θ = 100 sin 30° = 50 N. The rest drags it sideways.'},
-   {ask:'Now slide the lid off: the sideways part must be exactly 50 N.', hint:'cos of which angle is ½?', win:'F cos θ = 100 cos 60° = 50 N. Same rope, different job.'},
-   {ask:'Make the sideways part disappear completely.', hint:'Straight up, bro.', win:'At 90°, F cos 90° = 0. All 100 N goes up. Inside: the map to the next chamber 🗺️'}]},
-  ramp:{name:'Statue ramp', ctl:['Ramp angle θ'], goals:[
-   {ask:'The statue has to go up the ramp. The rope snaps above 20 N. Make the ramp as STEEP as possible without snapping it.', hint:'W sin θ = 20 and W = 40. So sin θ = ?', win:'Statue\'s up! W sin θ = 40 × sin 30° = 20 N. One click steeper and the rope was gone.'}]},
-  drone:{name:'Scarab platform', ctl:['Your fan: x part','Your fan: y part'], goals:[
-   {ask:'The platform drifts sideways. Stop it: make ΣX = 0.', hint:'The vent pushes 6 N east. Push 6 N west.', win:'ΣX = 6 + (−6) = 0. Sideways drift gone… but it\'s still rising 👀'},
-   {ask:'Now make it dead still: ΣX = 0 and ΣY = 0. Then cross.', hint:'The other vent pushes 8 N north.', win:'It\'s still, you crossed! Your fan = √(6² + 8²) = 10 N, exactly against the vents. Resolve, add, cancel.'}]},
-  sign:{name:'Golden key', ctl:['Chain angle from vertical φ'], word:'', tri:'force triangle', goals:[
-   {ask:'Hang the key first with both chains straight up. How much does each one hold?', hint:'Drag the handle all the way in.', win:'Straight up: each chain holds half, T = 5 N. Nice, but the pharaoh wants it fancier.'},
-   {ask:'The pharaoh wants the chains as WIDE as possible. Each one snaps above 10 N and the key drops into the pit.', hint:'Watch T while you spread them. Stop right before it passes 10.', win:'THE DOOR IS OPEN!! At 60° all three angles are 120°, so Lami says all three forces are equal: T = W = 10 N. See the triangle close?'}]},
-  daily:{name:'Daily riddle', ctl:['Angle between the forces θ'], goals:[
-   {ask:'', hint:'Try 60°, 90° and 120°.', win:'Cracked.'}]}
- },
- dailyAsk:(p)=>`The pharaoh\'s riddle: two forces, ${p.F1} N and ${p.F2} N. Set the angle so the resultant is ${fmt(p.R)} N.`
-});
-Object.assign(T.ar, {
- title:'الهروب من الهرم · الاستاتيكا', brand:'الهروب من الهرم',
- world:'الهروب من الهرم', worldSub:'رحلة المدرسة · الوحدة الأولى · الاستاتيكا',
- heroP:'وقعت في أوضة سرية تحت الهرم والأتوبيس ماشي الساعة ٤. فك ٤ أقفال بالقوى واطلع.',
- ctaCont:n=>`كمّل: ${n}`, ctaStart:'ادخل الأوضة الأولى', ctaAgain:'العب أوضة تاني',
- introH:'رحلة المدرسة. الهرم. وانت بعدت عشان صورة واحدة بس.', introP:'الأرض اتفتحت تحتك ووقعت في أوضة سرية تحت الهرم. الموبايل ١٢٪، وزيزو، المساعد اللي في موبايلك واللي لسانه طويل شوية، صاحي. كل باب هنا مقفول بالقوى. فكّهم قبل ما الأتوبيس يمشي من غيرك.', introGo:'يلا نطلع',
- ST:['بوابة الجمال','أوضة التابوت','جسر الريح','المفتاح الدهب'],
- BOSS:['حارس البوابة','المومياء الصاحية','خفاش الجسر','أبو الهول الصغير'],
- STORY:[
-  'الأوضة الأولى. باب حجر ضخم قافل الطريق، وفيه جملين مربوطين فيه بحبال. زيزو: «يا معلم المحصلة لازم تبقى مظبوطة، غير كده الباب ده مش هيتزحزح». انت اللي هتظبط الزاوية بين الحبلين.',
-  'الأوضة التانية. تابوت عليه غطا تقيل، وطريق الخروج جواه. الحبل بيشد بـ 100 نيوتن دايمًا، بس الزاوية هي اللي بتحدد قد إيه بيرفع وقد إيه بيسحب. وبعدها لازم تطلّع تمثال على منحدر بحبل بيتقطع بسهولة.',
-  'الأوضة التالتة. منصة جعران دهب طايرة فوق حفرة. فيه فتحتين هوا بيزقّوها، واحدة شرق وواحدة شمال، فهي عمالة تزحف. موبايلك فيه مروحة (متسألش). خلّي المنصة ثابتة خالص وعدّي عليها.',
-  'الأوضة الرابعة. آخر باب. المفتاح الدهب لازم يتعلق بسلسلتين علشان الباب يتفتح. الفرعون كان عايزه شيك، يعني السلاسل واسعة، بس كل سلسلة بتتقطع لو الشد عدّى 10 نيوتن، والمفتاح هيقع في الحفرة.'
- ],
- CHOICE:[
-  {q:'قبل ما تبدأ، سامع صوت غريب جاي من ورا الحيطة.', a:['أروح أشوف','أطنّش وأركّز'], r:['طلعت قطة 😂 وجنبها جعران دهب صغير. خدته.','زيزو: «احترام، مود التركيز». ولقيت عين حورس على الأرض.'], relic:['🪲','👁️']},
-  {q:'التابوت عليه كتابة هيروغليفي.', a:['أصوّرها','ألمسها'], r:['زيزو ترجمها: «اللي يفهم المركبات يعدّي». ولقيت خاتم فرعوني.','الأرض اتهزت شوية 😬 بس وقعت منها بردية قديمة.'], relic:['💍','📜']},
-  {q:'زيزو: «الشحن ٧٪ يا كبير».', a:['أقفل الكشاف','أخلّص بسرعة'], r:['حركة ذكية. الشحن اتحفظ، وظهرلك تميمة شكلها بطارية؟ غريبة. خدتها.','مود السرعة. خطفت قرص الشمس وانت معدّي.'], relic:['🔋','☀️']},
-  {q:'قدامك سلسلتين: دهب ونحاس.', a:['الدهب طبعًا','النحاس'], r:['شيك بس تقيلة شوية. لقيت تاج صغير.','عملي يا ملك. وجوه جرّة لقيت كنز صغير.'], relic:['👑','🏺']}
- ],
- relicsH:'كنوزك', noRelics:'لسه مفيش. كل أوضة مخبّية كنز.',
- lesson:n=>`درس ${n} في الكتاب`, letsGo:'يلا نفك القفل', stationN:n=>`أوضة ${n}`, choiceGo:'كمّل',
- friction:'الزحليقة', frictionSub:'الاحتكاك · الدرسين ١-٥ و١-٦ · قريب', soon:'قريب',
- dragHint:'اسحب الدايرة الصفرا، أو استخدم الشريط', goalN:(k,n)=>`قفل ${k} من ${n}`, nextGoal:'القفل اللي بعده', labDone:'الباب اتفتح', tryMore:'لسه.',
- hintPre:'زيزو: ', notesH:'ورقة زيزو', notesP:'اللي انت لسه عامله، بكلام الكتاب. اسحب. (مش غش، ده الكتاب نفسه.)', gotIt:'فهمت، هات الحارس', checkTag:'الحارس',
- bossIntro:n=>`${n} صحي! جاوب صح علشان تضربه، وكل غلطة بقلب.`, hit:'ضربة! 💥', hurt:'خدت ضربة 💔', bossHp:'صحة الحارس', hearts:'قلوبك',
- failMsg:'💥 اتقطعت! زيزو لحقها في آخر ثانية. جرّب تاني بس على مهلك.',
- w3:'الحارس وقع!', w2:'الحارس وقع!', w1:'عدّيت بالعافية 😅', s3:'ولا قلب راح. انت مش طبيعي.', s2:'قلب واحد راح. برضو كسبان.', s1:'عيدها وخد التلات نجوم.',
- nextM:'الأوضة اللي بعدها', replay:'عيدها', home:'الخريطة',
- endH:'طلعت!! الأتوبيس كان بيتحرك فعلًا 🚌', endP:'بس زيزو لقى نفق تاني… كله منحدرات خشنة وحاجات بتتزحلق. الاحتكاك جاي.',
- dailyH:'لغز الفرعون اليومي', dailyP:'أرقام جديدة كل يوم. خلّي الستريك شغال.', dailyDone:'حلّيت لغز النهارده. لغز جديد بكرة', dailyGo:'العب لغز النهارده', dailyWin:'اللغز اتحل. نشوفك بكرة',
- u2H:'الجزء التاني: الزحليقة', u2AskP:'نفق سري تاني: منحدرات خشنة، وحاجات بتتزحلق، ومعامل احتكاك في كل حتة. عايز تبقى أول واحد يدخل؟', iWant:'أيوه دخّلني', later:'بعدين', u2SavedH:'انت أول واحد في الطابور للجزء التاني',
- capVidH:'نبعتلك الفيديوهات فين أول ما تنزل؟', privVid:'رسالة واحدة بس. مفيش سبام، ورقمك مش هيروح لحد، وعد.', privU2:'رسالة واحدة لما ينزل. مفيش سبام، وعد.',
- LEVELS:['سايح','مستكشف','صايد مقابر','حبيب الفرعون','أسطورة','الأسطورة نفسها'],
- BOT:['رمسيس بوت','نفرتيتي بوت','توت بوت','كليو بوت','أبو الهول بوت','روكي بوت'], board:'انت ضد الروبوتات',
- YES:['عاش يا وحش','إيه الجمدان ده','يا بني انت عبقري','قفشتها','ده شغل عالي','نايس يا برو','الحارس بيعيط 😂'],
- NO:['آه، دي وجعت','قرّبت يا معلم','بتحصل للكبار','ولا يهمك، ركّز','الحارس بيضحك عليك دلوقتي'],
- COMBO:{3:'انت داخل نار 🔥', 4:'محدش قادر عليك', 5:'خمسة ورا بعض! ليفل أسطورة'},
- LAB:{
-  tug:{name:'بوابة الجمال', ctl:['الزاوية بين الحبلين θ'], goals:[
-   {ask:'الباب محتاج 50 نيوتن بالظبط علشان يتزحزح. ظبّط الزاوية بين حبلين الجملين.', hint:'جرّب زاوية قائمة يا معلم.', win:'الباب اتحرك! زاوية قائمة: $R = √(30² + 40²) = 50$ نيوتن. فيثاغورث نزل الهرم.'},
-   {ask:'الباب علّق في النص! عايزين أكبر شدة ممكنة.', hint:'خلّي الجملين يشدّوا في نفس الاتجاه.', win:'بوووم! نفس الاتجاه: $R = F₁ + F₂ = 70$ نيوتن. أكبر من كده مفيش.'},
-   {ask:'زيزو: «استنى، لو شدّوا عكس بعض يحصل إيه؟» جرّب.', hint:'افتح الزاوية على الآخر.', win:'الجملين بيتخانقوا 😂 عكس بعض: $R = F₂ − F₁ = 10$ نيوتن. أصغر محصلة ممكنة.'}]},
-  crane:{name:'غطا التابوت', ctl:['زاوية الحبل θ'], goals:[
-   {ask:'الغطا مش هيترفع غير بـ 50 نيوتن لفوق بالظبط. لاقي زاوية الحبل.', hint:'جا أنهي زاوية بنص؟ 👀', win:'الغطا اترفع! $F sin θ = 100 sin 30° = 50$ نيوتن، والباقي بيسحب على الجنب.'},
-   {ask:'دلوقتي زقّ الغطا على الجنب: المركبة الأفقية لازم تبقى 50 نيوتن بالظبط.', hint:'جتا أنهي زاوية بنص؟', win:'$F cos θ = 100 cos 60° = 50$ نيوتن. نفس الحبل، شغلانة تانية.'},
-   {ask:'خلّي المركبة الأفقية تختفي خالص.', hint:'لفوق على طول يا برو.', win:'عند $90°$: $F cos 90° = 0$. الـ 100 كلهم لفوق. وجوه التابوت لقيت خريطة الأوضة الجاية 🗺️'}]},
-  ramp:{name:'منحدر التمثال', ctl:['زاوية ميل المنحدر θ'], goals:[
-   {ask:'التمثال لازم يطلع المنحدر، والحبل بيتقطع لو الشد عدّى 20 نيوتن. خلّي المنحدر أعلى ما يمكن من غير ما يتقطع.', hint:'$W sin θ = 20$ و$W = 40$، يعني جا الزاوية كام؟', win:'التمثال طلع! $W sin θ = 40 × sin 30° = 20$ نيوتن. درجة كمان وكان الحبل راح في داهية.'}]},
-  drone:{name:'منصة الجعران', ctl:['مروحتك: المركبة السينية','مروحتك: المركبة الصادية'], goals:[
-   {ask:'المنصة بتزحف على الجنب. وقّف الزحف ده: خلّي $ΣX = 0$.', hint:'الهوا بيزق 6 نيوتن شرق، زقّ انت 6 نيوتن غرب.', win:'$ΣX = 6 + (−6) = 0$. الزحف على الجنب وقف… بس لسه بتطلع لفوق 👀'},
-   {ask:'خلّيها ثابتة خالص: $ΣX = 0$ و$ΣY = 0$، وبعدين عدّي.', hint:'الفتحة التانية بتزق 8 نيوتن شمال.', win:'المنصة وقفت وعدّيت! مروحتك = $√(6² + 8²) = 10$ نيوتن، عكس الهوا بالظبط. حلّل، اجمع، الغي.'}]},
-  sign:{name:'المفتاح الدهب', ctl:['زاوية السلسلة مع الرأسي φ'], word:'', tri:'مثلث القوى', goals:[
-   {ask:'علّق المفتاح الأول بالسلسلتين رأسي. كل سلسلة شايلة كام؟', hint:'اسحب الدايرة لجوه على الآخر.', win:'رأسي: كل سلسلة شايلة نص الوزن، $T = 5$ نيوتن. حلو، بس الفرعون عايزه أشيك.'},
-   {ask:'الفرعون عايز السلاسل واسعة على قد ما نقدر. كل سلسلة بتتقطع لو الشد عدّى 10 نيوتن، والمفتاح هيقع في الحفرة.', hint:'بص على الشد وانت بتوسّع، واقف قبل ما يعدّي 10.', win:'الباب اتفتححح! عند $60°$ التلات زوايا $120°$، وقاعدة لامي بتقول التلات قوى متساوية: $T = W = 10$ نيوتن. شايف المثلث قفل؟'}]},
-  daily:{name:'لغز الفرعون', ctl:['الزاوية بين القوتين θ'], goals:[
-   {ask:'', hint:'جرّب $60°$ و$90°$ و$120°$.', win:'اتحل.'}]}
- },
- dailyAsk:(p)=>`لغز الفرعون: قوتين، ${p.F1} و${p.F2} نيوتن. ظبّط الزاوية بينهم علشان المحصلة تبقى $${fmt(p.R)}$ نيوتن.`
-});
 /* ============ Icons & mascot ============ */
 const I = {
  bolt:'<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"/></svg>',
@@ -1007,6 +768,7 @@ function mascot(mood, cls, style){
 }
 const starsHtml = (n, cls) => `<div class="${cls||'stars'}">${[0,1,2].map(i=>I.star.replace('class="i"', `class="i ${i<n?'':'off'}"`)).join('')}</div>`;
 
+
 /* One interest form: explainer videos or the friction lessons. The student is asked for a number once only */
 function capForm(reason){
  const vid = reason==='video', t = L();
@@ -1040,6 +802,7 @@ function u2card(){
  return capForm('u2');
 }
 
+
 function showCap(){
  const c = document.getElementById('cap'), v = document.getElementById('vslot');
  if(c) c.innerHTML = capForm('video');
@@ -1055,6 +818,7 @@ function addInterest(k){
  if(S.cval) queue('update', {type:S.cval.type, contact:S.cval.v}); else queue('interest', {answer:k});
  return true;
 }
+
 
 function rerenderU2(){
  const old = document.querySelector('.next2:not(#capv)'); if(!old) return;
@@ -1085,439 +849,832 @@ function toast(msg){
 }
 const focusField = () => setTimeout(()=>{ const f = document.getElementById('cfield'); if(f) f.focus(); }, 50);
 
-/* ============ Screens ============ */
+
+/* ============ World words (both languages) ============ */
+const WTX = {
+ en:{
+  title:'Physics on the Street · Statics', brand:'Physics on the Street',
+  fol:'followers', folT:'Your followers', note:'Notebook', noteT:'Your notebook',
+  LV:['Nobody yet','Nano creator','Street famous','Trending in Egypt','Physics legend'],
+  introH:'Physics on the Street',
+  intro:[
+   ['nour','Yooo cousin 👋 It\'s Nour. Big summer plan: a TikTok page called <b>Physics on the Street</b>.'],
+   ['nour','Our street by the Nile is full of people with problems that are literally the statics book. You fix them, I film. Every fix = a video = followers.'],
+   ['nour','Goal: 10K followers before the exam 😂 Tap anywhere to walk. Start with Uncle Hassan at the dock, the one with the <b>!</b> over his head.']
+  ],
+  introGo:'Let\'s go 🎬', skip:'Skip',
+  obj:[ 'Go to Uncle Hassan at the felucca dock 👇', 'Eng. Sara at the construction site needs you', 'Coach Moody at the rowing club is waiting', 'Hajj Fathy\'s lantern shop in the market', 'All done! The ferry is next…' ],
+  objDone:'You fixed the whole street. Legend 🔥',
+  talk:'Talk', help:'Let\'s do it', later:'Later', close:'Close', cont:'Continue', again:'Try again', go:'Pull!', release:'Let go', hang:'Hang it',
+  task:(k,n)=>`Task ${k} of ${n}`, tries:'Hint',
+  quizIntro:'Hold up, one question from the actual exam:', quizN:(k,n)=>`Exam question ${k}/${n}`,
+  T:'True', F:'False', right:['W answer 🔥','Correct, no cap','You\'re cooking','Big brain move'], wrong:['Nah, but it\'s fine','Close one','Lots of people mix that up'],
+  plusF:n=>`+${n} followers`,
+  posted:n=>`Video posted! It\'s blowing up 🔥 +${n} followers`,
+  notesBtn:'Lesson summary', notesH:'Notebook', notesSub:'What you just did, in the book\'s words.', notesEmpty:'Finish a quest and its summary lands here.',
+  gateOpen:'The street is open! Keep going ⬆️',
+  lvUp:(n)=>`New level: ${n}`,
+  sticker:'Sticker', stickers:'Your stickers',
+  lockedGate:'Closed for filming 😅',
+  tLang:'Switched to English',
+  ferryH:'The ferry: Friction (lessons 1-5 and 1-6)', ferryLine:'The ferry is all friction and drama, still getting it ready. Want a message the second it runs?',
+  finalH:'You fixed the whole street 🎉', finalP:'4 lessons, 4 viral videos. Next part: friction, the one everyone gets stuck on.',
+  daily:'Streak', video:'Want this as a video?',
+  ambient:['When\'s the exam again??','Is statics easy? Be honest','Film me for the TikTok pls','I failed resolution last year 💀','Nile breeze is elite today','Bro walking like a main character'],
+  cat:'Meow. (The cat does not care about forces.)',
+  NPC:{hasan:'Uncle Hassan', sara:'Eng. Sara', moody:'Coach Moody', fathy:'Hajj Fathy', ferry:'Ferry captain', nour:'Nour', guard:'Street guard', kid:'Kid', you:'You'},
+  Q:{
+   m1:{ hi:['My felucca is stuck in the mud and my back is done 😩','Karim and his sister Malak will pull it with two ropes. The boat must land exactly on the red ring, any further and it hits Hajj\'s boat.'],
+     tasks:[
+      {ask:'Karim pulls 30 N, Malak pulls 40 N. Set the angle between their ropes so the boat lands on the ring.', hint:'The ring is 50 away. 30, 40, 50… sounds like a right angle?', win:'Right angle! $R = √(30² + 40²) = 50$ N. Pythagoras on the Nile.', short:'Too weak, the boat stopped before the ring.', long:'Too strong! It almost hit Hajj\'s boat 😬', side:'Wrong direction, it drifted off.'},
+      {ask:'Now both pull 30 N. The ring is 30 away. What angle?', hint:'Two equal forces: $R = 2F cos(θ/2)$. You need $cos(θ/2) = 1/2$.', win:'$θ = 120°$, so $R = 2 × 30 × cos 60° = 30$ N, and R splits the angle in half.', short:'Not enough, close the angle a bit.', long:'Too much, open the angle more.', side:'Off target.'}
+     ], bye:'Ya basha! The boat is free. Kids, film this 📸', sticker:'⛵', stName:'Felucca' },
+   m2:{ hi:['Hey! Two problems on site today and the foreman is on his break 🙄','First: this sand cart has to stop exactly on the yellow line.'],
+     tasks:[
+      {ask:'The rope pulls 40 N. Only the horizontal part moves the cart. Set the rope angle so the cart reaches the line (20 N forward).', hint:'Horizontal part = $F cos θ$. You need $40 cos θ = 20$.', win:'$40 cos 60° = 20$ N forward, and $40 sin 60° ≈ 34.6$ N goes up. That\'s resolution.', short:'Short. Too much of the pull is going up.', long:'Too far! Past the line.', side:''},
+      {ask:'This crate (50 N) is on a smooth ramp at 30°. Pull along the ramp so it doesn\'t move up or down.', hint:'Along the ramp the weight pulls $W sin 30°$.', win:'$W sin 30° = 25$ N down the ramp, you pull 25 up. Perpendicular part $W cos 30°$ is held by the ramp.', short:'Slid down! Pull more.', long:'Went up! Less.', side:''}
+     ], bye:'Respect. You just saved me a whole work day 👷‍♀️', sticker:'🏗️', stName:'Site' },
+   m3:{ hi:['Race day! The start buoy has to be in place.','Two boats are already pulling it. You\'re the third rope.'],
+     tasks:[
+      {ask:'Boat A pulls 6 N east, boat B pulls 8 N north. Drag your rope so the buoy goes to the flag: 10 N straight north.', hint:'You need $ΣX = 0$ and $ΣY = 10$. So your X cancels the 6.', win:'Your rope: $(−6, 2)$. $ΣX = 0$, $ΣY = 10$. Add components, done.', short:'Not there yet.', long:'Overshot.', side:'It went sideways. Check ΣX.'},
+      {ask:'Now keep it dead still for the start: resultant zero.', hint:'Cancel both: your rope must be $(−6, −8)$.', win:'Still! Your rope $= √(6² + 8²) = 10$ N exactly against the other two.', short:'It moved.', long:'It moved.', side:'It moved.'}
+     ], bye:'Race is on! You\'re in the video, captain 🚣', sticker:'🚣', stName:'Rowing' },
+   m4:{ hi:['Welcome welcome! Ramadan lanterns season, and I need help with two big ones 🏮','The lantern is 10 N and this string holds 10 N max. Careful.'],
+     tasks:[
+      {ask:'Hang it with two equal strings from the two walls, as high as possible without snapping a string.', hint:'Each string: $T = W / (2 cos φ)$. It snaps above 10.', win:'At $φ = 60°$: $T = 10 / (2 × 0.5) = 10$ N, the max. Any higher and it snaps.', short:'Safe, but it can go higher.', long:'SNAP! 😱 Hajj caught it. Lower the angle.', side:''},
+      {ask:'Now a 10 N lantern on one string. Push it sideways so the string tilts 45° to fit the camera frame.', hint:'Three forces in equilibrium: $tan φ = P / W$.', win:'$P = W tan 45° = 10$ N, and the string pulls $√(10² + 10²) ≈ 14.1$ N. Triangle of forces.', short:'Not enough tilt.', long:'Too much tilt.', side:''}
+     ], bye:'May God bless you! Take one lantern on the house 🌙', sticker:'🏮', stName:'Lantern' }
+  },
+  guard:['Closed for filming, finish with Uncle Hassan first 😅','Hold on, Eng. Sara first','Coach Moody first, then you pass','Hajj Fathy first, then the ferry'],
+  scn:{F1:'F₁', F2:'F₂', you:'You', flag:'Flag', line:'Line'}
+ },
+ ar:{
+  title:'فيزيا في الشارع · الاستاتيكا', brand:'فيزيا في الشارع',
+  fol:'متابع', folT:'متابعينك', note:'الكشكول', noteT:'الكشكول بتاعك',
+  LV:['لسه محدش يعرفك','نانو إنفلونسر','مشهور في الحتة','تريند مصر','أسطورة الفيزيا'],
+  introH:'فيزيا في الشارع',
+  intro:[
+   ['nour','ازيك يا ابن خالتي 👋 أنا نور. عندي خطة للصيف: صفحة تيك توك اسمها <b>فيزيا في الشارع</b>.'],
+   ['nour','شارعنا اللي على النيل مليان ناس عندهم مشاكل هي حرفياً كتاب الاستاتيكا. إنت تحل وأنا أصوّر. كل حل يبقى فيديو، وكل فيديو يجيب متابعين.'],
+   ['nour','الهدف ١٠ آلاف متابع قبل الامتحان 😂 دوس في أي حتة علشان تمشي. ابدأ بعم حسن عند المرسى، اللي فوق راسه <b>!</b>']
+  ],
+  introGo:'يلا بينا 🎬', skip:'تخطّي',
+  obj:[ 'روح لعم حسن عند مرسى الفلوكة 👇', 'م. سارة في موقع البنا محتاجاك', 'كابتن مودي في نادي التجديف مستنيك', 'محل فوانيس الحاج فتحي في السوق', 'خلصت! المعدية هي اللي جاية…' ],
+  objDone:'إنت ظبطت الشارع كله. أسطورة 🔥',
+  talk:'اتكلم', help:'يلا نحلها', later:'بعدين', close:'قفل', cont:'كمّل', again:'جرّب تاني', go:'شدّوا!', release:'سيبه', hang:'علّقه',
+  task:(k,n)=>`مهمة ${k} من ${n}`, tries:'تلميح',
+  quizIntro:'استنى، سؤال من بتوع الامتحان بجد:', quizN:(k,n)=>`سؤال امتحان ${k}/${n}`,
+  T:'صح', F:'غلط', right:['عاش يا وحش 🔥','صح الصح','إنت فاهمها والله','برنس'], wrong:['لأ، بس عادي','قرّبت','دي بتلخبط ناس كتير'],
+  plusF:n=>`+${n} متابع`,
+  posted:n=>`الفيديو نزل وضرب! 🔥 +${n} متابع`,
+  notesBtn:'ملخص الدرس', notesH:'الكشكول', notesSub:'اللي إنت لسه عامله، بكلام الكتاب.', notesEmpty:'خلّص مهمة وملخصها هيتحط هنا.',
+  gateOpen:'الشارع اتفتح! كمّل لفوق ⬆️',
+  lvUp:(n)=>`لفل جديد: ${n}`,
+  sticker:'ستيكر', stickers:'الستيكرز بتاعتك',
+  lockedGate:'مقفول للتصوير 😅',
+  tLang:'بقت عربي',
+  ferryH:'المعدية: الاحتكاك (الدرسين ١-٥ و١-٦)', ferryLine:'المعدية دي كلها احتكاك ودراما، لسه بنجهّزها. تحب نبعتلك أول ما تشتغل؟',
+  finalH:'إنت ظبطت الشارع كله 🎉', finalP:'٤ دروس و٤ فيديوهات ضربت. الجزء الجاي: الاحتكاك، اللي الكل بيقف عنده.',
+  daily:'ستريك', video:'عايز الشرح ده فيديو؟',
+  ambient:['هو الامتحان إمتى يا جماعة؟؟','الاستاتيكا سهلة بجد؟ قول الحق','صوّرني معاك في التيك توك','أنا شِلت تحليل القوى السنة اللي فاتت 💀','هوا النيل النهارده عالمي','ماشي كأنك البطل يا عم'],
+  cat:'مياو. (القطة مش مهتمة بالقوى خالص)',
+  NPC:{hasan:'عم حسن الريّس', sara:'م. سارة', moody:'كابتن مودي', fathy:'الحاج فتحي', ferry:'ريّس المعدية', nour:'نور', guard:'أمين الشارع', kid:'عيّل', you:'إنت'},
+  Q:{
+   m1:{ hi:['يا ابني الفلوكة غرّزت في الطين، وضهري مش مستحمل 😩','كريم وأخته ملك هيشدّوها بحبلين. لازم تقف على الحلقة الحمرا بالظبط، لو زادت هتخبط في مركب الحاج.'],
+     tasks:[
+      {ask:'كريم بيشد 30 نيوتن، وملك 40 نيوتن. ظبّط الزاوية بين الحبلين علشان الفلوكة توصل الحلقة.', hint:'الحلقة على بعد 50. طب 30 و40 و50… مش فاكرك بزاوية قائمة؟', win:'زاوية قائمة! $R = √(30² + 40²) = 50$ نيوتن. فيثاغورث على النيل.', short:'الشدة ضعيفة، الفلوكة وقفت قبل الحلقة.', long:'زيادة! كانت هتخبط في مركب الحاج 😬', side:'الاتجاه غلط، راحت بعيد.'},
+      {ask:'دلوقتي الاتنين بيشدوا 30 نيوتن. الحلقة على بعد 30. الزاوية كام؟', hint:'قوتين متساويتين: $R = 2F cos(θ/2)$. يبقى عايز $cos(θ/2) = 1/2$.', win:'$θ = 120°$، يعني $R = 2 × 30 × cos 60° = 30$ نيوتن، والمحصلة بتنصّف الزاوية.', short:'مش كفاية، قفّل الزاوية شوية.', long:'زيادة، وسّع الزاوية.', side:'مش في الهدف.'}
+     ], bye:'يا باشا! الفلوكة اتحررت. صوّروا يا ولاد 📸', sticker:'⛵', stName:'فلوكة' },
+   m2:{ hi:['أهلاً! عندي مشكلتين في الموقع والريّس في البريك 🙄','الأولى: عربية الرمل دي لازم تقف على الخط الأصفر بالظبط.'],
+     tasks:[
+      {ask:'الحبل بيشد 40 نيوتن، والجزء الأفقي بس هو اللي بيحرك العربية. ظبّط زاوية الحبل علشان توصل الخط (20 نيوتن لقدام).', hint:'المركبة الأفقية $= F cos θ$. عايز $40 cos θ = 20$.', win:'$40 cos 60° = 20$ نيوتن لقدام، و$40 sin 60° ≈ 34.6$ رايحة لفوق. ده تحليل القوى.', short:'قصّرت. جزء كبير من الشد رايح لفوق.', long:'زيادة! عدّت الخط.', side:''},
+      {ask:'الصندوق ده وزنه 50 نيوتن على منحدر أملس زاويته 30°. شدّه موازي للمنحدر بحيث ما يطلعش ولا ينزل.', hint:'الوزن بيشد على المنحدر لتحت بـ $W sin 30°$.', win:'$W sin 30° = 25$ نيوتن لتحت، وإنت شادد 25 لفوق. والمركبة العمودية $W cos 30°$ المنحدر شايلها.', short:'اتزحلق لتحت! شد أكتر.', long:'طلع لفوق! قلّل.', side:''}
+     ], bye:'ريسبكت. إنت وفّرتلي يوم شغل كامل 👷‍♀️', sticker:'🏗️', stName:'موقع البنا' },
+   m3:{ hi:['النهارده السباق! عوامة البداية لازم تبقى في مكانها.','في مركبين بيشدّوها أصلاً، وإنت الحبل التالت.'],
+     tasks:[
+      {ask:'مركب (أ) بيشد 6 نيوتن شرق، ومركب (ب) 8 نيوتن شمال. اسحب حبلك علشان العوامة تروح للعلم: 10 نيوتن شمال على طول.', hint:'عايز $ΣX = 0$ و$ΣY = 10$. يعني الـ X بتاعك يلغي الـ 6.', win:'حبلك $(−6, 2)$. يبقى $ΣX = 0$ و$ΣY = 10$. جمعت المركبات وخلصت.', short:'لسه موصلتش.', long:'عدّيت العلم.', side:'راحت على جنب. بص على ΣX.'},
+      {ask:'دلوقتي ثبّتها مكانها خالص علشان البداية: المحصلة صفر.', hint:'الغي الاتنين: حبلك لازم يبقى $(−6, −8)$.', win:'ثابتة! حبلك $= √(6² + 8²) = 10$ نيوتن عكس الاتنين بالظبط.', short:'اتحركت.', long:'اتحركت.', side:'اتحركت.'}
+     ], bye:'السباق بدأ! إنت في الفيديو يا كابتن 🚣', sticker:'🚣', stName:'تجديف' },
+   m4:{ hi:['أهلاً أهلاً! موسم فوانيس رمضان، ومحتاج مساعدة في اتنين كبار 🏮','الفانوس وزنه 10 نيوتن، والخيط بيستحمل 10 بالكتير. حاسب.'],
+     tasks:[
+      {ask:'علّقه بخيطين متساويين من الحيطتين، على أعلى ارتفاع ممكن من غير ما خيط يتقطع.', hint:'كل خيط: $T = W / (2 cos φ)$. لو عدّى 10 يتقطع.', win:'عند $φ = 60°$: $T = 10 / (2 × 0.5) = 10$ نيوتن، ده الأقصى. أعلى من كده يتقطع.', short:'أمان، بس ينفع يطلع أعلى.', long:'طاخ! الخيط اتقطع 😱 الحاج لحقه. قلّل الزاوية.', side:''},
+      {ask:'فانوس 10 نيوتن متعلق بخيط واحد. زقّه بقوة أفقية لحد ما الخيط يميل 45° ويدخل كادر الكاميرا.', hint:'تلات قوى في اتزان: $tan φ = P / W$.', win:'$P = W tan 45° = 10$ نيوتن، والخيط بيشد $√(10² + 10²) ≈ 14.1$ نيوتن. مثلث القوى.', short:'لسه مميلش كفاية.', long:'مال زيادة.', side:''}
+     ], bye:'ربنا يكرمك! خد فانوس هدية من المحل 🌙', sticker:'🏮', stName:'فانوس' }
+  },
+  guard:['مقفول للتصوير، خلّص مع عم حسن الأول 😅','استنى، م. سارة الأول','كابتن مودي الأول وبعدين تعدّي','الحاج فتحي الأول وبعدين المعدية'],
+  scn:{F1:'F₁', F2:'F₂', you:'إنت', flag:'العلم', line:'الخط'}
+ }
+};
+const WT = () => WTX[S.lang];
+
+/* ============ The street: a living world you walk through ============ */
 const app = document.getElementById('app');
-const unlocked = i => i===0 || !!S.done[MISSIONS_()[i-1].id] || (S.test && /\ball\b/.test(location.hash+location.search));
-const nextIdx = () => { const i = MISSIONS_().findIndex(m=>!S.done[m.id]); return i<0 ? 0 : i; };
-const allDone = () => MISSIONS_().every(m=>S.done[m.id]);
-const LT = id => L().LAB[id];
-
-function header(){
- const t = L();
- return `<header class="top">
-  <div class="logo">${mascot('idle','','width:34px;height:34px')}<span>${t.brand}</span></div>
-  <div class="pills">
-   <button class="pill langb" data-act="lang" aria-label="${t.langAria}" lang="${S.lang==='ar'?'en':'ar'}">${t.langBtn}</button>
-   <div class="pill" title="${t.streakT}"><span class="fl">${I.flame}</span>${num(liveStreak())}</div>
-   <div class="pill" title="${t.ptsT}"><span class="bo">${I.bolt}</span>${num(S.xp)}</div>
-   <button class="pill snd" data-act="sound" aria-label="${S.sound?t.mute:t.soundOn}">${S.sound?I.on:I.off}</button>
-  </div></header>`;
-}
-const NODE_ICON = [
- '<rect x="5" y="3" width="14" height="18" rx="1.5" fill="currentColor"/><path d="M8 7h8M8 11h6M8 15h8" stroke="#fff" stroke-width="1.6"/>',
- '<path d="M8 2h8l3 6-3 14H8L5 8z" fill="currentColor"/><circle cx="12" cy="7" r="2.2" fill="#fff"/>',
- '<ellipse cx="12" cy="13" rx="8" ry="6" fill="currentColor"/><path d="M12 7v12M6 6l3 3M18 6l-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 7v12" stroke="#fff" stroke-width="1.4"/>',
- '<circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11.5 11.5L20 20M16 16l2-2M18.5 18.5l2-2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
+const WW = 760, WH = 1500;
+const QUESTS = [
+ {id:'m1', npc:'hasan', x:192, y:1306, gate:1190, scenes:['boat','boat2']},
+ {id:'m2', npc:'sara',  x:470, y:1078, gate:872,  scenes:['cart','ramp']},
+ {id:'m3', npc:'moody', x:192, y:720,  gate:570,  scenes:['buoy','buoy2']},
+ {id:'m4', npc:'fathy', x:512, y:448,  gate:222,  scenes:['hang','swing']}
 ];
-function home(){
- const t = L(), M = MISSIONS_();
- if(!S.seenIntro){ introScreen(); return; }
- const l = lvl(S.xp), p = Math.round((S.xp % PER_LVL)/PER_LVL*100);
- const ni = nextIdx(), started = Object.keys(S.done).length>0;
- const ctaLabel = allDone() ? t.ctaAgain : started ? t.ctaCont(t.ST[ni]) : t.ctaStart;
- const nodes = M.map((m,i)=>{
-  const ok = unlocked(i), d = S.done[m.id], cur = ok && !d && i===ni;
-  return `<button class="node ${i%2?'r':'l'} ${!ok?'locked':''} ${cur?'cur':''} ${d?'done':''}" data-act="${ok?'go':'locked'}" data-i="${i}">
-   <span class="nb" style="--c:${m.color}"><svg viewBox="0 0 24 24" class="ni">${ok?NODE_ICON[i]:''}</svg>${ok?'':I.lock}</span>
-   <span class="nl"><small>${t.stationN(num(i+1))} · ${m.n}</small><b>${t.ST[i]}</b><em>${d?starsHtml(d.stars):ok?m.topic:t.locked}</em></span></button>`;
- }).join('') + `<button class="node ${M.length%2?'r':'l'} locked fric" data-act="fric"><span class="nb" style="--c:#9AA0B4">${I.lock}</span>
-   <span class="nl"><small>${t.stationN(num(5))}</small><b>${t.friction}</b><em>${t.frictionSub}</em></span></button>`;
- const bots = BOT_PTS.map((b,k)=>[t.BOT[k], b[0], b[1]]);
- const rows = [...bots, [t.me, S.xp, '#FFD23F', true]].sort((a,b)=>b[1]-a[1]).map((r,i)=>`
-  <div class="row ${r[3]?'me':''}"><div class="rk">${num(i+1)}</div>
-   <div><span class="av" style="background:${r[2]}">${r[0][0]}</span><b>${r[0]}</b></div>
-   <div style="display:flex;align-items:center;gap:4px;font-weight:700"><span class="${r[3]?'':'bo'}">${I.bolt}</span>${num(r[1])}</div></div>`).join('');
- const dailyCard = S.done.m1 ? (S.daily===today()
-   ? `<section class="box daily done"><span class="tag">${t.dailyH}</span><p>${I.check}${t.dailyDone}</p></section>`
-   : `<button class="box daily" data-act="daily"><span class="tag">${t.dailyH}</span><b>${t.dailyGo}</b><p>${t.dailyP}</p><span class="go">${I.go}</span></button>`) : '';
- app.innerHTML = `${header()}
- <section class="box hero enter">
-  <div><span class="tag">${t.worldSub}</span><h1 class="disp">${t.world}</h1><p>${t.heroP}</p></div>
-  <div>${mascot('idle','bob')}</div>
-  <div class="lvl"><span>${t.lvl(num(l), lvlName(l))}</span><div class="bar"><i style="width:${p}%"></i></div></div>
-  <button class="btn b-yellow wide cta" data-act="go" data-i="${allDone()?0:ni}">${I.play}${ctaLabel}</button>
- </section>
- ${relicRow()}
- ${dailyCard}
- ${allDone()?u2card():''}
- <div class="map">${nodes}</div>
- <div id="fricslot"></div>
- <h2 class="sec"><span style="color:var(--coral)">${I.trophy}</span>${t.board}</h2>
- <div class="box board">${rows}</div>
- <p class="note">${t.note}</p>`;
- scrollTo(0,0);
+const FERRY = {x:192, y:132};
+const LOOK = {
+ you:  {body:'#2E5BFF', legs:'#1F2A44', skin:'#D9A27A', hair:'#2A1C12', style:'short', pack:'#FFD23F'},
+ hasan:{body:'#8FA3B8', skin:'#A86E45', hair:'#EDEDED', style:'taqiyah', robe:true},
+ sara: {body:'#FF6A4B', legs:'#2A2F45', skin:'#D7A07A', hijab:'#22C77F', helmet:true},
+ moody:{body:'#22C77F', legs:'#1F2A44', skin:'#C4875A', hair:'#1B1B1B', style:'cap', cap:'#FF6A4B'},
+ fathy:{body:'#F1E8D6', skin:'#AD7047', hair:'#9A9A9A', style:'taqiyah', robe:true, beard:true},
+ ferry:{body:'#3D5A80', skin:'#9C6440', hair:'#3a3a3a', style:'cap', cap:'#FFFFFF', robe:true},
+ guard:{body:'#2B3A55', legs:'#1B2436', skin:'#B97C50', hair:'#111', style:'cap', cap:'#2B3A55'},
+ nour: {body:'#B06CFF', legs:'#2A2F45', skin:'#D9A27A', hijab:'#FF6AA8'},
+ w1:{body:'#FFD23F', legs:'#3A3A55', skin:'#C98C60', hair:'#2b2b2b', style:'short'},
+ w2:{body:'#E95D8B', legs:'#2A2F45', skin:'#D8A27C', hijab:'#2E5BFF'},
+ w3:{body:'#4FB3BF', legs:'#2A2F45', skin:'#B97C50', hair:'#1d1d1d', style:'short'},
+ w4:{body:'#F4F1EA', skin:'#9C6440', hair:'#777', style:'taqiyah', robe:true},
+ w5:{body:'#7A5CFF', legs:'#2A2F45', skin:'#E0AE87', hijab:'#FFD23F'},
+ w6:{body:'#FF8A3D', legs:'#1F2A44', skin:'#C4875A', hair:'#3a2414', style:'cap', cap:'#1F2A44'},
+ kid1:{body:'#2E5BFF', legs:'#1F2A44', skin:'#C98C60', hair:'#1b1b1b', style:'short', small:true},
+ kid2:{body:'#FF6AA8', legs:'#2A2F45', skin:'#D8A27C', hair:'#3a2414', style:'pony', small:true}
+};
+const OBST = [
+ [326,1362,116,78],[636,1228,124,140],[636,1398,124,100],[440,1238,70,26],
+ [326,934,116,124],[636,910,124,250],
+ [356,598,124,110],[636,598,124,250],[500,782,62,28],
+ [326,292,112,60],[600,272,140,72],[326,470,92,52],[636,470,124,90],
+ [326,40,150,90],[560,40,200,100]
+];
+const PIERS = [[106,1286,100,36],[96,698,110,38],[96,108,110,44]];
+const allMode = () => S.test && /\ball\b/.test(location.hash+location.search);
+const curK = () => { if(allMode()) return 4; const k = QUESTS.findIndex(q=>!S.done[q.id]); return k<0 ? 4 : k; };
+const minY = () => { const k = curK(); return k>=4 ? 24 : QUESTS[k].gate+16; };
+const LVT = [0,150,400,700,1000];
+const wlvl = xp => { let l = 0; LVT.forEach((v,i)=>{ if(xp>=v) l = i; }); return l; };
+const inR = (x,y,r) => x>=r[0] && x<=r[0]+r[2] && y>=r[1] && y<=r[1]+r[3];
+function walkable(x,y){
+ if(y<minY() || y>WH-10 || x>WW-8) return false;
+ if(x<208 && !PIERS.some(r=>inR(x,y,r))) return false;
+ return !OBST.some(r=>inR(x,y,[r[0]-6,r[1]-4,r[2]+12,r[3]+10]));
 }
-function introScreen(){
- const t = L();
- app.innerHTML = `${header()}
- <section class="box intro enter">
-  <div class="introfig">${svgWrap(LAB.tug.draw({th:60}, LAB.tug.calc({th:60},{F1:30,F2:40}), {F1:30,F2:40}).replace(/<circle[^>]*class="hring"[^>]*\/><circle[^>]*class="hdl"[^>]*\/>/,''))}</div>
-  <span class="tag">${t.worldSub}</span>
-  <h1 class="disp">${t.world}</h1>
-  <h2 class="lead">${t.introH}</h2>
-  <p>${t.introP}</p>
-  <button class="btn b-yellow wide" data-act="intro">${I.play}${t.introGo}</button>
- </section>`;
- scrollTo(0,0);
-}
-const svgWrap = inner => `<svg class="labsvg" viewBox="${VB}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
 
-/* ---------- a station = a list of steps ---------- */
-function startMission(i){
- const m = MISSIONS_()[i];
- run = {m:i, steps:JOURNEY[m.id], si:0, ok:0, nq:JOURNEY[m.id].filter(s=>s.k==='q').length, combo:0, best:0, gain:0, marks:{}, lvlBefore:lvl(S.xp), replay:!!S.done[m.id], hearts:3};
- renderStep();
+/* ---------- People ---------- */
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function person(c,x,y,s,lk,t,walk,face,wave){
+ c.save(); c.translate(x,y); if(lk.small) s *= .8; c.scale(s*(face<0?-1:1), s);
+ const bob = walk ? Math.abs(Math.sin(t*10))*-1.6 : Math.sin(t*2.2)*.6;
+ c.fillStyle='rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(0,0,10,3.6,0,0,7); c.fill();
+ c.translate(0,bob);
+ const sw = walk ? Math.sin(t*10)*4 : 0;
+ if(lk.robe){ c.fillStyle=lk.body; rr(c,-8,-24,16,23,5); c.fill(); c.fillStyle='rgba(0,0,0,.12)'; c.fillRect(-1,-20,2,18); c.fillStyle='#3b2a1e'; c.fillRect(-6+sw*.4,-2,5,2.4); c.fillRect(1-sw*.4,-2,5,2.4); }
+ else{
+  c.fillStyle=lk.legs||'#2A2F45'; rr(c,-6+sw*.5,-11,5,11,2); c.fill(); rr(c,1-sw*.5,-11,5,11,2); c.fill();
+  c.fillStyle='#fff'; c.fillRect(-6.5+sw*.5,-2,6,2.5); c.fillRect(.5-sw*.5,-2,6,2.5);
+ }
+ if(lk.pack){ c.fillStyle=lk.pack; rr(c,-11,-22,7,12,3); c.fill(); }
+ c.fillStyle=lk.body; rr(c,-8,-25,16,15,6); c.fill();
+ c.strokeStyle=lk.skin; c.lineWidth=3.4; c.lineCap='round'; c.beginPath();
+ if(wave){ const a = Math.sin(t*9)*3; c.moveTo(6,-21); c.lineTo(11,-31+a); } else { c.moveTo(6,-21); c.lineTo(8+sw*.3,-13); }
+ c.moveTo(-6,-21); c.lineTo(-8-sw*.3,-13); c.stroke();
+ const hy = -32;
+ if(lk.hijab){ c.fillStyle=lk.hijab; c.beginPath(); c.arc(0,hy+.5,9.6,0,7); c.fill(); c.beginPath(); c.moveTo(-9,hy+2); c.quadraticCurveTo(0,hy+14,9,hy+2); c.fill(); }
+ c.fillStyle=lk.skin; c.beginPath(); c.arc(0,hy,7.4,0,7); c.fill();
+ if(lk.hijab){ c.fillStyle=lk.hijab; c.beginPath(); c.arc(0,hy-1,7.8,Math.PI*1.08,Math.PI*1.92); c.fill(); }
+ else if(lk.style==='short'){ c.fillStyle=lk.hair; c.beginPath(); c.arc(0,hy-1.5,7.6,Math.PI*1.02,Math.PI*1.98); c.fill(); c.fillRect(-7.6,hy-2.4,3,4); }
+ else if(lk.style==='pony'){ c.fillStyle=lk.hair; c.beginPath(); c.arc(0,hy-1.5,7.8,Math.PI*1.0,Math.PI*2.0); c.fill(); c.beginPath(); c.arc(-8,hy+1,3.4,0,7); c.fill(); }
+ else if(lk.style==='cap'){ c.fillStyle=lk.cap; c.beginPath(); c.arc(0,hy-2,7.8,Math.PI,0); c.fill(); c.fillRect(0,hy-3,11,2.6); }
+ else if(lk.style==='taqiyah'){ c.fillStyle='#fff'; c.beginPath(); c.arc(0,hy-3,7,Math.PI,0); c.fill(); c.fillStyle=lk.hair; c.fillRect(-7.4,hy-2,2.2,4); c.fillRect(5.2,hy-2,2.2,4); }
+ if(lk.beard){ c.fillStyle=lk.hair; c.beginPath(); c.arc(0,hy+4,5.4,0,Math.PI); c.fill(); }
+ if(lk.helmet){ c.fillStyle='#FFD23F'; c.beginPath(); c.arc(0,hy-2.5,8.6,Math.PI,0); c.fill(); c.fillRect(-9.6,hy-3.2,19.2,2.4); }
+ c.fillStyle='#1d1d26'; const bl = (Math.floor(t*0.7+x)%5===0 && (t*7%1)<.15) ? .5 : 1.7;
+ c.beginPath(); c.ellipse(2.4,hy,1.3,bl,0,0,7); c.ellipse(-2.6,hy,1.3,bl,0,0,7); c.fill();
+ c.strokeStyle='#5a2b1d'; c.lineWidth=1.1; c.beginPath(); c.arc(0,hy+2.6,2.4,.2,Math.PI-.2); c.stroke();
+ c.restore();
 }
-function startDaily(){
- const p = dailyParams();
- run = {daily:true, steps:[{k:'lab', id:'daily'}], si:0, ok:0, nq:0, combo:0, best:0, gain:0, marks:{}, lvlBefore:lvl(S.xp), replay:false, p};
- renderStep();
+
+/* ---------- Static map (drawn once) ---------- */
+let STAT = null, statPr = 0;
+function palm(c,x,y,r){
+ c.fillStyle='rgba(0,0,0,.12)'; c.beginPath(); c.ellipse(x+6,y+6,r,r*.8,0,0,7); c.fill();
+ for(let k=0;k<7;k++){ const a = k/7*Math.PI*2; c.strokeStyle=k%2?'#2F9E5B':'#3DBA6C'; c.lineWidth=5; c.lineCap='round'; c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+Math.cos(a+.3)*r*.7,y+Math.sin(a+.3)*r*.7,x+Math.cos(a)*r,y+Math.sin(a)*r); c.stroke(); }
+ c.fillStyle='#8B5A2B'; c.beginPath(); c.arc(x,y,3.4,0,7); c.fill();
 }
-function nextStep(){ run.si++; if(run.si >= run.steps.length){ run.daily ? finishDaily() : finish(); } else renderStep(); }
-function renderStep(){
- const st = run.steps[run.si];
- if(st.k==='story') storyScreen();
- else if(st.k==='choice') choiceScreen();
- else if(st.k==='lab') labStart(st.id);
- else if(st.k==='notes') notesScreen();
- else if(st.k==='q'){ prepQ(); play(); }
- scrollTo(0,0);
+function roof(c,x,y,w,h,col,seed){
+ c.fillStyle='rgba(0,0,0,.14)'; c.fillRect(x+7,y+7,w,h);
+ c.fillStyle=col; c.fillRect(x,y,w,h); c.strokeStyle='rgba(0,0,0,.18)'; c.lineWidth=2; c.strokeRect(x+1,y+1,w-2,h-2);
+ c.fillStyle='rgba(255,255,255,.35)'; c.fillRect(x+3,y+3,w-6,3);
+ const n = 1+(seed%3);
+ for(let k=0;k<n;k++){ const tx = x+12+((seed*37+k*41)%Math.max(10,w-28)), ty = y+12+((seed*53+k*29)%Math.max(10,h-28));
+  c.fillStyle='#9AA3AF'; c.beginPath(); c.arc(tx,ty,7,0,7); c.fill(); c.fillStyle='#C7CDD6'; c.beginPath(); c.arc(tx-1.5,ty-1.5,4,0,7); c.fill(); }
+ c.fillStyle='#fff'; c.beginPath(); c.arc(x+w-14,y+h-14,5,0,7); c.fill(); c.strokeStyle='#888'; c.lineWidth=1.2; c.beginPath(); c.moveTo(x+w-14,y+h-14); c.lineTo(x+w-9,y+h-19); c.stroke();
+ c.strokeStyle='rgba(60,60,60,.35)'; c.lineWidth=1; c.beginPath(); c.moveTo(x+8,y+h-26); c.lineTo(x+w*.55,y+h-30); c.stroke();
+ ['#FF6A4B','#2E5BFF','#FFD23F'].forEach((cc,k)=>{ c.fillStyle=cc; c.fillRect(x+14+k*12,y+h-29+k*-.6,6,7); });
 }
-function topbar(){
- const dots = run.steps.map((s,i)=>`<i class="${run.marks[i]===true?'ok':run.marks[i]===false?'no':i<run.si?'ok':i===run.si?'now':''} k-${s.k}"></i>`).join('');
- return `<div class="ptop"><button class="x" data-act="quit" aria-label="${L().exit}">${I.x}</button><div class="prog">${dots}</div>
-  <div class="combo">${run.combo>=2?I.flame+'×'+num(run.combo):''}</div></div>`;
+function label(c,x,y,s){
+ c.save(); c.font='700 13px "Readex Pro", system-ui, sans-serif'; c.textAlign='center'; c.direction = S.lang==='ar'?'rtl':'ltr';
+ const w = c.measureText(s).width+16; c.fillStyle='rgba(20,22,34,.78)'; rr(c,x-w/2,y-11,w,22,11); c.fill();
+ c.fillStyle='#fff'; c.fillText(s,x,y+4.5); c.restore();
 }
-function storyScreen(){
- const t = L(), m = MISSIONS_()[run.m], first = run.steps.find(s=>s.k==='lab');
- const def = LAB[first.id], v0 = def.init(), p0 = labParams(first.id);
- const prev = def.draw(v0, def.calc(v0,p0), p0).replace(/<circle[^>]*class="hring"[^>]*\/><circle[^>]*class="hdl"[^>]*\/>/,'');
- app.innerHTML = `${topbar()}
- <section class="story enter">
-  <span class="tag">${t.stationN(num(run.m+1))} · ${t.lesson(m.n)}</span>
-  <h1 class="disp">${t.ST[run.m]}</h1>
-  <div class="scene still">${svgWrap(prev)}</div>
-  <div class="qhead">${mascot('idle','bob')}<div class="box bubble"><div class="qtext">${t.STORY[run.m]}</div></div></div>
- </section>
- <div class="dock"><button class="btn b-yellow wide" data-act="next">${I.play}${t.letsGo}</button></div>`;
+function drawStatic(c){
+ c.fillStyle='#EEDFC0'; c.fillRect(0,0,WW,WH);
+ c.strokeStyle='rgba(150,120,70,.10)'; c.lineWidth=1;
+ for(let y=0;y<WH;y+=26){ c.beginPath(); c.moveTo(300,y); c.lineTo(WW,y); c.stroke(); }
+ for(let x=300;x<WW;x+=26){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,WH); c.stroke(); }
+ const g = c.createLinearGradient(0,0,190,0); g.addColorStop(0,'#2C74BD'); g.addColorStop(1,'#3E95DB'); c.fillStyle=g; c.fillRect(0,0,192,WH);
+ c.fillStyle='#4E8F4A'; for(let y=8;y<WH;y+=19){ c.fillRect(184+((y*7)%5),y,3,9); c.fillRect(178+((y*3)%6),y+6,2,8); }
+ c.fillStyle='#CBB58A'; c.fillRect(190,0,16,WH); c.strokeStyle='rgba(0,0,0,.15)'; for(let y=0;y<WH;y+=16){ c.beginPath(); c.moveTo(190,y); c.lineTo(206,y); c.stroke(); }
+ c.fillStyle='#5B6272'; c.fillRect(206,0,70,WH);
+ c.strokeStyle='rgba(255,255,255,.75)'; c.lineWidth=2; c.setLineDash([14,14]); c.beginPath(); c.moveTo(241,0); c.lineTo(241,WH); c.stroke(); c.setLineDash([]);
+ c.fillStyle='#D9C7A0'; c.fillRect(276,0,26,WH);
+ // crossings at each quest spot
+ [1298,1078,722,448,132].forEach(y=>{ c.fillStyle='rgba(255,255,255,.85)'; for(let x=210;x<274;x+=12) c.fillRect(x,y-14,7,28); });
+ PIERS.forEach(r=>{ c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(r[0]+4,r[1]+5,r[2],r[3]); c.fillStyle='#A8743F'; c.fillRect(r[0],r[1],r[2],r[3]); c.strokeStyle='rgba(60,30,10,.35)'; c.lineWidth=1.4; for(let x=r[0]+6;x<r[0]+r[2];x+=9){ c.beginPath(); c.moveTo(x,r[1]); c.lineTo(x,r[1]+r[3]); c.stroke(); } });
+ const cols = ['#F3E3C3','#E8B68E','#F6D9A8','#E7C7B5','#DCE3E8','#F0C9A0','#EBD7C0','#D9B99B'];
+ OBST.forEach((r,i)=>{ if(i===3||i===8||(i>=9&&i<=11)) return; roof(c,r[0],r[1],r[2],r[3],cols[i%cols.length],i*7+3); });
+ // cafe (zone 1)
+ c.fillStyle='#7A4A2A'; c.fillRect(440,1238,70,26); c.fillStyle='#FFD23F'; c.fillRect(440,1238,70,6);
+ [[420,1290],[470,1296],[520,1288],[455,1330],[505,1336]].forEach(([x,y])=>{ c.fillStyle='rgba(0,0,0,.12)'; c.beginPath(); c.arc(x+3,y+3,9,0,7); c.fill(); c.fillStyle='#F7F3EA'; c.beginPath(); c.arc(x,y,9,0,7); c.fill(); c.fillStyle='#C8553D'; c.fillRect(x-14,y-3,5,6); c.fillRect(x+9,y-3,5,6); });
+ // construction site (zone 2)
+ c.fillStyle='#E2C38E'; c.fillRect(480,928,150,226);
+ c.strokeStyle='#FF8A3D'; c.lineWidth=4; c.setLineDash([12,8]); c.strokeRect(480,928,150,226); c.setLineDash([]);
+ c.fillStyle='#D1A867'; [[520,960,18],[585,990,24],[560,1120,16]].forEach(([x,y,r])=>{ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); });
+ c.fillStyle='#B5533C'; for(let k=0;k<4;k++) c.fillRect(600,1040+k*9,22,7);
+ c.strokeStyle='#FFD23F'; c.lineWidth=6; c.beginPath(); c.moveTo(500,1010); c.lineTo(625,960); c.stroke(); c.fillStyle='#E0B000'; c.fillRect(493,1003,16,16);
+ // rowing club sign + racks (zone 3)
+ c.fillStyle='#2E5BFF'; c.fillRect(356,598,124,16); 
+ c.fillStyle='#E95D3B'; for(let k=0;k<3;k++){ c.beginPath(); c.ellipse(420+k*30,760,7,30,0,0,7); c.fill(); }
+ c.fillStyle='#3DBA6C'; c.fillRect(500,782,62,28); c.fillStyle='#FFD23F'; c.fillRect(500,782,62,7);
+ // market (zone 4)
+ const aw = (x,y,w,h,a,b)=>{ c.fillStyle='rgba(0,0,0,.13)'; c.fillRect(x+5,y+5,w,h); for(let k=0;k*10<w;k++){ c.fillStyle=k%2?a:b; c.fillRect(x+k*10,y,Math.min(10,w-k*10),h); } };
+ aw(326,292,112,60,'#E8453C','#FFF4E0'); aw(600,272,140,72,'#22A05A','#FFF4E0'); aw(326,470,92,52,'#2E5BFF','#FFF4E0');
+ c.fillStyle='#C2A27A'; c.fillRect(300,250,460,10); 
+ // ferry station (zone 5)
+ c.fillStyle='#3D5A80'; c.fillRect(326,40,150,16);
+ for(let y=170;y<WH;y+=118) palm(c,289,y,17);
+ [[340,1180],[700,1180],[360,860],[720,560],[700,860],[350,210]].forEach(([x,y])=>palm(c,x,y,15));
+ const t = WT();
+ label(c,150,1270,S.lang==='ar'?'مرسى الفلوكة':'Felucca dock');
+ label(c,555,912,S.lang==='ar'?'موقع البنا':'Construction site');
+ label(c,418,586,S.lang==='ar'?'نادي التجديف':'Rowing club');
+ label(c,530,236,S.lang==='ar'?'سوق الفوانيس':'Lantern market');
+ label(c,150,92,S.lang==='ar'?'المعدية':'The ferry');
+ label(c,475,1225,S.lang==='ar'?'قهوة':'Café');
 }
-function choiceScreen(picked){
- const t = L(), ch = t.CHOICE[run.m], m = MISSIONS_()[run.m];
- const body = picked===undefined
-  ? `<div class="choices">${ch.a.map((a,k)=>`<button class="btn b-plain wide" data-act="pick" data-v="${k}">${a}</button>`).join('')}</div>`
-  : `<div class="box reveal enter"><span class="relic big">${ch.relic[picked]}</span><p>${ch.r[picked]}</p></div><div class="dock"><button class="btn b-yellow wide" data-act="next">${t.choiceGo}${I.go}</button></div>`;
- app.innerHTML = `${topbar()}
- <section class="story enter">
-  <span class="tag">${t.stationN(num(run.m+1))} · ${t.ST[run.m]}</span>
-  <div class="qhead">${mascot(picked===undefined?'idle':'happy','bob')}<div class="box bubble"><div class="qtext">${ch.q}</div></div></div>
-  ${body}
- </section>`;
+
+/* ---------- Live things ---------- */
+let cv, cx, dpr = 1, sc = 1, vw = 400, vh = 700, cam = {x:0,y:0}, camTarget = null, camHold = 0;
+let P = {x:470, y:1440, tx:null, ty:null, face:1, walk:false}, tapMark = null, bubbles = [], floaters = [];
+let lastT = 0, T0 = performance.now(), sheetOpen = false, nearNpc = null, guardSaid = 0, gateAnim = {};
+const CARS = Array.from({length:7},(_,i)=>({lane:i%2?258:224, y:Math.random()*WH, v:(i%2?-1:1)*(40+Math.random()*35), tuk:i%3===0, col:['#FFD23F','#FFFFFF','#E8453C','#2E5BFF','#22C77F','#111111','#FF8A3D'][i]}));
+const BOATS = Array.from({length:4},(_,i)=>({x:40+i*32, y:Math.random()*WH, v:(i%2?-1:1)*(12+Math.random()*10), sail:['#FFF8E8','#FFE3A3','#FFFFFF','#FFD0C2'][i]}));
+const ROWERS = Array.from({length:3},(_,i)=>({x:60+i*34, y:520+i*40, v:-90-i*12}));
+const WALKERS = [
+ {lk:'w1', zone:[310,1250,300,220]}, {lk:'w2', zone:[310,1250,300,220]},
+ {lk:'w3', zone:[310,900,160,270]},  {lk:'w4', zone:[310,620,300,240]},
+ {lk:'w5', zone:[310,300,300,250]},  {lk:'w6', zone:[440,370,180,180]}
+].map((w,i)=>({...w, x:w.zone[0]+30+i*9, y:w.zone[1]+40+i*11, tx:null, ty:null, wait:Math.random()*2, face:1, i}));
+const CAT = {x:500, y:1370, tx:null, ty:null, wait:1, face:1};
+const KIDS = [{lk:'kid1', x:128, y:1302}, {lk:'kid2', x:154, y:1298}];
+function pickSpot(z){ for(let k=0;k<30;k++){ const x = z[0]+Math.random()*z[2], y = z[1]+Math.random()*z[3]; if(walkableFree(x,y)) return [x,y]; } return [z[0]+z[2]/2, z[1]+z[3]/2]; }
+const walkableFree = (x,y) => x>=300 && !OBST.some(r=>inR(x,y,[r[0]-8,r[1]-6,r[2]+16,r[3]+12]));
+function stepTo(o,spd,dt){
+ if(o.tx===null) return false;
+ const dx = o.tx-o.x, dy = o.ty-o.y, d = Math.hypot(dx,dy);
+ if(d<2){ o.tx = o.ty = null; return false; }
+ const s = Math.min(d, spd*dt), nx = o.x+dx/d*s, ny = o.y+dy/d*s;
+ if(Math.abs(dx)>1) o.face = dx>0?1:-1;
+ if(o===P){
+  if(walkable(nx,ny)){ o.x=nx; o.y=ny; }
+  else if(walkable(nx,o.y) && Math.abs(dx)>1){ o.x=nx; }
+  else if(walkable(o.x,ny) && Math.abs(dy)>1){ o.y=ny; }
+  else { if(ny<minY()+4 && ny<o.y) guardBlock(); o.tx = o.ty = null; return false; }
+ } else { o.x=nx; o.y=ny; }
+ return true;
 }
-const relicRow = () => { const t = L(), r = Object.values(S.relics||{}); return `<section class="relics"><b>${t.relicsH}</b><span>${r.length?r.map(x=>`<i class="relic">${x}</i>`).join(''):`<em>${t.noRelics}</em>`}</span></section>`; };
-function notesScreen(){
- const t = L(), m = MISSIONS_()[run.m], cards = CONTENT[S.lang].E[m.id], n = cards.length;
- app.innerHTML = `${topbar()}
- <div class="enter">
-  <span class="tag" style="margin:4px 0">${t.lesson(m.n)} · ${m.topic}</span>
-  <h1 class="disp" style="font-size:28px">${t.notesH}</h1>
-  <p style="color:var(--muted);margin-bottom:10px;font-size:14px">${t.notesP}</p>
-  <div class="cards" id="cards" aria-label="${t.expA}">
-   ${cards.map((c,k)=>`<article class="ecard"><span class="cn">${t.ofN(num(k+1),num(n))}</span><h3>${c.h}</h3><div class="vis">${bidi(c.v(m.color))}</div><p>${c.p}</p></article>`).join('')}
-  </div>
-  <div class="dots" id="dots">${cards.map((_,k)=>`<button data-act="dot" data-i="${k}" class="${k?'':'on'}" aria-label="${t.cardA(num(k+1))}"><i></i></button>`).join('')}</div>
-  <div id="vslot">${vidSlot()}</div>
-  <div id="cap"></div>
-  <div class="dock"><button class="btn b-blue wide" data-act="next">${t.gotIt}${I.go}</button></div>
- </div>`;
+function guardBlock(){
+ const k = curK(), now = performance.now();
+ if(k>=4 || now-guardSaid<2500) return; guardSaid = now;
+ say({x:430, y:QUESTS[k].gate+4}, WT().guard[k], 2.6);
+}
+function say(o,txt,sec){ bubbles = bubbles.filter(b=>b.o!==o); bubbles.push({o, txt, until:performance.now()+(sec||2.4)*1000}); }
+function floatTxt(txt,col){ floaters.push({txt, col:col||'#FFD23F', t0:performance.now()}); }
+
+/* ---------- Frame ---------- */
+function resize(){
+ if(!cv) return;
+ const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio||1);
+ cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr);
+ sc = Math.max(.72, Math.min(1.25, r.width/410)); vw = r.width/sc; vh = r.height/sc;
+ buildStatic();
+}
+function buildStatic(){
+ const pr = dpr*sc; STAT = document.createElement('canvas'); STAT.width = Math.ceil(WW*pr); STAT.height = Math.ceil(WH*pr);
+ const c = STAT.getContext('2d'); if(!c) return; c.scale(pr,pr); drawStatic(c); statPr = pr;
+}
+function objTarget(){ const k = curK(); if(k<4) return QUESTS[k]; return FERRY; }
+function tick(now){
+ requestAnimationFrame(tick);
+ if(!cx || document.hidden) return;
+ const dt = Math.min(.05,(now-(lastT||now))/1000); lastT = now; const t = (now-T0)/1000;
+ // move
+ P.walk = !sheetOpen && stepTo(P,125,dt);
+ CARS.forEach(o=>{ if(P.x>200 && P.x<282 && Math.abs(o.y-P.y)<52 && (o.y-P.y)*o.v<0) return; o.y += o.v*dt; if(o.y>WH+40) o.y=-40; if(o.y<-40) o.y=WH+40; });
+ BOATS.forEach(o=>{ o.y += o.v*dt; if(o.y>WH+60) o.y=-60; if(o.y<-60) o.y=WH+60; });
+ if(S.done.m3) ROWERS.forEach(o=>{ o.y += o.v*dt; if(o.y<-40) o.y=WH+40; });
+ WALKERS.forEach(o=>{ if(o.tx===null){ o.wait -= dt; if(o.wait<=0){ [o.tx,o.ty] = pickSpot(o.zone); o.wait = 1+Math.random()*3; } } o.walk = stepTo(o,38,dt); });
+ if(CAT.tx===null){ CAT.wait -= dt; if(CAT.wait<=0){ CAT.tx = 400+Math.random()*180; CAT.ty = 1350+Math.random()*100; CAT.wait = 2+Math.random()*4; } } CAT.walk = stepTo(CAT,30,dt);
+ // talk when you reach someone
+ if(!sheetOpen){
+  const k = curK();
+  QUESTS.forEach((q,i)=>{
+   const d = Math.hypot(P.x-q.x, P.y-q.y);
+   if(d<42 && i<=k && nearNpc!==q.id){ nearNpc = q.id; P.tx = P.ty = null; openQuest(i); }
+   if(d>90 && nearNpc===q.id) nearNpc = null;
+  });
+  const df = Math.hypot(P.x-FERRY.x, P.y-FERRY.y);
+  if(df<42 && nearNpc!=='ferry'){ nearNpc='ferry'; P.tx=P.ty=null; openFerry(); }
+  if(df>90 && nearNpc==='ferry') nearNpc=null;
+ }
+ // camera
+ let fx = P.x, fy = P.y-40;
+ if(camTarget && now<camHold){ fx = camTarget.x; fy = camTarget.y; } else camTarget = null;
+ const gx = Math.max(0, Math.min(WW-vw, fx-vw/2)), gy = Math.max(0, Math.min(WH-vh, fy-vh/2));
+ cam.x += (gx-cam.x)*Math.min(1,dt*4); cam.y += (gy-cam.y)*Math.min(1,dt*4);
+ if(!lastT || Math.abs(gx-cam.x)>600){ cam.x=gx; cam.y=gy; }
+ draw(t,now);
+}
+function draw(t,now){
+ const c = cx, pr = dpr*sc;
+ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height);
+ c.setTransform(pr,0,0,pr,-cam.x*pr,-cam.y*pr);
+ if(STAT) c.drawImage(STAT,0,0,WW,WH);
+ const y0 = cam.y-60, y1 = cam.y+vh+60, vis = y => y>y0 && y<y1;
+ // river shimmer
+ c.strokeStyle='rgba(255,255,255,.28)'; c.lineWidth=2; c.lineCap='round';
+ for(let k=0;k<26;k++){ const yy = ((k*97 + t*18) % (vh+120)) + cam.y-60, xx = 12+((k*53)%165); c.beginPath(); c.moveTo(xx,yy); c.quadraticCurveTo(xx+7,yy-3,xx+14,yy); c.stroke(); }
+ // boats on the Nile
+ BOATS.forEach(o=>{ if(vis(o.y)) felucca(c,o.x,o.y,o.v>0?1:-1,o.sail,t); });
+ if(!S.done.m1) felucca(c,92,1336,-1,'#FFF8E8',t,true); else if(!allMode()) felucca(c,70,1336+((t*20)%300)*-1,-1,'#FFF8E8',t);
+ // race buoy + rowers
+ if(vis(650)){ c.fillStyle='#E8453C'; c.beginPath(); c.arc(110,650,9+Math.sin(t*2)*.8,0,7); c.fill(); c.strokeStyle='#fff'; c.lineWidth=2; c.stroke(); c.strokeStyle='#333'; c.lineWidth=1.5; c.beginPath(); c.moveTo(110,650); c.lineTo(110,630); c.stroke(); c.fillStyle='#FFD23F'; c.beginPath(); c.moveTo(110,630); c.lineTo(122,634); c.lineTo(110,638); c.fill(); }
+ if(S.done.m3) ROWERS.forEach(o=>{ if(vis(o.y)){ c.fillStyle='#E95D3B'; c.beginPath(); c.ellipse(o.x,o.y,5,20,0,0,7); c.fill(); const a = Math.sin(t*8)*.5; c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(o.x-16,o.y-a*6); c.lineTo(o.x+16,o.y+a*6); c.stroke(); } });
+ // cars
+ CARS.forEach(o=>{ if(vis(o.y)) car(c,o); });
+ // closed gates
+ const k = curK();
+ QUESTS.forEach((q,i)=>{
+  const open = i<k, an = gateAnim[i];
+  let off = 0; if(an){ off = Math.min(1,(now-an)/1200); if(off>=1 && open) return; } else if(open) return;
+  if(!vis(q.gate)) return;
+  const sl = off*470;
+  c.save(); c.translate(sl,0);
+  c.fillStyle='rgba(0,0,0,.15)'; c.fillRect(210,q.gate+4,540,8);
+  for(let x=210;x<750;x+=24){ c.fillStyle=(x/24)%2<1?'#E8453C':'#FFFFFF'; c.fillRect(x,q.gate-4,24,9); }
+  c.fillStyle='#333'; [210,480,748].forEach(x=>c.fillRect(x-2,q.gate-8,4,16));
+  c.restore();
+ });
+ // ramadan lights in the market once Hajj Fathy is happy
+ if(vis(380)) for(let r=0;r<3;r++){ const yy = 300+r*80; c.strokeStyle='rgba(80,60,40,.5)'; c.lineWidth=1; c.beginPath(); c.moveTo(310,yy); for(let x=310;x<=750;x+=44) c.quadraticCurveTo(x+22,yy+14,x+44,yy); c.stroke();
+  for(let x=332;x<750;x+=44){ const on = S.done.m4 || allMode(); const cc = ['#FFD23F','#FF6A4B','#22C77F','#2E5BFF','#B06CFF'][((x/44)|0)%5]; c.fillStyle = on ? cc : 'rgba(120,110,100,.6)';
+   if(on){ c.globalAlpha = .55+.45*Math.sin(t*3+x); c.shadowColor=cc; c.shadowBlur=12; } c.beginPath(); c.arc(x,yy+7,4,0,7); c.fill(); c.globalAlpha=1; c.shadowBlur=0; } }
+ // people, sorted by depth
+ const sprites = [];
+ QUESTS.forEach((q,i)=>sprites.push({y:q.y, f:()=>person(c,q.x,q.y,1.12,LOOK[q.npc],t,false,q.x<300?1:-1, i===k)}));
+ sprites.push({y:FERRY.y, f:()=>person(c,FERRY.x,FERRY.y,1.1,LOOK.ferry,t,false,1,false)});
+ if(!S.done.m1) KIDS.forEach(o=>sprites.push({y:o.y, f:()=>person(c,o.x,o.y,1,LOOK[o.lk],t,false,1,false)}));
+ QUESTS.forEach((q,i)=>{ if(i>=k) sprites.push({y:q.gate+2, f:()=>person(c,452,q.gate+2,1,LOOK.guard,t,false,1,false)}); });
+ WALKERS.forEach(o=>{ if(vis(o.y)) sprites.push({y:o.y, f:()=>person(c,o.x,o.y,1,LOOK[o.lk],t+o.i,o.walk,o.face,false)}); });
+ sprites.push({y:CAT.y, f:()=>cat(c,CAT,t)});
+ sprites.push({y:P.y, f:()=>person(c,P.x,P.y,1.15,LOOK.you,t,P.walk,P.face,false)});
+ sprites.sort((a,b)=>a.y-b.y).forEach(s=>s.f());
+ // markers over quest people
+ QUESTS.forEach((q,i)=>{ if(!vis(q.y)) return; const hy = q.y-52+Math.sin(t*4)*3;
+  if(i===k) badge(c,q.x,hy,'!','#FFD23F','#141622'); else if(i<k && S.done[q.id]) badge(c,q.x,hy,'✓','#22C77F','#fff'); });
+ if(k>=4 && vis(FERRY.y)) badge(c,FERRY.x,FERRY.y-52+Math.sin(t*4)*3,'?','#B06CFF','#fff');
+ if(tapMark && now-tapMark.t<700){ const a = (now-tapMark.t)/700; c.strokeStyle=`rgba(46,91,255,${1-a})`; c.lineWidth=3; c.beginPath(); c.ellipse(tapMark.x,tapMark.y,8+a*14,(8+a*14)*.45,0,0,7); c.stroke(); }
+ // speech bubbles
+ bubbles = bubbles.filter(b=>now<b.until);
+ bubbles.forEach(b=>bubble(c,b.o.x,b.o.y-50,b.txt));
+ // screen space: arrow to the goal, floating rewards
+ c.setTransform(dpr,0,0,dpr,0,0);
+ const o = objTarget(), sx = (o.x-cam.x)*sc, sy = (o.y-30-cam.y)*sc, W_ = vw*sc, H_ = vh*sc;
+ if(!sheetOpen && (sx<10||sx>W_-10||sy<70||sy>H_-110)){
+  const cxs = W_/2, cys = H_/2, ang = Math.atan2(sy-cys, sx-cxs);
+  const ex = Math.max(28, Math.min(W_-28, cxs+Math.cos(ang)*W_)), ey = Math.max(96, Math.min(H_-130, cys+Math.sin(ang)*H_));
+  c.save(); c.translate(ex,ey); c.rotate(ang); c.fillStyle='#FFD23F'; c.strokeStyle='#141622'; c.lineWidth=2.5;
+  c.beginPath(); c.moveTo(16,0); c.lineTo(-8,-12); c.lineTo(-3,0); c.lineTo(-8,12); c.closePath(); c.fill(); c.stroke(); c.restore();
+ }
+ floaters = floaters.filter(f=>now-f.t0<1600);
+ floaters.forEach((f,i)=>{ const a = (now-f.t0)/1600; c.save(); c.globalAlpha = 1-a; c.font='700 22px "Lilita One","Lalezar",system-ui'; c.textAlign='center'; c.direction = S.lang==='ar'?'rtl':'ltr';
+  c.lineWidth=5; c.strokeStyle='#141622'; c.strokeText(f.txt, W_/2, H_*.42-a*70-i*28); c.fillStyle=f.col; c.fillText(f.txt, W_/2, H_*.42-a*70-i*28); c.restore(); });
+}
+function badge(c,x,y,s,bg,fg){ c.fillStyle='rgba(0,0,0,.2)'; c.beginPath(); c.arc(x+1.5,y+2,11,0,7); c.fill(); c.fillStyle=bg; c.strokeStyle='#141622'; c.lineWidth=2.4; c.beginPath(); c.arc(x,y,11,0,7); c.fill(); c.stroke(); c.fillStyle=fg; c.font='900 15px system-ui'; c.textAlign='center'; c.fillText(s,x,y+5.5); }
+function bubble(c,x,y,s){
+ c.save(); c.font='600 12px "Readex Pro", system-ui'; c.direction = S.lang==='ar'?'rtl':'ltr'; c.textAlign='center';
+ const words = s.split(' '), lines = []; let cur = '';
+ words.forEach(w=>{ const tr = cur?cur+' '+w:w; if(c.measureText(tr).width>150 && cur){ lines.push(cur); cur = w; } else cur = tr; }); lines.push(cur);
+ const w = Math.max(...lines.map(l=>c.measureText(l).width))+18, h = lines.length*16+10;
+ const bx = Math.max(cam.x+6, Math.min(cam.x+vw-w-6, x-w/2)), by = y-h;
+ c.fillStyle='#fff'; c.strokeStyle='#141622'; c.lineWidth=2; rr(c,bx,by,w,h,9); c.fill(); c.stroke();
+ c.beginPath(); c.moveTo(x-5,by+h-1); c.lineTo(x,by+h+7); c.lineTo(x+5,by+h-1); c.fill();
+ c.fillStyle='#141622'; lines.forEach((l,i)=>c.fillText(l,bx+w/2,by+18+i*16)); c.restore();
+}
+function felucca(c,x,y,dir,sail,t,stuck){
+ c.save(); c.translate(x,y); c.rotate(stuck?Math.sin(t*1.5)*.03:0);
+ c.fillStyle='rgba(0,0,0,.15)'; c.beginPath(); c.ellipse(4,5,9,24,0,0,7); c.fill();
+ c.fillStyle='#8B5A2B'; c.beginPath(); c.ellipse(0,0,9,24,0,0,7); c.fill(); c.fillStyle='#C08A4E'; c.beginPath(); c.ellipse(0,0,6,19,0,0,7); c.fill();
+ c.fillStyle=sail; c.strokeStyle='rgba(0,0,0,.25)'; c.lineWidth=1; c.beginPath(); c.moveTo(0,-26*dir); c.lineTo(20,8*dir); c.lineTo(-3,6*dir); c.closePath(); c.fill(); c.stroke();
+ if(stuck){ c.fillStyle='rgba(120,90,50,.45)'; c.beginPath(); c.ellipse(0,10,16,10,0,0,7); c.fill(); }
+ c.restore();
+ if(!stuck){ c.strokeStyle='rgba(255,255,255,.4)'; c.lineWidth=1.5; c.beginPath(); c.moveTo(x-6,y-24*dir*-1); c.lineTo(x-10,y+40*-dir); c.moveTo(x+6,y-24*dir*-1); c.lineTo(x+10,y+40*-dir); c.stroke(); }
+}
+function car(c,o){
+ c.save(); c.translate(o.lane,o.y); if(o.v<0) c.rotate(Math.PI);
+ c.fillStyle='rgba(0,0,0,.2)'; c.fillRect(-9,-14,20,30);
+ if(o.tuk){ c.fillStyle='#1E1E1E'; rr(c,-8,-12,16,24,6); c.fill(); c.fillStyle='#FFD23F'; rr(c,-7,-10,14,10,4); c.fill(); }
+ else { c.fillStyle=o.col; rr(c,-9,-17,18,32,5); c.fill(); c.fillStyle='rgba(30,50,80,.7)'; c.fillRect(-7,2,14,7); c.fillRect(-7,-11,14,5); if(o.col==='#111111'){ c.fillStyle='#fff'; c.fillRect(-9,-3,18,3); } }
+ c.fillStyle='#FFF6B0'; c.fillRect(-7,13,4,2); c.fillRect(3,13,4,2);
+ c.restore();
+}
+function cat(c,o,t){
+ c.save(); c.translate(o.x,o.y); c.scale(o.face,1);
+ c.fillStyle='rgba(0,0,0,.15)'; c.beginPath(); c.ellipse(0,0,9,3,0,0,7); c.fill();
+ c.fillStyle='#E8A04A'; c.beginPath(); c.ellipse(0,-6,8,5,0,0,7); c.fill(); c.beginPath(); c.arc(8,-10,4.5,0,7); c.fill();
+ c.beginPath(); c.moveTo(6,-13); c.lineTo(7,-18); c.lineTo(9.5,-14); c.moveTo(9,-14); c.lineTo(11,-18); c.lineTo(12,-12); c.fill();
+ c.strokeStyle='#E8A04A'; c.lineWidth=2.4; c.beginPath(); c.moveTo(-8,-7); c.quadraticCurveTo(-14,-14+Math.sin(t*3)*3,-11,-18); c.stroke();
+ c.restore();
+}
+
+/* ---------- Taps on the map ---------- */
+function onTap(ex,ey){
+ const x = ex/sc+cam.x, y = ey/sc+cam.y;
+ const hit = (o,r) => Math.hypot(o.x-x, o.y-15-y) < (r||24);
+ const k = curK();
+ for(let i=0;i<QUESTS.length;i++){ const q = QUESTS[i]; if(hit(q)){ if(i>k){ say(q, WT().lockedGate); return; } if(Math.hypot(P.x-q.x,P.y-q.y)<60){ nearNpc=q.id; openQuest(i); return; } walkTo(q.x+(q.x<300?28:-26), q.y+6); nearNpc=null; return; } }
+ if(hit(FERRY)){ if(Math.hypot(P.x-FERRY.x,P.y-FERRY.y)<60){ nearNpc='ferry'; openFerry(); } else walkTo(FERRY.x+28,FERRY.y+6); return; }
+ for(const o of WALKERS) if(hit(o)){ say(o, pick(WT().ambient)); SFX.tap(); return; }
+ if(hit(CAT,18)){ say(CAT, WT().cat); SFX.tap(); return; }
+ walkTo(x,y);
+}
+function walkTo(x,y){ P.tx = x; P.ty = y; tapMark = {x,y,t:performance.now()}; }
+
+/* ---------- Hands-on scenes: your forces change what happens ---------- */
+const D2R = Math.PI/180;
+function carrow(c,x0,y0,x1,y1,col,w,lab,dash){
+ const d = Math.hypot(x1-x0,y1-y0); if(d<2) return;
+ c.save(); c.strokeStyle=col; c.fillStyle=col; c.lineWidth=w||3; c.lineCap='round'; if(dash) c.setLineDash([6,5]);
+ const ux=(x1-x0)/d, uy=(y1-y0)/d, hx = x1-ux*9, hy = y1-uy*9;
+ c.beginPath(); c.moveTo(x0,y0); c.lineTo(hx,hy); c.stroke(); c.setLineDash([]);
+ c.beginPath(); c.moveTo(x1,y1); c.lineTo(hx-uy*5.5,hy+ux*5.5); c.lineTo(hx+uy*5.5,hy-ux*5.5); c.closePath(); c.fill();
+ if(lab){ c.font='700 12px "Readex Pro",system-ui'; c.direction='ltr'; c.textAlign='center'; c.lineWidth=4; c.strokeStyle='rgba(255,255,255,.92)'; const lx = x1+ux*12-uy*0, ly = y1+uy*12+4; c.strokeText(lab,lx,ly); c.fillText(lab,lx,ly); }
+ c.restore();
+}
+const ease = k => 1-Math.pow(1-k,3);
+const fmt1 = v => (Math.abs(v-Math.round(v))<.05 ? Math.round(v) : v.toFixed(1)).toString();
+function water(c,t){ const g = c.createLinearGradient(0,0,0,240); g.addColorStop(0,'#3E95DB'); g.addColorStop(1,'#2C74BD'); c.fillStyle=g; c.fillRect(0,0,360,240);
+ c.strokeStyle='rgba(255,255,255,.25)'; c.lineWidth=2; for(let k=0;k<14;k++){ const x = (k*67+t*14)%390-15, y = (k*41)%240; c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+8,y-3,x+16,y); c.stroke(); } }
+function raft(c,x,y){ c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(x-15,y-9,32,24); c.fillStyle='#A8743F'; c.fillRect(x-17,y-12,32,24); c.strokeStyle='rgba(60,30,10,.4)'; c.lineWidth=1; for(let k=-12;k<14;k+=7){ c.beginPath(); c.moveTo(x+k,y-12); c.lineTo(x+k,y+12); c.stroke(); } }
+function hull(c,x,y,ang,col){ c.save(); c.translate(x,y); c.rotate(ang); c.fillStyle='rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(3,4,26,10,0,0,7); c.fill(); c.fillStyle=col||'#8B5A2B'; c.beginPath(); c.ellipse(0,0,26,10,0,0,7); c.fill(); c.fillStyle='#C08A4E'; c.beginPath(); c.ellipse(0,0,20,6.5,0,0,7); c.fill(); c.fillStyle='#5a3a1a'; c.beginPath(); c.arc(0,0,2.5,0,7); c.fill(); c.restore(); }
+function resolve2(F1,F2,th){ const r = th*D2R; return {x:F1+F2*Math.cos(r), y:F2*Math.sin(r)}; }
+const SCN = {
+ boat:{p:{F1:30,F2:40,tTh:90}, v:{th:45}, ctl:[{k:'th',min:0,max:180,step:5,lab:'θ',u:'°'}], btn:'go'},
+ boat2:{p:{F1:30,F2:30,tTh:120}, v:{th:60}, ctl:[{k:'th',min:0,max:180,step:5,lab:'θ',u:'°'}], btn:'go'},
+ cart:{p:{F:40,tFx:20}, v:{th:20}, ctl:[{k:'th',min:0,max:80,step:5,lab:'θ',u:'°'}], btn:'go'},
+ ramp:{p:{W:50,a:30,t:25}, v:{P:10}, ctl:[{k:'P',min:0,max:50,step:5,lab:'P',u:' N'}], btn:'release'},
+ buoy:{p:{A:[6,0],B:[0,8],T:[0,10]}, v:{x:-2,y:-2}, ctl:[{k:'x',min:-10,max:10,step:1,lab:'X',u:' N'},{k:'y',min:-10,max:10,step:1,lab:'Y',u:' N'}], btn:'go'},
+ buoy2:{p:{A:[6,0],B:[0,8],T:[0,0]}, v:{x:-6,y:2}, ctl:[{k:'x',min:-10,max:10,step:1,lab:'X',u:' N'},{k:'y',min:-10,max:10,step:1,lab:'Y',u:' N'}], btn:'go'},
+ hang:{p:{W:10,lim:10,t:60}, v:{ph:40}, ctl:[{k:'ph',min:35,max:80,step:5,lab:'φ',u:'°'}], btn:'hang'},
+ swing:{p:{W:10,t:10}, v:{P:4}, ctl:[{k:'P',min:0,max:20,step:1,lab:'P',u:' N'}], btn:'release'}
+};
+function judge(key,v){
+ const s = SCN[key], p = s.p;
+ if(key==='boat'||key==='boat2'){ const R = resolve2(p.F1,p.F2,v.th), T = resolve2(p.F1,p.F2,p.tTh), r = Math.hypot(R.x,R.y), tr = Math.hypot(T.x,T.y);
+  return Math.hypot(R.x-T.x,R.y-T.y)<.5 ? 'win' : r<tr-.3 ? 'short' : r>tr+.3 ? 'long' : 'side'; }
+ if(key==='cart'){ const fx = p.F*Math.cos(v.th*D2R); return Math.abs(fx-p.tFx)<.3 ? 'win' : fx<p.tFx ? 'short' : 'long'; }
+ if(key==='ramp') return v.P===p.t ? 'win' : v.P<p.t ? 'short' : 'long';
+ if(key==='buoy'||key==='buoy2'){ const R = [p.A[0]+p.B[0]+v.x, p.A[1]+p.B[1]+v.y]; if(R[0]===p.T[0] && R[1]===p.T[1]) return 'win'; if(R[0]!==p.T[0]) return 'side'; return R[1]<p.T[1] ? 'short' : 'long'; }
+ if(key==='hang') return v.ph===p.t ? 'win' : v.ph<p.t ? 'short' : 'long';
+ if(key==='swing') return v.P===p.t ? 'win' : v.P<p.t ? 'short' : 'long';
+}
+function readouts(key,v){
+ const p = SCN[key].p;
+ if(key==='boat'||key==='boat2'){ const R = resolve2(p.F1,p.F2,v.th); return [['θ',v.th+'°'],['R',fmt1(Math.hypot(R.x,R.y))+' N']]; }
+ if(key==='cart'){ const r = v.th*D2R; return [['θ',v.th+'°'],['F cos θ',fmt1(p.F*Math.cos(r))+' N'],['F sin θ',fmt1(p.F*Math.sin(r))+' N']]; }
+ if(key==='ramp') return [['P',v.P+' N'],['W sin 30°','25 N']];
+ if(key==='buoy'||key==='buoy2'){ const X = p.A[0]+p.B[0]+v.x, Y = p.A[1]+p.B[1]+v.y; return [['ΣX',X+' N'],['ΣY',Y+' N'],['R',fmt1(Math.hypot(X,Y))+' N']]; }
+ if(key==='hang') return [['φ',v.ph+'°'],['T',fmt1(p.W/(2*Math.cos(v.ph*D2R)))+' N']];
+ if(key==='swing') return [['P',v.P+' N'],['φ',fmt1(Math.atan2(v.P,p.W)/D2R)+'°'],['T',fmt1(Math.hypot(v.P,p.W))+' N']];
+}
+function drawScene(c,key,v,t,an){
+ const p = SCN[key].p, k = an ? ease(Math.min(1,(performance.now()-an.t0)/1200)) : 0, res = an && an.res;
+ c.clearRect(0,0,360,240);
+ if(key==='boat'||key==='boat2'){
+  water(c,t); const O = {x:130,y:176}, kk = 1.6;
+  const R = resolve2(p.F1,p.F2,v.th), T = resolve2(p.F1,p.F2,p.tTh), rl = Math.hypot(R.x,R.y), tl = Math.hypot(T.x,T.y);
+  const tx = O.x+T.x*kk, ty = O.y-T.y*kk, ux = T.x/tl, uy = T.y/tl;
+  hull(c, tx+ux*34, ty-uy*34, Math.atan2(-uy,ux), '#6B7280');
+  c.strokeStyle = res==='win' && k>=1 ? '#22C77F' : '#E8453C'; c.lineWidth=4; c.beginPath(); c.arc(tx,ty,11+(res==='win'&&k>=1?Math.sin(t*8)*2:0),0,7); c.stroke();
+  const trav = res==='long' ? Math.min(rl, tl+14/kk) : rl, bx = O.x+R.x/rl*trav*kk*k, by = O.y-R.y/rl*trav*kk*k;
+  const k1 = {x:O.x+112,y:O.y}, k2 = {x:O.x+100*Math.cos(v.th*D2R), y:O.y-100*Math.sin(v.th*D2R)};
+  raft(c,k1.x+12,k1.y+4); raft(c,k2.x+12*Math.cos(v.th*D2R),k2.y-12*Math.sin(v.th*D2R)+4);
+  c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(bx,by); c.lineTo(k1.x,k1.y-10); c.moveTo(bx,by); c.lineTo(k2.x,k2.y-10); c.stroke();
+  hull(c,bx,by,an?Math.atan2(-R.y,R.x):0);
+  if(res==='long' && k>=1){ c.fillStyle='#FFD23F'; for(let s=0;s<5;s++){ const a = t*4+s*1.3; c.beginPath(); c.arc(bx+Math.cos(a)*18,by-14+Math.sin(a)*6,2.6,0,7); c.fill(); } }
+  person(c,k1.x,k1.y,1,LOOK.kid1,t,false,-1,false); person(c,k2.x,k2.y,1,LOOK.kid2,t,false,k2.x>O.x?-1:1,false);
+  if(!an){ carrow(c,O.x,O.y,O.x+p.F1*kk,O.y,'#2E5BFF',3,'F₁ = '+p.F1); carrow(c,O.x,O.y,O.x+p.F2*kk*Math.cos(v.th*D2R),O.y-p.F2*kk*Math.sin(v.th*D2R),'#FF6A4B',3,'F₂ = '+p.F2); carrow(c,O.x,O.y,O.x+R.x*kk,O.y-R.y*kk,'#141622',3,'R = '+fmt1(rl),true);
+   c.strokeStyle='rgba(20,22,34,.6)'; c.lineWidth=1.6; c.beginPath(); c.arc(O.x,O.y,24,-v.th*D2R,0); c.stroke(); c.fillStyle='#FFD23F'; c.strokeStyle='#141622'; c.lineWidth=2.4; c.beginPath(); c.arc(k2.x,k2.y-16,9,0,7); c.fill(); c.stroke(); }
+ }
+ if(key==='cart'){
+  const g = c.createLinearGradient(0,0,0,240); g.addColorStop(0,'#BFE3FF'); g.addColorStop(1,'#F3E3C3'); c.fillStyle=g; c.fillRect(0,0,360,240);
+  c.fillStyle='#D9B77A'; c.fillRect(0,206,360,34); c.fillStyle='#C9A464'; for(let x=0;x<360;x+=18) c.fillRect(x,212,9,3);
+  const fx = p.F*Math.cos(v.th*D2R), fy = p.F*Math.sin(v.th*D2R), kk = 4, lineX = 60+p.tFx*kk;
+  const disp = res==='long' ? fx*kk : fx*kk; const cxp = 60+disp*k;
+  c.fillStyle='#FFD23F'; c.fillRect(lineX-2,150,4,58); c.font='700 11px "Readex Pro",system-ui'; c.textAlign='center'; c.fillStyle='#8a6a00'; c.fillText(WT().scn.line,lineX,146);
+  c.fillStyle='#E8453C'; rr(c,cxp-30,170,52,26,4); c.fill(); c.fillStyle='#D1A867'; c.beginPath(); c.ellipse(cxp-4,170,24,7,0,Math.PI,0); c.fill();
+  c.fillStyle='#222'; [cxp-20,cxp+12].forEach(x=>{ c.beginPath(); c.arc(x,200,7,0,7); c.fill(); c.fillStyle='#999'; c.beginPath(); c.arc(x,200,2.5,0,7); c.fill(); c.fillStyle='#222'; });
+  const H = {x:cxp+22, y:176}, E = {x:H.x+92*Math.cos(v.th*D2R), y:H.y-92*Math.sin(v.th*D2R)};
+  c.strokeStyle='#555'; c.lineWidth=1.6; c.beginPath(); c.moveTo(E.x,E.y); c.lineTo(E.x,0); c.stroke(); c.fillStyle='#FFD23F'; c.fillRect(E.x-8,E.y-8,16,10); c.strokeStyle='#141622'; c.strokeRect(E.x-8,E.y-8,16,10);
+  c.strokeStyle='#5a3a1a'; c.lineWidth=2.2; c.beginPath(); c.moveTo(H.x,H.y); c.lineTo(E.x,E.y); c.stroke();
+  if(!an){ carrow(c,H.x,H.y,H.x+fx*2,H.y,'#2E5BFF',3,'F cos θ'); carrow(c,H.x,H.y,H.x,H.y-fy*2,'#FF6A4B',3,'F sin θ',true); c.fillStyle='#FFD23F'; c.strokeStyle='#141622'; c.lineWidth=2.4; c.beginPath(); c.arc(E.x,E.y-4,9,0,7); c.fill(); c.stroke(); }
+  person(c,lineX+40,206,1,LOOK.sara,t,false,-1,res==='win'&&k>=1);
+ }
+ if(key==='ramp'){
+  const g = c.createLinearGradient(0,0,0,240); g.addColorStop(0,'#BFE3FF'); g.addColorStop(1,'#F3E3C3'); c.fillStyle=g; c.fillRect(0,0,360,240);
+  const A = {x:16,y:224}, u = {x:Math.cos(30*D2R), y:-Math.sin(30*D2R)}, n = {x:-Math.sin(30*D2R), y:-Math.cos(30*D2R)}, L = 330;
+  c.fillStyle='#B8BDC6'; c.beginPath(); c.moveTo(A.x,A.y); c.lineTo(A.x+L*u.x,A.y+L*u.y); c.lineTo(A.x+L*u.x,224); c.closePath(); c.fill(); c.fillStyle='#D9B77A'; c.fillRect(0,224,360,16);
+  const disp = (v.P-p.t)*2.6*k + (res==='win'&&an ? Math.sin(t*20)*.4*(1-k) : 0), s = 150+disp*(res==='win'?0:1);
+  const C = {x:A.x+s*u.x+18*n.x, y:A.y+s*u.y+18*n.y};
+  c.save(); c.translate(C.x,C.y); c.rotate(-30*D2R); c.fillStyle='#B5743C'; rr(c,-18,-18,36,36,3); c.fill(); c.strokeStyle='#7A4A22'; c.lineWidth=2; c.strokeRect(-14,-14,28,28); c.beginPath(); c.moveTo(-14,-14); c.lineTo(14,14); c.stroke(); c.restore();
+  const top = {x:A.x+(L-14)*u.x+20*n.x, y:A.y+(L-14)*u.y+20*n.y};
+  c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(C.x+18*u.x,C.y+18*u.y); c.lineTo(top.x,top.y-14); c.stroke();
+  person(c,top.x+6,top.y+6,1,LOOK.you,t,false,-1,false);
+  if(!an){ const kk = 1.2; carrow(c,C.x,C.y,C.x,C.y+p.W*kk,'#141622',3,'W = 50'); carrow(c,C.x,C.y,C.x-u.x*25*kk*1.4,C.y-u.y*25*kk*1.4,'#FF6A4B',3,'W sin 30°',true); carrow(c,C.x,C.y,C.x-n.x*43*kk,C.y-n.y*43*kk,'#B06CFF',2.5,'W cos 30°',true); carrow(c,C.x,C.y,C.x+u.x*v.P*kk*1.4,C.y+u.y*v.P*kk*1.4,'#2E5BFF',3,'P'); }
+ }
+ if(key==='buoy'||key==='buoy2'){
+  water(c,t); const O = {x:150,y:150}, kk = 6;
+  c.strokeStyle='rgba(255,255,255,.12)'; c.lineWidth=1; for(let g=-10;g<=10;g+=2){ c.beginPath(); c.moveTo(O.x+g*kk,O.y-60); c.lineTo(O.x+g*kk,O.y+60); c.moveTo(O.x-60,O.y+g*kk); c.lineTo(O.x+60,O.y+g*kk); c.stroke(); }
+  const X = p.A[0]+p.B[0]+v.x, Y = p.A[1]+p.B[1]+v.y;
+  const fxp = O.x+p.T[0]*kk, fyp = O.y-p.T[1]*kk;
+  if(key==='buoy'){ c.strokeStyle='#333'; c.lineWidth=2; c.beginPath(); c.moveTo(fxp,fyp); c.lineTo(fxp,fyp-24); c.stroke(); c.fillStyle='#FFD23F'; c.beginPath(); c.moveTo(fxp,fyp-24); c.lineTo(fxp+16,fyp-19); c.lineTo(fxp,fyp-14); c.fill(); }
+  c.strokeStyle = res==='win'&&k>=1 ? '#22C77F' : 'rgba(255,255,255,.85)'; c.lineWidth=3; c.setLineDash([5,4]); c.beginPath(); c.arc(fxp,fyp,13,0,7); c.stroke(); c.setLineDash([]);
+  const bx = Math.max(16,Math.min(344,O.x+X*kk*k)), by = Math.max(16,Math.min(224,O.y-Y*kk*k));
+  const A_ = {x:bx+p.A[0]*kk+44, y:by}, B_ = {x:bx, y:by-p.B[1]*kk-40}, yl = Math.hypot(v.x,v.y)||1, Y_ = {x:bx+v.x*kk+v.x/yl*34, y:by-v.y*kk-v.y/yl*34};
+  c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(bx,by); c.lineTo(A_.x,A_.y); c.moveTo(bx,by); c.lineTo(B_.x,B_.y); if(v.x||v.y){ c.moveTo(bx,by); c.lineTo(Y_.x,Y_.y); } c.stroke();
+  hull(c,A_.x+14,A_.y,0,'#6B7280'); hull(c,B_.x,B_.y-14,Math.PI/2,'#6B7280'); if(v.x||v.y) hull(c,Y_.x+v.x/yl*14,Y_.y-v.y/yl*14,Math.atan2(-v.y,v.x),'#2E5BFF');
+  c.fillStyle='#E8453C'; c.beginPath(); c.arc(bx,by,11,0,7); c.fill(); c.strokeStyle='#fff'; c.lineWidth=2.5; c.stroke();
+  if(!an){ carrow(c,O.x,O.y,O.x+p.A[0]*kk,O.y,'#6B7280',3,'6'); carrow(c,O.x,O.y,O.x,O.y-p.B[1]*kk,'#6B7280',3,'8'); carrow(c,O.x,O.y,O.x+v.x*kk,O.y-v.y*kk,'#2E5BFF',3,WT().scn.you); carrow(c,O.x,O.y,O.x+X*kk,O.y-Y*kk,'#141622',3,'R',true);
+   c.fillStyle='#FFD23F'; c.strokeStyle='#141622'; c.lineWidth=2.4; c.beginPath(); c.arc(O.x+v.x*kk,O.y-v.y*kk,8,0,7); c.fill(); c.stroke(); }
+ }
+ if(key==='hang'){
+  c.fillStyle='#F3E3C3'; c.fillRect(0,0,360,240);
+  for(let y=0;y<240;y+=16) for(let x=0;x<40;x+=24){ c.fillStyle=((y/16)%2)?'#C9A06A':'#B98D57'; c.fillRect(x+((y/16)%2)*12,y,22,14); c.fillRect(320+x+((y/16)%2)*12,y,22,14); }
+  const ph = v.ph*D2R, ly0 = 36+140/Math.tan(ph), Tn = p.W/(2*Math.cos(ph)), snap = res==='long';
+  const ly = snap ? ly0 + (214-ly0)*Math.min(1,Math.max(0,(k-.35)/.65))**2 : ly0, lx = 180;
+  if(!(snap && k>.35)){ c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(40,36); c.lineTo(lx,ly-16); c.lineTo(320,36); c.stroke(); }
+  else { c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(40,36); c.lineTo(80,60); c.moveTo(320,36); c.lineTo(280,60); c.stroke(); }
+  fanoos(c,lx,ly,t,(res==='win'&&k>=1)||S.done.m4);
+  person(c,300,236,1.05,LOOK.fathy,t,false,-1,snap&&k>=1);
+  if(!an){ const kk = 4.4; carrow(c,lx,ly-16,lx-Math.sin(ph)*Tn*kk,ly-16-Math.cos(ph)*Tn*kk,Tn>p.lim+.01?'#E8453C':'#2E5BFF',3,'T'); carrow(c,lx,ly-16,lx+Math.sin(ph)*Tn*kk,ly-16-Math.cos(ph)*Tn*kk,Tn>p.lim+.01?'#E8453C':'#2E5BFF',3,'T'); carrow(c,lx,ly+18,lx,ly+18+p.W*kk*.8,'#141622',3,'W'); }
+ }
+ if(key==='swing'){
+  c.fillStyle='#F3E3C3'; c.fillRect(0,0,360,240); c.fillStyle='#8B5A2B'; c.fillRect(0,0,360,16);
+  const target = Math.atan2(p.t,p.W), fin = Math.atan2(v.P,p.W), L = 150, A = {x:150,y:16};
+  const tt = an ? (performance.now()-an.t0)/1000 : 0, ph = an ? fin*(1-Math.exp(-2.6*tt)*Math.cos(7*tt)) : 0;
+  const fx_ = A.x+L*Math.sin(target), fy_ = A.y+L*Math.cos(target);
+  c.strokeStyle = res==='win'&&k>=1 ? '#22C77F' : '#E8453C'; c.lineWidth=2.5; c.setLineDash([7,5]); c.strokeRect(fx_-26,fy_-30,52,62); c.setLineDash([]);
+  c.fillStyle='#E8453C'; c.font='700 10px system-ui'; c.textAlign='left'; c.fillText('● REC',fx_-24,fy_-35);
+  const lx = A.x+L*Math.sin(an?ph:0), ly = A.y+L*Math.cos(an?ph:0);
+  c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(A.x,A.y); c.lineTo(lx,ly-16); c.stroke();
+  fanoos(c,lx,ly,t,(res==='win'&&k>=1));
+  person(c,36,236,1.05,LOOK.you,t,false,1,false);
+  if(!an){ carrow(c,lx-60,ly,lx-14,ly,'#2E5BFF',3,'P = '+v.P); carrow(c,lx,ly+18,lx,ly+60,'#141622',3,'W = 10'); }
+ }
+}
+function fanoos(c,x,y,t,lit){
+ c.save(); c.translate(x,y);
+ if(lit){ c.shadowColor='#FFD23F'; c.shadowBlur=30+Math.sin(t*5)*6; }
+ c.fillStyle='#B8860B'; c.beginPath(); c.moveTo(-6,-22); c.lineTo(6,-22); c.lineTo(0,-30); c.fill();
+ c.fillStyle= lit ? '#FFE27A' : '#E8453C'; c.beginPath(); c.moveTo(-12,-16); c.lineTo(12,-16); c.lineTo(15,8); c.lineTo(0,18); c.lineTo(-15,8); c.closePath(); c.fill();
+ c.shadowBlur=0; c.strokeStyle='#8a6a00'; c.lineWidth=2; c.stroke(); c.beginPath(); c.moveTo(0,-16); c.lineTo(0,18); c.moveTo(-14,-2); c.lineTo(14,-2); c.stroke();
+ c.fillStyle= lit ? '#22C77F' : '#2E5BFF'; c.beginPath(); c.moveTo(-5,-14); c.lineTo(5,-14); c.lineTo(3,-4); c.lineTo(-3,-4); c.fill();
+ c.restore();
+}
+function dragScene(key,px,py,v){
+ if(key==='boat'||key==='boat2'){ const a = Math.atan2(176-py, px-130)/D2R; const th = Math.max(0,Math.min(180,Math.round((a<-90?180:a<0?0:a)/5)*5)); return {th}; }
+ if(key==='cart'){ const a = Math.atan2(176-py, px-82)/D2R; return {th:Math.max(0,Math.min(80,Math.round(Math.max(0,a)/5)*5))}; }
+ if(key==='buoy'||key==='buoy2'){ return {x:Math.max(-10,Math.min(10,Math.round((px-150)/6))), y:Math.max(-10,Math.min(10,Math.round((150-py)/6)))}; }
+ return null;
+}
+
+/* ---------- Screens on top of the street ---------- */
+const BOOK_I = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 7h6"/></svg>';
+const FOL_I = '<svg class="i" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="4"/><path d="M1.5 21c.6-4.2 3.7-6.5 7.5-6.5s6.9 2.3 7.5 6.5z"/><circle cx="17.5" cy="7" r="3"/><path d="M17 13c3.2 0 5.3 1.9 5.8 5.5H19c-.3-2.2-1.2-4-2.7-5.4z"/></svg>';
+let QS = null, SS = null, sceneRAF = 0;
+function hud(){
+ const t = WT(), k = curK(), l = wlvl(S.xp);
+ return `<div class="whud">
+  <div class="wpill wbrand">${t.brand}</div>
+  <div class="wright">
+   <button class="wpill" data-act="wnote" aria-label="${t.noteT}">${BOOK_I}</button>
+   <span class="wpill" title="${L().streakT}">${I.flame}${num(liveStreak())}</span>
+   <span class="wpill wfol" title="${t.folT}">${FOL_I}<b id="folN">${num(S.xp)}</b></span>
+   <button class="wpill" data-act="lang" aria-label="${L().langAria}">${L().langBtn}</button>
+   <button class="wpill" data-act="sound" aria-label="${S.sound?L().mute:L().soundOn}">${S.sound?I.on:I.off}</button>
+  </div></div>
+  <div class="wlv"><span>${t.LV[l]}</span><i style="--p:${l>=4?100:Math.round((S.xp-LVT[l])/(LVT[l+1]-LVT[l])*100)}%"></i></div>
+  <div class="wobj" id="wobj"><span class="nav">${S.lang==='ar'?'ن':'N'}</span><p>${k>=4 && QUESTS.every(q=>S.done[q.id]) ? t.objDone : t.obj[Math.min(k,4)]}</p></div>`;
+}
+function world(){
+ app.innerHTML = `<div id="wv"><canvas id="wc" aria-label="${WT().title}"></canvas><div id="whud">${hud()}</div><div id="sheet" class="wsheet" hidden></div></div>`;
+ cv = document.getElementById('wc'); cx = cv.getContext('2d');
+ resize();
+ let down = null;
+ cv.addEventListener('pointerdown', e=>{ down = {x:e.clientX, y:e.clientY, t:performance.now()}; });
+ cv.addEventListener('pointerup', e=>{ if(!down || sheetOpen) return; const r = cv.getBoundingClientRect(); if(Math.hypot(e.clientX-down.x,e.clientY-down.y)<14) onTap(e.clientX-r.left, e.clientY-r.top); down = null; });
+ if(!S.seenIntro) setTimeout(intro, 350);
+}
+function refreshHud(){ const h = document.getElementById('whud'); if(h) h.innerHTML = hud(); }
+function addXP(n){
+ const before = wlvl(S.xp); S.xp += n; save(); floatTxt(WT().plusF(num(n)));
+ if(wlvl(S.xp)>before){ setTimeout(()=>{ floatTxt(WT().lvUp(WT().LV[wlvl(S.xp)]),'#22C77F'); SFX.combo(); }, 700); }
+ refreshHud();
+}
+function openSheet(html,cls){
+ const sh = document.getElementById('sheet'); if(!sh) return;
+ sh.className = 'wsheet '+(cls||''); sh.innerHTML = `<div class="wcard enter">${html}</div>`; sh.hidden = false; sheetOpen = true; P.tx = P.ty = null;
+ paintPortraits(sh); sh.scrollTop = 0;
+}
+function closeSheet(){ const sh = document.getElementById('sheet'); if(sh){ sh.hidden = true; sh.innerHTML = ''; } sheetOpen = false; SS = null; cancelAnimationFrame(sceneRAF); refreshHud(); }
+const portrait = (who,big) => `<canvas class="pt${big?' big':''}" data-who="${who}" width="${big?168:112}" height="${big?168:112}"></canvas>`;
+function paintPortraits(root){
+ root.querySelectorAll('canvas.pt').forEach(c=>{ const g = c.getContext('2d'); if(!g) return; const s = c.width/56; g.setTransform(s,0,0,s,0,0); g.clearRect(0,0,56,56);
+  g.fillStyle = {hasan:'#CFE6FF',sara:'#FFE1D6',moody:'#D6F5E4',fathy:'#FFF1C2',ferry:'#E5E0FF',nour:'#F3E1FF',guard:'#E3E8F2'}[c.dataset.who]||'#EEE'; g.beginPath(); g.arc(28,28,28,0,7); g.fill();
+  g.save(); g.beginPath(); g.arc(28,28,28,0,7); g.clip(); person(g,28,74,1.55,LOOK[c.dataset.who]||LOOK.you,1,false,1,false); g.restore(); });
+}
+const npcName = who => WT().NPC[who];
+function say2(who,html,extra){ return `<div class="wsay">${portrait(who)}<div><b>${npcName(who)}</b><p>${html}</p></div></div>${extra||''}`; }
+
+/* intro: Nour texts you */
+function intro(){
+ const t = WT(); let n = 0;
+ const paint = () => {
+  openSheet(`<div class="wchat"><div class="wchatH">${portrait('nour')}<div><b>${npcName('nour')}</b><span>${t.introH}</span></div></div>
+   ${t.intro.slice(0,n+1).map(m=>`<p class="msg">${m[1]}</p>`).join('')}</div>
+   <div class="wbtns">${n<t.intro.length-1 ? `<button class="btn b-ghost" data-act="wintroskip">${t.skip}</button><button class="btn b-yellow" data-act="wintro">${t.cont}${I.go}</button>` : `<button class="btn b-yellow wide" data-act="wintroskip">${t.introGo}</button>`}</div>`,'chat');
+ };
+ intro.next = () => { n++; SFX.tap(); paint(); };
+ paint();
+}
+
+/* quests */
+function openQuest(i){
+ const q = QUESTS[i], m = MISSIONS_()[i], tx = WT().Q[q.id];
+ const qz = m.q.map((x,j)=>j).filter(j=>['mc','tf'].includes(m.q[j].t)).slice(0,2);
+ QS = {i, ti:0, line:0, qz, qi:0, ok:0};
+ SFX.tap(); questTalk();
+}
+function questTalk(){
+ const q = QUESTS[QS.i], tx = WT().Q[q.id], last = QS.line>=tx.hi.length-1;
+ openSheet(`<span class="tag">${L().ref(MISSIONS_()[QS.i].n)} · ${MISSIONS_()[QS.i].topic}</span>${say2(q.npc, bidi(tx.hi[QS.line]))}
+  <div class="wbtns">${last ? `<button class="btn b-ghost" data-act="wclose">${WT().later}</button><button class="btn b-yellow" data-act="wstart">${WT().help}${I.go}</button>` : `<button class="btn b-yellow wide" data-act="wline">${WT().cont}${I.go}</button>`}</div>`);
+}
+function startScene(){
+ const q = QUESTS[QS.i], key = q.scenes[QS.ti], def = SCN[key];
+ const keep = SS && SS.key.startsWith('buoy') && key==='buoy2' ? {...SS.v} : null;
+ SS = {key, v: keep || {...def.v}, an:null, fails:0, res:null};
+ const tx = WT().Q[q.id].tasks[QS.ti], n = q.scenes.length;
+ openSheet(`<div class="wtask">${portrait(q.npc)}<div><span class="tag">${WT().task(num(QS.ti+1),num(n))}</span><p id="sask">${bidi(tx.ask)}</p></div></div>
+  <div class="scw"><canvas id="scv" width="720" height="480"></canvas></div>
+  <div class="reads" id="sread"></div>
+  <div id="sctl">${def.ctl.map((c,j)=>`<label class="ctl"><span>${c.lab}</span><input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${SS.v[c.k]}" data-j="${j}" aria-label="${c.lab}"><b id="cv${j}">${SS.v[c.k]}${c.u}</b></label>`).join('')}</div>
+  <div id="sres"></div>
+  <div class="wbtns" id="sbtn"><button class="btn b-blue wide" data-act="wact">${WT()[def.btn]}</button></div>`,'scene');
+ const sc_ = document.getElementById('scv'), g = sc_.getContext && sc_.getContext('2d');
+ sc_.addEventListener('pointerdown', e=>{ sc_.setPointerCapture && sc_.setPointerCapture(e.pointerId); sceneDrag(e); });
+ sc_.addEventListener('pointermove', e=>{ if(e.buttons) sceneDrag(e); });
+ document.getElementById('sctl').addEventListener('input', e=>{ const j = +e.target.dataset.j; if(isNaN(j) || SS.an) return; SS.v[def.ctl[j].k] = +e.target.value; syncCtl(); });
+ syncCtl();
+ const loop = now => { if(!SS || !document.getElementById('scv')) return; g.setTransform(2,0,0,2,0,0); drawScene(g,SS.key,SS.v,(now-T0)/1000,SS.an); sceneRAF = requestAnimationFrame(loop); };
+ cancelAnimationFrame(sceneRAF); if(g) sceneRAF = requestAnimationFrame(loop);
+}
+function sceneDrag(e){
+ if(!SS || SS.an) return; const c = e.currentTarget, r = c.getBoundingClientRect();
+ const nv = dragScene(SS.key, (e.clientX-r.left)/r.width*360, (e.clientY-r.top)/r.height*240, SS.v);
+ if(nv){ const ch = Object.keys(nv).some(k=>nv[k]!==SS.v[k]); Object.assign(SS.v,nv); if(ch){ syncCtl(); SFX.tap(); } }
+}
+function syncCtl(){
+ const def = SCN[SS.key];
+ def.ctl.forEach((c,j)=>{ const el = document.querySelector(`#sctl input[data-j="${j}"]`), b = document.getElementById('cv'+j); if(el && +el.value!==SS.v[c.k]) el.value = SS.v[c.k]; if(b) b.textContent = SS.v[c.k]+c.u; });
+ const rd = document.getElementById('sread'); if(rd) rd.innerHTML = readouts(SS.key,SS.v).map(([a,b])=>`<span><i>${a}</i>${b}</span>`).join('');
+}
+function sceneAct(){
+ if(!SS || SS.an) return;
+ const res = judge(SS.key, SS.v); SS.an = {t0:performance.now(), res}; SS.res = res; SFX.tap();
+ document.querySelectorAll('#sctl input').forEach(x=>x.disabled = true);
+ document.getElementById('sbtn').innerHTML = '';
+ setTimeout(()=>{
+  if(!SS) return;
+  const q = QUESTS[QS.i], tx = WT().Q[q.id].tasks[QS.ti];
+  const box = document.getElementById('sres');
+  if(res==='win'){ SFX.win(); confetti(22); addXP(60);
+   box.innerHTML = `<div class="fb good"><h4>${I.check} ${pick(WT().right)}</h4><p>${bidi(tx.win)}</p></div>`;
+   document.getElementById('sbtn').innerHTML = `<button class="btn b-yellow wide" data-act="wnext">${WT().cont}${I.go}</button>`;
+  } else { SFX.bad(); SS.fails++;
+   box.innerHTML = `<div class="fb bad"><h4>${I.x} ${bidi(tx[res]||tx.short)}</h4>${SS.fails>=2?`<p class="hint">${WT().tries}: ${bidi(tx.hint)}</p>`:''}</div>`;
+   document.getElementById('sbtn').innerHTML = `<button class="btn b-blue wide" data-act="wretry">${WT().again}</button>`;
+  }
+  const r = document.getElementById('sres'); if(r && r.scrollIntoView) r.scrollIntoView({block:'nearest', behavior: reduced?'auto':'smooth'});
+ }, 1350);
+}
+function retry(){ SS.an = null; SS.res = null; document.getElementById('sres').innerHTML = ''; document.querySelectorAll('#sctl input').forEach(x=>x.disabled = false); document.getElementById('sbtn').innerHTML = `<button class="btn b-blue wide" data-act="wact">${WT()[SCN[SS.key].btn]}</button>`; SFX.tap(); }
+function afterTask(){
+ const q = QUESTS[QS.i];
+ if(QS.ti < q.scenes.length-1){ QS.ti++; startScene(); return; }
+ cancelAnimationFrame(sceneRAF); QS.qi = 0; quiz();
+}
+function quiz(){
+ const q = QUESTS[QS.i], m = MISSIONS_()[QS.i], qq = m.q[QS.qz[QS.qi]];
+ QS.order = qq.t==='mc' ? shuffleNot(qq.o.length) : null; QS.ans = null;
+ renderQuiz();
+}
+function renderQuiz(){
+ const q = QUESTS[QS.i], m = MISSIONS_()[QS.i], qq = m.q[QS.qz[QS.qi]], t = WT(), a = QS.ans;
+ let opts;
+ if(qq.t==='mc') opts = QS.order.map(j=>{ const cl = a===null ? '' : j===0 ? 'good' : j===a ? 'bad' : 'dim'; return `<button class="opt ${cl}" data-act="wq" data-v="${j}" ${a!==null?'disabled':''}><span>${bidi(qq.o[j])}</span></button>`; }).join('');
+ else opts = [true,false].map(v=>{ const cl = a===null ? '' : v===qq.a ? 'good' : v===a ? 'bad' : 'dim'; return `<button class="opt ${cl}" data-act="wq" data-v="${v}" ${a!==null?'disabled':''}><span>${v?t.T:t.F}</span></button>`; }).join('');
+ const ok = a!==null && (qq.t==='mc' ? a===0 : a===qq.a);
+ openSheet(`${say2(q.npc, QS.qi===0 ? t.quizIntro : '')}<span class="tag">${t.quizN(num(QS.qi+1),num(QS.qz.length))}</span>
+  <div class="qtext wq">${bidi(qq.q)}</div>${qq.fig?`<div class="qfig">${qq.fig()}</div>`:''}
+  <div class="opts">${opts}</div>
+  ${a!==null?`<div class="fb ${ok?'good':'bad'}"><h4>${ok?I.check:I.x} ${pick(ok?t.right:t.wrong)}</h4><p>${bidi(qq.exp)}</p></div><div class="wbtns"><button class="btn b-yellow wide" data-act="wqn">${t.cont}${I.go}</button></div>`:''}`);
+}
+function answerQ(v){
+ const qq = MISSIONS_()[QS.i].q[QS.qz[QS.qi]]; if(QS.ans!==null) return;
+ QS.ans = qq.t==='mc' ? +v : v==='true';
+ const ok = qq.t==='mc' ? QS.ans===0 : QS.ans===qq.a;
+ if(ok){ QS.ok++; SFX.good(); addXP(40); } else SFX.bad();
+ renderQuiz();
+}
+function finishQuest(){
+ const q = QUESTS[QS.i], tx = WT().Q[q.id], first = !S.done[q.id];
+ S.done[q.id] = {at:Date.now(), ok:QS.ok}; bumpStreak(); save();
+ const bonus = first ? 100 : 20; addXP(bonus); SFX.win(); confetti(40);
+ QS.got = 120+QS.ok*40+bonus; QS.finished = first; rewardScreen();
+}
+function rewardScreen(){
+ const q = QUESTS[QS.i], tx = WT().Q[q.id];
+ openSheet(`${say2(q.npc, bidi(tx.bye))}
+  <div class="wpost"><div class="stk">${tx.sticker}</div><div><b>${WT().posted(num(QS.got))}</b><span>${WT().sticker}: ${tx.stName}</span></div></div>
+  <div class="wbtns"><button class="btn b-ghost" data-act="wnote" data-i="${QS.i}">${BOOK_I}${WT().notesBtn}</button><button class="btn b-yellow" data-act="wdone">${WT().cont}${I.go}</button></div>`);
+}
+function questDone(){
+ const i = QS.i, first = QS.finished; closeSheet();
+ if(first && i<3){ const g = QUESTS[i].gate; gateAnim[i] = performance.now(); camTarget = {x:470, y:g}; camHold = performance.now()+1900; setTimeout(()=>{ floatTxt(WT().gateOpen,'#fff'); SFX.combo(); }, 500); }
+ if(first && i===3) setTimeout(finale, 900);
+ if(i===3 && !first) {}
+ QS = null; refreshHud();
+}
+function finale(){ openSheet(`${say2('nour', `<b>${WT().finalH}</b><br>${WT().finalP}`)}<div id="fricslot">${u2card()}</div><div class="wbtns"><button class="btn b-ghost wide" data-act="wclose">${WT().close}</button></div>`); }
+function openFerry(){ SFX.tap(); openSheet(`<span class="tag">${WT().ferryH}</span>${say2('ferry', WT().ferryLine)}<div id="fricslot">${u2card()}</div><div class="wbtns"><button class="btn b-ghost wide" data-act="wclose">${WT().close}</button></div>`); }
+
+/* notebook */
+function notebook(i){
+ const t = WT(), list = QUESTS.map((q,j)=>j).filter(j=>S.done[QUESTS[j].id] || allMode());
+ if(!list.length){ openSheet(`<h2 class="disp wh">${t.notesH}</h2><p class="wsub">${t.notesEmpty}</p><div class="wbtns"><button class="btn b-ghost wide" data-act="wclose">${t.close}</button></div>`); return; }
+ if(i===undefined || !list.includes(i)) i = list[list.length-1];
+ const m = MISSIONS_()[i], cards = CONTENT[S.lang].E[m.id], n = cards.length, st = WT().Q[m.id];
+ openSheet(`<h2 class="disp wh">${t.notesH}</h2><p class="wsub">${t.notesSub}</p>
+  <div class="wtabs">${list.map(j=>`<button class="${j===i?'on':''}" data-act="wnt" data-i="${j}">${WT().Q[QUESTS[j].id].sticker} ${MISSIONS_()[j].n}</button>`).join('')}</div>
+  <span class="tag">${L().ref(m.n)} · ${m.topic}</span>
+  <div class="cards" id="cards">${cards.map((c,k)=>`<article class="ecard"><span class="cn">${L().ofN(num(k+1),num(n))}</span><h3>${c.h}</h3><div class="vis">${bidi(c.v(m.color))}</div><p>${c.p}</p></article>`).join('')}</div>
+  <div class="dots" id="dots">${cards.map((_,k)=>`<button data-act="dot" data-i="${k}" class="${k?'':'on'}" aria-label="${L().cardA(num(k+1))}"><i></i></button>`).join('')}</div>
+  <div id="vslot">${vidSlot()}</div><div id="cap"></div>
+  <div class="wbtns"><button class="btn b-ghost wide" data-act="${QS && QS.finished!==undefined ? 'wback' : 'wclose'}">${QS && QS.finished!==undefined ? L().back : t.close}</button></div>`);
  const tr = document.getElementById('cards');
- if(tr) tr.addEventListener('scroll', ()=>{
-  const f = tr.firstElementChild; if(!f) return;
-  const k = Math.min(n-1, Math.round(Math.abs(tr.scrollLeft)/(f.offsetWidth+12)));
-  document.querySelectorAll('#dots button').forEach((d,j)=>d.classList.toggle('on', j===k));
- }, {passive:true});
+ if(tr) tr.addEventListener('scroll', ()=>{ const w = tr.firstElementChild ? tr.firstElementChild.offsetWidth : 1; const ix = Math.round(Math.abs(tr.scrollLeft)/w); document.querySelectorAll('#dots button').forEach((b,k)=>b.classList.toggle('on',k===ix)); });
 }
 
-/* ---------- labs ---------- */
-LAB.daily = {...LAB.tug, init:()=>({th:45}), goals:[{ok:(v,c,p)=>Math.abs(c.R-p.R)<0.05}]};
-function labParams(id){
- const t = L();
- if(id==='daily') return run.p;
- if(id==='tug') return {F1:30, F2:40};
- if(id==='sign') return {word:t.LAB.sign.word, tri:t.LAB.sign.tri};
- return {};
-}
-function labStart(id){
- const def = LAB[id];
- run.lab = {id, def, p:labParams(id), v:def.init(), gi:0, solved:false, tries:0, last:null};
- labScreen();
-}
-function labCalc(){ const b = run.lab; return b.def.calc(b.v, b.p); }
-function labBubble(){
- const t = L(), b = run.lab, tx = LT(b.id), g = tx.goals[b.gi], n = b.def.goals.length;
- const ask = b.id==='daily' ? t.dailyAsk(b.p) : g.ask;
- if(b.solved) return `<span class="tag good">${I.check}${t.goalN(num(b.gi+1),num(n))}</span><div class="qtext">${bidi(g.win)}</div>`;
- return `<span class="tag">${t.goalN(num(b.gi+1),num(n))}</span><div class="qtext">${bidi(ask)}</div>${b.tries>=2?`<div class="hint">${t.hintPre}${bidi(g.hint)}</div>`:''}`;
-}
-function labDock(){
- const t = L(), b = run.lab;
- if(!b.solved) return `<p class="dh">${t.dragHint}</p>`;
- const last = b.gi >= b.def.goals.length-1;
- return `<button class="btn b-blue wide" data-act="lnext">${last?t.labDone:t.nextGoal}${I.go}</button>`;
-}
-function labScreen(){
- const t = L(), b = run.lab, c = labCalc(), tx = LT(b.id);
- app.innerHTML = `${topbar()}
- <div class="qhead">${mascot(b.solved?'happy':'idle','')}<div class="box bubble" id="lbub">${labBubble()}</div></div>
- <div class="scene" id="scene">${svgWrap(b.def.draw(b.v,c,b.p))}</div>
- <div class="reads" id="reads">${labReads(c)}</div>
- <div class="ctls">${b.def.ctl.map((k,j)=>`<label class="ctl"><span>${bidi(tx.ctl[j]||'')}<b id="cv${j}">${b.v[k.k]}${k.u}</b></span>
-   <input type="range" min="${k.min}" max="${k.max}" step="${k.step}" value="${b.v[k.k]}" data-k="${k.k}" data-j="${j}"></label>`).join('')}</div>
- <div class="dock" id="ldock">${labDock()}</div>`;
-}
-function labReads(c){ return run.lab.def.read(run.lab.v,c,run.lab.p).map(([a,b])=>`<span class="rd"><i>${a}</i><b>${b}</b></span>`).join(''); }
-function labUpdate(){
- const b = run.lab, c = labCalc();
- const sc = document.getElementById('scene'); if(sc) sc.innerHTML = svgWrap(b.def.draw(b.v,c,b.p));
- const rd = document.getElementById('reads'); if(rd) rd.innerHTML = labReads(c);
- b.def.ctl.forEach((k,j)=>{ const el = document.querySelector(`input[data-j="${j}"]`); if(el && +el.value!==b.v[k.k]) el.value = b.v[k.k]; const cv = document.getElementById('cv'+j); if(cv) cv.textContent = b.v[k.k]+k.u; });
-}
-function labCheck(){
- const b = run.lab; if(b.solved) return;
- const key = JSON.stringify(b.v); if(key===b.last) return; b.last = key;
- const c = labCalc();
- if(b.def.goals[b.gi].ok(b.v,c,b.p)){
-  b.solved = true;
-  const g = b.id==='daily' ? 30 : (run.replay?5:15);
-  run.gain += g; run.labGain = g;
-  SFX.good(); confetti(18);
-  document.getElementById('lbub').innerHTML = labBubble();
-  document.querySelector('.qhead').insertAdjacentHTML('beforeend', `<div class="xpfly">+${num(g)}</div>`);
-  const mc = document.querySelector('.qhead svg.mascot'); if(mc) mc.outerHTML = mascot('happy','bob');
-  document.getElementById('ldock').innerHTML = labDock();
- } else {
-  b.tries++;
-  const bub = document.getElementById('lbub');
-  if(b.def.fail && b.def.fail(b.v,c,b.p)){ SFX.bad(); try{ if(navigator.vibrate) navigator.vibrate([60,40,60]); }catch(e){} bub.innerHTML = labBubble() + `<div class="failm">${L().failMsg}</div>`; const mc = document.querySelector('.qhead svg.mascot'); if(mc) mc.outerHTML = mascot('oops','shake'); }
-  else if(b.tries>=2){ bub.innerHTML = labBubble(); }
- }
-}
-function labNext(){
- const b = run.lab;
- if(b.gi < b.def.goals.length-1){ b.gi++; b.solved=false; b.tries=0; b.last=JSON.stringify(b.v); SFX.tap(); labScreen(); }
- else { SFX.tap(); nextStep(); }
-}
-/* drag on the scene */
-let dragging = false;
-function scenePoint(e){
- const svg = document.querySelector('#scene svg'); if(!svg) return null;
- const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
- const m = svg.getScreenCTM(); if(!m) return null;
- return pt.matrixTransform(m.inverse());
-}
-function sceneMove(e){
- const q = scenePoint(e); if(!q) return;
- const b = run.lab, nv = b.def.drag(q.x, q.y, b.v, labCalc(), b.p);
- const changed = Object.keys(nv).some(k=>nv[k]!==b.v[k]);
- if(changed){ Object.assign(b.v, nv); labUpdate(); if(S.sound) tone([[300+Object.values(b.v)[0]*3,.03,'triangle']]); }
-}
-app.addEventListener('pointerdown', e=>{
- const sc = e.target.closest('#scene'); if(!sc || !run || !run.lab || run.steps[run.si].k!=='lab') return;
- dragging = true; try{ sc.setPointerCapture(e.pointerId); }catch(x){} sceneMove(e); e.preventDefault();
-});
-app.addEventListener('pointermove', e=>{ if(dragging) sceneMove(e); });
-const endDrag = ()=>{ if(dragging){ dragging = false; labCheck(); } };
-app.addEventListener('pointerup', endDrag); app.addEventListener('pointercancel', endDrag);
-app.addEventListener('input', e=>{
- const el = e.target;
- if(el && el.matches && el.matches('input[type=range][data-k]') && run && run.lab){ run.lab.v[el.dataset.k] = +el.value; labUpdate(); }
- if(el && el.id==='cfield'){ const er = document.getElementById('cerr'); if(er) er.textContent=''; }
-});
-app.addEventListener('change', e=>{ const el = e.target; if(el && el.matches && el.matches('input[type=range][data-k]')) labCheck(); });
-
-/* ---------- exam-style checks ---------- */
-function curQ(){ return MISSIONS_()[run.m].q[run.steps[run.si].i]; }
-function prepQ(){
- const q = curQ();
- run.ans = false; run.right = null; run.pick = null; run.fast = false; run.t0 = Date.now(); run.lab = null;
- if(q.t==='mc') run.order = shuffle([...q.o.keys()]);
- if(q.t==='order'){ run.order = shuffleNot(q.items.length); run.seq = []; }
- if(q.t==='match'){ run.order = shuffleNot(q.pairs.length); run.pairs = {}; run.sel = null; }
-}
-function play(){
- const t = L(), m = MISSIONS_()[run.m], q = curQ();
- const mood = !run.ans ? 'idle' : run.right ? 'happy' : 'oops';
- let body = '';
- if(q.t==='mc'){
-  body = `<div class="opts">${run.order.map((oi,k)=>{
-   let c = ''; if(run.ans){ c = oi===0 ? 'good' : oi===run.pick ? 'bad' : 'dim'; }
-   return `<button class="opt ${c}" data-act="mc" data-v="${oi}" ${run.ans?'disabled':''}><span class="k">${t.KEYS[k]}</span><span>${q.o[oi]}</span></button>`;
-  }).join('')}</div>`;
- } else if(q.t==='tf'){
-  body = `<div class="opts tf">${[true,false].map(v=>{
-   let c=''; if(run.ans){ c = v===q.a ? 'good' : v===run.pick ? 'bad' : 'dim'; }
-   return `<button class="opt ${c}" data-act="tf" data-v="${v}" ${run.ans?'disabled':''}>${v?t.T:t.F}</button>`;
-  }).join('')}</div>`;
- } else if(q.t==='order'){
-  body = `<p class="lab">${t.ordHint}</p><div class="opts">${run.order.map(ii=>{
-   const pos = run.seq.indexOf(ii);
-   let c = pos>=0 ? 'sel' : ''; if(run.ans) c = (pos===ii) ? 'good' : 'bad';
-   return `<button class="opt ${c}" data-act="ord" data-v="${ii}" ${run.ans?'disabled':''}><span class="k">${pos>=0?num(pos+1):''}</span><span>${q.items[ii]}</span></button>`;
-  }).join('')}</div>`;
- } else if(q.t==='match'){
-  const pairedBy = d => Object.keys(run.pairs).find(x=>run.pairs[x]===d);
-  body = `<p class="lab">${t.match1}</p><div class="chips">${q.pairs.map((p,ti)=>{
-    const paired = run.pairs[ti]!==undefined;
-    return `<button class="chip ${run.sel===ti?'sel':''}" data-act="mt" data-v="${ti}" ${run.ans?'disabled':''}>${paired||run.sel===ti?`<span class="dot c${ti}"></span>`:''}${p[0]}</button>`;
-   }).join('')}</div>
-   <p class="lab">${t.match2}</p><div class="opts">${run.order.map(di=>{
-    const x = pairedBy(di);
-    let c = ''; if(run.ans) c = (x!==undefined && +x===di) ? 'good' : 'bad';
-    return `<button class="opt ${c}" data-act="md" data-v="${di}" ${run.ans?'disabled':''}><span class="k">${x!==undefined?`<span class="dot c${x}"></span>`:''}</span><span>${q.pairs[di][1]}</span></button>`;
-   }).join('')}</div>`;
- }
- let fb = '';
- if(run.ans){
-  const extra = q.t==='order' && !run.right ? `<p><b>${t.rightOrder}</b></p><ol>${q.items.map(s=>`<li>${s}</li>`).join('')}</ol>`
-   : q.t==='match' && !run.right ? `<p><b>${t.rightMatch}</b></p><ol>${q.pairs.map(p=>`<li><b>${p[0]}</b>: ${p[1]}</li>`).join('')}</ol>` : '';
-  const fast = run.fast ? `<span class="mini">${t.fast}</span>` : '';
-  const cm = run.right && t.COMBO[run.combo] ? `<span class="mini" style="background:var(--coral);color:#fff">${quip(t.COMBO[run.combo])}</span>` : '';
-  fb = `<div class="fb ${run.right?'good':'bad'} enter" id="fb">
-   <h4>${run.right ? I.check : I.x}${run.right?t.hit:t.hurt} ${quip(run.quip)}${fast}${cm}</h4>
-   ${extra}<p>${q.exp}</p><span class="ref">${t.ref(m.n)}</span></div>`;
- }
- const needConfirm = (q.t==='order'||q.t==='match') && !run.ans;
- const ready = q.t==='order' ? run.seq.length===q.items.length : q.t==='match' ? Object.keys(run.pairs).length===q.pairs.length : false;
- const last = run.si===run.steps.length-1;
- const dock = run.ans
-  ? `<button class="btn b-blue wide" data-act="next">${last?t.seeScore:t.next}${I.go}</button>`
-  : needConfirm ? `<button class="btn b-yellow wide" data-act="confirm" ${ready?'':'disabled'}>${ready?t.lockIn:t.finishFirst}</button>` : '';
- const qIdx = run.steps.slice(0,run.si+1).filter(s=>s.k==='q').length, hp = Math.max(0, run.nq - run.ok), bossName = t.BOSS[run.m];
- const bossBar = `<div class="boss box ${run.ans&&run.right?'hitfx':''}"><div class="bn"><b>👾 ${bossName}</b><span class="hearts" aria-label="${t.hearts}">${'❤️'.repeat(run.hearts)}${'🖤'.repeat(3-run.hearts)}</span></div><div class="hp" aria-label="${t.bossHp}"><i style="width:${Math.round(hp/run.nq*100)}%"></i></div>${qIdx===1&&!run.ans?`<p>${t.bossIntro(bossName)}</p>`:''}</div>`;
- app.innerHTML = `${topbar()}
- ${bossBar}
- <div class="qhead">${mascot(mood, run.ans&&!run.right?'shake':'')}
-  <div class="box bubble ${run.ans?'':'enter'}"><span class="tag">${t.TYPE[q.t]} · ${num(qIdx)}/${num(run.nq)}</span><div class="qtext">${q.q}</div></div>
-  ${run.ans&&run.right&&run.lastGain?`<div class="xpfly">+${num(run.lastGain)}</div>`:''}</div>
- ${q.fig?`<div class="qfig">${q.fig()}</div>`:''}
- ${body}${fb}
- ${dock?`<div class="dock">${dock}</div>`:''}`;
- if(run.ans){ const el = document.getElementById('fb'); if(el && el.scrollIntoView) el.scrollIntoView({block:'nearest', behavior: reduced?'auto':'smooth'}); }
-}
-function answer(right){
- const q = curQ();
- run.ans = true; run.right = right; run.marks[run.si] = right; run.lastGain = 0;
- if(right){
-  run.ok++; run.combo++; run.best = Math.max(run.best, run.combo);
-  const limit = (q.t==='mc'||q.t==='tf') ? 15000 : 30000;
-  run.fast = (Date.now()-run.t0) < limit;
-  run.lastGain = (run.replay?5:10) + (run.combo>=2?5:0) + (run.fast?5:0);
-  run.gain += run.lastGain;
-  run.quip = pick(L().YES);
-  if(L().COMBO[run.combo]){ SFX.combo(); confetti(14); } else SFX.good();
- } else {
-  run.combo = 0; run.hearts = Math.max(0, run.hearts-1); run.quip = pick(L().NO); SFX.bad();
-  try{ if(navigator.vibrate) navigator.vibrate(60); }catch(e){}
- }
- play();
-}
-
-function finish(){
- const t = L(), M = MISSIONS_(), m = M[run.m], n = run.nq;
- const stars = run.hearts>=3 ? 3 : run.hearts===2 ? 2 : 1;
- const prev = S.done[m.id];
- run.gain += prev ? 0 : 20;
- S.xp += run.gain;
- S.done[m.id] = {stars: Math.max(stars, prev?prev.stars:0)};
- const newDay = bumpStreak();
- save();
- const l = lvl(S.xp), up = l > run.lvlBefore;
- const nxt = run.m+1 < M.length ? run.m+1 : null;
- const words = stars===3 ? t.w3 : stars===2 ? t.w2 : t.w1;
- const sub = stars===3 ? t.s3 : stars===2 ? t.s2 : t.s1;
- const teaser = run.m===1 && !allDone() ? `<div class="teaser">${I.shield}<span>${t.teaser}</span></div>` : '';
- app.innerHTML = `<section class="box res enter">
-  ${mascot(stars>=2?'happy':'idle','bob')}
-  <span class="tag">${t.stationN(num(run.m+1))} · ${t.ST[run.m]}</span>
-  <h1 class="disp">${words}</h1>
-  <p style="color:var(--muted);font-weight:600">${sub}</p>
-  ${starsHtml(stars,'bigstars')}
-  ${up?`<div class="lvup">${t.lvUp(num(l), lvlName(l))}</div>`:''}
-  <div class="grid3">
-   <div class="stat"><b>${num(run.ok)}/${num(n)}</b><small>${t.correct}</small></div>
-   <div class="stat"><b style="color:var(--gold)">+<span id="cnt">${num(0)}</span></b><small>${t.points}</small></div>
-   <div class="stat"><b style="color:var(--coral)">${num(liveStreak())}</b><small>${t.streak}</small></div>
-  </div>
-  ${newDay&&S.streak>1?`<p style="font-weight:700">${t.alive}</p>`:newDay?`<p style="font-weight:700">${t.day1}</p>`:''}
-  ${teaser}
-  <div class="stack">
-   ${nxt!==null?`<button class="btn b-yellow wide" data-act="go" data-i="${nxt}">${I.play}${t.stationN(num(nxt+1))}: ${t.ST[nxt]}</button>`:''}
-   <button class="btn b-plain wide" data-act="go" data-i="${run.m}">${t.replay}</button>
-   <button class="btn b-plain wide" data-act="home">${t.home}</button>
-  </div></section>
-  ${nxt===null?`<section class="box ending enter"><h2 class="disp">${t.endH}</h2><p>${t.endP}</p></section>`+u2card():''}`;
- scrollTo(0,0);
- SFX.win(); confetti(stars===3?36:22);
- countUp(run.gain);
-}
-function finishDaily(){
- const t = L();
- S.xp += run.gain; S.daily = today(); const newDay = bumpStreak(); save();
- app.innerHTML = `<section class="box res enter">${mascot('happy','bob')}
-  <span class="tag">${t.dailyH}</span><h1 class="disp">${t.w3}</h1><p style="color:var(--muted);font-weight:600">${t.dailyWin}</p>
-  <div class="grid3"><div class="stat"><b style="color:var(--gold)">+<span id="cnt">${num(0)}</span></b><small>${t.points}</small></div>
-   <div class="stat"><b style="color:var(--coral)">${num(liveStreak())}</b><small>${t.streak}</small></div><div class="stat"><b>${num(lvl(S.xp))}</b><small>${lvlName(lvl(S.xp))}</small></div></div>
-  ${newDay&&S.streak>1?`<p style="font-weight:700">${t.alive}</p>`:''}
-  <div class="stack"><button class="btn b-yellow wide" data-act="home">${t.home}</button></div></section>`;
- SFX.win(); confetti(30); countUp(run.gain);
-}
-function countUp(target){
- const el = document.getElementById('cnt'), t0 = performance.now();
- const step = now => { const k = Math.min(1,(now-t0)/700); if(el) el.textContent = num(Math.round(target*k)); if(k<1) requestAnimationFrame(step); };
- if(reduced || !window.requestAnimationFrame){ if(el) el.textContent = num(target); } else requestAnimationFrame(step);
-}
-
-/* ============ Interaction ============ */
+/* ---------- Taps on buttons ---------- */
 app.addEventListener('click', e=>{
  const b = e.target.closest('[data-act]'); if(!b) return;
  const act = b.dataset.act, v = b.dataset.v, i = +b.dataset.i;
- const st = run && run.steps ? run.steps[run.si] : null;
- const q = st && st.k==='q' ? curQ() : null;
  switch(act){
-  case 'home': SFX.tap(); run = null; home(); break;
-  case 'lang': SFX.tap(); S.lang = S.lang==='ar' ? 'en' : 'ar'; save(); applyLang(); home(); toast(L().tLang); break;
+  case 'lang': SFX.tap(); S.lang = S.lang==='ar' ? 'en' : 'ar'; save(); applyLang(); buildStatic(); closeSheet(); toast(WT().tLang); break;
   case 'sound': S.sound = !S.sound; save(); SFX.tap(); b.innerHTML = S.sound?I.on:I.off; b.setAttribute('aria-label', S.sound?L().mute:L().soundOn); break;
-  case 'locked': SFX.bad(); toast(L().tLocked); break;
-  case 'intro': SFX.win(); S.seenIntro = true; save(); home(); break;
-  case 'go': SFX.tap(); startMission(i); break;
-  case 'pick': { SFX.win(); confetti(16); const k = +v, ch = L().CHOICE[run.m]; S.relics = S.relics||{}; S.relics[MISSIONS_()[run.m].id] = ch.relic[k]; save(); choiceScreen(k); break; }
-  case 'daily': SFX.tap(); startDaily(); break;
-  case 'fric': { SFX.tap(); const s = document.getElementById('fricslot'); if(s){ s.innerHTML = u2card(); s.scrollIntoView && s.scrollIntoView({block:'center', behavior: reduced?'auto':'smooth'}); } break; }
+  case 'wintro': intro.next(); break;
+  case 'wintroskip': S.seenIntro = true; save(); closeSheet(); SFX.win(); camTarget = {x:QUESTS[0].x+60, y:QUESTS[0].y}; camHold = performance.now()+1500; break;
+  case 'wclose': SFX.tap(); closeSheet(); QS = null; break;
+  case 'wline': SFX.tap(); QS.line++; questTalk(); break;
+  case 'wstart': SFX.tap(); QS.ti = 0; startScene(); break;
+  case 'wact': sceneAct(); break;
+  case 'wretry': retry(); break;
+  case 'wnext': afterTask(); break;
+  case 'wq': answerQ(v); break;
+  case 'wqn': SFX.tap(); if(QS.qi < QS.qz.length-1){ QS.qi++; quiz(); } else finishQuest(); break;
+  case 'wdone': questDone(); break;
+  case 'wnote': SFX.tap(); notebook(isNaN(i)?undefined:i); break;
+  case 'wnt': SFX.tap(); notebook(i); break;
+  case 'wback': SFX.tap(); rewardScreen(); break;
   case 'dot': { SFX.tap(); const tr = document.getElementById('cards'); const c = tr && tr.children[i]; if(c) tr.scrollTo({left: c.offsetLeft - tr.firstElementChild.offsetLeft, behavior: reduced?'auto':'smooth'}); break; }
-  case 'vwant': SFX.tap();
-   if(S.contact){ addInterest('video'); SFX.good(); closeCap(); toast(L().tList); }
-   else { showCap(); focusField(); }
-   break;
+  case 'vwant': SFX.tap(); if(S.contact){ addInterest('video'); SFX.good(); closeCap(); toast(L().tList); } else { showCap(); focusField(); } break;
   case 'capclose': SFX.tap(); closeCap(); break;
-  case 'next': SFX.tap(); if(st && st.k==='q' && !run.ans) break; nextStep(); break;
-  case 'lnext': labNext(); break;
-  case 'quit': run = null; home(); break;
-  case 'mc': if(!run.ans){ run.pick = +v; answer(+v===0); } break;
-  case 'tf': if(!run.ans){ const val = v==='true'; run.pick = val; answer(val===q.a); } break;
-  case 'ord': { if(run.ans) break; SFX.tap(); const n = +v, p = run.seq.indexOf(n); if(p>=0) run.seq.splice(p,1); else run.seq.push(n); play(); break; }
-  case 'mt': { if(run.ans) break; SFX.tap(); const x = +v; if(run.pairs[x]!==undefined) delete run.pairs[x]; run.sel = run.sel===x ? null : x; play(); break; }
-  case 'md': {
-   if(run.ans) break; const d = +v;
-   const owner = Object.keys(run.pairs).find(x=>run.pairs[x]===d);
-   if(owner!==undefined) delete run.pairs[owner];
-   if(run.sel!==null){ run.pairs[run.sel] = d; run.sel = null; SFX.tap(); }
-   else if(owner===undefined){ toast(L().tPick); }
-   play(); break;
-  }
-  case 'confirm': {
-   if(q.t==='order') answer(run.seq.every((x,k)=>x===k));
-   if(q.t==='match') answer(q.pairs.every((_,k)=>run.pairs[k]===k));
-   break;
-  }
   case 'u2yes': SFX.tap();
    if(S.contact){ addInterest('u2'); SFX.win(); confetti(24); u2step=null; rerenderU2(); }
    else { if(S.u2!=='yes'){ S.u2='yes'; save(); queue('interest', {answer:'u2-yes'}); } u2step='form'; rerenderU2(); focusField(); }
@@ -1528,19 +1685,31 @@ app.addEventListener('click', e=>{
  }
 });
 app.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target && e.target.id==='cfield'){ e.preventDefault(); sendContact(); } });
+document.addEventListener('keydown', e=>{
+ if(sheetOpen || (e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) return;
+ const d = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]; if(!d) return;
+ e.preventDefault(); P.tx = P.x+d[0]*40; P.ty = P.y+d[1]*40;
+});
+window.addEventListener('resize', ()=>{ clearTimeout(resize.t); resize.t = setTimeout(resize,150); });
+setInterval(()=>{ if(Math.abs((S.px||0)-P.x)+Math.abs((S.py||0)-P.y)>20){ S.px = Math.round(P.x); S.py = Math.round(P.y); save(); } }, 4000);
 
 function boot(){
  S = load();
  if(!S.dev) S.dev = Math.random().toString(36).slice(2,10)+Date.now().toString(36);
  if(/[#&?]test\b/.test(location.hash+location.search)) S.test = true;
- // ?lang=ar or #ar in the link opens Arabic directly; otherwise English (the book's language) until the student switches
  const want = (location.search+location.hash).match(/\blang=(ar|en)\b|#(ar|en)\b/);
  if(want) S.lang = want[1]||want[2];
  if(S.lang!=='ar' && S.lang!=='en') S.lang = 'en';
- applyLang(); save(); home(); flush();
+ Object.assign(T.en,{title:WTX.en.title}); Object.assign(T.ar,{title:WTX.ar.title});
+ if(S.px && S.py && walkable(S.px,S.py)){ P.x = S.px; P.y = S.py; }
+ applyLang(); save(); world(); flush();
+ cam.x = Math.max(0,Math.min(WW-vw,P.x-vw/2)); cam.y = Math.max(0,Math.min(WH-vh,P.y-40-vh/2));
+ requestAnimationFrame(tick);
 }
+window.__w = {openQuest, openFerry, finale, notebook, get QS(){return QS}, get SS(){return SS}, P, get S(){return S}};
 boot();
 }
+
 </script>
 </body>
 </html>
