@@ -47,6 +47,8 @@ button[disabled]{opacity:.6}
   var g = q.get("g") === "statics" ? "statics" : "game";
   document.getElementById("gname").textContent = g === "statics" ? "لعبة الاستاتيكا" : "لعبة البرمجة";
   var DK = "qa_dev", CK = "qa_code_" + g;
+  // ?fresh=1 بيعمل الجهاز كأنه جهاز جديد (للتجربة بس، عشان نتأكد إن الكود بيترفض على جهاز تاني)
+  if(q.get("fresh") === "1"){ try{ localStorage.removeItem(DK); localStorage.removeItem(CK); }catch(e){} }
   function dev(){
     var d = ""; try{ d = localStorage.getItem(DK) || ""; }catch(e){}
     if(!/^[A-Za-z0-9_-]{16,64}$/.test(d)){
