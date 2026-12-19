@@ -58,7 +58,7 @@ input:focus{outline:none;border-color:#f6d77a}
 .combo{color:#d9ccb3;margin:0 0 10px;font-size:.95rem}
 .lines{width:100%;border-collapse:collapse;font-size:1rem}
 .lines td{padding:7px 2px;border-top:1px solid #3a2d16;vertical-align:top}
-.lines td:last-child{text-align:left;font-weight:700;white-space:nowrap;direction:ltr}
+.lines td:last-child{text-align:left;font-weight:700;white-space:nowrap}
 .lines tr.loss td{color:#ffb4a2}
 .note{background:#3a1f12;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.98rem}
 .note.good{background:#163021}
@@ -67,6 +67,7 @@ h2{font-size:1.15rem;margin:0 0 8px;color:#f6d77a}
 .tbl{width:100%;border-collapse:collapse;font-size:.92rem}
 .tbl th,.tbl td{padding:6px 3px;border-top:1px solid #3a2d16;text-align:right}
 .tbl td.n{direction:ltr;text-align:left;white-space:nowrap}
+.tbl th:not(:first-child){text-align:left}
 details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .ratein{display:flex;align-items:center;gap:8px;margin:6px 0}
 .ratein input{max-width:110px;font-size:1.15rem;padding:8px}
@@ -204,42 +205,43 @@ function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; 
 var AR = "٠١٢٣٤٥٦٧٨٩";
 function toNum(s){ s = String(s||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[٫]/g,".").replace(/[,٬\s]/g,""); var n = Number(s); return isFinite(n) ? n : NaN; }
 function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function ej(n){ return '<span dir="ltr">' + fmt(n) + "</span> ج"; }
 function g1(n){ return (Math.round(n*10)/10).toLocaleString("en-US"); }
 function pct(n){ return (Math.round(n*1000)/10).toLocaleString("en-US") + "%"; }
 var toastT;
 function toast(t){ var e=$("toast"); e.textContent=t; e.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(function(){e.classList.remove("on")},2600); }
 
 /* ===== السعر ===== */
-var P = null, live = false;
+var P = null, live = false, loading = true;
 try{ var c = JSON.parse(LS.getItem("gold_price")||"null"); if (c && c.k24 && c.k24.sell > 1000) P = c; }catch(e){}
 if (!P) P = FALLBACK;
 function showPrice(){
   $("p24s").textContent = fmt(P.k24.sell) + " ج";
-  $("p24b").textContent = "بنشتري منك بـ " + fmt(P.k24.buy);
-  if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "بنشتري منك بـ " + fmt(P.k21.buy); }
+  $("p24b").textContent = "لو بعت للصاغة: " + fmt(P.k24.buy);
+  if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "لو بعت للصاغة: " + fmt(P.k21.buy); }
   var t = $("ptime");
-  t.textContent = live ? ("آخر تحديث للسعر: " + (P.srcTime || "النهارده")) : ("السعر ده من " + (P.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
+  t.textContent = loading ? "بنجيب سعر النهارده..." : live ? ("آخر تحديث للسعر: " + (P.srcTime || "النهارده")) : ("السعر ده من " + (P.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
   t.className = "ptime" + (live ? "" : " old");
   var h = P.hist || [];
   var old = h.length ? h[h.length-1] : null;
   if (old && old.k24 > 1000) {
     var ch = (P.k24.sell - old.k24) / old.k24;
-    $("trend").innerHTML = "من يوم " + old.d + " لحد النهارده الجرام " + (ch < 0 ? '<b class="down">نزل ' + pct(-ch) + "</b>" : '<b class="up">طلع ' + pct(ch) + "</b>") + " (" + fmt(old.k24) + " ← " + fmt(P.k24.sell) + ")";
+    $("trend").innerHTML = "من يوم " + old.d + " لحد النهارده الجرام " + (ch < 0 ? '<b class="down">نزل ' + pct(-ch) + "</b>" : '<b class="up">طلع ' + pct(ch) + "</b>") + " (كان " + fmt(old.k24) + " وبقى " + fmt(P.k24.sell) + ")";
   }
   fillTable();
 }
 function loadPrice(){
-  if (!window.fetch) { showPrice(); return; }
+  if (!window.fetch) { loading = false; showPrice(); return; }
   var ctl = window.AbortController ? new AbortController() : null;
   var tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 9000);
   fetch("/api/gold", {cache:"no-store", signal: ctl ? ctl.signal : undefined}).then(function(r){ return r.json(); }).then(function(j){
-    clearTimeout(tm);
+    clearTimeout(tm); loading = false;
     if (j && j.ok && j.k24 && j.k24.sell > 1000) {
       P = {k24:j.k24, k21:j.k21, srcTime:j.srcTime, hist:(j.hist && j.hist.length ? j.hist : P.hist), at:j.at};
       live = true; LS.setItem("gold_price", JSON.stringify(P)); once("price_live");
     } else { once("price_old"); }
     showPrice(); if (last) calc(last.amount, true);
-  }).catch(function(){ clearTimeout(tm); once("price_old"); showPrice(); });
+  }).catch(function(){ clearTimeout(tm); loading = false; once("price_old"); showPrice(); });
 }
 showPrice(); loadPrice();
 
@@ -269,9 +271,10 @@ function calc(amount, quiet){
     $("rBig").innerHTML = "الفلوس دي ما تكفيش أصغر سبيكة (1 جرام).";
     $("rCombo").textContent = "ناقصك حوالي " + fmt(need) + " جنيه، سبيكة الجرام النهارده بـ " + fmt(s + BARS[0][1]) + " جنيه بالمصنعية.";
     $("rLines").innerHTML = ""; $("rLossNote").classList.add("hide"); $("rTip").classList.add("hide"); $("certOut").textContent = "";
-    $("cert").classList.add("hide");
+    $("cert").classList.add("hide"); $("shImg").classList.add("hide");
     last = {amount:amount, none:true}; return;
   }
+  $("shImg").classList.remove("hide");
   var g=0, mk=0, cb=0, parts=[];
   b.cnt.forEach(function(n,i){ if(!n) return; var w=BARS[i][0]; g+=n*w; mk+=n*w*BARS[i][1]; cb+=n*w*BARS[i][2]; parts.push((n>1? n+" × ":"") + "سبيكة " + g1(w) + " جرام"); });
   var cost = b.cost, resale = buy*g + cb, loss = cost - resale, left = amount - cost;
@@ -280,11 +283,11 @@ function calc(amount, quiet){
   $("rBig").innerHTML = "تقدر تجيب <em>" + g1(g) + " جرام</em> دهب عيار 24";
   $("rCombo").textContent = parts.join(" + ");
   $("rLines").innerHTML =
-    "<tr><td>هتدفع</td><td>" + fmt(cost) + " ج</td></tr>" +
-    "<tr><td>منهم مصنعية</td><td>" + fmt(mk) + " ج</td></tr>" +
-    "<tr><td>يفضل معاك</td><td>" + fmt(left) + " ج</td></tr>" +
-    "<tr><td>لو بعتها بكرة بنفس السعر</td><td>" + fmt(resale) + " ج</td></tr>" +
-    '<tr class="loss"><td>يعني هتخسر</td><td>' + fmt(loss) + " ج (" + pct(loss/cost) + ")</td></tr>";
+    "<tr><td>هتدفع</td><td>" + ej(cost) + "</td></tr>" +
+    "<tr><td>منهم مصنعية</td><td>" + ej(mk) + "</td></tr>" +
+    "<tr><td>يفضل معاك</td><td>" + ej(left) + "</td></tr>" +
+    "<tr><td>لو بعتها بكرة بنفس السعر</td><td>" + ej(resale) + "</td></tr>" +
+    '<tr class="loss"><td>يعني هتخسر</td><td>' + ej(loss) + " (" + pct(loss/cost) + ")</td></tr>";
   var ln = $("rLossNote"); ln.classList.remove("hide");
   ln.textContent = "عشان ترجّع فلوسك بس، الدهب لازم يطلع حوالي " + pct(even) + ". الفرق ده بين سعر البيع والشرا والمصنعية، وده اللي بيخلي الدهب ينفع للمدى الطويل مش للبيع السريع.";
   var tip = $("rTip"), smallOnly = b.cnt[0] && g === b.cnt[0];
@@ -383,6 +386,7 @@ $("shImg").addEventListener("click", function(){
   x.textAlign = "left"; x.direction = "ltr"; x.font = "600 38px " + F; x.fillStyle = "#f6d77a"; x.fillText("qureo-practice-zeyo.vercel.app/gold", 60, 990);
   c.toBlob(function(blob){
     if (!blob) { toast("مقدرناش نعمل الصورة، جرّب زرار الواتساب"); return; }
+    if (params.get("preview") === "1" && ME) { var im = new Image(); im.src = URL.createObjectURL(blob); im.style.width = "100%"; $("res").appendChild(im); return; }
     var file = null; try{ file = new File([blob], "dahab.png", {type:"image/png"}); }catch(e){}
     if (file && navigator.canShare && navigator.canShare({files:[file]})) {
       navigator.share({files:[file], text: shareText()}).catch(function(){});
