@@ -2157,7 +2157,7 @@ function rSchedule(fromZ){
  if(R.done===0) { R.gate.at = fromZ; R.gate.z = fromZ+app; }
  rPrepGate();
 }
-function rCalm(z){ const g = R.gate; return g && z > g.at-4 && z < g.z+22; }
+function rCalm(z){ const g = R.gate; return g && z > g.at-4 && z < g.z+34; }
 function rSpawnCoins(z, lane, n, arc){ for(let k=0;k<n;k++) R.objs.push({k:'coin', z:z+k*2.2, lane, h: arc ? .9+Math.sin(k/(n-1)*Math.PI)*1.6 : .9}); }
 function rSpawn(){
  const z = R.spawnZ, st = R.st, s = R.si, g = R.gate;
@@ -2227,7 +2227,7 @@ function rUpdHud(){
  h.innerHTML = `<div class="rh1"><span class="rhp">${[0,1,2].map(k=>`<i class="${k<R.hearts?'on':''}">❤</i>`).join('')}</span>
   <span class="rhp rf">❤️‍🔥 <b>${num(R.fol)}</b></span>
   <span class="rhp rdots">${Array.from({length:R.nG},(_,k)=>`<i class="${k<R.done?'d':''}"></i>`).join('')}</span>
-  <button class="rhp rpz" data-ract="pause" aria-label="${t.pause}">⏸</button></div>`;
+  <button class="rhp rpz" data-ract="pause" aria-label="${t.pause}"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="#fff"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="#fff"/></svg></button></div>`;
 }
 function rOver(){
  R.phase = 'over'; const t = RT();
@@ -2416,6 +2416,7 @@ function rBuilding(c, sd, i, dist, st){
  }
 }
 function rLamp(c, sd, z, st){
+ if(z < 1.5) return;
  const x = sd*(LW*1.5+.9), b = rProj(x,z,0), tp = rProj(x,z,5.2), arm = rProj(x-sd*1.2,z,5.2), k = b[2];
  c.strokeStyle = st.night ? '#9aa0bd' : '#4b5563'; c.lineWidth = Math.max(1,k*.12); c.beginPath(); c.moveTo(b[0],b[1]); c.lineTo(tp[0],tp[1]); c.lineTo(arm[0],arm[1]); c.stroke();
  if(st.night){ const g = c.createRadialGradient(arm[0],arm[1]+k*.2,0,arm[0],arm[1]+k*.2,k*2.8); g.addColorStop(0,'rgba(255,220,140,.9)'); g.addColorStop(1,'rgba(255,220,140,0)'); c.fillStyle = g; c.beginPath(); c.arc(arm[0],arm[1]+k*.2,k*2.8,0,7); c.fill(); }
