@@ -74,7 +74,7 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .fld label{display:block;font-weight:700;margin-bottom:4px;font-size:.98rem}
 .fld input{font-size:1.1rem;padding:9px}
 .stbl{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
-.stbl th,.stbl td{padding:4px 2px;border-top:1px solid #3a2d16;text-align:center}
+.stbl th,.stbl td{padding:4px 2px;border-top:1px solid #3a2d16;text-align:center;white-space:nowrap}
 .stbl input[type=text]{font-size:1rem;padding:6px 4px;text-align:center;border-width:1px;border-radius:8px}
 .stbl input[type=checkbox]{width:20px;height:20px}
 .toast{position:fixed;bottom:16px;right:12px;left:12px;max-width:520px;margin:0 auto;background:#f6d77a;color:#1b1408;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
@@ -219,7 +219,7 @@ function clean(o){
   var d = JSON.parse(JSON.stringify(DEF));
   if (!o || typeof o !== "object") return d;
   var p = cleanPhone(o.wa); if (phoneOk(p)) d.wa = p;
-  if (typeof o.brand === "string") d.brand = o.brand.replace(/[<>]/g,"").trim().slice(0,30) || d.brand;
+  if (typeof o.brand === "string") d.brand = o.brand.replace(/[<>]/g,"").replace(/^\s*(سبايك|سبائك|سبيكة)\s+/,"").trim().slice(0,30) || d.brand;
   var a = toNum(o.add); if (a >= 0 && a <= 2000) d.add = a;
   var l = toNum(o.less); if (l >= 0 && l <= 2000) d.less = l;
   if (Array.isArray(o.bars)) {
