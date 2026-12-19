@@ -1418,7 +1418,7 @@ function drawScene(c,key,v,t,an){
   c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(bx,by); c.lineTo(A_.x,A_.y); c.moveTo(bx,by); c.lineTo(B_.x,B_.y); if(v.x||v.y){ c.moveTo(bx,by); c.lineTo(Y_.x,Y_.y); } c.stroke();
   hull(c,A_.x+14,A_.y,0,'#6B7280'); hull(c,B_.x,B_.y-14,Math.PI/2,'#6B7280'); if(v.x||v.y) hull(c,Y_.x+v.x/yl*14,Y_.y-v.y/yl*14,Math.atan2(-v.y,v.x),'#2E5BFF');
   c.fillStyle='#E8453C'; c.beginPath(); c.arc(bx,by,11,0,7); c.fill(); c.strokeStyle='#fff'; c.lineWidth=2.5; c.stroke();
-  if(!an){ carrow(c,O.x,O.y,O.x+p.A[0]*kk,O.y,'#6B7280',3,'6'); carrow(c,O.x,O.y,O.x,O.y-p.B[1]*kk,'#6B7280',3,'8'); carrow(c,O.x,O.y,O.x+v.x*kk,O.y-v.y*kk,'#2E5BFF',3,WT().scn.you); carrow(c,O.x,O.y,O.x+X*kk,O.y-Y*kk,'#141622',3,'R',true);
+  if(!an){ carrow(c,O.x,O.y,O.x+p.A[0]*kk,O.y,'#6B7280',3,'6'); carrow(c,O.x,O.y,O.x,O.y-p.B[1]*kk,'#6B7280',3,'8'); carrow(c,O.x,O.y,O.x+v.x*kk,O.y-v.y*kk,'#2E5BFF',3); carrow(c,O.x,O.y,O.x+X*kk,O.y-Y*kk,'#141622',3,'R',true);
    c.fillStyle='#FFD23F'; c.strokeStyle='#141622'; c.lineWidth=2.4; c.beginPath(); c.arc(O.x+v.x*kk,O.y-v.y*kk,8,0,7); c.fill(); c.stroke(); }
  }
  if(key==='hang'){
