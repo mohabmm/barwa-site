@@ -504,7 +504,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191755';
+const BUILD='12191805';
 {
 /* =========================================================
    Settings
@@ -2451,7 +2451,7 @@ function rStep(dt){
   if(z < -1.2 || !live) continue;
   const same = Math.abs(R.x-o.lane) < .55;
   if(o.k.charCodeAt(0)===112 && o.k.charCodeAt(1)===119){ if(Math.abs(z)<1 && same && Math.abs(R.y+.9-o.h)<1.8) rTakePrize(o); continue; }
-  if(o.k==='coin'){ if(Math.abs(z)<.9 && same && Math.abs((R.y+.9)-o.h) < 1.1){ o.gone = true; R.fol += 5; R.combo++; S.coins = (S.coins||0)+1; R.earned = (R.earned||0)+1; rUpdHudCoins(); if(R.t - (R.lastTone||0) > .09){ R.lastTone = R.t; tone([[880+Math.min(R.combo,12)*30,.035,'sine']]); } const p = rProj(o.lane*LW, 0, o.h); rBurst(p[0],p[1],5,['#FF5C8A','#FFD23F']); rUpdHudLite(); } continue; }
+  if(o.k==='coin'){ if(Math.abs(z)<.9 && same && Math.abs((R.y+.9)-o.h) < 1.1){ o.gone = true; R.fol += 5; R.combo++; R.cf = (R.cf||0)+1; if(R.cf%5===0){ S.coins = (S.coins||0)+1; R.earned = (R.earned||0)+1; rUpdHudCoins(); } /* road coins: 1 per 5, so right answers stay the main way to earn */ if(R.t - (R.lastTone||0) > .09){ R.lastTone = R.t; tone([[880+Math.min(R.combo,12)*30,.035,'sine']]); } const p = rProj(o.lane*LW, 0, o.h); rBurst(p[0],p[1],5,['#FF5C8A','#FFD23F']); rUpdHudLite(); } continue; }
   if(Math.abs(z)>(o.k==='bar'?.5:.7) || !same) continue;
   if(o.k==='wall'){ o.hit = true; R.v *= .6; continue; }
   if(o.k==='bar'){ if(R.y < .55) rHit(o); }
@@ -2604,7 +2604,7 @@ function shadowAt(c,x,z,w){ const p = rProj(x,z,0), k = p[2]; c.fillStyle = 'rgb
 function rObj(c,o,z,st,now){
  const x = (o.lane||0)*LW, p = rProj(x,z,0), k = p[2];
  if(k < .6) return;
- if(o.t){ const q = rProj(x,z,o.h+Math.sin(now/250)*.15), r = k*.6; c.fillStyle = {heart:'#ff4d6d',magnet:'#FFD23F',sand:'#e9b872',plane:'#7FD6FF'}[o.t]; c.strokeStyle = '#141622'; c.lineWidth = Math.max(2,k*.08); c.beginPath(); c.arc(q[0],q[1],r,0,7); c.fill(); c.stroke(); c.fillStyle = '#141622'; c.font = `${Math.round(r*1.1)}px system-ui`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText({heart:'❤',magnet:'U',sand:'▬',plane:'✈'}[o.t], q[0], q[1]); return; }
+ if(o.t){ const q = rProj(x,z,o.h+Math.sin(now/250)*.15), r = k*.6; c.fillStyle = {heart:'#ff4d6d',magnet:'#FFD23F',sand:'#e9b872',plane:'#7FD6FF',scooter:'#22C77F',skate:'#A855F7',bike:'#E23B4E',hover:'#22D3EE'}[o.t]||'#fff'; c.strokeStyle = '#141622'; c.lineWidth = Math.max(2,k*.08); c.beginPath(); c.arc(q[0],q[1],r,0,7); c.fill(); c.stroke(); c.fillStyle = '#141622'; c.font = `${Math.round(r*1.1)}px system-ui`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText({heart:'❤',magnet:'U',sand:'▬',plane:'✈',scooter:'🛴',skate:'🛹',bike:'🚲',hover:'🛸'}[o.t]||'', q[0], q[1]); return; }
  if(o.k==='coin'){
   const q = rProj(x,z,o.h), r = k*.36, sx = Math.abs(Math.cos(now/220 + o.z));
   c.fillStyle = 'rgba(255,92,138,.25)'; c.beginPath(); c.arc(q[0],q[1],r*1.6,0,7); c.fill();
