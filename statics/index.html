@@ -392,10 +392,10 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .rf b{font-family:var(--display);font-weight:400;font-size:16px}
 .rdots{gap:5px}.rdots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}.rdots i.d{background:#FFD23F;box-shadow:0 0 6px #FFD23F}
 .rpz{margin-inline-start:auto;cursor:pointer;font-size:15px}
-.rq{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 46px);left:10px;right:10px;z-index:3;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:rqIn .35s cubic-bezier(.2,1.4,.4,1);max-width:560px;margin:0 auto;color:#141622}
+.rq{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 46px);left:10px;right:10px;z-index:3;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:rqIn .28s ease-out both;will-change:transform,opacity;contain:layout paint;max-width:560px;margin:0 auto;color:#141622}
 .rq[hidden]{display:none}
 .rq.good{box-shadow:0 0 0 3px #22C77F,0 10px 30px rgba(0,0,0,.35)}.rq.bad{box-shadow:0 0 0 3px #FF6A4B,0 10px 30px rgba(0,0,0,.35)}
-@keyframes rqIn{from{transform:translateY(-20px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes rqIn{from{transform:translate3d(0,-16px,0);opacity:0}to{transform:translate3d(0,0,0);opacity:1}}
 .rqh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.rqh .tag{margin:0}
 .rgn{margin-inline-start:auto;font-size:12px;font-weight:700;color:#5b6078}
 .rqt{font-weight:700;font-size:17px;line-height:1.6}
@@ -410,7 +410,7 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .rbar{height:6px;border-radius:9px;background:#eceef6;margin-top:10px;overflow:hidden}.rbar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;will-change:transform;background:linear-gradient(90deg,#22C77F,#FFD23F,#FF6A4B);border-radius:9px}
 .run[dir=rtl] .rbar i{transform-origin:right center}
 .rfb{margin-top:10px;font-size:15px;line-height:1.65}.rfb .rbtn{margin-top:10px}.rfb b{display:block;margin-bottom:2px}.rq.good .rfb b{color:#159a5f}.rq.bad .rfb b{color:#d9452b}.rfb p{margin:0;color:#3b3f55}
-.rmsg{position:absolute;left:0;right:0;top:44%;z-index:4;text-align:center;font-family:var(--display);font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;padding:0 16px}
+.rmsg{will-change:opacity,transform;position:absolute;left:0;right:0;top:44%;z-index:4;text-align:center;font-family:var(--display);font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;padding:0 16px}
 .run[dir=rtl] .rmsg{font-family:Lalezar,var(--display)}
 .rmsg.on{animation:rmsg 1.8s ease-out}
 @keyframes rmsg{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.08)}22%{transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
@@ -461,7 +461,7 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191401';
+const BUILD='12191404';
 {
 /* =========================================================
    Settings
@@ -2109,10 +2109,10 @@ function rSize(){
 }
 function openRun(){
  runInit(); const d = document.getElementById('run'); d.hidden = false; d.dir = S.lang==='ar' ? 'rtl' : 'ltr';
- rVerCheck(); RUNON = true; const ap = document.getElementById('app'); if(ap) ap.style.visibility = 'hidden'; rSize(); R = null; rMenu(); r3Init().then(()=>{ if(!R && S.test) rMenu(); }); cancelAnimationFrame(rRAF); rLast = 0; rRAF = requestAnimationFrame(rLoop);
+ rVerCheck(); RUNON = true; const ap = document.getElementById('app'); if(ap) ap.style.display = 'none'; rSize(); R = null; rMenu(); r3Init().then(()=>{ if(!R && S.test) rMenu(); }); cancelAnimationFrame(rRAF); rLast = 0; rRAF = requestAnimationFrame(rLoop);
 }
 function closeRun(){
- const d = document.getElementById('run'); if(d) d.hidden = true; RUNON = false; R = null; cancelAnimationFrame(rRAF); const ap = document.getElementById('app'); if(ap) ap.style.visibility = '';
+ const d = document.getElementById('run'); if(d) d.hidden = true; RUNON = false; R = null; cancelAnimationFrame(rRAF); const ap = document.getElementById('app'); if(ap){ ap.style.display = ''; setTimeout(()=>window.dispatchEvent(new Event('resize')), 30); }
  try{ refreshHud(); }catch(e){}
 }
 function rDbg(){ const on = G3 && G3.on && G3.q, f = on && G3.fpsT ? Math.round(G3.fpsN*1000/G3.fpsT) : 0;
@@ -2167,7 +2167,7 @@ function rHow(i){
    <div><span class="rsw">⇆</span><p>${t.how[0]}</p></div><div><span class="rsw">⇅</span><p>${t.how[1]}</p></div><div><span class="rsw">🚪</span><p>${t.how[2]}</p></div></div>
    <button class="rbtn" data-ract="go" data-i="${i}">${t.go}</button>`);
 }
-function rFlash(msg,col){ const m = document.getElementById('rmsg'); if(!m) return; m.textContent = msg; m.style.color = col||'#fff'; m.classList.remove('on'); void m.offsetWidth; m.classList.add('on'); }
+function rFlash(msg,col){ const m = document.getElementById('rmsg'); if(!m) return; m.textContent = msg; m.style.color = col||'#fff'; m.classList.remove('on'); requestAnimationFrame(()=>m.classList.add('on')); }
 function rPause(){ if(!R || R.phase!=='run') return; R.paused = true; SFX.tap(); const t = RT();
  rScr(`<h3 class="rh">${t.pause}</h3><button class="rbtn" data-ract="resume">${t.resume}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); }
 
@@ -2659,11 +2659,11 @@ function r3Init(){
    const T = window.__T3 || await import('/statics/vendor/three-0.160.0.module.min.js').catch(()=>import(T3URL));
    try{ await Promise.race([document.fonts.load('64px Lalezar'), document.fonts.load('64px "Lilita One"'), new Promise(r=>setTimeout(r,1500))]); }catch(e){}
    const cv = document.createElement('canvas'); cv.id = 'r3'; cv.className = 'r3';
-   const ren = new T.WebGLRenderer({canvas:cv, antialias:(window.devicePixelRatio||1) < 2, powerPreference:'high-performance'});
-   ren.setPixelRatio(Math.min(1.5, window.devicePixelRatio||1)); ren.shadowMap.enabled = false;
+   const ren = new T.WebGLRenderer({canvas:cv, antialias:true, powerPreference:'high-performance'});
+   ren.setPixelRatio(Math.min(2, window.devicePixelRatio||1)); ren.shadowMap.enabled = false;
    ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
    const run = document.getElementById('run'); run.insertBefore(cv, run.querySelector('#rhud'));
-   r3Init.err = 'ok'; G3 = {T, ren, cv, on:true, live:[], pool:{}, mats:{}, bmats:{}, tex:{}, frames:0, slow:0, q:1, ema:16, prep:[], fno:0, pr:Math.min(1.5, window.devicePixelRatio||1)};
+   r3Init.err = 'ok'; G3 = {T, ren, cv, on:true, live:[], pool:{}, mats:{}, bmats:{}, tex:{}, frames:0, slow:0, q:1, ema:16, prep:[], fno:0, pr:Math.min(2, window.devicePixelRatio||1)};
    r3Build(); r3Size(); window.addEventListener('resize', ()=>{ clearTimeout(r3Size.t); r3Size.t = setTimeout(r3Size, 200); }); r3Warm();
    document.getElementById('rc').style.display = 'none';
    return true;
@@ -3057,11 +3057,12 @@ function r3Draw(now){
  G3.ren.render(G3.scene, cam);
  // adapt quality if the phone struggles: measure, then step down without recompiling anything
  const dtm = now - (G3.lastNow||now); G3.lastNow = now; if(dtm>0 && dtm<200) G3.ema += (dtm-G3.ema)*.05; if(R && R.phase==='run' && dtm>0 && dtm<200){ G3.fpsN = (G3.fpsN||0)+1; G3.fpsT = (G3.fpsT||0)+dtm; }
- G3.frames++; if(R && R.phase==='run' && G3.frames>120 && G3.frames%120===0){
+ G3.frames++; if(R && R.phase==='run' && !(R.gate && R.gate.shown) && G3.frames>180 && G3.frames%120===0){
   // a phone on a 30 fps cap (low power mode) is not a slow phone: never drop to the flat 2D view, only trim resolution once or twice
   if(G3.ema > 22 && G3.ema < 31.5 || G3.ema >= 36){ G3.slow++;
-   if(G3.slow===1 && G3.pr>1.2){ G3.pr = 1.2; r3Size(); }
-   else if(G3.slow===2){ G3.pr = 1; r3Size(); G3.bunts.forEach(b=>b.g.visible = false); G3.low = true; }
+   // sharp first: on a retina phone never go below 1.5x, so the street never looks pixelated
+   if(G3.slow===2 && G3.pr>1.5){ G3.pr = 1.5; r3Size(); }
+   else if(G3.slow===4){ G3.bunts.forEach(b=>b.g.visible = false); G3.low = true; }
   } }
 }
 Object.defineProperty(window.__r, 'G3', {get(){ return G3; }}); window.__r.r3Draw = r3Draw; window.__r.r3Init = r3Init;
