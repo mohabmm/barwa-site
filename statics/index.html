@@ -454,12 +454,14 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 @keyframes rtaD{0%,100%{transform:translateY(-8px)}50%{transform:translateY(14px)}}
 .rbtn.soft{background:#ecfbf3;box-shadow:0 3px 0 #c9efd9;color:#14532d;font-size:14.5px;padding:12px}
 .ro.ok{background:#22C77F!important;opacity:1!important}.ro.no{background:#9ca3af!important}
+.rdbg{margin:10px 0 0;text-align:center;font-size:11px;color:#8a8fa8;direction:ltr}
 </style>
 
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
+const BUILD='12191401';
 {
 /* =========================================================
    Settings
@@ -2054,7 +2056,7 @@ const RTX = {
   T:'True', F:'False', ok:'Right! Shield on 🛡️', no:'Not that one. The answer is', ouch:'Ouch!', shieldUsed:'Shield saved you 🛡️',
   overH:'You fell 😵', overP:'Happens to the best. Run it again, the questions stay easy at the start.', retry:'Run again', stagesB:'Stages', next:'Next stage',
   doneH:'Stage cleared 🔥', gates:(a,b)=>`${a} of ${b} right gates`, fol:n=>`+${n} followers`, lv:['Level 1 · warm-up','Level 2 · step it up','Level 3 · exam level 🔥'], mx:'Ministry exam style',
-  pause:'Paused', resume:'Keep running', allDone:'You cleared all 4 stages. Nour has news for you 👀', whatNext:"What's next?", calm:'Read it calm, you have time 👀',
+  pause:'Paused', resume:'Keep running', allDone:'You cleared all 4 stages. Nour has news for you 👀', whatNext:"What's next?", calm:'Read it calm, you have time 👀', qSoon:'📝 Question coming, road is clearing',
   tfHint:'Left = True · Right = False', chaseIn:n=>`${n} is after you! Run 🏃`, tutMove:'Swipe left or right ⬅ ➡', tutJump:'Swipe up to jump ⬆', tutDuck:'Swipe down to duck ⬇', tutOk:'Nice 👌', tutDone:'Ready! First question coming 👀', learnOk:'Got it ✓ keep running', revive:'Keep going with one heart ❤️', tapHint:'Swipe to the lane, or tap the answer 👆', signSoft:'🎁 Want the friction lessons when they drop?', rideS:'🛴 Scooter! Grab the hearts', rideD:'🏄 Sandboard down the dune!', land:'Landed! Keep running', defCh:'The Late Homework', caught:n=>`${n} caught you 😵`, lessonT:n=>`Lesson ${n}`, finish:'FINISH', lang:'عربي', boost:'Boost!', gateN:(a,b)=>`Gate ${a}/${b}`, start:'Run' },
  ar:{ title:'جري في الشارع', sub:'اجري، فادي العربيات، وعدّي من البوابة اللي عليها الإجابة الصح. ونور بتصوّر 🎥',
   stages:['كورنيش النيل · الصبح','شارع الورش · الضهر','السوق · وقت المغرب','وسط البلد · بالليل'],
@@ -2063,7 +2065,7 @@ const RTX = {
   T:'صح', F:'غلط', ok:'صح! الدرع اشتغل 🛡️', no:'مش دي. الإجابة الصح', ouch:'آه!', shieldUsed:'الدرع حماك 🛡️',
   overH:'وقعت 😵', overP:'بتحصل لأجدعها واحد. جرّب تاني، والأسئلة بتبدأ سهلة.', retry:'اجري تاني', stagesB:'المراحل', next:'المرحلة اللي بعدها',
   doneH:'المرحلة خلصت 🔥', gates:(a,b)=>`${a} من ${b} بوابات صح`, fol:n=>`+${n} متابع`, lv:['مستوى ١ · تسخين','مستوى ٢ · علّي شوية','مستوى ٣ · مستوى الامتحان 🔥'], mx:'بأسلوب امتحان الوزارة',
-  pause:'واقف', resume:'كمّل جري', allDone:'خلّصت الـ٤ مراحل. نور عندها خبر ليك 👀', whatNext:'إيه اللي جاي؟', calm:'اقرا على رواقة، معاك وقت 👀',
+  pause:'واقف', resume:'كمّل جري', allDone:'خلّصت الـ٤ مراحل. نور عندها خبر ليك 👀', whatNext:'إيه اللي جاي؟', calm:'اقرا على رواقة، معاك وقت 👀', qSoon:'📝 سؤال جاي، الطريق بيفضى',
   tfHint:'شمال = صح · يمين = غلط', chaseIn:n=>`${n} بتجري وراك! اجري 🏃`, tutMove:'اسحب يمين أو شمال ⬅ ➡', tutJump:'اسحب لفوق علشان تنط ⬆', tutDuck:'اسحب لتحت علشان توطّي ⬇', tutOk:'حلو 👌', tutDone:'جاهز! أول سؤال جاي 👀', learnOk:'فهمت ✓ كمّل جري', revive:'كمّل بقلب واحد ❤️', tapHint:'اسحب للحارة، أو دوس على الإجابة 👆', signSoft:'🎁 عايز دروس الاحتكاك أول ما تنزل؟', rideS:'🛴 سكوتر! لم القلوب', rideD:'🏄 تزحلق على الرملة!', land:'نزلت! كمّل جري', defCh:'ورقة الواجب المتأخرة', caught:n=>`${n} لحقتك 😵`, lessonT:n=>`درس ${n}`, finish:'النهاية', lang:'English', boost:'سرعة!', gateN:(a,b)=>`بوابة ${a}/${b}`, start:'اجري' }
 };
 const RT = () => RTX[S.lang];
@@ -2107,13 +2109,23 @@ function rSize(){
 }
 function openRun(){
  runInit(); const d = document.getElementById('run'); d.hidden = false; d.dir = S.lang==='ar' ? 'rtl' : 'ltr';
- RUNON = true; const ap = document.getElementById('app'); if(ap) ap.style.visibility = 'hidden'; rSize(); R = null; rMenu(); r3Init().then(()=>{ if(!R && S.test) rMenu(); }); cancelAnimationFrame(rRAF); rLast = 0; rRAF = requestAnimationFrame(rLoop);
+ rVerCheck(); RUNON = true; const ap = document.getElementById('app'); if(ap) ap.style.visibility = 'hidden'; rSize(); R = null; rMenu(); r3Init().then(()=>{ if(!R && S.test) rMenu(); }); cancelAnimationFrame(rRAF); rLast = 0; rRAF = requestAnimationFrame(rLoop);
 }
 function closeRun(){
  const d = document.getElementById('run'); if(d) d.hidden = true; RUNON = false; R = null; cancelAnimationFrame(rRAF); const ap = document.getElementById('app'); if(ap) ap.style.visibility = '';
  try{ refreshHud(); }catch(e){}
 }
-function rScr(html){ const s = document.getElementById('rscr'); s.innerHTML = `<div class="rcard">${html}</div>`; s.hidden = false; }
+function rDbg(){ const on = G3 && G3.on && G3.q, f = on && G3.fpsT ? Math.round(G3.fpsN*1000/G3.fpsT) : 0;
+ return `<p class="rdbg">${on ? '3D' : '2D'}${f ? ' · '+f+' fps' : ''}${on ? ' · '+G3.pr : ''} · ${typeof BUILD!=='undefined'?BUILD:''}</p>`; }
+function rScr(html){ const s = document.getElementById('rscr'); if(S.test && (!R || R.phase==='won' || R.phase==='over')) html += rDbg(); s.innerHTML = `<div class="rcard">${html}</div>`; s.hidden = false; }
+// phones keep old tabs open: if a newer build is live, reload once (never in the middle of a run)
+function rVerCheck(){ if(!window.fetch || typeof BUILD==='undefined' || (R && R.phase==='run')) return;
+ fetch('/statics/version.txt?'+Date.now(), {cache:'no-store'}).then(r=>r.ok ? r.text() : '').then(v=>{ v = (v||'').trim();
+  if(!/^\d{6,}$/.test(v) || v===BUILD || (R && R.phase==='run')) return;
+  let done = ''; try{ done = sessionStorage.getItem('statics-rl')||''; sessionStorage.setItem('statics-rl', v); }catch(e){}
+  if(done!==v) location.reload(); }).catch(()=>{}); }
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) rVerCheck(); });
+window.addEventListener('pageshow', e=>{ if(e.persisted) rVerCheck(); });
 function rScrHide(){ const s = document.getElementById('rscr'); s.hidden = true; s.innerHTML = ''; }
 function rMenu(){
  const t = RT(); document.getElementById('run').dir = S.lang==='ar' ? 'rtl' : 'ltr';
@@ -2126,7 +2138,7 @@ function rMenu(){
  rScr(`<div class="rtop"><span class="rlogo">🏃</span><div><h2>${t.title}</h2><p>${t.sub}</p></div></div>
   <div class="rsts">${cards}</div>
   <div class="rrow"><button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>${WEEK?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
-  ${S.test && r3Init.err && r3Init.err!=="ok" ? `<p style="font-size:11px;color:#888;direction:ltr">3d: ${String(r3Init.err).replace(/[<>&]/g,'')}</p>` : ''}  <div class="rrow small"><button class="rlink" data-ract="lang">${t.lang}</button><button class="rlink" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>`);
+  ${/[?&#]debug\b/.test(location.search+location.hash) && r3Init.err && r3Init.err!=="ok" ? `<p style="font-size:11px;color:#888;direction:ltr">3d: ${String(r3Init.err).replace(/[<>&]/g,'')}</p>` : ''}  <div class="rrow small"><button class="rlink" data-ract="lang">${t.lang}</button><button class="rlink" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>`);
 }
 function runClick(e){
  const b = e.target.closest('[data-ract]'); if(!b) return; const a = b.dataset.ract, i = +b.dataset.i;
@@ -2166,7 +2178,7 @@ function rPick(id,lv){
  const x = pick(pool); R.used.add(x.j); return qNorm(x.z, id);
 }
 function rStart(si){
- rScrHide(); const st = RST[si];
+ rScrHide(); const st = RST[si]; if(G3){ G3.fpsN = 0; G3.fpsT = 0; }
  R = {si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v, t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
   fol:0, ok:0, done:0, nG:5, lv:1, used:new Set(), objs:[], parts:[], spawnZ:30, phase:'run', paused:false, shake:0, flash:0, combo:0, gate:null, q:null, fbT:0, camX:0, lean:0, won:false, chase:2.6, chaseT:3.2, ride:null, riding:null};
  document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true;
@@ -2180,15 +2192,15 @@ function rStart(si){
  rUpdHud(); setTimeout(()=>{ if(R && R.phase==='run') rFlash(RT().chaseIn(CH().name), '#FFD23F'); }, 300);
 }
 function rSchedule(fromZ){
- const appT = [10,13,16][R.lv-1], vs = R.vBase*.55, app = appT*vs;
- R.gate = {at:fromZ+Math.max(110, R.vBase*7.5), app, vs, lv:R.lv, shown:false};
+ // rhythm per gate: calm after the last gate -> a real stretch of dodging -> a clear empty road (with a heads-up) -> the question card
+ const appT = [10,13,16][R.lv-1], vs = R.vBase*.55, app = appT*vs, lead = R.vBase*2.6+6, after = (R.vBase*1.35+6)*2.6+24;
+  R.gate = {at:fromZ + (R.done ? after + R.vBase*6 : (R.tut ? 0 : R.vBase*5)) + lead, app, vs, lv:R.lv, shown:false, lead, after};
  R.gate.z = R.gate.at + app;
- if(R.done===0) { R.gate.at = fromZ; R.gate.z = fromZ+app; }
  if(R.ride && R.ride.from > fromZ){ R.gate.at += 95; R.gate.z += 95; }
  if(R.done===1 || R.done===3){ R.ride = {kind:R.done===1?'scooter':'sand', from:R.gate.z+30, to:R.gate.z+30+95, on:false}; }
  rPrepGate();
 }
-function rCalm(z){ const g = R.gate, rd = R.ride; return (g && z > g.at-4 && z < g.z+34) || (rd && z > rd.from-8 && z < rd.to+14); }
+function rCalm(z){ const g = R.gate, rd = R.ride; return (g && z > g.at-g.lead && z < g.z+g.after) || (rd && z > rd.from-8 && z < rd.to+14); }
 const inRide = z => R.ride && z > R.ride.from && z < R.ride.to;
 function rSpawnCoins(z, lane, n, arc){ for(let k=0;k<n;k++) R.objs.push({k:'coin', z:z+k*2.2, lane, h: arc ? .9+Math.sin(k/(n-1)*Math.PI)*1.6 : .9}); }
 function rSpawn(){
@@ -2243,7 +2255,7 @@ function rGateHit(o){
  } else { R.combo = 0; SFX.bad(); R.v *= .75; rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
  el.className = 'rq '+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; const l = +b.dataset.l; if(right && l===right.lane) b.classList.add('ok'); else if(l===ln) b.classList.add('no'); });
  el.querySelector('.rbar').outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p>${bidi(q.exp)}</p>${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
- R.fbT = ok ? 4 : 99; if(!ok) R.learn = true;
+ R.fbT = ok ? 2.4 : 99; if(!ok) R.learn = true;
  if(R.done>=R.nG){ R.gate = null; R.objs.push({k:'fin', z:o.z+R.vBase*5.5}); }
  else rSchedule(o.z);
  rUpdHud();
@@ -2319,11 +2331,12 @@ function rStep(dt){
  R.x += (R.lane-R.x)*Math.min(1, dt*13); R.lean += ((R.lane-R.x)*.5 - R.lean)*Math.min(1,dt*10);
  if(R.y>0 || R.vy>0){ R.vy -= 26*dt; R.y = Math.max(0, R.y+R.vy*dt); if(R.y===0) R.vy = 0; }
  if(R.slide>0) R.slide -= dt;
- R.chaseT -= dt; { const ct = R.phase==='over' ? .4 : R.chaseT>0 ? 2.6 : [0,4.6,9,14][Math.max(0,R.hearts)]; R.chase += (ct-R.chase)*Math.min(1,dt*1.4); }
+ R.chaseT -= dt; { const ct = R.phase==='over' ? .4 : (g && g.shown && !g.hit) ? 14 : R.chaseT>0 ? 2.6 : [0,4.6,9,14][Math.max(0,R.hearts)]; R.chase += (ct-R.chase)*Math.min(1,dt*1.4); }
  R.inv = Math.max(0, R.inv-dt); R.shake = Math.max(0, R.shake-dt); R.flash = Math.max(0, R.flash-dt);
  if(R.fbT>0){ R.fbT -= dt; if(R.fbT<=0){ const el = document.getElementById('rq'); if(el && !(R.gate && R.gate.shown)) el.hidden = true; } }
  // question card
- if(live && g && g.q && !g.shown && R.dist >= g.at){ rShowQ(); }
+ if(live && g && g.q && !g.cued && !g.shown && R.dist >= g.at-g.lead+4){ g.cued = true; rFlash(RT().qSoon, '#FFD23F'); tone([[660,.07,'sine'],[990,.12,'sine']]); }
+ if(live && g && g.q && !g.shown && R.dist >= g.at){ for(const o of R.objs) if(!o.tut && o.z > R.dist-1 && o.z < g.z && !['coin','gate','fin','wall'].includes(o.k)) o.gone = true; rShowQ(); }
  if(g && g.shown){ const b = document.getElementById('rbarI'); if(b) b.style.transform = `scaleX(${Math.max(0,Math.min(1,(R.dist-g.at)/(g.z-g.at))).toFixed(3)})`; }
  // spawn
  while(R.spawnZ < R.dist+FAR) rSpawn();
@@ -3043,13 +3056,13 @@ function r3Draw(now){
  G3.sun.position.set(px+6, 14, 6); G3.sun.target.position.set(px, 0, -4);
  G3.ren.render(G3.scene, cam);
  // adapt quality if the phone struggles: measure, then step down without recompiling anything
- const dtm = now - (G3.lastNow||now); G3.lastNow = now; if(dtm>0 && dtm<200) G3.ema += (dtm-G3.ema)*.05;
+ const dtm = now - (G3.lastNow||now); G3.lastNow = now; if(dtm>0 && dtm<200) G3.ema += (dtm-G3.ema)*.05; if(R && R.phase==='run' && dtm>0 && dtm<200){ G3.fpsN = (G3.fpsN||0)+1; G3.fpsT = (G3.fpsT||0)+dtm; }
  G3.frames++; if(R && R.phase==='run' && G3.frames>120 && G3.frames%120===0){
-  if(G3.ema > 21){ G3.slow++;
-   if(G3.slow===1 && G3.pr>1.1){ G3.pr = 1.1; r3Size(); }
-   else if(G3.slow===2){ G3.pr = .9; r3Size(); G3.bunts.forEach(b=>b.g.visible = false); G3.low = true; }
-   else if(G3.slow>=4 && G3.ema > 30){ G3.q = 0; }
-  } else if(G3.slow>0 && G3.slow<4) G3.slow = Math.max(0, G3.slow-0); }
+  // a phone on a 30 fps cap (low power mode) is not a slow phone: never drop to the flat 2D view, only trim resolution once or twice
+  if(G3.ema > 22 && G3.ema < 31.5 || G3.ema >= 36){ G3.slow++;
+   if(G3.slow===1 && G3.pr>1.2){ G3.pr = 1.2; r3Size(); }
+   else if(G3.slow===2){ G3.pr = 1; r3Size(); G3.bunts.forEach(b=>b.g.visible = false); G3.low = true; }
+  } }
 }
 Object.defineProperty(window.__r, 'G3', {get(){ return G3; }}); window.__r.r3Draw = r3Draw; window.__r.r3Init = r3Init;
 
