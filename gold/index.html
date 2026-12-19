@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>
+// نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
+(function(){try{if(/github\.io$/i.test(location.hostname)){location.replace("https://qureo-practice-zeyo.vercel.app/gold/"+location.search+location.hash);}}catch(e){}})();
+</script>
+<script>
+// عدّاد زوار Vercel (على Vercel بس)
+(function(){try{if(!/\.vercel\.app$/i.test(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>حاسبة سبايك الدهب: بفلوسك تجيب كام جرام؟ وتخسر كام لو بعت؟</title>
+<meta name="description" content="اكتب المبلغ اللي معاك، نقولك تجيب سبيكة كام جرام بسعر النهارده، المصنعية كام، ولو بعت بكرة هتخسر كام. ومقارنة سريعة بين الدهب والشهادة.">
+<meta property="og:title" content="بفلوسك تجيب سبيكة دهب كام جرام؟">
+<meta property="og:description" content="احسبها في ثانية: الجرامات، المصنعية، وهتخسر كام لو بعت بكرة.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://qureo-practice-zeyo.vercel.app/gold/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1408">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='18' width='52' height='28' rx='6' fill='%23e3b341'/%3E%3Crect x='12' y='24' width='40' height='16' rx='3' fill='%23f6d77a'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
+body{position:relative;width:100%;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:#16110a;color:#f5efe3;line-height:1.6;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+a{color:#f6d77a}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+header{text-align:center;padding:10px 4px 4px}
+h1{font-size:1.55rem;margin:6px 0 2px;color:#f6d77a;line-height:1.35}
+.sub{margin:0;color:#d9ccb3;font-size:.98rem}
+.card{background:#231a0e;border:1px solid #4a3a1c;border-radius:16px;padding:14px;margin-top:14px;min-width:0}
+.price{display:flex;gap:8px;flex-wrap:wrap}
+.pbox{flex:1 1 140px;min-width:0;background:#2d2212;border-radius:12px;padding:8px 10px}
+.pbox b{display:block;font-size:1.25rem;color:#fff}
+.pbox span{font-size:.82rem;color:#cdbb95}
+.ptime{font-size:.82rem;color:#bfae8a;margin:8px 0 0}
+.ptime.old{color:#ffb4a2}
+.trend{font-size:.9rem;margin:6px 0 0}
+.up{color:#8fe3a0}.down{color:#ff9f8a}
+label.big{display:block;font-weight:700;font-size:1.12rem;margin-bottom:6px}
+.inrow{display:flex;gap:8px}
+input[type=text],input[type=tel]{width:100%;min-width:0;max-width:100%;font-size:1.35rem;padding:12px;border-radius:12px;border:2px solid #6b5426;background:#fffaf0;color:#1b1408;font-family:inherit;direction:ltr;text-align:right}
+input:focus{outline:none;border-color:#f6d77a}
+.hint{min-height:1.4em;font-size:.9rem;color:#cdbb95;margin:4px 2px 0}
+.hint.err{color:#ffb4a2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid #6b5426;background:#2d2212;color:#f5efe3;border-radius:999px;padding:8px 12px;font-size:.95rem;font-family:inherit;cursor:pointer}
+.btn{display:block;width:100%;max-width:100%;border:0;border-radius:14px;padding:14px;font-size:1.15rem;font-weight:800;font-family:inherit;cursor:pointer;margin-top:12px;background:linear-gradient(180deg,#f6d77a,#d9a52b);color:#1b1408;touch-action:manipulation}
+.btn.alt{background:#2d2212;color:#f6d77a;border:1px solid #6b5426;font-weight:700;font-size:1rem}
+.btn.wa{background:#1fa855;color:#fff}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1;min-width:0}
+.hide{display:none!important}
+.big-res{font-size:1.25rem;font-weight:800;margin:0 0 4px;line-height:1.5}
+.big-res em{font-style:normal;color:#f6d77a;font-size:1.6rem}
+.combo{color:#d9ccb3;margin:0 0 10px;font-size:.95rem}
+.lines{width:100%;border-collapse:collapse;font-size:1rem}
+.lines td{padding:7px 2px;border-top:1px solid #3a2d16;vertical-align:top}
+.lines td:last-child{text-align:left;font-weight:700;white-space:nowrap;direction:ltr}
+.lines tr.loss td{color:#ffb4a2}
+.note{background:#3a1f12;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.98rem}
+.note.good{background:#163021}
+.small{font-size:.85rem;color:#bfae8a}
+h2{font-size:1.15rem;margin:0 0 8px;color:#f6d77a}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{padding:6px 3px;border-top:1px solid #3a2d16;text-align:right}
+.tbl td.n{direction:ltr;text-align:left;white-space:nowrap}
+details summary{cursor:pointer;font-weight:700;color:#f6d77a}
+.ratein{display:flex;align-items:center;gap:8px;margin:6px 0}
+.ratein input{max-width:110px;font-size:1.15rem;padding:8px}
+.check{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:.95rem}
+.check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.toast{position:fixed;bottom:16px;right:12px;left:12px;max-width:520px;margin:0 auto;background:#f6d77a;color:#1b1408;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <h1>بفلوسك تجيب سبيكة دهب كام جرام؟</h1>
+  <p class="sub">اكتب المبلغ اللي معاك، نقولك الجرامات والمصنعية، وهتخسر كام لو بعت بكرة.</p>
+ </header>
+
+ <section class="card" id="priceCard">
+  <div class="price">
+   <div class="pbox"><span>جرام عيار 24 (بيع)</span><b id="p24s">...</b><span id="p24b"></span></div>
+   <div class="pbox"><span>جرام عيار 21 (بيع)</span><b id="p21s">...</b><span id="p21b"></span></div>
+  </div>
+  <p class="trend" id="trend"></p>
+  <p class="ptime" id="ptime">بنجيب سعر النهارده...</p>
+ </section>
+
+ <section class="card">
+  <label class="big" for="amt">معاك كام جنيه؟</label>
+  <input type="text" id="amt" inputmode="numeric" autocomplete="off" placeholder="مثلا 50000" maxlength="14">
+  <p class="hint" id="amtHint"></p>
+  <div class="chips" id="chips">
+   <button class="chip" data-v="10000">10 آلاف</button>
+   <button class="chip" data-v="25000">25 ألف</button>
+   <button class="chip" data-v="50000">50 ألف</button>
+   <button class="chip" data-v="100000">100 ألف</button>
+   <button class="chip" data-v="250000">250 ألف</button>
+   <button class="chip" data-v="500000">نص مليون</button>
+  </div>
+  <button class="btn" id="go">احسب</button>
+ </section>
+
+ <section class="card hide" id="res">
+  <p class="big-res" id="rBig"></p>
+  <p class="combo" id="rCombo"></p>
+  <table class="lines"><tbody id="rLines"></tbody></table>
+  <div class="note" id="rLossNote"></div>
+  <div class="note good hide" id="rTip"></div>
+  <div class="row2">
+   <button class="btn wa" id="shWa">ابعتها واتساب</button>
+   <button class="btn alt" id="shImg">صورة النتيجة</button>
+  </div>
+  <button class="btn alt" id="shAny">شير في أي حتة</button>
+ </section>
+
+ <section class="card hide" id="cert">
+  <h2>الدهب ولا الشهادة؟</h2>
+  <p class="small" style="margin:0">البنك المركزي ثبّت الفايدة يوم 17 ديسمبر. اكتب عائد الشهادة اللي في بالك:</p>
+  <div class="ratein"><input type="text" id="rate" inputmode="decimal" value="20.5" maxlength="5" aria-label="عائد الشهادة في السنة"><span>% في السنة</span></div>
+  <div class="chips" id="rchips" style="margin-top:4px">
+   <button class="chip" data-r="17.5">17.5%</button>
+   <button class="chip" data-r="20.5">20.5%</button>
+   <button class="chip" data-r="22">22%</button>
+  </div>
+  <div class="note" id="certOut" style="background:#2d2212"></div>
+  <p class="small">العائد قبل أي خصومات، وكل شهادة ليها شروطها. ده حساب تقريبي مش نصيحة استثمار.</p>
+ </section>
+
+ <section class="card">
+  <details id="tblBox">
+   <summary>أسعار سبايك BTC النهارده بكل الأوزان</summary>
+   <table class="tbl"><thead><tr><th>الوزن</th><th>تشتريها بـ</th><th>لو بعتها</th></tr></thead><tbody id="tblBody"></tbody></table>
+   <p class="small">«لو بعتها» يعني السبيكة في غلافها المقفول. المصنعية حسب جدول BTC يوم 19 ديسمبر 2026، وممكن تختلف من محل لمحل.</p>
+  </details>
+ </section>
+
+ <section class="card" id="alertCard">
+  <h2>عايز نبعتلك لما السعر يتحرك جامد؟</h2>
+  <p class="small" style="margin:0 0 8px">سيب رقم الواتساب، ولما الدهب ينزل أو يطلع بشكل كبير نبعتلك رسالة.</p>
+  <form id="alertForm" novalidate>
+   <input type="tel" id="aPhone" inputmode="tel" maxlength="14" placeholder="01xxxxxxxxx" aria-label="رقم الموبايل">
+   <p class="hint" id="aHint"></p>
+   <input type="text" id="aName" maxlength="30" placeholder="اسمك (لو حابب)" aria-label="الاسم" style="font-size:1.1rem;direction:rtl;text-align:right">
+   <label class="check"><input type="checkbox" id="aOk"><span>موافق إنكم تبعتولي رسائل عن سعر الدهب على الواتساب.</span></label>
+   <button class="btn" type="submit" id="aGo">نبّهني</button>
+  </form>
+  <p class="note good hide" id="aDone">تمام، سجلنا رقمك. هنبعتلك لما السعر يتحرك جامد.</p>
+ </section>
+
+ <footer>
+  الأسعار استرشادية من مواقع أسعار الصاغة وبتتحدث طول اليوم، والسعر في المحل ممكن يفرق شوية.<br>
+  الحاسبة دي للمعرفة بس ومش نصيحة استثمار.
+ </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="/config.js?v=3"></script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var LS = (function(){ try{ var k="__t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return localStorage; }catch(e){ var m={}; return {getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}; } })();
+
+/* ===== الإعدادات ===== */
+// سبايك BTC: الوزن بالجرام، مصنعية الجرام، الكاش باك للجرام لما تبيعها مقفولة (جدول 19 ديسمبر 2026)
+var BARS = [[1,187,28.5],[2.5,112,28.5],[5,87,28.5],[10,84,28.5],[20,82,28.5],[31.1,81,28.5],[50,79,28.5],[100,77,28.5],[250,35,12.2],[500,32.5,12.1],[1000,31.5,12.05]];
+// آخر سعر معروف لو السعر الحي ما وصلش
+var FALLBACK = {k24:{sell:6630,buy:6585},k21:{sell:5800,buy:5760},srcTime:"السبت 19 ديسمبر، 2:36 مساءً",
+  hist:[{d:"18 ديسمبر",k24:6640},{d:"17 ديسمبر",k24:6680},{d:"16 ديسمبر",k24:6650},{d:"15 ديسمبر",k24:6695},{d:"14 ديسمبر",k24:6695},{d:"13 ديسمبر",k24:6755},{d:"12 ديسمبر",k24:6755},{d:"11 ديسمبر",k24:6790},{d:"10 ديسمبر",k24:6770},{d:"9 ديسمبر",k24:6835}]};
+var NS = "gold_mm_2026";
+var SHEET = window.BARWA_ENDPOINT || "";
+var MAIL = window.BARWA_MAIL || "";
+var SITE = "https://qureo-practice-zeyo.vercel.app/gold/";
+
+/* ===== العدّاد ===== */
+var params = new URLSearchParams(location.search);
+if (location.hash === "#test") LS.setItem("gold_me","1");
+var ME = LS.getItem("gold_me") === "1" || !/\.vercel\.app$/i.test(location.hostname);
+function bump(k){
+  if (ME || !window.fetch) return;
+  try{ fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
+}
+function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; try{ if(s.getItem(key)) return; s.setItem(key,"1"); }catch(e){} bump(k); }
+(function(){
+  bump("visit");
+  if (!LS.getItem("gold_seen")) { LS.setItem("gold_seen","1"); bump("visitor"); }
+  var src = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
+  if (!src) {
+    var r = ""; try{ r = document.referrer ? new URL(document.referrer).hostname : ""; }catch(e){}
+    src = /google\./.test(r) ? "google" : /facebook|fb\./.test(r) ? "fb" : /(^|\.)t\.co$|twitter|x\.com/.test(r) ? "x" : /tiktok/.test(r) ? "tiktok" : /instagram/.test(r) ? "ig" : r ? "other" : "direct";
+  }
+  once("src_"+src);
+})();
+
+/* ===== أدوات ===== */
+var AR = "٠١٢٣٤٥٦٧٨٩";
+function toNum(s){ s = String(s||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[٫]/g,".").replace(/[,٬\s]/g,""); var n = Number(s); return isFinite(n) ? n : NaN; }
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function g1(n){ return (Math.round(n*10)/10).toLocaleString("en-US"); }
+function pct(n){ return (Math.round(n*1000)/10).toLocaleString("en-US") + "%"; }
+var toastT;
+function toast(t){ var e=$("toast"); e.textContent=t; e.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(function(){e.classList.remove("on")},2600); }
+
+/* ===== السعر ===== */
+var P = null, live = false;
+try{ var c = JSON.parse(LS.getItem("gold_price")||"null"); if (c && c.k24 && c.k24.sell > 1000) P = c; }catch(e){}
+if (!P) P = FALLBACK;
+function showPrice(){
+  $("p24s").textContent = fmt(P.k24.sell) + " ج";
+  $("p24b").textContent = "بنشتري منك بـ " + fmt(P.k24.buy);
+  if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "بنشتري منك بـ " + fmt(P.k21.buy); }
+  var t = $("ptime");
+  t.textContent = live ? ("آخر تحديث للسعر: " + (P.srcTime || "النهارده")) : ("السعر ده من " + (P.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
+  t.className = "ptime" + (live ? "" : " old");
+  var h = P.hist || [];
+  var old = h.length ? h[h.length-1] : null;
+  if (old && old.k24 > 1000) {
+    var ch = (P.k24.sell - old.k24) / old.k24;
+    $("trend").innerHTML = "من يوم " + old.d + " لحد النهارده الجرام " + (ch < 0 ? '<b class="down">نزل ' + pct(-ch) + "</b>" : '<b class="up">طلع ' + pct(ch) + "</b>") + " (" + fmt(old.k24) + " ← " + fmt(P.k24.sell) + ")";
+  }
+  fillTable();
+}
+function loadPrice(){
+  if (!window.fetch) { showPrice(); return; }
+  var ctl = window.AbortController ? new AbortController() : null;
+  var tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 9000);
+  fetch("/api/gold", {cache:"no-store", signal: ctl ? ctl.signal : undefined}).then(function(r){ return r.json(); }).then(function(j){
+    clearTimeout(tm);
+    if (j && j.ok && j.k24 && j.k24.sell > 1000) {
+      P = {k24:j.k24, k21:j.k21, srcTime:j.srcTime, hist:(j.hist && j.hist.length ? j.hist : P.hist), at:j.at};
+      live = true; LS.setItem("gold_price", JSON.stringify(P)); once("price_live");
+    } else { once("price_old"); }
+    showPrice(); if (last) calc(last.amount, true);
+  }).catch(function(){ clearTimeout(tm); once("price_old"); showPrice(); });
+}
+showPrice(); loadPrice();
+
+/* ===== الحساب ===== */
+// أكبر عدد جرامات تقدر تجيبه بالفلوس دي، وبأقل مصنعية (بالـ 0.1 جرام)
+function best(budget){
+  var s = P.k24.sell, units = BARS.map(function(b){ return Math.round(b[0]*10); });
+  var costs = BARS.map(function(b){ return (s + b[1]) * b[0]; });
+  var maxU = Math.min(Math.floor(budget / (s + 31.5) * 10), 30000);
+  if (maxU < 10) return null;
+  var cost = new Float64Array(maxU+1), pick = new Int8Array(maxU+1);
+  for (var u=1; u<=maxU; u++){ cost[u] = Infinity; pick[u] = -1;
+    for (var i=0;i<units.length;i++){ var w=units[i]; if (w<=u && cost[u-w]+costs[i] < cost[u]) { cost[u]=cost[u-w]+costs[i]; pick[u]=i; } } }
+  for (var u2=maxU; u2>=10; u2--) if (cost[u2] <= budget + 0.001) {
+    var cnt = BARS.map(function(){return 0}), x=u2; while (x>0){ cnt[pick[x]]++; x -= units[pick[x]]; }
+    return {cnt:cnt, cost:cost[u2], capped: maxU === 30000};
+  }
+  return null;
+}
+var last = null, lastCounted = 0;
+function calc(amount, quiet){
+  var b = best(amount);
+  $("res").classList.remove("hide"); $("cert").classList.remove("hide");
+  var s = P.k24.sell, buy = P.k24.buy;
+  if (!b) {
+    var need = (s + BARS[0][1]) - amount;
+    $("rBig").innerHTML = "الفلوس دي ما تكفيش أصغر سبيكة (1 جرام).";
+    $("rCombo").textContent = "ناقصك حوالي " + fmt(need) + " جنيه، سبيكة الجرام النهارده بـ " + fmt(s + BARS[0][1]) + " جنيه بالمصنعية.";
+    $("rLines").innerHTML = ""; $("rLossNote").classList.add("hide"); $("rTip").classList.add("hide"); $("certOut").textContent = "";
+    $("cert").classList.add("hide");
+    last = {amount:amount, none:true}; return;
+  }
+  var g=0, mk=0, cb=0, parts=[];
+  b.cnt.forEach(function(n,i){ if(!n) return; var w=BARS[i][0]; g+=n*w; mk+=n*w*BARS[i][1]; cb+=n*w*BARS[i][2]; parts.push((n>1? n+" × ":"") + "سبيكة " + g1(w) + " جرام"); });
+  var cost = b.cost, resale = buy*g + cb, loss = cost - resale, left = amount - cost;
+  var even = ((cost - cb)/g)/buy - 1;
+  last = {amount:amount, g:g, mk:mk, cb:cb, cost:cost, loss:loss, even:even, left:left};
+  $("rBig").innerHTML = "تقدر تجيب <em>" + g1(g) + " جرام</em> دهب عيار 24";
+  $("rCombo").textContent = parts.join(" + ");
+  $("rLines").innerHTML =
+    "<tr><td>هتدفع</td><td>" + fmt(cost) + " ج</td></tr>" +
+    "<tr><td>منهم مصنعية</td><td>" + fmt(mk) + " ج</td></tr>" +
+    "<tr><td>يفضل معاك</td><td>" + fmt(left) + " ج</td></tr>" +
+    "<tr><td>لو بعتها بكرة بنفس السعر</td><td>" + fmt(resale) + " ج</td></tr>" +
+    '<tr class="loss"><td>يعني هتخسر</td><td>' + fmt(loss) + " ج (" + pct(loss/cost) + ")</td></tr>";
+  var ln = $("rLossNote"); ln.classList.remove("hide");
+  ln.textContent = "عشان ترجّع فلوسك بس، الدهب لازم يطلع حوالي " + pct(even) + ". الفرق ده بين سعر البيع والشرا والمصنعية، وده اللي بيخلي الدهب ينفع للمدى الطويل مش للبيع السريع.";
+  var tip = $("rTip"), smallOnly = b.cnt[0] && g === b.cnt[0];
+  if (g >= 2 && mk < g*BARS[0][1] - 1) {
+    tip.textContent = "لو كنت جبت نفس الـ " + g1(g) + " جرام سبايك 1 جرام، كنت هتدفع " + fmt(g*BARS[0][1] - mk) + " جنيه مصنعية زيادة. السبيكة الكبيرة مصنعيتها أقل.";
+    tip.classList.remove("hide");
+  } else if (smallOnly) {
+    var c5 = (s + BARS[2][1]) * 5;
+    tip.textContent = "لو جمعت لحد " + fmt(c5) + " جنيه وجبت سبيكة 5 جرام، مصنعية الجرام هتنزل من 187 لـ 87 جنيه.";
+    tip.classList.remove("hide");
+  } else tip.classList.add("hide");
+  if (b.capped) { tip.textContent = "المبلغ كبير، حسبنا لحد 3 كيلو بس."; tip.classList.remove("hide"); }
+  certCalc();
+  if (!quiet && amount !== lastCounted) { lastCounted = amount; bump("calc"); once("calc_dev", LS); }
+  if (!quiet) setTimeout(function(){ try{ $("res").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ $("res").scrollIntoView(); } }, 60);
+}
+function certCalc(){
+  if (!last || last.none) return;
+  var r = toNum($("rate").value) / 100;
+  var out = $("certOut");
+  if (!(r > 0 && r < 1)) { out.textContent = "اكتب العائد رقم، مثلا 20.5"; return; }
+  var gain = last.cost * r;
+  var need = ((last.cost*(1+r) - last.cb)/last.g)/P.k24.buy - 1;
+  out.innerHTML = "لو حطيت نفس الـ " + fmt(last.cost) + " جنيه في شهادة بعائد " + pct(r) + "، هتاخد حوالي <b>" + fmt(gain) + " جنيه</b> في السنة.<br>" +
+    "عشان الدهب يكسب الشهادة، لازم الجرام يطلع أكتر من <b>" + pct(need) + "</b> في السنة دي (يعني يوصل لحوالي " + fmt(P.k24.buy*(1+need)) + " جنيه بيع للصاغة).";
+}
+function fillTable(){
+  var s=P.k24.sell, buy=P.k24.buy, h="";
+  BARS.forEach(function(b){ var w=b[0]; h += "<tr><td>" + g1(w) + " جرام</td><td class='n'>" + fmt((s+b[1])*w) + "</td><td class='n'>" + fmt((buy+b[2])*w) + "</td></tr>"; });
+  $("tblBody").innerHTML = h;
+}
+
+/* ===== الإدخال ===== */
+var amt = $("amt");
+amt.addEventListener("input", function(){
+  var n = toNum(amt.value), h = $("amtHint");
+  if (!amt.value.trim()) { h.textContent = ""; h.className="hint"; return; }
+  if (!(n > 0)) { h.textContent = "اكتب أرقام بس"; h.className="hint err"; return; }
+  h.textContent = "= " + fmt(n) + " جنيه"; h.className="hint";
+});
+function go(){
+  var n = toNum(amt.value), h = $("amtHint");
+  if (!(n > 0)) { h.textContent = "اكتب المبلغ الأول، مثلا 50000"; h.className="hint err"; try{amt.focus()}catch(e){} return; }
+  if (n > 50000000) { h.textContent = "المبلغ كبير قوي، جرّب رقم أصغر من 50 مليون"; h.className="hint err"; return; }
+  try{ amt.blur(); }catch(e){}
+  calc(Math.round(n));
+}
+$("go").addEventListener("click", go);
+amt.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); go(); } });
+$("chips").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".chip") : null; if (!b) return;
+  amt.value = b.getAttribute("data-v"); amt.dispatchEvent(new Event("input")); go();
+});
+$("rate").addEventListener("input", function(){ certCalc(); once("cert"); });
+$("rchips").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".chip") : null; if (!b) return;
+  $("rate").value = b.getAttribute("data-r"); certCalc(); once("cert");
+});
+$("tblBox").addEventListener("toggle", function(){ if ($("tblBox").open) once("table"); });
+
+/* ===== المشاركة ===== */
+function shareText(){
+  if (!last || last.none) return "احسب بفلوسك تجيب سبيكة دهب كام جرام، وتخسر كام لو بعت بكرة: " + SITE + "?src=wa";
+  return "معايا " + fmt(last.amount) + " جنيه: أجيب " + g1(last.g) + " جرام دهب سبايك، مصنعيتهم " + fmt(last.mk) +
+    " جنيه، ولو بعت بكرة هخسر " + fmt(last.loss) + " جنيه.\nاحسبها لنفسك: " + SITE + "?src=wa";
+}
+$("shWa").addEventListener("click", function(){ bump("share_wa"); location.href = "https://wa.me/?text=" + encodeURIComponent(shareText()); });
+$("shAny").addEventListener("click", function(){
+  bump("share_any"); var t = shareText();
+  if (navigator.share) { navigator.share({text:t}).catch(function(){}); return; }
+  copy(t);
+});
+function copy(t){
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ toast("اتنسخ، الزقه في أي حتة"); }, function(){ window.prompt("انسخ الكلام ده:", t); });
+  else window.prompt("انسخ الكلام ده:", t);
+}
+$("shImg").addEventListener("click", function(){
+  if (!last || last.none) return;
+  bump("share_img");
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
+  var x = c.getContext("2d");
+  var gr = x.createLinearGradient(0,0,0,1080); gr.addColorStop(0,"#2a1e0c"); gr.addColorStop(1,"#120d06");
+  x.fillStyle = gr; x.fillRect(0,0,1080,1080);
+  x.fillStyle = "#e3b341"; x.fillRect(60,60,960,10);
+  x.direction = "rtl"; x.textAlign = "right";
+  var F = 'system-ui, "Noto Sans Arabic", Tahoma, sans-serif';
+  function line(t, y, size, color, weight){ x.font = (weight||"700") + " " + size + "px " + F; x.fillStyle = color; x.fillText(t, 1020, y); }
+  line("معايا " + fmt(last.amount) + " جنيه", 180, 62, "#f5efe3");
+  line("أجيب " + g1(last.g) + " جرام دهب عيار 24", 290, 70, "#f6d77a", "800");
+  line("المصنعية: " + fmt(last.mk) + " جنيه", 420, 52, "#f5efe3", "600");
+  line("لو بعت بكرة هخسر: " + fmt(last.loss) + " جنيه", 510, 52, "#ffb4a2", "600");
+  line("الدهب لازم يطلع " + pct(last.even) + " عشان أرجّع فلوسي", 600, 46, "#d9ccb3", "600");
+  line("سعر جرام 24 النهارده: " + fmt(P.k24.sell) + " جنيه", 720, 44, "#d9ccb3", "500");
+  x.fillStyle = "#e3b341"; x.fillRect(60,830,960,6);
+  line("احسبها لنفسك:", 920, 44, "#f5efe3", "700");
+  x.textAlign = "left"; x.direction = "ltr"; x.font = "600 38px " + F; x.fillStyle = "#f6d77a"; x.fillText("qureo-practice-zeyo.vercel.app/gold", 60, 990);
+  c.toBlob(function(blob){
+    if (!blob) { toast("مقدرناش نعمل الصورة، جرّب زرار الواتساب"); return; }
+    var file = null; try{ file = new File([blob], "dahab.png", {type:"image/png"}); }catch(e){}
+    if (file && navigator.canShare && navigator.canShare({files:[file]})) {
+      navigator.share({files:[file], text: shareText()}).catch(function(){});
+    } else {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dahab.png";
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      toast("الصورة اتحفظت عندك");
+    }
+  }, "image/png");
+});
+
+/* ===== تنبيه السعر ===== */
+function phoneOk(p){ return /^01[0125]\d{8}$/.test(p); }
+function cleanPhone(v){ return String(v||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/\D/g,"").replace(/^20(?=1)/,"0").replace(/^(?=1[0125]\d{8}$)/,"0"); }
+$("aPhone").addEventListener("input", function(){
+  var p = cleanPhone(this.value), h = $("aHint");
+  if (!this.value.trim()) { h.textContent=""; h.className="hint"; return; }
+  if (phoneOk(p)) { h.textContent = "✓ تمام"; h.className="hint"; }
+  else { h.textContent = p.length < 11 ? "الرقم 11 رقم ويبدأ بـ 01" : "الرقم ده مش مظبوط"; h.className = "hint err"; }
+});
+$("alertForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var p = cleanPhone($("aPhone").value), h = $("aHint");
+  if (!phoneOk(p)) { h.textContent = "اكتب رقم موبايل مصري صح، 11 رقم ويبدأ بـ 01"; h.className = "hint err"; try{$("aPhone").focus()}catch(e2){} return; }
+  if (!$("aOk").checked) { h.textContent = "علّم على الموافقة الأول"; h.className = "hint err"; return; }
+  var name = $("aName").value.replace(/[<>]/g,"").trim().slice(0,30) || "-";
+  bump("alert");
+  var a = last && !last.none ? last : null;
+  if (SHEET && window.fetch && !ME) {
+    fetch(SHEET, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({kind:"lead", stage:"حاسبة الدهب", name:"دهب: " + name, role:"طالب", phone:p, parent:"", gov:"", email:"", score:null, src:"حاسبة الدهب", vid:"gold", consent:true,
+        flag: a ? ("حسب " + fmt(a.amount) + " جنيه") : "من غير حساب"})}).catch(function(){});
+  }
+  if (MAIL && window.fetch && !ME) {
+    fetch("https://formsubmit.co/ajax/" + MAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
+      body: JSON.stringify({_subject:"تنبيه دهب جديد", "الاسم":name, "الموبايل":p, "المبلغ اللي حسبه": a ? fmt(a.amount) : "-", _template:"table", _captcha:"false"})})
+      .then(function(r){ return r.json().then(function(j){ bump(r.ok && String(j.success)==="true" ? "alert_mail_ok" : "alert_mail_fail"); }); }, function(){ bump("alert_mail_fail"); });
+  }
+  $("alertForm").classList.add("hide"); $("aDone").classList.remove("hide");
+  LS.setItem("gold_alert","1");
+});
+if (LS.getItem("gold_alert")) { $("alertForm").classList.add("hide"); $("aDone").classList.remove("hide"); }
+
+// لينك فيه مبلغ (?m=50000) بيحسب على طول
+var m0 = toNum(params.get("m"));
+if (m0 > 0 && m0 <= 50000000) { amt.value = String(Math.round(m0)); amt.dispatchEvent(new Event("input")); calc(Math.round(m0), true); }
+})();
+</script>
+</body>
+</html>
