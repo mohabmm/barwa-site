@@ -926,7 +926,7 @@ const WTX = {
   famous:n=>`Wait, you have ${n} followers?? 😳`,
   hot:['Ice cold 🧊','Getting warmer 🌡️','Super hot 🔥 try it!'],
   lvTag:['Level 1 · warm-up','Level 2 · step it up','Level 3 · exam level 🔥'], mxTag:'Ministry exam style',
-  ladIntro:'Three quick ones, easy first. Get it right and the next one levels up 👀',
+  ladIntro:'A few quick ones, easy first. Get it right and the next one levels up 👀', ladUp:['','Nice! Turning it up a bit 👀','Okay pro, this one is straight off the exam paper 🔥'], ladRetry:'No stress, try one like it 💪',
   examBtn:'Practice exam (6 questions)', examN:(k,n)=>`Practice exam · ${k}/${n}`, examIntro:'Exam mode: 6 questions like the real paper, easy to hard. Calculator allowed 🧮',
   examScore:(a,b)=>`You got ${a} out of ${b}`, examTip:(n,tp)=>`Review lesson ${n} (${tp}) in the notebook.`, examNoTip:'Clean sweep. Nothing to review.',
   examAll:'Full marks?? Ok exam, you\'re cooked 😎', examGood:'Solid. A bit more and it\'s full marks 💪', examLow:'No stress, that\'s what practice is for. Check the summary and try again 🙌', examAgain:'New practice exam'
@@ -996,7 +996,7 @@ const WTX = {
   famous:n=>`استنى، إنت عندك ${n} متابع؟؟ 😳`,
   hot:['لسه بعيد 🧊','بتقرّب… 🌡️','سخن أوي 🔥 جرّب!'],
   lvTag:['مستوى ١ · تسخين','مستوى ٢ · علّي شوية','مستوى ٣ · مستوى الامتحان 🔥'], mxTag:'بأسلوب امتحان الوزارة',
-  ladIntro:'تلات أسئلة سريعة، بنبدأ بالسهل. لو جاوبت صح اللي بعده بيعلى 👀',
+  ladIntro:'كام سؤال سريع، بنبدأ بالسهل. لو جاوبت صح اللي بعده بيعلى 👀', ladUp:['','حلو! هنعلّي شوية 👀','تمام يا برو، ده بقى جاي من ورقة الامتحان 🔥'], ladRetry:'ولا يهمك، جرّب واحد زيه 💪',
   examBtn:'امتحان تجريبي (٦ أسئلة)', examN:(k,n)=>`امتحان تجريبي · ${k}/${n}`, examIntro:'وضع الامتحان: ٦ أسئلة زي الورقة بالظبط، من السهل للصعب. الآلة الحاسبة مسموحة 🧮',
   examScore:(a,b)=>`جبت ${a} من ${b}`, examTip:(n,tp)=>`راجع درس ${n} (${tp}) من الكشكول.`, examNoTip:'قفلته. مفيش حاجة تراجعها.',
   examAll:'الدرجة النهائية؟؟ الامتحان هو اللي يخاف منك 😎', examGood:'جامد. شوية كمان وتقفلها 💪', examLow:'ولا يهمك، ده تمرين. بص على الملخص وجرّب تاني 🙌', examAgain:'امتحان تجريبي جديد'
@@ -1891,7 +1891,7 @@ function renderQuiz(){
  else opts = [true,false].map(v=>{ const cl = a===null ? '' : v===qq.a ? 'good' : v===a ? 'bad' : 'dim'; return `<button class="opt ${cl}" data-act="wq" data-v="${v}" ${a!==null?'disabled':''}><span>${v?t.T:t.F}</span></button>`; }).join('');
  const ok = a!==null && (qq.t==='mc' ? a===0 : a===qq.a);
  const head = QS.exam ? t.examN(num(QS.qi+1),num(QS.list.length)) : QS.ladder ? t.lvTag[(qq.lv||1)-1] : t.quizN(num(QS.qi+1),num(QS.list.length));
- openSheet(`${say2(npc, QS.qi===0 ? (QS.exam ? t.examIntro : QS.ladder ? t.ladIntro : t.quizIntro) : '')}<span class="tag lv${qq.lv||1}">${head}</span>${(qq.lv||1)===3?`<span class="tag mx">${t.mxTag}</span>`:''}
+ openSheet(`${say2(npc, QS.qi===0 ? (QS.exam ? t.examIntro : QS.ladder ? t.ladIntro : t.quizIntro) : (qq.say||''))}<span class="tag lv${qq.lv||1}">${head}</span>${(qq.lv||1)===3?`<span class="tag mx">${t.mxTag}</span>`:''}
   <div class="qtext wq">${bidi(qq.q)}</div>${qq.fig?`<div class="qfig">${qq.fig()}</div>`:''}
   <div class="opts">${opts}</div>
   ${a!==null?`<div class="fb ${ok?'good':'bad'}"><h4>${ok?I.check:I.x} ${pick(ok?t.right:t.wrong)}</h4><p>${bidi(qq.exp)}</p></div><div class="wbtns"><button class="btn b-yellow wide" data-act="wqn">${t.cont}${I.go}</button></div>`:''}`);
@@ -1952,7 +1952,7 @@ function ladderNext(ok){
  const id = QUESTS[QS.i].id; if(QS.list.length>=4) return;
  if(ok){ if(QS.lv===3) return; QS.lv++; } else if(QS.lv===3){ if(QS.miss3) return; QS.miss3 = true; }
  const nq = pickLv(id,QS.lv,QS.used) || (QS.lv<3 ? pickLv(id,QS.lv+1,QS.used) : null);
- if(nq){ if(nq.lv>QS.lv) QS.lv = nq.lv; QS.list.push(nq); }
+ if(nq){ if(nq.lv>QS.lv) QS.lv = nq.lv; nq.say = ok ? WT().ladUp[nq.lv-1] : WT().ladRetry; QS.list.push(nq); }
 }
 /* practice exam: 6 questions from the lessons you've opened, easy to exam level */
 function startExam(){
