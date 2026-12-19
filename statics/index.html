@@ -884,9 +884,9 @@ const WTX = {
   cat:'Meow. (The cat does not care about forces.)',
   NPC:{hasan:'Uncle Hassan', sara:'Eng. Sara', moody:'Coach Moody', fathy:'Hajj Fathy', ferry:'Ferry captain', nour:'Nour', guard:'Street guard', kid:'Kid', you:'You'},
   Q:{
-   m1:{ hi:['My felucca is stuck in the mud and my back is done 😩','Karim and his sister Malak will pull it with two ropes. The boat must land exactly on the red ring, any further and it hits Hajj\'s boat.'],
+   m1:{ hi:['My felucca is stuck in the mud and my back is done 😩','Karim and his sister Malak will pull it with two ropes. The boat must land exactly on the red ring. Any further and it slams into the dock.'],
      tasks:[
-      {ask:'Karim pulls 30 N, Malak pulls 40 N. Set the angle between their ropes so the boat lands on the ring.', hint:'The ring is 50 away. 30, 40, 50… sounds like a right angle?', win:'Right angle! $R = √(30² + 40²) = 50$ N. Pythagoras on the Nile.', short:'Too weak, the boat stopped before the ring.', long:'Too strong! It almost hit Hajj\'s boat 😬', side:'Wrong direction, it drifted off.'},
+      {ask:'Karim pulls 30 N, Malak pulls 40 N. Set the angle between their ropes so the boat lands on the ring.', hint:'The ring is 50 away. 30, 40, 50… sounds like a right angle?', win:'Right angle! $R = √(30² + 40²) = 50$ N. Pythagoras on the Nile.', short:'Too weak, the boat stopped before the ring.', long:'Too strong! It slammed into the dock 😬', side:'Wrong direction, it drifted off.'},
       {ask:'Now both pull 30 N. The ring is 30 away. What angle?', hint:'Two equal forces: $R = 2F cos(θ/2)$. You need $cos(θ/2) = 1/2$.', win:'$θ = 120°$, so $R = 2 × 30 × cos 60° = 30$ N, and R splits the angle in half.', short:'Not enough, close the angle a bit.', long:'Too much, open the angle more.', side:'Off target.'}
      ], bye:'Ya basha! The boat is free. Kids, film this 📸', sticker:'⛵', stName:'Felucca' },
    m2:{ hi:['Hey! Two problems on site today and the foreman is on his break 🙄','First: this sand cart has to stop exactly on the yellow line.'],
@@ -940,9 +940,9 @@ const WTX = {
   cat:'مياو. (القطة مش مهتمة بالقوى خالص)',
   NPC:{hasan:'عم حسن الريّس', sara:'م. سارة', moody:'كابتن مودي', fathy:'الحاج فتحي', ferry:'ريّس المعدية', nour:'نور', guard:'أمين الشارع', kid:'عيّل', you:'إنت'},
   Q:{
-   m1:{ hi:['يا ابني الفلوكة غرّزت في الطين، وضهري مش مستحمل 😩','كريم وأخته ملك هيشدّوها بحبلين. لازم تقف على الحلقة الحمرا بالظبط، لو زادت هتخبط في مركب الحاج.'],
+   m1:{ hi:['يا ابني الفلوكة غرّزت في الطين، وضهري مش مستحمل 😩','كريم وأخته ملك هيشدّوها بحبلين. لازم تقف على الحلقة الحمرا بالظبط، لو زادت هتخبط في الرصيف.'],
      tasks:[
-      {ask:'كريم بيشد 30 نيوتن، وملك 40 نيوتن. ظبّط الزاوية بين الحبلين علشان الفلوكة توصل الحلقة.', hint:'الحلقة على بعد 50. طب 30 و40 و50… مش فاكرك بزاوية قائمة؟', win:'زاوية قائمة! $R = √(30² + 40²) = 50$ نيوتن. فيثاغورث على النيل.', short:'الشدة ضعيفة، الفلوكة وقفت قبل الحلقة.', long:'زيادة! كانت هتخبط في مركب الحاج 😬', side:'الاتجاه غلط، راحت بعيد.'},
+      {ask:'كريم بيشد 30 نيوتن، وملك 40 نيوتن. ظبّط الزاوية بين الحبلين علشان الفلوكة توصل الحلقة.', hint:'الحلقة على بعد 50. طب 30 و40 و50… مش فاكرك بزاوية قائمة؟', win:'زاوية قائمة! $R = √(30² + 40²) = 50$ نيوتن. فيثاغورث على النيل.', short:'الشدة ضعيفة، الفلوكة وقفت قبل الحلقة.', long:'زيادة! خبطت في الرصيف 😬', side:'الاتجاه غلط، راحت بعيد.'},
       {ask:'دلوقتي الاتنين بيشدوا 30 نيوتن. الحلقة على بعد 30. الزاوية كام؟', hint:'قوتين متساويتين: $R = 2F cos(θ/2)$. يبقى عايز $cos(θ/2) = 1/2$.', win:'$θ = 120°$، يعني $R = 2 × 30 × cos 60° = 30$ نيوتن، والمحصلة بتنصّف الزاوية.', short:'مش كفاية، قفّل الزاوية شوية.', long:'زيادة، وسّع الزاوية.', side:'مش في الهدف.'}
      ], bye:'يا باشا! الفلوكة اتحررت. صوّروا يا ولاد 📸', sticker:'⛵', stName:'فلوكة' },
    m2:{ hi:['أهلاً! عندي مشكلتين في الموقع والريّس في البريك 🙄','الأولى: عربية الرمل دي لازم تقف على الخط الأصفر بالظبط.'],
@@ -1369,7 +1369,6 @@ function drawScene(c,key,v,t,an){
   water(c,t); const O = {x:165,y:196}, kk = 2;
   const R = resolve2(p.F1,p.F2,v.th), T = resolve2(p.F1,p.F2,p.tTh), rl = Math.hypot(R.x,R.y), tl = Math.hypot(T.x,T.y);
   const tx = O.x+T.x*kk, ty = O.y-T.y*kk, ux = T.x/tl, uy = T.y/tl;
-  hull(c, tx+ux*44, ty-uy*44, Math.atan2(-uy,ux), '#6B7280');
   c.strokeStyle = res==='win' && k>=1 ? '#22C77F' : '#E8453C'; c.lineWidth=4; c.beginPath(); c.arc(tx,ty,11+(res==='win'&&k>=1?Math.sin(t*8)*2:0),0,7); c.stroke();
   const trav = res==='long' ? Math.min(rl, tl+22/kk) : rl, bx = O.x+R.x/rl*trav*kk*k, by = O.y-R.y/rl*trav*kk*k;
   const k1 = {x:O.x+150,y:O.y+6}, k2 = {x:O.x+150*Math.cos(v.th*D2R), y:O.y+6-150*Math.sin(v.th*D2R)};
@@ -1705,6 +1704,7 @@ function boot(){
  applyLang(); save(); world(); flush();
  cam.x = Math.max(0,Math.min(WW-vw,P.x-30-vw/2)); cam.y = Math.max(0,Math.min(WH-vh,P.y-40-vh/2));
  requestAnimationFrame(tick);
+ const qh = S.test && (location.hash+location.search).match(/\bq=([1-4])\b/); if(qh){ S.seenStreet = true; setTimeout(()=>{ openQuest(+qh[1]-1); QS.ti = 0; startScene(); }, 300); }
 }
 window.__w = {openQuest, openFerry, finale, notebook, get QS(){return QS}, get SS(){return SS}, P, get S(){return S}};
 boot();
