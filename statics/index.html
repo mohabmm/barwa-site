@@ -378,6 +378,9 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .wbd{font-size:22px;letter-spacing:4px}
 .sheat{display:block;width:fit-content;margin:8px auto 0;padding:4px 14px;border-radius:999px;font-weight:800;font-size:14px;border:2px solid var(--edge);transition:background .2s}
 .sheat.h0{background:#D6ECFF;color:#123}.sheat.h1{background:#FFE7A8;color:#3a2a00}.sheat.h2{background:#FF6A4B;color:#fff;animation:pop .25s ease-out}
+.tag.lv1{background:#BDF5D6}.tag.lv2{background:#FFE7A8}.tag.lv3{background:#FF6A4B;color:#fff}
+.tag.mx{background:#141622;color:#FFD23F;margin-inline-start:6px}
+.wexam{margin-top:10px}
 </style>
 
 </head>
@@ -921,7 +924,12 @@ const WTX = {
   callsWk:['Come see what I built 😎','Bro you HAVE to see this'],
   greet:['Yo 👋','Wassup','Nice shoes ngl','You\'re the physics guy!','Saw your video 🔥'],
   famous:n=>`Wait, you have ${n} followers?? 😳`,
-  hot:['Ice cold 🧊','Getting warmer 🌡️','Super hot 🔥 try it!']
+  hot:['Ice cold 🧊','Getting warmer 🌡️','Super hot 🔥 try it!'],
+  lvTag:['Level 1 · warm-up','Level 2 · step it up','Level 3 · exam level 🔥'], mxTag:'Ministry exam style',
+  ladIntro:'Three quick ones, easy first. Get it right and the next one levels up 👀',
+  examBtn:'Practice exam (6 questions)', examN:(k,n)=>`Practice exam · ${k}/${n}`, examIntro:'Exam mode: 6 questions like the real paper, easy to hard. Calculator allowed 🧮',
+  examScore:(a,b)=>`You got ${a} out of ${b}`, examTip:(n,tp)=>`Review lesson ${n} (${tp}) in the notebook.`, examNoTip:'Clean sweep. Nothing to review.',
+  examAll:'Full marks?? Ok exam, you\'re cooked 😎', examGood:'Solid. A bit more and it\'s full marks 💪', examLow:'No stress, that\'s what practice is for. Check the summary and try again 🙌', examAgain:'New practice exam'
  },
  ar:{
   title:'فيزيا في الشارع · الاستاتيكا', brand:'فيزيا في الشارع',
@@ -986,10 +994,56 @@ const WTX = {
   callsWk:['تعالى شوف أنا عملت إيه 😎','لازم تشوف ده يا عم'],
   greet:['إزيك يا نجم 👋','عامل إيه','الكوتشي حلو على فكرة','إنت بتاع الفيزيا!','شفت الفيديو بتاعك 🔥'],
   famous:n=>`استنى، إنت عندك ${n} متابع؟؟ 😳`,
-  hot:['لسه بعيد 🧊','بتقرّب… 🌡️','سخن أوي 🔥 جرّب!']
+  hot:['لسه بعيد 🧊','بتقرّب… 🌡️','سخن أوي 🔥 جرّب!'],
+  lvTag:['مستوى ١ · تسخين','مستوى ٢ · علّي شوية','مستوى ٣ · مستوى الامتحان 🔥'], mxTag:'بأسلوب امتحان الوزارة',
+  ladIntro:'تلات أسئلة سريعة، بنبدأ بالسهل. لو جاوبت صح اللي بعده بيعلى 👀',
+  examBtn:'امتحان تجريبي (٦ أسئلة)', examN:(k,n)=>`امتحان تجريبي · ${k}/${n}`, examIntro:'وضع الامتحان: ٦ أسئلة زي الورقة بالظبط، من السهل للصعب. الآلة الحاسبة مسموحة 🧮',
+  examScore:(a,b)=>`جبت ${a} من ${b}`, examTip:(n,tp)=>`راجع درس ${n} (${tp}) من الكشكول.`, examNoTip:'قفلته. مفيش حاجة تراجعها.',
+  examAll:'الدرجة النهائية؟؟ الامتحان هو اللي يخاف منك 😎', examGood:'جامد. شوية كمان وتقفلها 💪', examLow:'ولا يهمك، ده تمرين. بص على الملخص وجرّب تاني 🙌', examAgain:'امتحان تجريبي جديد'
  }
 };
 const WT = () => WTX[S.lang];
+
+/* ---------- Exam practice bank: original questions in the style of the ministry exam, 3 levels per lesson ---------- */
+const QB = {
+ m1:[
+  {lv:1,t:'tf',a:true,q:{en:'The resultant of two forces is largest when they act in the same direction.',ar:'محصلة قوتين بتبقى أكبر ما يمكن لما يكونوا في نفس الاتجاه.'},exp:{en:'At θ = 0°: R = F₁ + F₂, the maximum.',ar:'عند $θ = 0°$: $R = F₁ + F₂$ وده أكبر قيمة.'}},
+  {lv:1,t:'mc',q:{en:'Two forces of 6 N and 8 N act at a point at right angles. The magnitude of their resultant =',ar:'قوتان مقدارهما 6 و8 نيوتن تؤثران في نقطة والزاوية بينهما قائمة. مقدار المحصلة ='},o:{en:['10 N','14 N','2 N','48 N'],ar:['10 نيوتن','14 نيوتن','2 نيوتن','48 نيوتن']},exp:{en:'R = √(6² + 8²) = √100 = 10 N.',ar:'$R = √(6² + 8²) = √100 = 10$ نيوتن.'}},
+  {lv:2,t:'mc',q:{en:'Two forces of 5 N and 3 N act at a point with 60° between them. The magnitude of the resultant =',ar:'قوتان مقدارهما 5 و3 نيوتن وقياس الزاوية بينهما $60°$. مقدار المحصلة ='},o:{en:['7 N','8 N','√34 N','2 N'],ar:['7 نيوتن','8 نيوتن','$√34$ نيوتن','2 نيوتن']},exp:{en:'R² = 25 + 9 + 2(5)(3)cos 60° = 34 + 15 = 49, so R = 7 N.',ar:'$R² = 25 + 9 + 2(5)(3) cos 60° = 34 + 15 = 49$، يعني $R = 7$ نيوتن.'}},
+  {lv:2,t:'mc',q:{en:'The greatest resultant of two forces is 14 N and the least is 2 N. The two forces are',ar:'أكبر محصلة لقوتين 14 نيوتن وأصغر محصلة 2 نيوتن. القوتان هما'},o:{en:['8 N and 6 N','7 N and 7 N','10 N and 4 N','12 N and 2 N'],ar:['8 و6 نيوتن','7 و7 نيوتن','10 و4 نيوتن','12 و2 نيوتن']},exp:{en:'F₁ + F₂ = 14 and F₁ − F₂ = 2, so F₁ = 8 N and F₂ = 6 N.',ar:'$F₁ + F₂ = 14$ و$F₁ − F₂ = 2$، يعني $F₁ = 8$ و$F₂ = 6$ نيوتن.'}},
+  {lv:3,t:'mc',q:{en:'Two forces F and 2F act at a point, and their resultant is √7 F. Find the angle between them.',ar:'قوتان مقدارهما F و2F تؤثران في نقطة، ومقدار محصلتهما $√7 F$. أوجد قياس الزاوية بينهما.'},o:{en:['60°','120°','90°','45°'],ar:['$60°$','$120°$','$90°$','$45°$']},exp:{en:'7F² = F² + 4F² + 4F² cos θ, so cos θ = 1/2 and θ = 60°.',ar:'$7F² = F² + 4F² + 4F² cos θ$، يعني $cos θ = 1/2$ و$θ = 60°$.'}},
+  {lv:3,t:'mc',q:{en:'Forces of 8 N and F act at a point with 120° between them. Their resultant is perpendicular to the 8 N force. Find F.',ar:'قوتان مقدارهما 8 نيوتن وF وقياس الزاوية بينهما $120°$، ومحصلتهما عمودية على القوة 8 نيوتن. أوجد F.'},o:{en:['16 N','8 N','4 N','8√3 N'],ar:['16 نيوتن','8 نيوتن','4 نيوتن','$8√3$ نيوتن']},exp:{en:'R ⟂ F₁ means F₁ + F₂ cos θ = 0: 8 + F cos 120° = 0, so F = 16 N (and R = F sin θ = 8√3 N).',ar:'المحصلة عمودية على الأولى يعني $F₁ + F₂ cos θ = 0$: $8 + F cos 120° = 0$، يبقى $F = 16$ نيوتن، و$R = F sin θ = 8√3$ نيوتن.'}}
+ ],
+ m2:[
+  {lv:1,t:'mc',q:{en:'A force of 10 N makes 60° with the x-axis. Its component along the x-axis =',ar:'قوة مقدارها 10 نيوتن تميل على محور السينات بزاوية $60°$. مركبتها في اتجاه محور السينات ='},o:{en:['5 N','5√3 N','10 N','0'],ar:['5 نيوتن','$5√3$ نيوتن','10 نيوتن','صفر']},exp:{en:'X = F cos θ = 10 cos 60° = 5 N.',ar:'$X = F cos θ = 10 cos 60° = 5$ نيوتن.'}},
+  {lv:1,t:'tf',a:true,q:{en:'If a force is resolved into two perpendicular components X and Y, then F = √(X² + Y²).',ar:'لو قوة اتحللت لمركبتين متعامدتين X وY يبقى $F = √(X² + Y²)$.'},exp:{en:'The two components and F make a right triangle.',ar:'المركبتين والقوة بيعملوا مثلث قائم.'}},
+  {lv:2,t:'mc',q:{en:'A force of 20 N acts towards the north-east. Its component towards the east =',ar:'قوة مقدارها 20 نيوتن تعمل في اتجاه الشمال الشرقي. مركبتها في اتجاه الشرق ='},o:{en:['10√2 N','10 N','20 N','20√2 N'],ar:['$10√2$ نيوتن','10 نيوتن','20 نيوتن','$20√2$ نيوتن']},exp:{en:'North-east is 45° from east: 20 cos 45° = 10√2 N.',ar:'الشمال الشرقي بيميل $45°$ على الشرق: $20 cos 45° = 10√2$ نيوتن.'}},
+  {lv:2,t:'mc',q:{en:'A body of weight 40 N rests on a smooth plane inclined at 30° to the horizontal. The component of the weight along the plane =',ar:'جسم وزنه 40 نيوتن موضوع على مستوى أملس يميل على الأفقي بزاوية $30°$. مركبة الوزن في اتجاه خط أكبر ميل ='},o:{en:['20 N','20√3 N','40 N','10 N'],ar:['20 نيوتن','$20√3$ نيوتن','40 نيوتن','10 نيوتن']},exp:{en:'Along the plane: W sin 30° = 20 N. Perpendicular: W cos 30° = 20√3 N.',ar:'على المستوى: $W sin 30° = 20$ نيوتن، والعمودية: $W cos 30° = 20√3$ نيوتن.'}},
+  {lv:3,t:'mc',q:{en:'Resolve a force of 30 N into two components, each making 60° with it.',ar:'حلّل قوة مقدارها 30 نيوتن إلى مركبتين تصنع كل منهما مع القوة زاوية $60°$.'},o:{en:['30 N each','15 N each','15√3 N each','60 N each'],ar:['30 نيوتن لكل واحدة','15 نيوتن لكل واحدة','$15√3$ نيوتن لكل واحدة','60 نيوتن لكل واحدة']},exp:{en:'F₁ = F sin β / sin(α + β) = 30 sin 60° / sin 120° = 30 N, and the same for F₂.',ar:'$F₁ = F sin β / sin(α + β) = 30 sin 60° / sin 120° = 30$ نيوتن، ونفس الكلام للتانية.'}},
+  {lv:3,t:'mc',q:{en:'Resolve a force of 12 N into two perpendicular components, one of which makes 30° with the force. The components are',ar:'حلّل قوة مقدارها 12 نيوتن إلى مركبتين متعامدتين إحداهما تصنع مع القوة زاوية $30°$. المركبتان هما'},o:{en:['6√3 N and 6 N','6 N and 6 N','12 N and 6√3 N','4√3 N and 8 N'],ar:['$6√3$ و6 نيوتن','6 و6 نيوتن','12 و$6√3$ نيوتن','$4√3$ و8 نيوتن']},exp:{en:'12 cos 30° = 6√3 N and 12 sin 30° = 6 N.',ar:'$12 cos 30° = 6√3$ نيوتن و$12 sin 30° = 6$ نيوتن.'}}
+ ],
+ m3:[
+  {lv:1,t:'tf',a:true,q:{en:'If ΣX = 0 and ΣY = 0 for forces acting at a point, their resultant is zero.',ar:'لو $ΣX = 0$ و$ΣY = 0$ لمجموعة قوى في نقطة، تبقى المحصلة صفر.'},exp:{en:'R = √((ΣX)² + (ΣY)²) = 0.',ar:'$R = √((ΣX)² + (ΣY)²) = 0$.'}},
+  {lv:1,t:'mc',q:{en:'Forces of 7 N east and 3 N west act at a point. The resultant =',ar:'قوتان 7 نيوتن شرق و3 نيوتن غرب تؤثران في نقطة. المحصلة ='},o:{en:['4 N east','10 N east','4 N west','10 N west'],ar:['4 نيوتن شرق','10 نيوتن شرق','4 نيوتن غرب','10 نيوتن غرب']},exp:{en:'Opposite directions: 7 − 3 = 4 N towards the bigger one, east.',ar:'اتجاهين عكس بعض: $7 − 3 = 4$ نيوتن في اتجاه الأكبر، الشرق.'}},
+  {lv:2,t:'mc',q:{en:'Forces of 2, 4 and 6 N act east, north and west at a point. The magnitude of the resultant =',ar:'قوى مقاديرها 2 و4 و6 نيوتن تعمل في اتجاهات الشرق والشمال والغرب. مقدار المحصلة ='},o:{en:['4√2 N','12 N','8 N','4 N'],ar:['$4√2$ نيوتن','12 نيوتن','8 نيوتن','4 نيوتن']},exp:{en:'ΣX = 2 − 6 = −4, ΣY = 4, R = √(16 + 16) = 4√2 N.',ar:'$ΣX = 2 − 6 = −4$ و$ΣY = 4$، يعني $R = √(16 + 16) = 4√2$ نيوتن.'}},
+  {lv:2,t:'mc',q:{en:'ΣX = 6 N and ΣY = 6√3 N. The resultant makes with the positive x-axis an angle of',ar:'$ΣX = 6$ نيوتن و$ΣY = 6√3$ نيوتن. المحصلة تصنع مع الاتجاه الموجب لمحور السينات زاوية'},o:{en:['60°','30°','45°','120°'],ar:['$60°$','$30°$','$45°$','$120°$']},exp:{en:'tan θ = ΣY / ΣX = √3, both positive, so θ = 60° (and R = 12 N).',ar:'$tan θ = ΣY / ΣX = √3$ والاتنين موجبين، يبقى $θ = 60°$ و$R = 12$ نيوتن.'}},
+  {lv:3,t:'mc',q:{en:'Forces of 4 N, 2√2 N and 2 N act at a point along ox, at 135° to ox, and along oy downwards. Their resultant =',ar:'قوى مقاديرها 4 و$2√2$ و2 نيوتن تعمل في اتجاه محور السينات، وبزاوية $135°$ معه، وفي اتجاه محور الصادات لتحت. المحصلة ='},o:{en:['2 N along ox','4 N along ox','2√2 N at 45°','zero'],ar:['2 نيوتن في اتجاه محور السينات','4 نيوتن في اتجاه محور السينات','$2√2$ نيوتن بزاوية $45°$','صفر']},exp:{en:'ΣX = 4 + 2√2 cos 135° = 4 − 2 = 2, ΣY = 2√2 sin 135° − 2 = 0, so R = 2 N along ox.',ar:'$ΣX = 4 + 2√2 cos 135° = 2$ و$ΣY = 2√2 sin 135° − 2 = 0$، يبقى $R = 2$ نيوتن في اتجاه محور السينات.'}},
+  {lv:3,t:'mc',q:{en:'Forces of 8 N east, 6 N north and F act at a point and keep it in equilibrium. F =',ar:'قوى 8 نيوتن شرق و6 نيوتن شمال وF تؤثر في نقطة وهي في حالة اتزان. F ='},o:{en:['10 N','14 N','2 N','48 N'],ar:['10 نيوتن','14 نيوتن','2 نيوتن','48 نيوتن']},exp:{en:'F must cancel the resultant of the other two: √(8² + 6²) = 10 N, in the opposite direction.',ar:'F لازم تلغي محصلة التانيين: $√(8² + 6²) = 10$ نيوتن في الاتجاه العكسي.'}}
+ ],
+ m4:[
+  {lv:1,t:'mc',q:{en:'A weight of 10 N hangs at rest from one vertical string. The tension =',ar:'ثقل 10 نيوتن معلق في خيط رأسي وفي حالة سكون. الشد ='},o:{en:['10 N','5 N','20 N','0'],ar:['10 نيوتن','5 نيوتن','20 نيوتن','صفر']},exp:{en:'Two forces in equilibrium are equal and opposite: T = W = 10 N.',ar:'قوتين في اتزان متساويتين ومتضادتين: $T = W = 10$ نيوتن.'}},
+  {lv:1,t:'tf',a:true,q:{en:'Lami: if three forces at a point are in equilibrium, each is proportional to the sine of the angle between the other two.',ar:'قاعدة لامي: لو تلات قوى في نقطة في اتزان، كل قوة تتناسب مع جيب الزاوية بين التانيتين.'},exp:{en:'F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃.',ar:'$F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃$.'}},
+  {lv:2,t:'mc',q:{en:'A weight of 30 N hangs from two equal strings, each making 60° with the vertical. The tension in each string =',ar:'ثقل 30 نيوتن معلق بخيطين متساويين كل منهما يميل على الرأسي بزاوية $60°$. الشد في كل خيط ='},o:{en:['30 N','15 N','15√3 N','60 N'],ar:['30 نيوتن','15 نيوتن','$15√3$ نيوتن','60 نيوتن']},exp:{en:'2T cos 60° = 30, so T = 30 N.',ar:'$2T cos 60° = 30$، يعني $T = 30$ نيوتن.'}},
+  {lv:2,t:'mc',q:{en:'A weight W hangs from a string and is pulled aside by a horizontal force of 10 N. At rest the string makes 30° with the vertical. W =',ar:'ثقل W معلق في خيط وشُد بقوة أفقية 10 نيوتن، فاتزن والخيط يميل على الرأسي بزاوية $30°$. W ='},o:{en:['10√3 N','10 N','20 N','5√3 N'],ar:['$10√3$ نيوتن','10 نيوتن','20 نيوتن','$5√3$ نيوتن']},exp:{en:'tan 30° = P / W, so W = 10 / tan 30° = 10√3 N.',ar:'$tan 30° = P / W$، يعني $W = 10 / tan 30° = 10√3$ نيوتن.'}},
+  {lv:3,t:'mc',q:{en:'A weight of 50 N hangs from two strings inclined at 30° and 60° to the vertical. The tension in the string inclined at 30° =',ar:'ثقل 50 نيوتن معلق بخيطين يميلان على الرأسي بزاويتي $30°$ و$60°$. الشد في الخيط المائل بزاوية $30°$ ='},o:{en:['25√3 N','25 N','50 N','50√3 N'],ar:['$25√3$ نيوتن','25 نيوتن','50 نيوتن','$50√3$ نيوتن']},exp:{en:'The strings are 90° apart. Lami: T₁ / sin 120° = 50 / sin 90°, so T₁ = 25√3 N (and T₂ = 25 N).',ar:'الزاوية بين الخيطين $90°$. لامي: $T₁ / sin 120° = 50 / sin 90°$، يبقى $T₁ = 25√3$ نيوتن و$T₂ = 25$ نيوتن.'}},
+  {lv:3,t:'mc',q:{en:'A weight of 20 N hangs from a string and is held aside by a force P perpendicular to the string. At rest the string makes 30° with the vertical. P =',ar:'ثقل 20 نيوتن معلق في خيط ومشدود بقوة P عمودية على الخيط، فاتزن والخيط يميل على الرأسي بزاوية $30°$. P ='},o:{en:['10 N','10√3 N','20 N','20√3 N'],ar:['10 نيوتن','$10√3$ نيوتن','20 نيوتن','$20√3$ نيوتن']},exp:{en:'Along the perpendicular to the string: P = W sin 30° = 10 N, and T = W cos 30° = 10√3 N.',ar:'عمودي على الخيط: $P = W sin 30° = 10$ نيوتن، والشد $T = W cos 30° = 10√3$ نيوتن.'}}
+ ]
+};
+const qNorm = (z,id) => ({t:z.t, lv:z.lv, id, q:z.q[S.lang], o:z.o?z.o[S.lang]:undefined, a:z.a, exp:z.exp[S.lang]});
+function pickLv(mid, lv, used){
+ const pool = QB[mid].map((z,j)=>({z,j})).filter(x=>x.z.lv===lv && !used.has(mid+x.j));
+ if(!pool.length) return null; const x = pool[Math.floor(Math.random()*pool.length)]; used.add(mid+x.j); return qNorm(x.z, mid);
+}
 
 /* ============ The street: a living world you walk through ============ */
 const app = document.getElementById('app');
@@ -1818,29 +1872,36 @@ function retry(){ SS.an = null; SS.res = null; document.getElementById('sres').i
 function afterTask(){
  const q = qQ();
  if(QS.ti < q.scenes.length-1){ QS.ti++; startScene(); return; }
- cancelAnimationFrame(sceneRAF); QS.qi = 0; quiz();
+ cancelAnimationFrame(sceneRAF); QS.qi = 0; startQuiz();
+}
+function startQuiz(){
+ if(QS.wk) QS.list = WEEK.quiz.slice(0,2).map(z=>qNorm(z,'wk'));
+ else if(!QS.exam){ QS.ladder = true; QS.lv = 1; QS.used = new Set(); QS.list = [pickLv(QUESTS[QS.i].id,1,QS.used)]; }
+ quiz();
 }
 function quiz(){
- const m = qM(), qq = m.q[QS.qz[QS.qi]];
+ const qq = QS.list[QS.qi];
  QS.order = qq.t==='mc' ? shuffleNot(qq.o.length) : null; QS.ans = null;
  renderQuiz();
 }
 function renderQuiz(){
- const q = qQ(), m = qM(), qq = m.q[QS.qz[QS.qi]], t = WT(), a = QS.ans;
+ const npc = QS.exam ? 'nour' : qQ().npc, qq = QS.list[QS.qi], t = WT(), a = QS.ans;
  let opts;
  if(qq.t==='mc') opts = QS.order.map(j=>{ const cl = a===null ? '' : j===0 ? 'good' : j===a ? 'bad' : 'dim'; return `<button class="opt ${cl}" data-act="wq" data-v="${j}" ${a!==null?'disabled':''}><span>${bidi(qq.o[j])}</span></button>`; }).join('');
  else opts = [true,false].map(v=>{ const cl = a===null ? '' : v===qq.a ? 'good' : v===a ? 'bad' : 'dim'; return `<button class="opt ${cl}" data-act="wq" data-v="${v}" ${a!==null?'disabled':''}><span>${v?t.T:t.F}</span></button>`; }).join('');
  const ok = a!==null && (qq.t==='mc' ? a===0 : a===qq.a);
- openSheet(`${say2(q.npc, QS.qi===0 ? t.quizIntro : '')}<span class="tag">${t.quizN(num(QS.qi+1),num(QS.qz.length))}</span>
+ const head = QS.exam ? t.examN(num(QS.qi+1),num(QS.list.length)) : QS.ladder ? t.lvTag[(qq.lv||1)-1] : t.quizN(num(QS.qi+1),num(QS.list.length));
+ openSheet(`${say2(npc, QS.qi===0 ? (QS.exam ? t.examIntro : QS.ladder ? t.ladIntro : t.quizIntro) : '')}<span class="tag lv${qq.lv||1}">${head}</span>${(qq.lv||1)===3?`<span class="tag mx">${t.mxTag}</span>`:''}
   <div class="qtext wq">${bidi(qq.q)}</div>${qq.fig?`<div class="qfig">${qq.fig()}</div>`:''}
   <div class="opts">${opts}</div>
   ${a!==null?`<div class="fb ${ok?'good':'bad'}"><h4>${ok?I.check:I.x} ${pick(ok?t.right:t.wrong)}</h4><p>${bidi(qq.exp)}</p></div><div class="wbtns"><button class="btn b-yellow wide" data-act="wqn">${t.cont}${I.go}</button></div>`:''}`);
 }
 function answerQ(v){
- const qq = qM().q[QS.qz[QS.qi]]; if(QS.ans!==null) return;
+ const qq = QS.list[QS.qi]; if(QS.ans!==null) return;
  QS.ans = qq.t==='mc' ? +v : v==='true';
  const ok = qq.t==='mc' ? QS.ans===0 : QS.ans===qq.a;
- if(ok){ QS.ok++; SFX.good(); addXP(40); } else SFX.bad();
+ if(ok){ QS.ok++; SFX.good(); addXP([20,40,70][(qq.lv||2)-1]); } else { SFX.bad(); if(QS.exam) QS.miss[qq.id] = (QS.miss[qq.id]||0)+1; }
+ if(QS.ladder) ladderNext(ok);
  renderQuiz();
 }
 function finishQuest(){
@@ -1879,10 +1940,34 @@ function notebook(i){
   <span class="tag">${L().ref(m.n)} · ${m.topic}</span>
   <div class="cards" id="cards">${cards.map((c,k)=>`<article class="ecard"><span class="cn">${L().ofN(num(k+1),num(n))}</span><h3>${c.h}</h3><div class="vis">${bidi(c.v(m.color))}</div><p>${c.p}</p></article>`).join('')}</div>
   <div class="dots" id="dots">${cards.map((_,k)=>`<button data-act="dot" data-i="${k}" class="${k?'':'on'}" aria-label="${L().cardA(num(k+1))}"><i></i></button>`).join('')}</div>
+  <button class="btn b-blue wide wexam" data-act="wexam">📝 ${t.examBtn}</button>
   <div id="vslot">${vidSlot()}</div><div id="cap"></div>
   <div class="wbtns"><button class="btn b-ghost wide" data-act="${QS && QS.finished!==undefined ? 'wback' : 'wclose'}">${QS && QS.finished!==undefined ? L().back : t.close}</button></div>`);
  const tr = document.getElementById('cards');
  if(tr) tr.addEventListener('scroll', ()=>{ const w = tr.firstElementChild ? tr.firstElementChild.offsetWidth : 1; const ix = Math.round(Math.abs(tr.scrollLeft)/w); document.querySelectorAll('#dots button').forEach((b,k)=>b.classList.toggle('on',k===ix)); });
+}
+
+/* gentle climb: right answer = next level, wrong = another one at the same level after the explanation; at most 4 */
+function ladderNext(ok){
+ const id = QUESTS[QS.i].id; if(QS.list.length>=4) return;
+ if(ok){ if(QS.lv===3) return; QS.lv++; } else if(QS.lv===3){ if(QS.miss3) return; QS.miss3 = true; }
+ const nq = pickLv(id,QS.lv,QS.used) || (QS.lv<3 ? pickLv(id,QS.lv+1,QS.used) : null);
+ if(nq){ if(nq.lv>QS.lv) QS.lv = nq.lv; QS.list.push(nq); }
+}
+/* practice exam: 6 questions from the lessons you've opened, easy to exam level */
+function startExam(){
+ const ids = QUESTS.filter(q=>S.done[q.id] || allMode()).map(q=>q.id); if(!ids.length) return;
+ const used = new Set(), list = [1,1,2,2,3,3].map((lv,k)=>pickLv(ids[k%ids.length],lv,used) || pickLv(ids[(k+1)%ids.length],lv,used)).filter(Boolean);
+ QS = {exam:true, i:-1, list, qi:0, ok:0, miss:{}}; SFX.tap(); quiz();
+}
+function examDone(){
+ const t = WT(), n = QS.list.length, ok = QS.ok, worst = Object.keys(QS.miss).sort((a,b)=>QS.miss[b]-QS.miss[a])[0];
+ const wm = worst ? MISSIONS_()[QUESTS.findIndex(q=>q.id===worst)] : null;
+ if(ok===n){ SFX.win(); confetti(40); }
+ openSheet(`${say2('nour', ok===n ? t.examAll : ok>=n/2 ? t.examGood : t.examLow)}
+  <div class="wpost"><div class="stk">📝</div><div><b>${t.examScore(num(ok),num(n))}</b><span>${wm ? t.examTip(wm.n, wm.topic) : t.examNoTip}</span></div></div>
+  <div class="wbtns"><button class="btn b-ghost" data-act="wclose">${t.close}</button><button class="btn b-yellow" data-act="wexam">${t.examAgain}</button></div>`);
+ QS = null;
 }
 
 /* ---------- Taps on buttons ---------- */
@@ -1901,7 +1986,8 @@ app.addEventListener('click', e=>{
   case 'wretry': retry(); break;
   case 'wnext': afterTask(); break;
   case 'wq': answerQ(v); break;
-  case 'wqn': SFX.tap(); if(QS.qi < QS.qz.length-1){ QS.qi++; quiz(); } else finishQuest(); break;
+  case 'wqn': SFX.tap(); if(QS.qi < QS.list.length-1){ QS.qi++; quiz(); } else if(QS.exam) examDone(); else finishQuest(); break;
+  case 'wexam': startExam(); break;
   case 'wdone': questDone(); break;
   case 'wknews': SFX.tap(); weekNews(); break;
   case 'wkgo': SFX.tap(); closeSheet(); if(!weekDone()){ camTarget = {x:WSPOT.x, y:WSPOT.y}; camHold = performance.now()+1400; walkTo(WSPOT.x-28, WSPOT.y+6); nearNpc = null; } break;
