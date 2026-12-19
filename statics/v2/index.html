@@ -504,7 +504,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191745';
+const BUILD='12191755';
 {
 /* =========================================================
    Settings
@@ -2252,7 +2252,7 @@ function rStart(si){ { const sp = document.getElementById('rspd'); if(sp) sp.cla
  rScrHide(); const st = RST[si]; if(G3){ G3.fpsN = 0; G3.fpsT = 0; }
  R = {si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v, t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
   fol:0, ok:0, done:0, nG:5, lv:1, used:new Set(), objs:[], parts:[], spawnZ:30, phase:'run', paused:false, shake:0, flash:0, combo:0, gate:null, q:null, fbT:0, camX:0, lean:0, won:false, chase:2.6, chaseT:3.2, ride:null, riding:null, earned:0, missed:[], log:{ok:0,n:0}, streakQ:0};
- gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0;
+ gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0; setTimeout(()=>{ try{ if(acx()) [S.ride||'scooter','sand','plane'].forEach(rideBuf); }catch(e){} }, 400);
  { const tr = S.test && (location.search+location.hash).match(/[?&#]ride=(scooter|skate|bike|hover|sand|plane)\b/); if(tr) R.ride = {kind:tr[1], from:22, to:22+RIDE_LEN[tr[1]], on:false}; } // test only: start with a ride
  document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true;
  if(!S.runHow){
@@ -2748,7 +2748,7 @@ function rLoop(now){
  const dt = Math.min(.05, (now-(rLast||now))/1000); rLast = now;
  rStep(dt);
  if(R && R.frozen && R.v===0){ R.fz = (R.fz||0)+1; if(R.fz>3) return; } else if(R) R.fz = 0;
- if(G3 && G3.on && G3.q) r3Draw(now);
+ if(G3 && G3.on && G3.q){ try{ r3Draw(now); }catch(e){ r3Init.err = 'draw: '+(e && e.message); G3.q = 0; } } // a 3D error never freezes the game: it falls back to the flat view
  else { if(G3 && G3.on && !G3.q){ G3.on = false; G3.cv.style.display = 'none'; document.getElementById('rc').style.display = ''; } rDraw(now); }
 }
 window.__r = {openRun, closeRun, rStart, get R(){return R}, rStep, rMove, rJump, rSlide};
