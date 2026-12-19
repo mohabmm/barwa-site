@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#F2E8D5"><title>Statics · The Duel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/statics/kit/core.css?b=12191424">
+<link rel="stylesheet" href="/statics/kit/core.css?b=12191425">
 <style>.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .bc{position:relative;border:3px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:3px 3px 0 var(--ink);padding:8px 8px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden}
 .bc:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -25,7 +25,7 @@
 .fighter svg{width:100%;height:auto;display:block}
 .hero{inset-inline-start:6%}
 .boss{inset-inline-end:5%}
-[dir=rtl] .hero svg{transform:scaleX(-1)}[dir=ltr] .boss svg{transform:scaleX(-1)}
+[dir=rtl] .hero svg{transform:scaleX(-1)}[dir=rtl] .boss svg{transform:scaleX(-1)}
 .idle{animation:idle 1.6s ease-in-out infinite}
 @keyframes idle{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
 .lunge-h{animation:lungeH .45s ease-out}
@@ -35,7 +35,7 @@
 .hurt{animation:hurt .45s steps(2,end)}
 @keyframes hurt{0%,40%{opacity:.25}20%,60%{opacity:1}100%{opacity:1}}
 .hp{position:absolute;top:10px;width:42%;display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:12px}
-.hp.h{inset-inline-start:10px}.hp.b{inset-inline-end:10px;align-items:flex-end}
+.hp.h{inset-inline-start:10px;align-items:flex-start}.hp.b{inset-inline-end:10px;align-items:flex-end}
 .hp .hb{width:100%;height:14px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;position:relative}
 .hp .hb b{position:absolute;inset:0;background:var(--red);transform-origin:right center;transition:transform .35s ease-out}
 [dir=rtl] .hp .hb b{transform-origin:left center}
@@ -46,7 +46,7 @@
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
 .flash.on{animation:flash .5s ease-out}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
-.bubble{position:absolute;top:40px;inset-inline-end:8%;max-width:62%;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:6px 10px;font-weight:700;font-size:13.5px;line-height:1.5;z-index:2;opacity:0;transform:translate3d(0,6px,0);transition:opacity .2s,transform .2s}
+.bubble{position:absolute;top:58px;inset-inline-end:8%;max-width:62%;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:6px 10px;font-weight:700;font-size:13.5px;line-height:1.5;z-index:2;opacity:0;transform:translate3d(0,6px,0);transition:opacity .2s,transform .2s}
 .bubble.on{opacity:1;transform:none}
 .combo{position:absolute;bottom:8px;left:50%;transform:translate3d(-50%,0,0);display:flex;gap:4px;z-index:2}
 .combo i{width:16px;height:16px;border:2.5px solid var(--ink);border-radius:50%;background:#fff}
@@ -62,10 +62,12 @@
 .res svg.bossart{width:120px;height:120px}
 .stack{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .sec{font-family:var(--disp);font-size:20px;margin:16px 0 0}
+
+.qcard:empty{visibility:hidden}
 </style></head>
 <body><div class="app" id="app"></div>
-<script>window.KBUILD='12191424';</script>
-<script src="/statics/kit/core.js?b=12191424"></script>
+<script>window.KBUILD='12191425';</script>
+<script src="/statics/kit/core.js?b=12191425"></script>
 <script>/* Version 3: the duel. Each question is a turn against a boss (one boss per lesson, a mixed final boss).
    Calm turn-based reading, instant worked feedback, adaptive level, combo special move, boss phase change, short taunts. */
 (function(){
