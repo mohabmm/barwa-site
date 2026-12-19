@@ -670,21 +670,22 @@ const LAB = {
   calc:(v,p)=>{ const r = rad(v.th); const R = Math.sqrt(p.F1*p.F1+p.F2*p.F2+2*p.F1*p.F2*Math.cos(r)); const al = R<1e-6?0:deg(Math.atan2(p.F2*Math.sin(r), p.F1+p.F2*Math.cos(r))); return {R, al}; },
   read:(v,c,p)=>[['θ',v.th+'°'],['R',fmt(c.R)+' N'],['α',fmt(c.al)+'°']],
   draw:(v,c,p)=>{
-   const ox=104, oy=138, s=Math.min(1.7, 165/(p.F1+p.F2));
+   const ox=104, oy=138, s=Math.min(2.2, 160/(p.F1+p.F2));
    const r = rad(v.th), f1=[ox+p.F1*s, oy], f2=[ox+p.F2*s*Math.cos(r), oy-p.F2*s*Math.sin(r)], rt=[f1[0]+f2[0]-ox, f1[1]+f2[1]-oy];
    let g = `<rect x="0" y="0" width="320" height="220" class="water"/>`;
    for(let k=0;k<4;k++){ const y=30+k*52; g += `<path d="M${10+(k%2)*24} ${y} q10 -6 20 0 t20 0 t20 0" class="wave"/>`; }
-   g += `<rect x="0" y="196" width="320" height="24" class="dock"/>`;
+   g += `<rect x="0" y="200" width="320" height="20" class="dock"/>`;
+   g += `<g transform="translate(${ox} ${oy})"><path d="M-30 -10 h34 l12 10 l-12 10 h-34 z" class="ship"/><rect x="-22" y="-18" width="14" height="8" rx="2" class="ship2"/></g>`;
    g += `<line x1="${f1[0].toFixed(1)}" y1="${f1[1].toFixed(1)}" x2="${rt[0].toFixed(1)}" y2="${rt[1].toFixed(1)}" class="dash"/>`;
    g += `<line x1="${f2[0].toFixed(1)}" y1="${f2[1].toFixed(1)}" x2="${rt[0].toFixed(1)}" y2="${rt[1].toFixed(1)}" class="dash"/>`;
-   g += arcAt(ox,oy,22,0,v.th) + txt(ox+36*Math.cos(rad(v.th/2)), oy-36*Math.sin(rad(v.th/2))+5, 'θ', 'flab sm');
-   g += arrow(ox,oy,f1[0],f1[1],COL.b,4) + arrow(ox,oy,f2[0],f2[1],COL.c,4);
-   if(c.R>0.5) g += arrow(ox,oy,rt[0],rt[1],'ink',5);
-   g += `<g transform="translate(${ox} ${oy})"><path d="M-22 -9 h36 l10 9 l-10 9 h-36 z" class="ship"/><rect x="-14" y="-15" width="14" height="8" rx="2" class="ship2"/></g>`;
-   g += `<circle cx="${f1[0].toFixed(1)}" cy="${f1[1].toFixed(1)}" r="7" class="tugb"/>`;
-   g += txt(f1[0]+4, f1[1]+24, `F₁ = ${p.F1}`, 'flab', `style="fill:${COL.b}"`);
-   g += txt(f2[0]+(Math.cos(r)>0?26:-26), f2[1]-14, `F₂ = ${p.F2}`, 'flab', `style="fill:${COL.c}"`);
-   if(c.R>0.5) g += txt(clamp(rt[0]+18,30,300), clamp(rt[1]-12,16,190), `R = ${fmt(c.R)}`, 'flab big');
+   if(v.th>0) g += arcAt(ox,oy,24,0,v.th) + txt(ox+38*Math.cos(rad(v.th/2)), oy-38*Math.sin(rad(v.th/2))+5, 'θ', 'flab sm');
+   g += arrow(ox,oy,f1[0],f1[1],COL.b,4.5) + arrow(ox,oy,f2[0],f2[1],COL.c,4.5);
+   if(c.R>0.5) g += arrow(ox,oy,rt[0],rt[1],'ink',5.5);
+   g += `<circle cx="${f1[0].toFixed(1)}" cy="${f1[1].toFixed(1)}" r="6" class="tugb"/>`;
+   g += txt((ox+f1[0])/2+6, oy+22, `F₁ = ${p.F1}`, 'flab', `style="fill:${COL.b}"`);
+   const mx=(ox+f2[0])/2, my=(oy+f2[1])/2, ln=Math.hypot(f2[0]-ox,f2[1]-oy)||1, px=-(f2[1]-oy)/ln, py=(f2[0]-ox)/ln;
+   g += txt(clamp(mx-px*22,28,292), clamp(my-py*22+5,14,196), `F₂ = ${p.F2}`, 'flab', `style="fill:${COL.c}"`);
+   if(c.R>0.5){ const rl=Math.hypot(rt[0]-ox,rt[1]-oy)||1; g += txt(clamp(rt[0]+(rt[0]-ox)/rl*30,34,286), clamp(rt[1]+(rt[1]-oy)/rl*20+5,14,196), `R = ${fmt(c.R)}`, 'flab big'); }
    g += handle(f2[0], f2[1]);
    return g;
   },
@@ -887,8 +888,8 @@ Object.assign(T.ar, {
  },
  dailyAsk:(p)=>`قوتين، ${p.F1} و${p.F2} نيوتن. ظبّط الزاوية بينهم علشان المحصلة تبقى $${fmt(p.R)}$ نيوتن.`
 });
-Object.assign(T.en, {heroP:'Fix the port one station at a time. Every station is a lesson from your book, learned by doing.', ctaCont:n=>`Continue: ${n}`, ctaStart:'Start Station 1', ctaAgain:'Replay a station'});
-Object.assign(T.ar, {heroP:'صلّح الميناء محطة محطة. كل محطة درس من كتابك، بتتعلمه وانت بتجرّب بإيدك.', ctaCont:n=>`كمّل: ${n}`, ctaStart:'ابدأ المحطة الأولى', ctaAgain:'العب محطة تاني'});
+Object.assign(T.en, {title:'Statics Run · Port Force', heroP:'Fix the port one station at a time. Every station is a lesson from your book, learned by doing.', ctaCont:n=>`Continue: ${n}`, ctaStart:'Start Station 1', ctaAgain:'Replay a station'});
+Object.assign(T.ar, {title:'مشوار الاستاتيكا · ميناء القوى', heroP:'صلّح الميناء محطة محطة. كل محطة درس من كتابك، بتتعلمه وانت بتجرّب بإيدك.', ctaCont:n=>`كمّل: ${n}`, ctaStart:'ابدأ المحطة الأولى', ctaAgain:'العب محطة تاني'});
 /* ============ Icons & mascot ============ */
 const I = {
  bolt:'<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"/></svg>',
