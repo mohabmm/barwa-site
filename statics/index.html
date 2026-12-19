@@ -858,7 +858,7 @@ const WTX = {
   LV:['Nobody yet','Nano creator','Street famous','Trending in Egypt','Physics legend'],
   introH:'Physics on the Street',
   intro:[
-   ['nour','Yooo cousin 👋 It\'s Nour. Big summer plan: a TikTok page called <b>Physics on the Street</b>.'],
+   ['nour','Yooo 👋 It\'s Nour. Big summer plan: a TikTok page called <b>Physics on the Street</b>.'],
    ['nour','Our street by the Nile is full of people with problems that are literally the statics book. You fix them, I film. Every fix = a video = followers.'],
    ['nour','Goal: 10K followers before the exam 😂 Tap anywhere to walk. Start with Uncle Hassan at the dock, the one with the <b>!</b> over his head.']
   ],
@@ -914,7 +914,7 @@ const WTX = {
   LV:['لسه محدش يعرفك','نانو إنفلونسر','مشهور في الحتة','تريند مصر','أسطورة الفيزيا'],
   introH:'فيزيا في الشارع',
   intro:[
-   ['nour','ازيك يا ابن خالتي 👋 أنا نور. عندي خطة للصيف: صفحة تيك توك اسمها <b>فيزيا في الشارع</b>.'],
+   ['nour','ازيك يا نجم 👋 أنا نور. عندي خطة للصيف: صفحة تيك توك اسمها <b>فيزيا في الشارع</b>.'],
    ['nour','شارعنا اللي على النيل مليان ناس عندهم مشاكل هي حرفياً كتاب الاستاتيكا. إنت تحل وأنا أصوّر. كل حل يبقى فيديو، وكل فيديو يجيب متابعين.'],
    ['nour','الهدف ١٠ آلاف متابع قبل الامتحان 😂 دوس في أي حتة علشان تمشي. ابدأ بعم حسن عند المرسى، اللي فوق راسه <b>!</b>']
   ],
@@ -1110,11 +1110,11 @@ function drawStatic(c){
  for(let y=170;y<WH;y+=118) palm(c,289,y,17);
  [[340,1180],[700,1180],[360,860],[720,560],[700,860],[350,210]].forEach(([x,y])=>palm(c,x,y,15));
  const t = WT();
- label(c,150,1270,S.lang==='ar'?'مرسى الفلوكة':'Felucca dock');
+ label(c,120,1262,S.lang==='ar'?'مرسى الفلوكة':'Felucca dock');
  label(c,555,912,S.lang==='ar'?'موقع البنا':'Construction site');
  label(c,418,586,S.lang==='ar'?'نادي التجديف':'Rowing club');
  label(c,530,236,S.lang==='ar'?'سوق الفوانيس':'Lantern market');
- label(c,150,92,S.lang==='ar'?'المعدية':'The ferry');
+ label(c,120,84,S.lang==='ar'?'المعدية':'The ferry');
  label(c,475,1225,S.lang==='ar'?'قهوة':'Café');
 }
 
@@ -1366,13 +1366,13 @@ function drawScene(c,key,v,t,an){
  const p = SCN[key].p, k = an ? ease(Math.min(1,(performance.now()-an.t0)/1200)) : 0, res = an && an.res;
  c.clearRect(0,0,360,240);
  if(key==='boat'||key==='boat2'){
-  water(c,t); const O = {x:130,y:176}, kk = 1.6;
+  water(c,t); const O = {x:165,y:196}, kk = 2;
   const R = resolve2(p.F1,p.F2,v.th), T = resolve2(p.F1,p.F2,p.tTh), rl = Math.hypot(R.x,R.y), tl = Math.hypot(T.x,T.y);
   const tx = O.x+T.x*kk, ty = O.y-T.y*kk, ux = T.x/tl, uy = T.y/tl;
-  hull(c, tx+ux*34, ty-uy*34, Math.atan2(-uy,ux), '#6B7280');
+  hull(c, tx+ux*44, ty-uy*44, Math.atan2(-uy,ux), '#6B7280');
   c.strokeStyle = res==='win' && k>=1 ? '#22C77F' : '#E8453C'; c.lineWidth=4; c.beginPath(); c.arc(tx,ty,11+(res==='win'&&k>=1?Math.sin(t*8)*2:0),0,7); c.stroke();
-  const trav = res==='long' ? Math.min(rl, tl+14/kk) : rl, bx = O.x+R.x/rl*trav*kk*k, by = O.y-R.y/rl*trav*kk*k;
-  const k1 = {x:O.x+112,y:O.y}, k2 = {x:O.x+100*Math.cos(v.th*D2R), y:O.y-100*Math.sin(v.th*D2R)};
+  const trav = res==='long' ? Math.min(rl, tl+22/kk) : rl, bx = O.x+R.x/rl*trav*kk*k, by = O.y-R.y/rl*trav*kk*k;
+  const k1 = {x:O.x+150,y:O.y+6}, k2 = {x:O.x+150*Math.cos(v.th*D2R), y:O.y+6-150*Math.sin(v.th*D2R)};
   raft(c,k1.x+12,k1.y+4); raft(c,k2.x+12*Math.cos(v.th*D2R),k2.y-12*Math.sin(v.th*D2R)+4);
   c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(bx,by); c.lineTo(k1.x,k1.y-10); c.moveTo(bx,by); c.lineTo(k2.x,k2.y-10); c.stroke();
   hull(c,bx,by,an?Math.atan2(-R.y,R.x):0);
@@ -1457,7 +1457,7 @@ function fanoos(c,x,y,t,lit){
  c.restore();
 }
 function dragScene(key,px,py,v){
- if(key==='boat'||key==='boat2'){ const a = Math.atan2(176-py, px-130)/D2R; const th = Math.max(0,Math.min(180,Math.round((a<-90?180:a<0?0:a)/5)*5)); return {th}; }
+ if(key==='boat'||key==='boat2'){ const a = Math.atan2(196-py, px-165)/D2R; const th = Math.max(0,Math.min(180,Math.round((a<-90?180:a<0?0:a)/5)*5)); return {th}; }
  if(key==='cart'){ const a = Math.atan2(176-py, px-82)/D2R; return {th:Math.max(0,Math.min(80,Math.round(Math.max(0,a)/5)*5))}; }
  if(key==='buoy'||key==='buoy2'){ return {x:Math.max(-10,Math.min(10,Math.round((px-150)/6))), y:Math.max(-10,Math.min(10,Math.round((150-py)/6)))}; }
  return null;
