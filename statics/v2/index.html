@@ -496,6 +496,20 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 .ro.cut{opacity:.25!important;filter:grayscale(1)}
 .rcn b{font-family:var(--display);font-weight:400;font-size:16px}
 .rsn2{cursor:pointer;padding:7px 9px}
+.rmap{position:relative;display:flex;flex-direction:column;gap:0;padding:4px 0}
+.rcity{display:flex;align-items:center;gap:12px;width:86%;border:0;border-radius:18px;padding:12px;background:#f2f4fb;cursor:pointer;text-align:start;font:inherit;color:inherit;box-shadow:0 4px 0 #dfe3f0;min-height:64px}
+.rcity:nth-of-type(even){align-self:flex-end}
+.rcity:active{transform:translateY(2px);box-shadow:0 2px 0 #dfe3f0}
+.rcity.lock{opacity:.5}.rcity.did{background:#ecfbf3;box-shadow:0 4px 0 #c9efd9}
+.rcity.here{background:#fff7d6;box-shadow:0 4px 0 #f0d070,0 0 0 3px #FFD23F;animation:wrunP 2.2s ease-in-out infinite}
+.rpin{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:19px;color:#fff;background:#2E5BFF;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.rcity.c1 .rpin{background:#A855F7}.rcity.c2 .rpin{background:#FF7A1A}.rcity.c3 .rpin{background:#141622;color:#FFD23F}.rcity.lock .rpin{background:#c9cede}.rcity.did .rpin{background:#22C77F;color:#fff}
+.rsx em.go{color:#b45309}
+.rroad{display:block;width:4px;height:18px;margin:2px auto;border-radius:4px;background:repeating-linear-gradient(180deg,#c9cede 0 5px,transparent 5px 9px)}
+.rsoon{margin-top:10px;text-align:center;font-size:12.5px;color:#6b7089;background:#f6f7fc;border-radius:12px;padding:8px}
+.radapt{background:#ecfbf3;border-radius:16px;padding:12px;margin:8px 0;text-align:center}.radapt b{font-family:Lalezar,var(--display);font-weight:400;font-size:21px}.radapt p{margin:4px 0 0;color:#3b3f55}
+.radapt.weak{background:#fff6e0}
+
 .rrank{margin:6px 0;text-align:center;font-weight:700;background:linear-gradient(135deg,#FFE58A,#FFD23F);border-radius:14px;padding:10px}
 @keyframes rspd{from{transform:scale(1)}to{transform:scale(1.06)}}
 </style>
@@ -504,7 +518,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191805';
+const BUILD='12191830';
 {
 /* =========================================================
    Settings
@@ -2191,12 +2205,11 @@ function rMenu(){
  const t = RT(); document.getElementById('run').dir = S.lang==='ar' ? 'rtl' : 'ltr';
  document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true; document.getElementById('rhud').innerHTML = '';
  const M = MISSIONS_();
- const cards = QUESTS.map((q,i)=>{ const open = runOpen(i), b = (S.run||{})[q.id];
-  return `<button class="rst${open?'':' lock'}${b?' did':''}" data-ract="${open?'play':'lock'}" data-i="${i}">
-   <span class="rsn">${num(i+1)}</span><span class="rsx"><b>${t.stages[i]}</b><small>${t.lessonT(M[i].n)} · ${M[i].topic}</small>${b?`<em>${'★'.repeat(b.stars||1)}${'☆'.repeat(3-(b.stars||1))} · ${t.best} ${num(b.best||0)}</em>`:''}</span>
-   <span class="rgo">${open ? (b?'↻':'▶') : '🔒'}</span></button>`; }).join('');
+ const cards = `<div class="rmap">` + QUESTS.map((q,i)=>{ const open = runOpen(i), b = (S.run||{})[q.id], here = open && !b && (i===0 || runDone(i-1) || allMode());
+  return `<button class="rcity c${i}${open?'':' lock'}${b?' did':''}${here?' here':''}" data-ract="${open?'play':'lock'}" data-i="${i}">
+   <span class="rpin">${open ? (b ? '★' : num(i+1)) : '🔒'}</span><span class="rsx"><b>${GT().cities[i]}</b><small>${t.lessonT(M[i].n)} · ${M[i].topic}</small>${b?`<em>${'★'.repeat(b.stars||1)}${'☆'.repeat(3-(b.stars||1))}</em>`:here?`<em class="go">${GT().startHere}</em>`:''}</span></button>`; }).join('<i class="rroad"></i>') + `<div class="rsoon">🔜 ${GT().soon}</div></div>`;
  rScr(`<div class="rtop"><span class="rlogo">🏃</span><div><h2>${t.title}</h2><p>${t.sub}</p>${V2?v2Teacher():''}</div></div>
-  ${menuExtras()}<div class="rsts">${cards}</div>
+  ${menuExtras()}${cards}
   <div class="rrow">${V2?'':`<button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>`}${WEEK && !V2?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
   ${/[?&#]debug\b/.test(location.search+location.hash) && r3Init.err && r3Init.err!=="ok" ? `<p style="font-size:11px;color:#888;direction:ltr">3d: ${String(r3Init.err).replace(/[<>&]/g,'')}</p>` : ''}  <div class="rrow small"><button class="rlink" data-ract="lang">${t.lang}</button><button class="rlink" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>`);
 }
@@ -2229,6 +2242,7 @@ function runClick(e){
   case 'menu': SFX.tap(); rideSoundStop(); R = null; rMenu(); break;
   case 'retry': SFX.tap(); rideSoundStop(); rStart(i); break;
   case 'next': SFX.tap(); if(i<4) rStart(i); else rMenu(); break;
+  case 'harder': SFX.tap(); rStart(i, 2); break;
   case 'final': SFX.tap(); closeRun(); setTimeout(finale, 200); break;
  }
 }
@@ -2248,11 +2262,11 @@ function rPick(id,lv){
  let pool = all.filter(x=>!R.used.has(x.j)); if(!pool.length) pool = all;
  const x = pick(pool); R.used.add(x.j); return qNorm(x.z, id);
 }
-function rStart(si){ { const sp = document.getElementById('rspd'); if(sp) sp.classList.remove('on'); }
+function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) sp.classList.remove('on'); }
  rScrHide(); const st = RST[si]; if(G3){ G3.fpsN = 0; G3.fpsT = 0; }
- R = {si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v, t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
+ R = {lv0:lv0||1, si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v, t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
   fol:0, ok:0, done:0, nG:5, lv:1, used:new Set(), objs:[], parts:[], spawnZ:30, phase:'run', paused:false, shake:0, flash:0, combo:0, gate:null, q:null, fbT:0, camX:0, lean:0, won:false, chase:2.6, chaseT:3.2, ride:null, riding:null, earned:0, missed:[], log:{ok:0,n:0}, streakQ:0};
- gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0; setTimeout(()=>{ try{ if(acx()) [S.ride||'scooter','sand','plane'].forEach(rideBuf); }catch(e){} }, 400);
+ R.lv = R.lv0; gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0; setTimeout(()=>{ try{ if(acx()) [S.ride||'scooter','sand','plane'].forEach(rideBuf); }catch(e){} }, 400);
  { const tr = S.test && (location.search+location.hash).match(/[?&#]ride=(scooter|skate|bike|hover|sand|plane)\b/); if(tr) R.ride = {kind:tr[1], from:22, to:22+RIDE_LEN[tr[1]], on:false}; } // test only: start with a ride
  document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true;
  if(!S.runHow){
@@ -2390,8 +2404,14 @@ function rWin(){
  setTimeout(()=>{ if(!R || R.phase!=='won') return; document.getElementById('rq').hidden = true;
   rScr(`<h3 class="rh">${t.doneH}</h3><div class="rstars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div>
    <div class="rstat"><b>${t.gates(num(R.ok),num(R.nG))}</b><span>🪙 +${num(R.earned||0)}</span></div>
-   ${fresh ? `<p class="rp">${t.allDone}</p><button class="rbtn" data-ract="final">${t.whatNext}</button>` : si<3 ? `<button class="rbtn" data-ract="next" data-i="${si+1}">${t.next} ▶</button>` : ''}
+   ${adaptBox(si, fresh)}
    ${v2SendBtn()}${!V2 && !fresh && !S.contact ? `<button class="rbtn soft" data-ract="final">${t.signSoft}</button>` : ''}<button class="rbtn ghost" data-ract="retry" data-i="${si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); showRank(); }, 1100);
+}
+// after a stage: strong students choose to stay with harder questions or move to the next lesson; weak ones are offered the same lesson again, easier
+function adaptBox(si, fresh){ const t = RT(), g = GT(), nx = si<3 ? g.cities[si+1] : '';
+ if(R.ok>=4) return `<div class="radapt"><b>${g.goodH}</b><p>${si<3 ? g.goodP(nx) : ''}</p>${si<3 ? `<button class="rbtn" data-ract="next" data-i="${si+1}">${g.moveOn(nx)}</button>` : ''}<button class="rbtn ${si<3?'ghost':''}" data-ract="harder" data-i="${si}">${g.harder}</button></div>${fresh ? `<p class="rp">${t.allDone}</p><button class="rbtn ghost" data-ract="final">${t.whatNext}</button>` : ''}`;
+ if(R.ok<=2) return `<div class="radapt weak"><p>${g.weakP}</p><button class="rbtn" data-ract="retry" data-i="${si}">${g.again}</button>${si<3 ? `<button class="rbtn ghost" data-ract="next" data-i="${si+1}">${g.moveOn(nx)}</button>` : ''}</div>`;
+ return fresh ? `<p class="rp">${t.allDone}</p><button class="rbtn" data-ract="final">${t.whatNext}</button>` : si<3 ? `<button class="rbtn" data-ract="next" data-i="${si+1}">${g.moveOn(nx)}</button>` : '';
 }
 function rBurst(x,y,n,cols){ if(G3 && G3.on && G3.q) return; for(let k=0;k<n;k++){ const a = Math.random()*Math.PI*2, sp = rnd(80,320); R.parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-120,life:rnd(.5,1),max:1,col:pick(cols),r:rnd(2,5)}); } }
 
@@ -3257,7 +3277,7 @@ const GTX = {
   gift:(n,d)=>`🎁 هدية النهارده: +${n} 🪙${d>1?` · ${d} أيام ورا بعض 🔥`:''}`, take:'خد الهدية', took:'اتضافت ✓',
   dq:(a,b,l)=>`تحدي النهارده: ${b} إجابات صح في درس ${l} (${a}/${b})`, dqDone:'تحدي النهارده خلص ✓ +٦٠ 🪙',
   name:'اكتب اسمك الأول علشان المستر يشوف تقدمك', nameBtn:'حفظ', hi:n=>`أهلًا ${n} 👋`,
-  runCoins:n=>`+${n} 🪙`, prize:n=>`إجابتك صح = جايزة ${n} قدامك 🎁`, rank:(a,b,t)=>`🏆 ترتيبك ${a} من ${b} في طلبة مستر ${t}`, x2:'٣ صح ورا بعض: العملات بالضعف 🔥', wallet:'محفظتك', mute:'الصوت', stageBonus:'+٢٠ 🪙 علشان خلّصت المرحلة'
+  runCoins:n=>`+${n} 🪙`, cities:['القاهرة · كورنيش النيل','طنطا · شارع الورش','إسكندرية · السوق','أسوان · بالليل'], startHere:'▶ ابدأ هنا', soon:'جاي قريب: ١-٥ و١-٦ (الاحتكاك)', goodH:'إنت جامد في الدرس ده 👏', goodP:n=>`تكمّل هنا بأسئلة أصعب، ولا تنقل لـ ${n}؟`, harder:'أكمّل هنا بأصعب 🔥', moveOn:n=>`انقل لـ ${n} ▶`, weakP:'الدرس ده محتاج شوية كمان. نعيده ونبدأ أسهل؟', again:'أعيد الدرس ده', prize:n=>`إجابتك صح = جايزة ${n} قدامك 🎁`, rank:(a,b,t)=>`🏆 ترتيبك ${a} من ${b} في طلبة مستر ${t}`, x2:'٣ صح ورا بعض: العملات بالضعف 🔥', wallet:'محفظتك', mute:'الصوت', stageBonus:'+٢٠ 🪙 علشان خلّصت المرحلة'
  },
  en:{ coins:'Coins', shop:'Shop', shopSub:'Spend your coins. Right answers earn the most.', tRides:'Rides', tLooks:'Looks', tBoost:'Before the run',
   buy:'Buy', use:'Use', using:'Using ✓', have:n=>`You have ${n}`, need:n=>`${n} 🪙 short`, bought:'Bought ✓', back:'Back',
@@ -3272,7 +3292,7 @@ const GTX = {
   gift:(n,d)=>`🎁 Today's gift: +${n} 🪙${d>1?` · ${d} days in a row 🔥`:''}`, take:'Take it', took:'Added ✓',
   dq:(a,b,l)=>`Today's challenge: ${b} right in lesson ${l} (${a}/${b})`, dqDone:"Today's challenge done ✓ +60 🪙",
   name:'Type your first name so your teacher sees your progress', nameBtn:'Save', hi:n=>`Hi ${n} 👋`,
-  runCoins:n=>`+${n} 🪙`, prize:n=>`Right answer = a ${n} prize ahead 🎁`, rank:(a,b,t)=>`🏆 You are #${a} of ${b} in ${t}'s class`, x2:'3 right in a row: double coins 🔥', wallet:'Wallet', mute:'Sound', stageBonus:'+20 🪙 for clearing the stage'
+  runCoins:n=>`+${n} 🪙`, cities:['Cairo · Nile Corniche','Tanta · Workshop street','Alexandria · The market','Aswan · At night'], startHere:'▶ Start here', soon:'Coming soon: 1-5 and 1-6 (friction)', goodH:'You are strong in this lesson 👏', goodP:n=>`Keep going here with harder questions, or move on to ${n}?`, harder:'Stay here, harder 🔥', moveOn:n=>`Move on to ${n} ▶`, weakP:'This lesson needs a bit more. Run it again, starting easier?', again:'Run this lesson again', prize:n=>`Right answer = a ${n} prize ahead 🎁`, rank:(a,b,t)=>`🏆 You are #${a} of ${b} in ${t}'s class`, x2:'3 right in a row: double coins 🔥', wallet:'Wallet', mute:'Sound', stageBonus:'+20 🪙 for clearing the stage'
  }
 };
 const GT = () => GTX[S.lang];
