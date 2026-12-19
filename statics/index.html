@@ -2111,7 +2111,7 @@ function rMenu(){
  rScr(`<div class="rtop"><span class="rlogo">🏃</span><div><h2>${t.title}</h2><p>${t.sub}</p></div></div>
   <div class="rsts">${cards}</div>
   <div class="rrow"><button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>${WEEK?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
-  ${S.test && r3Init.err ? `<p style="font-size:11px;color:#888;direction:ltr">3d: ${String(r3Init.err).replace(/[<>&]/g,'')}</p>` : ''}  <div class="rrow small"><button class="rlink" data-ract="lang">${t.lang}</button><button class="rlink" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>`);
+  ${S.test && r3Init.err && r3Init.err!=="ok" ? `<p style="font-size:11px;color:#888;direction:ltr">3d: ${String(r3Init.err).replace(/[<>&]/g,'')}</p>` : ''}  <div class="rrow small"><button class="rlink" data-ract="lang">${t.lang}</button><button class="rlink" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>`);
 }
 function runClick(e){
  const b = e.target.closest('[data-ract]'); if(!b) return; const a = b.dataset.ract, i = +b.dataset.i;
@@ -2596,13 +2596,13 @@ window.__r = {openRun, closeRun, rStart, get R(){return R}, rStep, rMove, rJump,
 /* ---------- Street Run in real 3D (three.js from a CDN). Falls back to the 2D renderer if WebGL or the CDN is not there. Original low-poly art. ---------- */
 let G3 = null;
 const T3URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
-function r3Want(){ if(/\b2d\b/.test(location.search+location.hash)) return false; try{ const c = document.createElement('canvas'); return !!(c.getContext && (c.getContext('webgl2') || c.getContext('webgl'))); }catch(e){ return false; } }
+function r3Want(){ if(window.__T3) return true; if(/\b2d\b/.test(location.search+location.hash)) return false; try{ const c = document.createElement('canvas'); return !!(c.getContext && (c.getContext('webgl2') || c.getContext('webgl'))); }catch(e){ return false; } }
 function r3Init(){
  if(r3Init.p) return r3Init.p;
  r3Init.p = (async()=>{
   if(!r3Want()){ r3Init.err = 'no webgl'; return false; }
   try{
-   const T = await import(T3URL);
+   const T = window.__T3 || await import('/statics/vendor/three-0.160.0.module.min.js').catch(()=>import(T3URL));
    try{ await Promise.race([document.fonts.load('64px Lalezar'), document.fonts.load('64px "Lilita One"'), new Promise(r=>setTimeout(r,1500))]); }catch(e){}
    const cv = document.createElement('canvas'); cv.id = 'r3'; cv.className = 'r3';
    const ren = new T.WebGLRenderer({canvas:cv, antialias:(window.devicePixelRatio||1) < 2, powerPreference:'high-performance'});
@@ -2639,7 +2639,7 @@ function r3Build(){
  G3.sky = new T.Mesh(new T.SphereGeometry(300, 24, 12), skyM); sc.add(G3.sky);
  G3.sunDisc = new T.Mesh(new T.CircleGeometry(9, 24), new T.MeshBasicMaterial({color:0xfff3b0, fog:false})); sc.add(G3.sunDisc);
  // far skyline
- G3.skyline = new T.Group(); for(let k=0;k<40;k++){ const w = 6+hsh(k)*10, h = 8+hsh(k*3)*26; const m = new T.Mesh(new T.BoxGeometry(w,h,6), r3mat('#8b93b5')); m.material = r3mat('#8b93b5', {fog:false}); m.position.set(-120+k*6.2, h/2-1, -175-hsh(k*7)*20); G3.skyline.add(m); } sc.add(G3.skyline);
+ { const im = new T.InstancedMesh(new T.BoxGeometry(1,1,1), r3mat('#b4bcd6', {fog:false}), 40), M = new T.Matrix4(); for(let k=0;k<40;k++){ const w = 6+hsh(k)*10, h = 8+hsh(k*3)*26; M.makeScale(w,h,6); M.setPosition(-120+k*6.2, h/2-1, -175-hsh(k*7)*20); im.setMatrixAt(k, M); } G3.skyline = im; sc.add(im); }
  // ground textures
  const road = r3canvas(256,256,(g,W,H)=>{ g.fillStyle = '#4a4d57'; g.fillRect(0,0,W,H); for(let k=0;k<900;k++){ g.fillStyle = `rgba(${hsh(k)>.5?255:0},${hsh(k)>.5?255:0},${hsh(k)>.5?255:0},${.04+hsh(k*3)*.05})`; g.fillRect(hsh(k*5)*W, hsh(k*7)*H, 2, 2); }
   g.fillStyle = '#f4f4f4'; [W/3, 2*W/3].forEach(x=>g.fillRect(x-3, 0, 6, H*.45)); });
@@ -2657,7 +2657,7 @@ function r3Build(){
  G3.nile = new T.Group();
  const water = new T.Mesh(new T.PlaneGeometry(240, 400), new T.MeshPhongMaterial({color:'#2f86c9', shininess:90, specular:0x9fd6ff})); water.rotation.x = -Math.PI/2; water.position.set(-XB-120, -.4, -120); G3.nile.add(water); G3.water = water;
  const rail = new T.Mesh(new T.BoxGeometry(.08,.08,260), r3mat('#5d6b7a')); rail.position.set(-XB+.6, 1, -110); G3.nile.add(rail);
- G3.posts = []; for(let k=0;k<70;k++){ const p = new T.Mesh(new T.BoxGeometry(.07,1,.07), r3mat('#5d6b7a')); p.position.set(-XB+.6, .5, 0); G3.nile.add(p); G3.posts.push(p); }
+ G3.posts = new T.InstancedMesh(new T.BoxGeometry(.07,1,.07), r3mat('#5d6b7a'), 36); G3.posts.frustumCulled = false; G3.nile.add(G3.posts); G3.pM = new T.Matrix4();
  const fel = new T.Group(); const hull = new T.Mesh(new T.BoxGeometry(5,.8,1.6), r3mat('#7a4a28')); hull.position.y = .3; fel.add(hull);
  const sail = new T.Mesh(new T.BufferGeometry().setFromPoints([new T.Vector3(0,.7,0), new T.Vector3(0,9,0), new T.Vector3(4.5,1.2,0)]), new T.MeshLambertMaterial({color:'#fff8ea', side:T.DoubleSide})); sail.geometry.computeVertexNormals(); fel.add(sail);
  fel.position.set(-XB-34, 0, -70); fel.rotation.y = .5; G3.nile.add(fel); G3.fel = fel; sc.add(G3.nile);
@@ -2666,8 +2666,8 @@ function r3Build(){
  G3.sandRoad = new T.Mesh(new T.PlaneGeometry(40, 300), r3mat('#e9cf9c')); G3.sandRoad.rotation.x = -Math.PI/2; G3.sandRoad.position.set(0,.14,-110); G3.sandRoad.visible = false; G3.sandRoad.receiveShadow = true; sc.add(G3.sandRoad);
  // facades
  G3.fac = [3,4,5].map(fl=>({fl, day:r3canvas(256, 64*fl, (g,W,H)=>r3Facade(g,W,H,fl,false)), night:r3canvas(256, 64*fl, (g,W,H)=>r3Facade(g,W,H,fl,true))}));
- G3.bld = []; for(let sd of [-1,1]) for(let k=0;k<13;k++) G3.bld.push(r3MakeBld(sd, k));
- G3.lamps = []; for(let sd of [-1,1]) for(let k=0;k<6;k++) G3.lamps.push(r3MakeLamp(sd, k));
+ G3.bld = []; for(let sd of [-1,1]) for(let k=0;k<11;k++) G3.bld.push(r3MakeBld(sd, k));
+ G3.lamps = []; for(let sd of [-1,1]) for(let k=0;k<4;k++) G3.lamps.push(r3MakeLamp(sd, k));
  G3.bunts = []; for(let k=0;k<3;k++) G3.bunts.push(r3MakeBunt(k));
  G3.player = r3MakePlayer(); sc.add(G3.player.g);
  G3.glowTex = r3canvas(64,64,(g,W)=>{ const gr = g.createRadialGradient(W/2,W/2,0,W/2,W/2,W/2); gr.addColorStop(0,'rgba(255,230,160,1)'); gr.addColorStop(1,'rgba(255,230,160,0)'); g.fillStyle = gr; g.fillRect(0,0,W,W); });
@@ -2725,7 +2725,9 @@ function r3MakeBunt(k){
  const pts = []; for(let j=0;j<=n;j++){ const u = j/n, x = -XB + u*2*XB, y = 7.4 - Math.sin(u*Math.PI)*1.5; pts.push(new T.Vector3(x,y,0)); }
  g.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({color:'#444'})));
  const tri = new T.BufferGeometry().setFromPoints([new T.Vector3(-.25,0,0), new T.Vector3(.25,0,0), new T.Vector3(0,-.55,0)]); tri.computeVertexNormals();
- for(let j=0;j<n;j++){ const a = pts[j], b = pts[j+1], m = new T.Mesh(tri, new T.MeshBasicMaterial({color:cols[(j+k)%cols.length], side:T.DoubleSide})); m.position.set((a.x+b.x)/2, (a.y+b.y)/2, 0); m.rotation.z = Math.atan2(b.y-a.y, b.x-a.x); g.add(m); }
+ const im = new T.InstancedMesh(tri, new T.MeshBasicMaterial({side:T.DoubleSide}), n), O = new T.Object3D(), C = new T.Color();
+ for(let j=0;j<n;j++){ const a = pts[j], b = pts[j+1]; O.position.set((a.x+b.x)/2, (a.y+b.y)/2, 0); O.rotation.set(0,0,Math.atan2(b.y-a.y, b.x-a.x)); O.updateMatrix(); im.setMatrixAt(j, O.matrix); im.setColorAt(j, C.set(cols[(j+k)%cols.length])); }
+ g.add(im);
  G3.scene.add(g); return {g, i:k};
 }
 /* the player: low-poly runner seen from behind */
@@ -2792,7 +2794,7 @@ function r3Pose(p, R, now){
 /* chaser models, picked by the weekly file */
 function r3MakeChaser(kind, color){
  const T = G3.T, g = new T.Group(), c = new T.MeshLambertMaterial({color}), dark = r3mat('#1f2433'), white = r3mat('#ffffff'), spin = [];
- const eyes = (y, z, s) => { [-1,1].forEach(k=>{ const e = new T.Mesh(new T.SphereGeometry(.2*s, 12, 10), white); e.position.set(k*.32*s, y, z); g.add(e); const p = new T.Mesh(new T.SphereGeometry(.1*s, 10, 8), dark); p.position.set(k*.32*s, y, z-.15*s); g.add(p);
+ const eyes = (y, z, s) => { [-1,1].forEach(k=>{ const e = new T.Mesh(new T.SphereGeometry(.24*s, 12, 10), white); e.position.set(k*.3*s, y, z); g.add(e); const p = new T.Mesh(new T.SphereGeometry(.12*s, 10, 8), dark); p.position.set(k*.3*s, y+.14*s, z-.12*s); g.add(p);
   const brow = new T.Mesh(new T.BoxGeometry(.32*s,.06*s,.06*s), dark); brow.position.set(k*.32*s, y+.24*s, z-.1*s); brow.rotation.z = -k*.45; g.add(brow); }); };
  if(kind==='vacuum'){
   const base = new T.Mesh(new T.CylinderGeometry(1.15,1.2,.42,28), c); base.position.y = .32; base.castShadow = true; g.add(base);
@@ -2800,7 +2802,7 @@ function r3MakeChaser(kind, color){
   const btn = new T.Mesh(new T.CylinderGeometry(.22,.22,.1,16), r3mat('#22C77F')); btn.position.y = .62; g.add(btn);
   const bump = new T.Mesh(new T.TorusGeometry(1.18,.07,6,28,Math.PI), dark); bump.rotation.x = Math.PI/2; bump.rotation.z = Math.PI; bump.position.y = .25; g.add(bump);
   [-1,1].forEach(k=>{ const br = new T.Group(); br.position.set(k*.85,.1,-.85); for(let j=0;j<3;j++){ const b = new T.Mesh(new T.BoxGeometry(.6,.02,.06), r3mat('#6b7280')); b.rotation.y = j*Math.PI/3; br.add(b); } g.add(br); spin.push(br); });
-  eyes(.95, -.55, 1.1);
+  eyes(.78, -.35, 1.2);
  } else if(kind==='drone'){
   const b = new T.Mesh(new T.BoxGeometry(1.2,.45,1.2), c); b.position.y = 1.6; b.castShadow = true; g.add(b);
   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([x,z])=>{ const arm = new T.Mesh(new T.BoxGeometry(.9,.08,.08), dark); arm.position.set(x*.75,1.75,z*.75); arm.rotation.y = x*z>0 ? -Math.PI/4 : Math.PI/4; g.add(arm);
@@ -2810,10 +2812,10 @@ function r3MakeChaser(kind, color){
  } else {
   const b = new T.Mesh(new T.SphereGeometry(1, 24, 16), c); b.scale.set(1.1,.9,1); b.position.y = .9; b.castShadow = true; g.add(b); g.userData.blob = b;
   const paper = new T.Mesh(new T.PlaneGeometry(.7,.9), r3mat('#ffffff', {side:T.DoubleSide})); paper.position.set(.7,1.5,-.2); paper.rotation.set(-.2,.4,.3); g.add(paper);
-  eyes(1.2, -.85, 1);
+  eyes(1.55, -.45, 1);
  }
  const sh = new T.Mesh(new T.CircleGeometry(1.2, 20), new T.MeshBasicMaterial({color:'#000', transparent:true, opacity:.25, depthWrite:false})); sh.rotation.x = -Math.PI/2; sh.position.y = .03; g.add(sh);
- g.userData.spin = spin; g.userData.kind = kind; return g;
+ g.scale.setScalar(kind==='blob' ? .55 : .7); g.userData.spin = spin; g.userData.kind = kind; return g;
 }
 /* obstacles, coins, gates */
 function r3Make(o){
@@ -2891,14 +2893,14 @@ function r3Burst(x,y,z,n,col){ let c = 0; for(const p of G3.parts){ if(p.life>0)
 function r3Stage(st){
  const night = st.night, T = G3.T;
  G3.sky.material.uniforms.top.value.set(st.sky[0]); G3.sky.material.uniforms.mid.value.set(st.sky[1]); G3.sky.material.uniforms.bot.value.set(st.sky[2]);
- G3.scene.fog.color.set(night ? '#1a1f4a' : st.sky[2]); G3.scene.fog.near = night ? 30 : 45; G3.scene.fog.far = night ? 115 : 150;
+ G3.scene.fog.color.set(night ? '#1a1f4a' : st.sky[2]); G3.scene.fog.near = night ? 28 : 40; G3.scene.fog.far = night ? 105 : 125;
  G3.hemi.intensity = night ? .55 : 1.1; G3.hemi.color.set(night ? '#8fa2ff' : '#dff1ff'); G3.hemi.groundColor.set(night ? '#2a2440' : '#8a7458');
  G3.sun.intensity = night ? .5 : st.tint ? 1.5 : 1.9; G3.sun.color.set(night ? '#b8c4ff' : st.tint ? '#ffb27a' : '#fff1d6');
  G3.sunDisc.material.color.set(st.sun);
  G3.water.material.color.set(night ? '#14245e' : '#2f86c9');
  G3.lamps.forEach(l=>{ l.glow.material.map = G3.glowTex; l.glow.visible = night; l.glow.material.needsUpdate = true; });
  G3.bld.forEach(b=>{ b.mat.emissiveIntensity = night ? .9 : 0; b.night = null; });
- G3.skyline.children.forEach(m=>m.material = r3mat(night ? '#151b45' : st.tint ? '#a58a9f' : '#b4bcd6', {fog:false}));
+ G3.skyline.material = r3mat(night ? '#151b45' : st.tint ? '#a58a9f' : '#b4bcd6', {fog:false});
  G3.ground.material = r3mat(night ? '#1d1f2e' : '#cdbb96');
  G3.walks.forEach(w=>w.material.color.set(night ? '#6b6a80' : '#ffffff')); G3.road.material.color.set(night ? '#8d8fa5' : '#ffffff');
 }
@@ -2917,11 +2919,12 @@ function r3Draw(now){
  G3.road.visible = !sand; G3.walks.forEach(w=>w.visible = !sand); G3.curbs.forEach(c=>c.visible = !sand); G3.sandRoad.visible = sand; G3.dunes.visible = sand;
  if(sand){ G3.dunes.children.forEach((d,k)=>{ let zz = (k*14 - dist) % 224; if(zz<0) zz += 224; d.position.z = -zz + 10; }); }
  G3.nile.visible = st.nile && !sand;
- if(G3.nile.visible){ G3.posts.forEach((p,k)=>{ p.position.z = -(((k*2.5 - dist) % 175 + 175) % 175) + 8; }); G3.fel.position.z = -60 - ((dist*.15) % 80); }
+ G3.ground.position.x = G3.nile.visible ? (-XB+1+250) : 0;
+ if(G3.nile.visible){ for(let k=0;k<36;k++){ G3.pM.makeTranslation(-XB+.6, .5, -(((k*5 - dist) % 180 + 180) % 180) + 8); G3.posts.setMatrixAt(k, G3.pM); } G3.posts.instanceMatrix.needsUpdate = true; G3.fel.position.z = -60 - ((dist*.15) % 80); }
  // buildings
- G3.bld.forEach(b=>{ const hide = sand || (b.sd<0 && st.nile); b.grp.visible = !hide; let z = -(b.i*BL + BL/2 - dist), moved = false; while(z > 14){ b.i += 13; z -= 13*BL; moved = true; } while(z < -13*BL+14){ b.i -= 13; z += 13*BL; moved = true; } if(moved) r3Bld(b, b.i); b.grp.position.z = z; });
+ G3.bld.forEach(b=>{ const hide = sand || (b.sd<0 && st.nile); b.grp.visible = !hide; let z = -(b.i*BL + BL/2 - dist), moved = false; while(z > 14){ b.i += 11; z -= 11*BL; moved = true; } while(z < -11*BL+14){ b.i -= 11; z += 11*BL; moved = true; } if(moved) r3Bld(b, b.i); b.grp.position.z = z; });
  if(G3.bld.some(b=>b.night===null)) r3Facades(st.night);
- G3.lamps.forEach(l=>{ let z = -(l.i*30 + 8 - dist); while(z > 12){ l.i += 6; z -= 180; } while(z < -168){ l.i -= 6; z += 180; } l.g.position.z = z; l.g.visible = !sand; });
+ G3.lamps.forEach(l=>{ let z = -(l.i*30 + 8 - dist); while(z > 12){ l.i += 4; z -= 120; } while(z < -108){ l.i -= 4; z += 120; } l.g.position.z = z; l.g.visible = !sand; });
  G3.bunts.forEach(b=>{ let z = -(b.i*55 + 20 - dist); while(z > 12){ b.i += 3; z -= 165; } while(z < -153){ b.i -= 3; z += 165; } b.g.position.z = z; b.g.visible = !sand; });
  // objects
  const seen = new Set();
@@ -2943,8 +2946,8 @@ function r3Draw(now){
  p.bubble.visible = !!(R && R.shield>0); if(p.bubble.visible) p.bubble.material.opacity = .18 + Math.sin(now/150)*.06;
  p.hood.color.set(R && R.boost>0 ? '#4f7bff' : '#2E5BFF');
  // chaser
- const C = G3.chaser, cd = R ? R.chase : 3.2; C.visible = cd < 12;
- C.position.set(px*.85, (C.userData.kind==='drone' ? Math.sin(now/220)*.15 : Math.abs(Math.sin(now/120))*.12), cd + 1.2);
+ const C = G3.chaser, cd = R ? R.chase : 2.6; C.visible = cd < 7;
+ C.position.set(px*.85 + (C.userData.kind==='drone' ? 1.3 : 0), (C.userData.kind==='drone' ? -.4+Math.sin(now/220)*.15 : Math.abs(Math.sin(now/120))*.1), 1.4 + cd*.33);
  C.rotation.y = Math.sin(now/400)*.15; C.userData.spin.forEach((s,k)=>{ s.rotation.y += .5; });
  if(C.userData.blob){ const q = Math.sin(now/130); C.userData.blob.scale.set(1.1+q*.08, .9-q*.08, 1); }
  // particles
@@ -2964,6 +2967,7 @@ function r3Draw(now){
  // adapt quality if the phone struggles
  G3.frames++; if(G3.frames%90===0 && G3.q){ const ms = (now - (G3.t90||now))/90; G3.t90 = now; if(ms > 30 && G3.frames>180){ G3.slow++; if(G3.slow===1){ G3.ren.setPixelRatio(1); r3Size(); } else if(G3.slow===2){ G3.ren.shadowMap.enabled = false; G3.scene.traverse(n=>{ if(n.material) n.material.needsUpdate = true; }); } else if(G3.slow>=4 && ms>45){ G3.q = 0; } } } else if(G3.frames%90===0) G3.t90 = now;
 }
+Object.defineProperty(window.__r, 'G3', {get(){ return G3; }}); window.__r.r3Draw = r3Draw; window.__r.r3Init = r3Init;
 
 /* ---------- Taps on buttons ---------- */
 app.addEventListener('click', e=>{
