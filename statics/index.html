@@ -679,8 +679,8 @@ const LAB = {
    g += `<line x1="${f1[0].toFixed(1)}" y1="${f1[1].toFixed(1)}" x2="${rt[0].toFixed(1)}" y2="${rt[1].toFixed(1)}" class="dash"/>`;
    g += `<line x1="${f2[0].toFixed(1)}" y1="${f2[1].toFixed(1)}" x2="${rt[0].toFixed(1)}" y2="${rt[1].toFixed(1)}" class="dash"/>`;
    if(v.th>0) g += arcAt(ox,oy,24,0,v.th) + txt(ox+38*Math.cos(rad(v.th/2)), oy-38*Math.sin(rad(v.th/2))+5, 'θ', 'flab sm');
-   g += arrow(ox,oy,f1[0],f1[1],COL.b,4.5) + arrow(ox,oy,f2[0],f2[1],COL.c,4.5);
-   if(c.R>0.5) g += arrow(ox,oy,rt[0],rt[1],'ink',5.5);
+   if(c.R>0.5) g += arrow(ox,oy,rt[0],rt[1],'ink',6);
+   g += arrow(ox,oy,f2[0],f2[1],COL.c,4.5) + arrow(ox,oy,f1[0],f1[1],COL.b,4.5);
    g += `<circle cx="${f1[0].toFixed(1)}" cy="${f1[1].toFixed(1)}" r="6" class="tugb"/>`;
    g += txt((ox+f1[0])/2+6, oy+22, `F₁ = ${p.F1}`, 'flab', `style="fill:${COL.b}"`);
    const mx=(ox+f2[0])/2, my=(oy+f2[1])/2, ln=Math.hypot(f2[0]-ox,f2[1]-oy)||1, px=-(f2[1]-oy)/ln, py=(f2[0]-ox)/ln;
@@ -1005,7 +1005,7 @@ const focusField = () => setTimeout(()=>{ const f = document.getElementById('cfi
 
 /* ============ Screens ============ */
 const app = document.getElementById('app');
-const unlocked = i => i===0 || !!S.done[MISSIONS_()[i-1].id];
+const unlocked = i => i===0 || !!S.done[MISSIONS_()[i-1].id] || (S.test && /\ball\b/.test(location.hash+location.search));
 const nextIdx = () => { const i = MISSIONS_().findIndex(m=>!S.done[m.id]); return i<0 ? 0 : i; };
 const allDone = () => MISSIONS_().every(m=>S.done[m.id]);
 const LT = id => L().LAB[id];
