@@ -472,7 +472,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191449';
+const BUILD='12191450';
 {
 /* =========================================================
    Settings
@@ -2165,7 +2165,7 @@ function rMenu(){
    <span class="rgo">${open ? (b?'↻':'▶') : '🔒'}</span></button>`; }).join('');
  rScr(`<div class="rtop"><span class="rlogo">🏃</span><div><h2>${t.title}</h2><p>${t.sub}</p>${V2?v2Teacher():''}</div></div>
   <div class="rsts">${cards}</div>
-  <div class="rrow">${V2?'':`<button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>`}${WEEK?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
+  <div class="rrow">${V2?'':`<button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>`}${WEEK && !V2?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
   ${/[?&#]debug\b/.test(location.search+location.hash) && r3Init.err && r3Init.err!=="ok" ? `<p style="font-size:11px;color:#888;direction:ltr">3d: ${String(r3Init.err).replace(/[<>&]/g,'')}</p>` : ''}  <div class="rrow small"><button class="rlink" data-ract="lang">${t.lang}</button><button class="rlink" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>`);
 }
 function runClick(e){
