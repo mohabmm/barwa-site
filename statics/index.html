@@ -1167,7 +1167,7 @@ function resize(){
  if(!cv) return;
  const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio||1);
  cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr);
- sc = Math.max(.72, Math.min(1.25, r.width/410)); vw = r.width/sc; vh = r.height/sc;
+ sc = Math.max(r.width/WW, Math.max(.72, Math.min(1.25, r.width/410))); vw = r.width/sc; vh = r.height/sc;
  buildStatic();
 }
 function buildStatic(){
