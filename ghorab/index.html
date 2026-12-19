@@ -390,7 +390,8 @@ $("shImg").addEventListener("click", function(){
   function line(t, y, size, color, weight){ x.font = (weight||"700") + " " + size + "px " + F; x.fillStyle = color; x.fillText(t, 1020, y); }
   line("معايا " + fmt(last.amount) + " جنيه", 330, 60, "#f5efe3");
   line("أجيب " + g1(last.g) + " جرام سبايك عيار 24", 440, 66, "#f6d77a", "800");
-  line(last.parts.length > 40 ? last.parts.slice(0,40) + "…" : last.parts, 530, 40, "#d9ccb3", "600");
+  var ps = 40; x.font = "600 " + ps + "px " + F; while (ps > 22 && x.measureText(last.parts).width > 960) { ps -= 2; x.font = "600 " + ps + "px " + F; }
+  line(last.parts, 530, ps, "#d9ccb3", "600");
   line("المصنعية: " + fmt(last.mk) + " جنيه", 640, 50, "#f5efe3", "600");
   line("سعر جرام 24 النهارده: " + fmt(sell24()) + " جنيه", 730, 44, "#d9ccb3", "500");
   x.fillStyle = "#e3b341"; x.fillRect(60,830,960,6);
