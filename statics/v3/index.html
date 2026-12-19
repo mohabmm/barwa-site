@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F2E8D5"><title>Statics · The Duel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/statics/kit/core.css?b=12191420">
+<style>.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bc{position:relative;border:3px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:3px 3px 0 var(--ink);padding:8px 8px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden}
+.bc:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.bc svg{width:86px;height:86px}
+.bc .bn{font-family:var(--disp);font-size:17px;line-height:1.2}
+.bc .bl{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.bc.beat:after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:26px;height:26px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;border:2.5px solid var(--ink)}
+.bc.final{grid-column:1/-1;flex-direction:row;text-align:start;gap:12px;background:var(--ink);color:var(--paper)}
+.bc.final .bl{color:#cfc4ad}.bc.final svg{width:76px;height:76px;flex:none}
+.bc.lock{opacity:.55}
+.intro{background:var(--red);color:#fff}
+.intro h1{margin:0;font-family:var(--disp);font-weight:400;font-size:42px;line-height:1}
+.intro p{margin:6px 0 0;font-weight:600;font-size:14px}
+/* battle */
+.arena{position:relative;height:min(34vh,250px);border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#F7C56B;box-shadow:4px 4px 0 var(--ink);margin-bottom:12px;contain:layout paint}
+.arena .bg{position:absolute;inset:0;width:100%;height:100%}
+.fighter{position:absolute;bottom:10%;width:38%;max-width:150px;will-change:transform}
+.fighter svg{width:100%;height:auto;display:block}
+.hero{inset-inline-start:6%}
+.boss{inset-inline-end:5%}
+[dir=rtl] .hero svg{transform:scaleX(-1)}[dir=ltr] .boss svg{transform:scaleX(-1)}
+.idle{animation:idle 1.6s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+.lunge-h{animation:lungeH .45s ease-out}
+@keyframes lungeH{40%{transform:translate3d(var(--dx),-6px,0)}100%{transform:none}}
+.lunge-b{animation:lungeB .45s ease-out}
+@keyframes lungeB{40%{transform:translate3d(var(--dxb),-6px,0)}100%{transform:none}}
+.hurt{animation:hurt .45s steps(2,end)}
+@keyframes hurt{0%,40%{opacity:.25}20%,60%{opacity:1}100%{opacity:1}}
+.hp{position:absolute;top:10px;width:42%;display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:12px}
+.hp.h{inset-inline-start:10px}.hp.b{inset-inline-end:10px;align-items:flex-end}
+.hp .hb{width:100%;height:14px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;position:relative}
+.hp .hb b{position:absolute;inset:0;background:var(--red);transform-origin:right center;transition:transform .35s ease-out}
+[dir=rtl] .hp .hb b{transform-origin:left center}
+.hp .hearts{display:flex;gap:2px}
+.hp .nm{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:0 6px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dmg{position:absolute;font-family:var(--disp);font-size:34px;color:#fff;-webkit-text-stroke:2px var(--ink);pointer-events:none;animation:dmg .9s ease-out both;z-index:3}
+@keyframes dmg{0%{opacity:0;transform:translate3d(0,10px,0) scale(.6)}20%{opacity:1;transform:translate3d(0,0,0) scale(1.1)}100%{opacity:0;transform:translate3d(0,-46px,0) scale(1)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.flash.on{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.bubble{position:absolute;top:40px;inset-inline-end:8%;max-width:62%;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:6px 10px;font-weight:700;font-size:13.5px;line-height:1.5;z-index:2;opacity:0;transform:translate3d(0,6px,0);transition:opacity .2s,transform .2s}
+.bubble.on{opacity:1;transform:none}
+.combo{position:absolute;bottom:8px;left:50%;transform:translate3d(-50%,0,0);display:flex;gap:4px;z-index:2}
+.combo i{width:16px;height:16px;border:2.5px solid var(--ink);border-radius:50%;background:#fff}
+.combo i.on{background:var(--yel)}
+.p2 .boss svg .body{fill:#17140F}
+.p2 .arena{background:#E98C5B}
+.special{position:absolute;inset:0;display:grid;place-items:center;z-index:5;pointer-events:none}
+.special span{font-family:var(--disp);font-size:40px;color:var(--yel);-webkit-text-stroke:2.5px var(--ink);text-shadow:4px 4px 0 var(--ink);animation:kPop .45s cubic-bezier(.3,1.6,.5,1) both}
+.qcard{margin-bottom:10px}
+.foot{position:sticky;bottom:0;padding-top:8px;padding-bottom:max(6px,env(safe-area-inset-bottom));background:linear-gradient(rgba(242,232,213,0),var(--paper) 30%)}
+.fast{font-family:var(--disp);font-size:15px;color:var(--red)}
+.res{text-align:center}.rtitle{font-family:var(--disp);font-size:28px;margin:6px 0 10px}
+.res svg.bossart{width:120px;height:120px}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.sec{font-family:var(--disp);font-size:20px;margin:16px 0 0}
+</style></head>
+<body><div class="app" id="app"></div>
+<script>window.KBUILD='12191420';</script>
+<script src="/statics/kit/core.js?b=12191420"></script>
+<script>/* Version 3: the duel. Each question is a turn against a boss (one boss per lesson, a mixed final boss).
+   Calm turn-based reading, instant worked feedback, adaptive level, combo special move, boss phase change, short taunts. */
+(function(){
+const {st, save, t, L, num, pick, I, sfx, buzz, pickQ, qView, BANK, esc} = K;
+const ar = () => L()==='ar';
+const S_ = 'stroke="#17140F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const ART = {
+ hero:`<svg viewBox="0 0 120 150"><g ${S_}>
+  <path d="M40 146v-26M66 146v-26" stroke-width="9"/><path d="M30 146h18M58 146h18" stroke-width="6"/>
+  <rect x="26" y="66" width="52" height="58" rx="14" fill="#2747E8"/><rect x="12" y="70" width="22" height="40" rx="8" fill="#F5B301"/>
+  <path d="M76 84 L100 74" stroke-width="9"/><path d="M96 60 116 92" stroke-width="7" stroke="#E4412E"/><path d="M96 60 116 92" stroke-width="2" stroke="#17140F"/><path d="M112 86l6 9" stroke-width="5"/>
+  <circle cx="54" cy="42" r="22" fill="#C68A5E"/><path d="M32 36c2-16 14-22 26-20s20 10 20 18H32z" fill="#17140F"/><path d="M60 26h30v8H58z" fill="#17140F"/>
+  <circle cx="64" cy="44" r="3" fill="#17140F" stroke="none"/><path d="M60 54c4 2 8 2 11-1" fill="none" stroke-width="3"/></g></svg>`,
+ b0:`<svg viewBox="0 0 120 120"><g ${S_}><path class="body" d="M20 22l14-8 10 8 12-10 12 9 14-7 18 12-6 16 8 14-6 18 6 16-16 12-12-6-14 8-14-6-14 6-12-12 6-16-8-14 8-16z" fill="#B48CF2"/>
+  <path d="M34 40h40M34 52h50M34 64h30" fill="none" stroke-width="3" opacity=".5"/><path d="M70 72l22-20" stroke="#E4412E" stroke-width="5"/><path d="M66 78l10 10" stroke="#E4412E" stroke-width="5"/>
+  <circle cx="44" cy="54" r="8" fill="#fff"/><circle cx="76" cy="50" r="8" fill="#fff"/><circle cx="46" cy="55" r="3.5" fill="#17140F"/><circle cx="74" cy="51" r="3.5" fill="#17140F"/>
+  <path d="M34 42l16 6M86 38l-16 6" stroke-width="4"/><path d="M42 82q18-12 36 0" fill="none"/></g></svg>`,
+ b1:`<svg viewBox="0 0 120 120"><g ${S_}><ellipse cx="60" cy="96" rx="48" ry="10" fill="#17140F" opacity=".2" stroke="none"/>
+  <path class="body" d="M12 74c0-24 22-40 48-40s48 16 48 40v8c0 8-8 12-16 12H28c-8 0-16-4-16-12z" fill="#FF2E63"/>
+  <rect x="34" y="50" width="52" height="14" rx="7" fill="#17140F"/><circle cx="48" cy="57" r="4" fill="#7CFFB2" stroke="none"/><circle cx="72" cy="57" r="4" fill="#7CFFB2" stroke="none"/>
+  <path d="M24 80h72" stroke-width="3"/><circle cx="30" cy="96" r="7" fill="#17140F"/><circle cx="90" cy="96" r="7" fill="#17140F"/>
+  <path d="M60 34V18" stroke-width="4"/><circle cx="60" cy="14" r="5" fill="#F5B301"/><path d="M14 70C2 66 2 50 10 44" fill="none" stroke-width="6"/><path d="M4 40h12v8H4z" fill="#F5B301"/></g></svg>`,
+ b2:`<svg viewBox="0 0 120 120"><g ${S_}><path d="M18 40c0-14 10-22 26-22h44c10 0 16 8 16 18v6H18z" fill="#17140F"/>
+  <path class="body" d="M14 44h92v38c0 8-6 12-12 12H26c-6 0-12-4-12-12z" fill="#F5B301"/><path d="M60 44v50" stroke-width="3"/>
+  <circle cx="30" cy="62" r="10" fill="#fff"/><circle cx="32" cy="62" r="4" fill="#17140F"/><path d="M20 50l20 6" stroke-width="4"/>
+  <path d="M16 80h28l-4 8h-4l-2-6-3 6h-4l-2-6-3 6h-4z" fill="#fff" stroke-width="3"/>
+  <circle cx="30" cy="100" r="11" fill="#17140F"/><circle cx="92" cy="100" r="11" fill="#17140F"/><circle cx="30" cy="100" r="4" fill="#F2E8D5"/><circle cx="92" cy="100" r="4" fill="#F2E8D5"/>
+  <path d="M78 54h18v16H78z" fill="#9AD7F0"/></g></svg>`,
+ b3:`<svg viewBox="0 0 120 120"><g ${S_}><path d="M18 108h50" stroke-width="6"/><rect x="24" y="72" width="38" height="34" rx="4" fill="#0E7C72" class="body"/>
+  <path d="M40 72 50 14l60 22" fill="none" stroke="#0E7C72" stroke-width="12"/><path d="M40 72 50 14l60 22" fill="none" stroke-width="3"/><path d="M48 24l8 36M60 20l14 26M74 26l14 16" stroke-width="3"/>
+  <path d="M108 36v34" stroke-width="3"/><path d="M100 70h16l-2 10c-2 6-10 6-12 0z" fill="#F5B301"/>
+  <rect x="30" y="80" width="26" height="14" rx="3" fill="#fff"/><circle cx="38" cy="87" r="3" fill="#17140F"/><circle cx="50" cy="87" r="3" fill="#17140F"/><path d="M32 78l10 4M56 78l-10 4" stroke-width="3"/></g></svg>`,
+ b4:`<svg viewBox="0 0 120 120"><g ${S_}><path class="body" d="M26 8h56l14 14v90H26z" fill="#FFFBF1"/><path d="M82 8v14h14" fill="#E6DCC8"/>
+  <path d="M38 30h30M38 40h44" stroke-width="3" opacity=".5"/><circle cx="48" cy="58" r="8" fill="#17140F"/><circle cx="76" cy="58" r="8" fill="#17140F"/><circle cx="50" cy="56" r="2.5" fill="#fff" stroke="none"/><circle cx="78" cy="56" r="2.5" fill="#fff" stroke="none"/>
+  <path d="M38 48l16 4M88 48l-16 4" stroke-width="4"/><path d="M40 78q22 16 44 0" fill="#E4412E"/><path d="M48 82l4 6 4-6 4 6 4-6 4 6 4-6" fill="none" stroke-width="2.5" stroke="#fff"/>
+  <text x="61" y="106" text-anchor="middle" font-family="Lilita One,Lalezar" font-size="16" fill="#E4412E" stroke="none">0/50</text></g></svg>`
+};
+const BG = `<svg class="bg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice"><circle cx="300" cy="70" r="34" fill="#FBE3A0"/>
+ <g fill="#E39B4C" stroke="#17140F" stroke-width="3"><path d="M0 190V120h40v-20h30v90z"/><path d="M80 190V90h46v100z"/><path d="M136 190v-60h34v-30h26v90z"/><path d="M206 190v-110l8-10 8 10v110z"/><path d="M236 190v-74h52v74z"/><path d="M300 190v-50h40v-24h30v74z"/><path d="M372 190v-60h40v60z"/></g>
+ <g fill="#FBE3A0" stroke="none"><rect x="92" y="104" width="8" height="10"/><rect x="108" y="104" width="8" height="10"/><rect x="92" y="126" width="8" height="10"/><rect x="248" y="130" width="8" height="10"/><rect x="266" y="130" width="8" height="10"/><rect x="14" y="134" width="8" height="10"/></g>
+ <rect x="0" y="188" width="400" height="62" fill="#5C5345" stroke="#17140F" stroke-width="3"/><path d="M0 220h400" stroke="#F2E8D5" stroke-width="5" stroke-dasharray="26 18"/></svg>`;
+const BOSS = [
+ {art:'b0', name:{ar:'ورقة الواجب المتأخرة',en:'The Late Homework'}, hi:{ar:'أنا الواجب بتاع الأسبوع اللي فات، فاكرني؟',en:'Remember me? Last week\'s homework.'}, p2:{ar:'كده؟ طب خد ورقة كمان!',en:'Oh yeah? Here\'s another page!'}, hit:{ar:'هه، المحصلة غلط يا نجم',en:'Ha, wrong resultant, star'}},
+ {art:'b1', name:{ar:'مكنسة زياد الروبوت',en:'Ziad\'s Robot Vacuum'}, hi:{ar:'هشفط درجاتك كلها يا معلم',en:'I\'ll vacuum up all your marks'}, p2:{ar:'تيربو موود اشتغل!',en:'Turbo mode on!'}, hit:{ar:'شفطتلك نقطة',en:'Slurped a point'}},
+ {art:'b2', name:{ar:'التوكتوك المتهور',en:'The Reckless Tuk-tuk'}, hi:{ar:'مفيش فرامل يا باشا، حلل القوى لو تقدر',en:'No brakes, boss. Resolve the forces if you can'}, p2:{ar:'زودت الصوت والسرعة!',en:'Volume up, speed up!'}, hit:{ar:'بيب بيب، ركز',en:'Beep beep, focus'}},
+ {art:'b3', name:{ar:'الونش المايل',en:'The Leaning Crane'}, hi:{ar:'لو القوى مش متزنة هقع عليك',en:'If the forces don\'t balance, I fall on you'}, p2:{ar:'بدأت أميل أكتر!',en:'Leaning harder!'}, hit:{ar:'مش متزن، حاول تاني',en:'Not balanced, try again'}}
+];
+const FINAL = {art:'b4', name:{ar:'امتحان نص السنة',en:'The Midterm'}, hi:{ar:'أنا الامتحان نفسه. كل الدروس متلخبطة',en:'I am the exam itself. Every lesson, mixed.'}, p2:{ar:'دي الأسئلة الصعبة بقى',en:'Now the hard ones'}, hit:{ar:'الدرجة بتقع',en:'There goes a mark'}};
+const X = {
+ title:{ar:'المبارزة',en:'The Duel'}, sub:{ar:'كل إجابة صح ضربة. ٣ صح ورا بعض تفتح «ضربة نيوتن».',en:'Every right answer is a hit. Three in a row unlock the Newton Strike.'},
+ lesson:{ar:'درس',en:'Lesson'}, final:{ar:'الزعيم الأخير',en:'Final boss'}, finalS:{ar:'كل الدروس، زي الامتحان',en:'Every lesson, like the exam'}, lockS:{ar:'اكسب زعيمين علشان يفتح',en:'Beat two bosses to unlock'},
+ you:{ar:'انت',en:'You'}, fast:{ar:'سريعة ×١٫٥',en:'Quick ×1.5'}, newton:{ar:'ضربة نيوتن!',en:'NEWTON STRIKE!'},
+ next:{ar:'الهجمة الجاية',en:'Next attack'}, win:{ar:'كسبته!',en:'You beat it!'}, lose:{ar:'المرة دي كسبك',en:'It got you this time'},
+ loseS:{ar:'عادي، كل غلطة اتعلمت منها. ارجعله تاني.',en:'Fine, you learned from every miss. Go again.'},
+ send:{ar:'ابعت تقريرك للمستر',en:'Send your report to your teacher'}, sendN:{ar:'ابعت تقريرك للمدرس',en:'Send your report to a teacher'},
+ again:{ar:'عيد المبارزة',en:'Rematch'}, home:{ar:'الزعماء',en:'Bosses'}, review:{ar:'راجع اللي غلطت فيه',en:'Review your mistakes'}
+};
+const D = st.v3 || (st.v3 = {beat:{}, coins:0});
+const app = document.getElementById('app');
+let B = null;
+
+function home(){
+ const nBeat = Object.keys(D.beat).filter(k=>k!=='f').length, open = nBeat>=2 || K.test;
+ app.innerHTML = K.topBar() + `<div class="card intro in"><h1>${t(X.title)}</h1><p>${t(X.sub)}</p></div>
+  <div class="vs">${BOSS.map((b,i)=>`<button class="bc ${D.beat[i]?'beat':''}" data-a="fight" data-b="${i}">${ART[b.art]}<span class="bn">${t(b.name)}</span><span class="bl">${t(X.lesson)} ${esc(t(BANK.lessons[i].n))}</span></button>`).join('')}
+  <button class="bc final ${open?'':'lock'} ${D.beat.f?'beat':''}" data-a="fight" data-b="f" ${open?'':'disabled'}>${ART.b4}<span style="display:flex;flex-direction:column;gap:2px"><span class="bn">${t(X.final)}: ${t(FINAL.name)}</span><span class="bl">${open?t(X.finalS):t(X.lockS)}</span></span></button></div>`;
+}
+
+function fight(which){
+ const fin = which==='f', boss = fin ? FINAL : BOSS[which];
+ B = {which, fin, boss, li: fin ? null : +which, hp: fin ? 150 : 100, max: fin ? 150 : 100, hearts:5, combo:0, lv:1, used:new Set(), res:[], p2:false, t0:0, dmgTot:0};
+ K.meter.start();
+ app.innerHTML = `<div class="rhd" style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><button class="ib" data-a="quit" aria-label="back">${I.back()}</button><span class="mark" style="font-size:20px">${t(boss.name)}</span><span class="sp"></span>${K.teacherChip()}</div>
+  <div class="arena">${BG}
+   <div class="hp h"><span class="nm">${st.name?esc(st.name):t(X.you)}</span><span class="hearts"></span></div>
+   <div class="hp b"><span class="nm">${t(boss.name)}</span><span class="hb"><b></b></span></div>
+   <div class="fighter hero idle" style="--dx:${ar()?'-':''}70%">${ART.hero}</div><div class="fighter boss idle" style="--dxb:${ar()?'':'-'}70%">${ART[boss.art]}</div>
+   <div class="bubble"></div><div class="combo"><i></i><i></i><i></i></div><div class="flash"></div></div>
+  <div class="card qcard"></div><div class="foot"><button class="btn hide" data-a="next">${t(X.next)}</button></div>`;
+ hud(); say(boss.hi); setTimeout(turn, 700);
+}
+const $ = s => app.querySelector(s);
+function hud(){ $('.hp.h .hearts').innerHTML = [0,1,2,3,4].map(k=>I.heart(k<B.hearts?'#E4412E':'#E6DCC8',16)).join(''); $('.hp.b .hb b').style.transform = `scaleX(${Math.max(0,B.hp/B.max).toFixed(3)})`;
+ app.querySelectorAll('.combo i').forEach((x,k)=>x.classList.toggle('on', k<B.combo)); }
+let bubT = 0; function say(m){ const b = $('.bubble'); if(!b) return; b.textContent = t(m); b.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(()=>b.classList.remove('on'), 2400); }
+function anim(el, cls){ if(!el) return; el.classList.remove('idle', cls); requestAnimationFrame(()=>{ el.classList.add(cls); }); setTimeout(()=>{ el.classList.remove(cls); el.classList.add('idle'); }, 480); }
+function dmg(n, onBoss, col){ if(!$('.arena')) return; const d = document.createElement('div'); d.className = 'dmg'; d.textContent = '-'+num(n); if(col) d.style.color = col;
+ const side = onBoss ? 'inset-inline-end:20%' : 'inset-inline-start:20%'; d.setAttribute('style', side+';top:34%;'+(col?'color:'+col:'')); $('.arena').appendChild(d); setTimeout(()=>d.remove(), 950); }
+
+function turn(){
+ if(!B) return; const item = pickQ(B.li, B.lv, B.used); B.t0 = performance.now();
+ const card = $('.qcard'); card.innerHTML = ''; $('[data-a="next"]').classList.add('hide');
+ const v = qView(item, {onAnswer(ok){
+  const secs = (performance.now()-B.t0)/1000; B.res.push({ok, li:item.li, item});
+  const m = D.m || (D.m = {}); const mm = m[item.li] || (m[item.li] = {ok:0,n:0}); mm.n++; if(ok) mm.ok++;
+  if(ok){ B.combo++; let d = [0,20,25,30][item.q.lv]; const quick = secs<15; if(quick) d = Math.round(d*1.5);
+   const special = B.combo>=3; if(special){ d += 25; B.combo = 0; }
+   B.hp -= d; B.dmgTot += d; anim($('.hero'), 'lunge-h'); sfx.ok(); setTimeout(()=>{ anim($('.boss'), 'hurt'); sfx.hit(); buzz(25); dmg(d, true, special?'#F5B301':null); }, 180);
+   if(special){ const f = $('.flash'); f.classList.remove('on'); requestAnimationFrame(()=>f.classList.add('on')); const s = document.createElement('div'); s.className = 'special'; s.innerHTML = `<span>${t(X.newton)}</span>`; $('.arena').appendChild(s); setTimeout(()=>s.remove(), 900); sfx.combo(); }
+   else if(quick) K.toast(t(X.fast));
+   B.lv = Math.min(3, B.lv+1);
+   if(!B.p2 && B.hp<=B.max/2 && B.hp>0){ B.p2 = true; setTimeout(()=>{ if(!B) return; app.classList.add('p2'); say(B.boss.p2); B.lv = Math.max(B.lv, 2); }, 700); }
+  } else { B.combo = 0; B.hearts--; sfx.bad(); const bo = B.boss; setTimeout(()=>{ anim($('.boss'), 'lunge-b'); setTimeout(()=>{ anim($('.hero'), 'hurt'); sfx.hit(); buzz(45); dmg(1, false, '#E4412E'); }, 180); say(bo.hit); }, 120); B.lv = Math.max(1, B.lv-1); }
+  hud();
+  const nb = $('[data-a="next"]'); nb.classList.remove('hide'); nb.classList.add('pop');
+  if(B.hp<=0 || B.hearts<=0) nb.dataset.end = '1';
+ }});
+ card.appendChild(v); scrollTo(0, 0);
+}
+
+function end(){
+ const won = B.hp<=0, ok = B.res.filter(r=>r.ok).length, n = B.res.length;
+ if(won){ D.beat[B.which] = 1; D.coins = (D.coins||0)+(B.fin?60:30); } save(); K.meter.stop && 0;
+ const per = BANK.lessons.map((Lx,i)=>{ const r = B.res.filter(x=>x.li===i); return {i, ok:r.filter(x=>x.ok).length, n:r.length}; }).filter(x=>x.n);
+ B.report = {v:'v3', score:ok, of:n, ls:per.map(x=>[x.i,x.ok,x.n]), w:per.filter(x=>x.ok/x.n<.6).map(x=>t(BANK.lessons[x.i].n))};
+ const wrong = B.res.filter(r=>!r.ok); app.classList.remove('p2');
+ app.innerHTML = K.topBar() + `<div class="card res pop">${won?'':ART[B.boss.art].replace('<svg','<svg class="bossart"')}${won?`<div style="display:flex;justify-content:center;gap:4px">${[0,1,2].map(k=>I.star(k<(B.hearts>=4?3:B.hearts>=2?2:1),44)).join('')}</div>`:''}
+  <p class="rtitle">${t(won?X.win:X.lose)}</p><p class="muted" style="margin:0 0 10px">${won ? (ar()?`${num(ok)} إجابة صح من ${num(n)} وكسبت ${num(B.fin?60:30)} عملة`:`${ok} right of ${n}, +${B.fin?60:30} coins`) : t(X.loseS)}</p>
+  <div class="bars">${per.map(x=>`<div class="bar ${x.ok/x.n<.6?'weak':''}"><span>${esc(t(BANK.lessons[x.i].n))}</span><i><b style="transform:scaleX(${(x.ok/x.n).toFixed(2)})"></b></i><span>${num(x.ok)}/${num(x.n)}</span></div>`).join('')}</div></div>
+  ${wrong.length?`<p class="sec">${t(X.review)}</p>${wrong.map(r=>`<details class="rv"><summary>${r.item.q.q[L()]}</summary><div>${r.item.q.exp[L()]}</div></details>`).join('')}`:''}
+  <div class="stack"><button class="btn blue" data-a="send">${I.send()}${t(st.teacher?X.send:X.sendN)}</button><div class="row"><button class="btn ghost" data-a="home">${t(X.home)}</button><button class="btn" data-a="again">${t(X.again)}</button></div></div>${K.dbgLine('v3')}`;
+ if(won){ sfx.win(); K.confetti(110); }
+}
+
+app.addEventListener('click', e=>{
+ const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a;
+ if(a==='fight'){ sfx.tap(); fight(b.dataset.b==='f' ? 'f' : +b.dataset.b); }
+ else if(a==='next'){ sfx.tap(); if(b.dataset.end) end(); else turn(); }
+ else if(a==='quit'||a==='home'){ B = null; app.classList.remove('p2'); home(); }
+ else if(a==='again'){ const w = B.which; fight(w); }
+ else if(a==='send'){ K.askName(()=>K.sendReport(B.report)); }
+});
+home();
+window.__v3 = {get B(){ return B; }, fight, end};
+})();
+</script>
+</body></html>

@@ -455,13 +455,18 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .rbtn.soft{background:#ecfbf3;box-shadow:0 3px 0 #c9efd9;color:#14532d;font-size:14.5px;padding:12px}
 .ro.ok{background:#22C77F!important;opacity:1!important}.ro.no{background:#9ca3af!important}
 .rdbg{margin:10px 0 0;text-align:center;font-size:11px;color:#8a8fa8;direction:ltr}
+.rtc{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;background:#141622;color:#FFD23F;border-radius:999px;padding:3px 10px}
+.rbtn.tch{background:#2747E8;color:#fff;box-shadow:0 4px 0 #1a33a8}
+.rinp{display:block;width:100%;min-height:50px;margin-top:10px;border:2px solid #d5d9e6;border-radius:14px;padding:10px 12px;font:inherit;font-size:17px}
+.rq.v2{top:auto;bottom:max(14px,env(safe-area-inset-bottom));box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.rq.v2 .ro{min-height:64px}
 </style>
 
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191404';
+const BUILD='12191420';
 {
 /* =========================================================
    Settings
@@ -1782,7 +1787,7 @@ function validWeek(w){
 async function loadWeek(){
  const forced = S.test && (location.hash+location.search).match(/\bweek=(\d{4}-W\d{2})\b/);
  for(const id of (forced ? [forced[1]] : weekIds())){
-  try{ const r = await fetch(`weeks/${id}.json`, {cache:'no-cache'}); if(!r || !r.ok) continue; const w = deepClean(await r.json()); if(validWeek(w) && w.id===id){ WEEK = w; break; } }catch(e){}
+  try{ const r = await fetch(`/statics/weeks/${id}.json`, {cache:'no-cache'}); if(!r || !r.ok) continue; const w = deepClean(await r.json()); if(validWeek(w) && w.id===id){ WEEK = w; break; } }catch(e){}
  }
  if(!WEEK) return;
  if(!S.wk || S.wk.id!==WEEK.id){ S.wk = {id:WEEK.id, xp:0}; save(); }
@@ -2056,7 +2061,7 @@ const RTX = {
   T:'True', F:'False', ok:'Right! Shield on 🛡️', no:'Not that one. The answer is', ouch:'Ouch!', shieldUsed:'Shield saved you 🛡️',
   overH:'You fell 😵', overP:'Happens to the best. Run it again, the questions stay easy at the start.', retry:'Run again', stagesB:'Stages', next:'Next stage',
   doneH:'Stage cleared 🔥', gates:(a,b)=>`${a} of ${b} right gates`, fol:n=>`+${n} followers`, lv:['Level 1 · warm-up','Level 2 · step it up','Level 3 · exam level 🔥'], mx:'Ministry exam style',
-  pause:'Paused', resume:'Keep running', allDone:'You cleared all 4 stages. Nour has news for you 👀', whatNext:"What's next?", calm:'Read it calm, you have time 👀', qSoon:'📝 Question coming, road is clearing',
+  pause:'Paused', resume:'Keep running', allDone:'You cleared all 4 stages. Nour has news for you 👀', whatNext:"What's next?", calm:'Read it calm, you have time 👀', stopHint:'Time is stopped. Tap your answer and the run goes on', stopNow:'⏸ Time stopped, read calmly', send:'Send your report to your teacher', sendN:'Send your report to a teacher', yourName:'Your first name', withT:'With', qSoon:'📝 Question coming, road is clearing',
   tfHint:'Left = True · Right = False', chaseIn:n=>`${n} is after you! Run 🏃`, tutMove:'Swipe left or right ⬅ ➡', tutJump:'Swipe up to jump ⬆', tutDuck:'Swipe down to duck ⬇', tutOk:'Nice 👌', tutDone:'Ready! First question coming 👀', learnOk:'Got it ✓ keep running', revive:'Keep going with one heart ❤️', tapHint:'Swipe to the lane, or tap the answer 👆', signSoft:'🎁 Want the friction lessons when they drop?', rideS:'🛴 Scooter! Grab the hearts', rideD:'🏄 Sandboard down the dune!', land:'Landed! Keep running', defCh:'The Late Homework', caught:n=>`${n} caught you 😵`, lessonT:n=>`Lesson ${n}`, finish:'FINISH', lang:'عربي', boost:'Boost!', gateN:(a,b)=>`Gate ${a}/${b}`, start:'Run' },
  ar:{ title:'جري في الشارع', sub:'اجري، فادي العربيات، وعدّي من البوابة اللي عليها الإجابة الصح. ونور بتصوّر 🎥',
   stages:['كورنيش النيل · الصبح','شارع الورش · الضهر','السوق · وقت المغرب','وسط البلد · بالليل'],
@@ -2065,7 +2070,7 @@ const RTX = {
   T:'صح', F:'غلط', ok:'صح! الدرع اشتغل 🛡️', no:'مش دي. الإجابة الصح', ouch:'آه!', shieldUsed:'الدرع حماك 🛡️',
   overH:'وقعت 😵', overP:'بتحصل لأجدعها واحد. جرّب تاني، والأسئلة بتبدأ سهلة.', retry:'اجري تاني', stagesB:'المراحل', next:'المرحلة اللي بعدها',
   doneH:'المرحلة خلصت 🔥', gates:(a,b)=>`${a} من ${b} بوابات صح`, fol:n=>`+${n} متابع`, lv:['مستوى ١ · تسخين','مستوى ٢ · علّي شوية','مستوى ٣ · مستوى الامتحان 🔥'], mx:'بأسلوب امتحان الوزارة',
-  pause:'واقف', resume:'كمّل جري', allDone:'خلّصت الـ٤ مراحل. نور عندها خبر ليك 👀', whatNext:'إيه اللي جاي؟', calm:'اقرا على رواقة، معاك وقت 👀', qSoon:'📝 سؤال جاي، الطريق بيفضى',
+  pause:'واقف', resume:'كمّل جري', allDone:'خلّصت الـ٤ مراحل. نور عندها خبر ليك 👀', whatNext:'إيه اللي جاي؟', calm:'اقرا على رواقة، معاك وقت 👀', stopHint:'الوقت واقف. اختار إجابتك بلمسة والجري يكمل', stopNow:'⏸ الوقت وقف، اقرا براحتك', send:'ابعت تقريرك للمستر', sendN:'ابعت تقريرك للمدرس', yourName:'اسمك الأول', withT:'مع مستر', qSoon:'📝 سؤال جاي، الطريق بيفضى',
   tfHint:'شمال = صح · يمين = غلط', chaseIn:n=>`${n} بتجري وراك! اجري 🏃`, tutMove:'اسحب يمين أو شمال ⬅ ➡', tutJump:'اسحب لفوق علشان تنط ⬆', tutDuck:'اسحب لتحت علشان توطّي ⬇', tutOk:'حلو 👌', tutDone:'جاهز! أول سؤال جاي 👀', learnOk:'فهمت ✓ كمّل جري', revive:'كمّل بقلب واحد ❤️', tapHint:'اسحب للحارة، أو دوس على الإجابة 👆', signSoft:'🎁 عايز دروس الاحتكاك أول ما تنزل؟', rideS:'🛴 سكوتر! لم القلوب', rideD:'🏄 تزحلق على الرملة!', land:'نزلت! كمّل جري', defCh:'ورقة الواجب المتأخرة', caught:n=>`${n} لحقتك 😵`, lessonT:n=>`درس ${n}`, finish:'النهاية', lang:'English', boost:'سرعة!', gateN:(a,b)=>`بوابة ${a}/${b}`, start:'اجري' }
 };
 const RT = () => RTX[S.lang];
@@ -2079,6 +2084,7 @@ const LW = 2.2, XB = 6.4, CB = 5.6, FAR = 95, BL = 11;
 let R = null, rcv = null, rcx = null, rW = 400, rH = 800, rRAF = 0, rLast = 0, rTouch = null;
 const rnd = (a,b) => a+Math.random()*(b-a);
 const hsh = n => { const x = Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); };
+const V2 = /\/v2\/?/.test(location.pathname);
 const stripM = s => String(s).replace(/\$([^$]+)\$/g,'\u2066$1\u2069');
 function CH(){ const c = (typeof WEEK!=='undefined' && WEEK && WEEK.chaser) || null; return {kind:c?c.kind:'blob', color:c&&c.color||'#7C5CFF', name:c&&c.name&&c.name[S.lang] || RT().defCh}; }
 function runDone(i){ return !!(S.run && S.run[QUESTS[i].id]); }
@@ -2115,6 +2121,22 @@ function closeRun(){
  const d = document.getElementById('run'); if(d) d.hidden = true; RUNON = false; R = null; cancelAnimationFrame(rRAF); const ap = document.getElementById('app'); if(ap){ ap.style.display = ''; setTimeout(()=>window.dispatchEvent(new Event('resize')), 30); }
  try{ refreshHud(); }catch(e){}
 }
+const KK = 'statics-kit-v1';
+function kitSt(){ try{ return JSON.parse(localStorage.getItem(KK)||'{}')||{}; }catch(e){ return {}; } }
+function kitSave(k){ try{ localStorage.setItem(KK, JSON.stringify(k)); }catch(e){} }
+if(V2){ const tq = new URLSearchParams(location.search).get('t'); if(tq){ const k = kitSt(); k.teacher = String(tq).replace(/[<>&"'`\\]/g,'').trim().slice(0,40); kitSave(k); } }
+const escH = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function v2Teacher(){ const k = kitSt(); return k.teacher ? `<span class="rtc">🎓 ${RT().withT} ${escH(k.teacher)}</span>` : ''; }
+function v2SendBtn(){ if(!V2 || !R) return ''; const k = kitSt(); return `<button class="rbtn tch" data-ract="v2send">${k.teacher?RT().send:RT().sendN}</button>`; }
+function v2Send(){ if(!R) return; const k = kitSt();
+ if(!k.name){ const inp = document.getElementById('v2name'); if(!inp){ const b = document.querySelector('[data-ract="v2send"]'); if(b) b.insertAdjacentHTML('beforebegin', `<input id="v2name" class="rinp" maxlength="30" placeholder="${RT().yourName}">`); setTimeout(()=>{ const i = document.getElementById('v2name'); if(i) i.focus(); }, 30); return; }
+  const v = inp.value.replace(/[<>&"'`\\]/g,'').trim().slice(0,30); if(!v){ inp.focus(); return; } k.name = v; kitSave(k); }
+ const d = {v:'v2', n:k.name||'', tc:k.teacher||'', s:R.ok, of:R.done||R.nG, ls:[[R.si,R.ok,R.done||R.nG]], w:[], at:Date.now(), l:S.lang};
+ const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const url = location.origin+'/statics/report/?d='+b64, txt = S.lang==='ar' ? `تقرير ${k.name||''} في الاستاتيكا (جري في الشارع): ${num(R.ok)} من ${num(d.of)}` : `${k.name||''} Statics report (Street run): ${R.ok}/${d.of}`;
+ if(!S.test && typeof SHEET_URL!=='undefined' && window.fetch){ try{ fetch(SHEET_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({kind:'lead', stage:'نتيجة من لعبة الاستاتيكا', name:k.name||'-', role:'طالب', phone:'', parent:'', gov:'', email:'', score:Math.round(R.ok/d.of*100), src:'لعبة الاستاتيكا v2', vid:S.dev, flag:`لعبة الاستاتيكا · نسخة v2 · ${k.teacher?'مستر '+k.teacher:'من غير مدرس'} · ${R.ok} من ${d.of}`})}).catch(()=>{}); }catch(e){} }
+ if(navigator.share){ navigator.share({title:txt, text:txt, url}).catch(()=>{}); } else window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url), '_blank');
+}
 function rDbg(){ const on = G3 && G3.on && G3.q, f = on && G3.fpsT ? Math.round(G3.fpsN*1000/G3.fpsT) : 0;
  return `<p class="rdbg">${on ? '3D' : '2D'}${f ? ' · '+f+' fps' : ''}${on ? ' · '+G3.pr : ''} · ${typeof BUILD!=='undefined'?BUILD:''}</p>`; }
 function rScr(html){ const s = document.getElementById('rscr'); if(S.test && (!R || R.phase==='won' || R.phase==='over')) html += rDbg(); s.innerHTML = `<div class="rcard">${html}</div>`; s.hidden = false; }
@@ -2135,14 +2157,15 @@ function rMenu(){
   return `<button class="rst${open?'':' lock'}${b?' did':''}" data-ract="${open?'play':'lock'}" data-i="${i}">
    <span class="rsn">${num(i+1)}</span><span class="rsx"><b>${t.stages[i]}</b><small>${t.lessonT(M[i].n)} · ${M[i].topic}</small>${b?`<em>${'★'.repeat(b.stars||1)}${'☆'.repeat(3-(b.stars||1))} · ${t.best} ${num(b.best||0)}</em>`:''}</span>
    <span class="rgo">${open ? (b?'↻':'▶') : '🔒'}</span></button>`; }).join('');
- rScr(`<div class="rtop"><span class="rlogo">🏃</span><div><h2>${t.title}</h2><p>${t.sub}</p></div></div>
+ rScr(`<div class="rtop"><span class="rlogo">🏃</span><div><h2>${t.title}</h2><p>${t.sub}</p>${V2?v2Teacher():''}</div></div>
   <div class="rsts">${cards}</div>
-  <div class="rrow"><button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>${WEEK?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
+  <div class="rrow">${V2?'':`<button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>`}${WEEK?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
   ${/[?&#]debug\b/.test(location.search+location.hash) && r3Init.err && r3Init.err!=="ok" ? `<p style="font-size:11px;color:#888;direction:ltr">3d: ${String(r3Init.err).replace(/[<>&]/g,'')}</p>` : ''}  <div class="rrow small"><button class="rlink" data-ract="lang">${t.lang}</button><button class="rlink" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>`);
 }
 function runClick(e){
  const b = e.target.closest('[data-ract]'); if(!b) return; const a = b.dataset.ract, i = +b.dataset.i;
  switch(a){
+  case 'v2send': v2Send(); break;
   case 'play': SFX.tap(); rStart(i); break;
   case 'go': SFX.tap(); S.runHow = true; save(); rStart(i); break;
   case 'lock': SFX.bad(); rFlash(RT().locked); break;
@@ -2151,7 +2174,8 @@ function runClick(e){
   case 'lang': SFX.tap(); S.lang = S.lang==='ar' ? 'en' : 'ar'; save(); applyLang(); try{ buildStatic(); refreshHud(); }catch(err){} rMenu(); break;
   case 'snd': S.sound = !S.sound; save(); SFX.tap(); rMenu(); break;
   case 'pause': rPause(); break;
-  case 'lane': if(R && R.phase==='run' && !R.paused && !R.learn){ const l = +b.dataset.l; if(l!==R.lane){ R.lane = l; tone([[480,.04,'triangle']]); } rMarkLane(); } break;
+  case 'lane': if(V2 && R && R.frozen){ const l = +b.dataset.l; R.lane = l; R.pick = l; R.frozen = false; R.v = Math.max(R.v, 4); tone([[520,.05,'triangle'],[780,.08,'triangle']]); rMarkLane(); document.querySelectorAll('#rq .ro[data-l]').forEach(x=>x.disabled = true); break; }
+  if(R && R.phase==='run' && !R.paused && !R.learn){ const l = +b.dataset.l; if(l!==R.lane){ R.lane = l; tone([[480,.04,'triangle']]); } rMarkLane(); } break;
   case 'learnok': SFX.tap(); if(R){ R.learn = false; R.inv = Math.max(R.inv, 1); R.fbT = .01; } break;
   case 'revive': SFX.tap(); if(R && R.phase==='over' && !R.revived){ R.revived = true; R.hearts = 1; R.phase = 'run'; R.inv = 2.5; R.chaseT = 2; R.objs.forEach(o=>{ const z = o.z-R.dist; if(z>-1 && z<16 && o.k!=='coin' && o.k!=='gate' && o.k!=='fin') o.gone = true; }); rScrHide(); rUpdHud(); const el = document.getElementById('rq'); if(R.gate && R.gate.shown && !R.gate.hit) el.hidden = false; } break;
   case 'resume': SFX.tap(); rScrHide(); if(R) R.paused = false; break;
@@ -2195,7 +2219,7 @@ function rSchedule(fromZ){
  // rhythm per gate: calm after the last gate -> a real stretch of dodging -> a clear empty road (with a heads-up) -> the question card
  const appT = [10,13,16][R.lv-1], vs = R.vBase*.55, app = appT*vs, lead = R.vBase*2.6+6, after = (R.vBase*1.35+6)*2.6+24;
   R.gate = {at:fromZ + (R.done ? after + R.vBase*6 : (R.tut ? 0 : R.vBase*5)) + lead, app, vs, lv:R.lv, shown:false, lead, after};
- R.gate.z = R.gate.at + app;
+ R.gate.z = R.gate.at + (V2 ? 18 : app);
  if(R.ride && R.ride.from > fromZ){ R.gate.at += 95; R.gate.z += 95; }
  if(R.done===1 || R.done===3){ R.ride = {kind:R.done===1?'scooter':'sand', from:R.gate.z+30, to:R.gate.z+30+95, on:false}; }
  rPrepGate();
@@ -2239,8 +2263,8 @@ function rShowQ(){
  el.innerHTML = `<div class="rqh"><span class="tag lv${g.lv}">${t.lv[g.lv-1]}</span>${g.lv===3?`<span class="tag mx">${t.mx}</span>`:''}<span class="rgn">${t.gateN(num(R.done+1),num(R.nG))}</span></div>
   <div class="rqt">${bidi(q.q)}</div>
   <div class="rqo">${ord.map((x,k)=> x ? `<button class="ro c${k}" data-ract="lane" data-l="${k-1}"><i>${['⬅','⬆','➡'][k]}</i><span>${bidi(q.t==='tf' ? x.txt : q.o[x.j])}</span></button>` : `<div class="ro wall"><i>⛔</i></div>`).join('')}</div>
-  <div class="rbar"><i id="rbarI"></i></div><p class="rhint">${t.tapHint}</p>`;
- el.className = 'rq'; el.hidden = false; rMarkLane(); rFlash(t.calm);
+  ${V2 ? `<p class="rhint">${t.stopHint}</p>` : `<div class="rbar"><i id="rbarI"></i></div><p class="rhint">${t.tapHint}</p>`}`;
+ el.className = 'rq'+(V2?' v2':''); el.hidden = false; rMarkLane(); if(V2){ R.frozen = true; R.pick = null; rFlash(t.stopNow, '#FFD23F'); } else rFlash(t.calm);
 }
 function rTip(k){ const el = document.getElementById('rtip'); if(!el || !R) return; if(!k){ if(R.tipK){ R.tipK = null; el.hidden = true; } return; } if(R.tipK===k) return; R.tipK = k; const t = RT();
  el.innerHTML = `<span class="rta ${k}">${{move:'⬅ ➡',jump:'⬆',duck:'⬇'}[k]}</span><b>${{move:t.tutMove,jump:t.tutJump,duck:t.tutDuck}[k]}</b>`; el.hidden = false; }
@@ -2253,14 +2277,14 @@ function rGateHit(o){
   R.ok++; R.combo++; const f = [40,70,110][g.lv-1]; R.fol += f; R.shield = 1; R.boost = 2.2; SFX.combo(); rBurst(rW/2, rH*.55, 26, ['#22C77F','#FFD23F','#fff']);
   rFlash(t.ok+'  '+t.fol(num(f)), '#7CFFB2'); if(R.lv<3) R.lv++;
  } else { R.combo = 0; SFX.bad(); R.v *= .75; rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
- el.className = 'rq '+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; const l = +b.dataset.l; if(right && l===right.lane) b.classList.add('ok'); else if(l===ln) b.classList.add('no'); });
- el.querySelector('.rbar').outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p>${bidi(q.exp)}</p>${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
+ el.className = 'rq '+(V2?'v2 ':'')+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; const l = +b.dataset.l; if(right && l===right.lane) b.classList.add('ok'); else if(l===ln) b.classList.add('no'); });
+ (el.querySelector('.rbar')||el.querySelector('.rhint')||el.appendChild(document.createElement('div'))).outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p>${bidi(q.exp)}</p>${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
  R.fbT = ok ? 2.4 : 99; if(!ok) R.learn = true;
  if(R.done>=R.nG){ R.gate = null; R.objs.push({k:'fin', z:o.z+R.vBase*5.5}); }
  else rSchedule(o.z);
  rUpdHud();
 }
-function rMove(d){ if(!R || R.phase!=='run' || R.paused || R.learn) return; const n = Math.max(-1, Math.min(1, R.lane+d)); if(n!==R.lane){ R.lane = n; tone([[440+d*40,.04,'triangle']]); rMarkLane(); } }
+function rMove(d){ if(R && R.frozen) return; if(!R || R.phase!=='run' || R.paused || R.learn) return; const n = Math.max(-1, Math.min(1, R.lane+d)); if(n!==R.lane){ R.lane = n; tone([[440+d*40,.04,'triangle']]); rMarkLane(); } }
 function rJump(){ if(!R || R.phase!=='run' || R.paused || R.riding || R.learn) return; if(R.y<=0.01){ R.vy = 9.2; R.slide = 0; tone([[520,.05,'sine'],[780,.06,'sine']]); } }
 function rSlide(){ if(!R || R.phase!=='run' || R.paused || R.riding || R.learn) return; R.slide = .75; if(R.y>0) R.vy = -14; tone([[300,.06,'triangle']]); }
 function rHit(o){
@@ -2282,7 +2306,7 @@ function rOver(){
  R.phase = 'over'; const t = RT(); rFlash(t.caught(CH().name), '#FFB4A8');
  setTimeout(()=>{ if(!R || R.phase!=='over') return; document.getElementById('rq').hidden = true;
   rScr(`<h3 class="rh">${t.overH}</h3><p class="rp">${t.overP}</p><div class="rstat"><b>${t.gates(num(R.ok),num(R.nG))}</b><span>${t.fol(num(R.fol))}</span></div>
-   ${R.revived ? '' : `<button class="rbtn" data-ract="revive">${t.revive}</button>`}<button class="rbtn ${R.revived?'':'ghost'}" data-ract="retry" data-i="${R.si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); }, 900);
+   ${v2SendBtn()}${R.revived ? '' : `<button class="rbtn" data-ract="revive">${t.revive}</button>`}<button class="rbtn ${R.revived?'':'ghost'}" data-ract="retry" data-i="${R.si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); }, 900);
 }
 function rWin(){
  R.phase = 'won'; R.fol += 100; const t = RT(), id = R.id, si = R.si;
@@ -2296,7 +2320,7 @@ function rWin(){
   rScr(`<h3 class="rh">${t.doneH}</h3><div class="rstars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div>
    <div class="rstat"><b>${t.gates(num(R.ok),num(R.nG))}</b><span>${t.fol(num(R.fol))}</span></div>
    ${fresh ? `<p class="rp">${t.allDone}</p><button class="rbtn" data-ract="final">${t.whatNext}</button>` : si<3 ? `<button class="rbtn" data-ract="next" data-i="${si+1}">${t.next} ▶</button>` : ''}
-   ${!fresh && !S.contact ? `<button class="rbtn soft" data-ract="final">${t.signSoft}</button>` : ''}<button class="rbtn ghost" data-ract="retry" data-i="${si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); }, 1100);
+   ${v2SendBtn()}${!V2 && !fresh && !S.contact ? `<button class="rbtn soft" data-ract="final">${t.signSoft}</button>` : ''}<button class="rbtn ghost" data-ract="retry" data-i="${si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); }, 1100);
 }
 function rBurst(x,y,n,cols){ if(G3 && G3.on && G3.q) return; for(let k=0;k<n;k++){ const a = Math.random()*Math.PI*2, sp = rnd(80,320); R.parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-120,life:rnd(.5,1),max:1,col:pick(cols),r:rnd(2,5)}); } }
 
@@ -2325,7 +2349,9 @@ function rStep(dt){
   } }
  if(R.hold) tgt = .8;
  if(R.learn) tgt = 0;
- R.v += (tgt-R.v)*Math.min(1, dt*((R.hold||R.learn) ? 6 : 1.6));
+ if(R.frozen) tgt = 0;
+ if(V2 && R.pick!=null && g && g.shown && !g.hit){ tgt = R.vBase*.8; R.lane = R.pick; }
+ R.v += (tgt-R.v)*Math.min(1, dt*((R.hold||R.learn||R.frozen) ? 6 : 1.6)); if(R.frozen && R.v<.25) R.v = 0;
  R.dist += R.v*dt; R.ph += dt*(4+R.v*.55);
  // lateral and vertical
  R.x += (R.lane-R.x)*Math.min(1, dt*13); R.lean += ((R.lane-R.x)*.5 - R.lean)*Math.min(1,dt*10);
@@ -2642,6 +2668,7 @@ function rLoop(now){
  if(!R && WEEK && !rMenu.wk && !document.getElementById('rscr').hidden && document.querySelector('.rsts')){ rMenu.wk = true; rMenu(); }
  const dt = Math.min(.05, (now-(rLast||now))/1000); rLast = now;
  rStep(dt);
+ if(R && R.frozen && R.v===0){ R.fz = (R.fz||0)+1; if(R.fz>3) return; } else if(R) R.fz = 0;
  if(G3 && G3.on && G3.q) r3Draw(now);
  else { if(G3 && G3.on && !G3.q){ G3.on = false; G3.cv.style.display = 'none'; document.getElementById('rc').style.display = ''; } rDraw(now); }
 }

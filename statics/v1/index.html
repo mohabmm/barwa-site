@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F2E8D5"><title>Statics · Exam Round</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/statics/kit/core.css?b=12191420">
+<style>.hero{position:relative;overflow:hidden;padding:18px 16px 16px;background:var(--yel)}
+.hero h1{margin:0;font-family:var(--disp);font-weight:400;font-size:44px;line-height:1}
+.hero p{margin:8px 0 0;font-weight:600;font-size:14px;max-width:62%}
+.hero svg.art{position:absolute;inset-inline-end:-6px;bottom:-8px;width:150px;height:150px}
+[dir=ltr] .hero svg.art{transform:scaleX(-1)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:8px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.stat b{display:block;font-family:var(--disp);font-size:24px;font-weight:400;line-height:1.1}
+.stat span{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.ls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lt{position:relative;text-align:start;border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:10px;box-shadow:3px 3px 0 var(--ink);min-height:92px;display:flex;flex-direction:column;gap:4px}
+.lt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.lt .n{font-family:var(--disp);font-size:22px;line-height:1}
+.lt .tp{font-size:12.5px;font-weight:600;line-height:1.45;color:var(--ink2)}
+.lt .mm{margin-top:auto;height:8px;border:2px solid var(--ink);border-radius:6px;background:#fff;overflow:hidden;position:relative}
+.lt .mm b{position:absolute;inset:0;transform-origin:left center}
+[dir=rtl] .lt .mm b{transform-origin:right center}
+.sec{font-family:var(--disp);font-size:20px;margin:16px 0 0}
+/* round */
+.rhd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:10px;border:2px solid var(--ink);border-radius:5px;background:#fff}
+.segs i.ok{background:var(--ok)}.segs i.no{background:var(--red)}.segs i.cur{background:var(--yel)}
+.mult{display:inline-flex;align-items:center;gap:3px;font-family:var(--disp);font-size:18px;min-width:52px;justify-content:center}
+.mult.hot{color:var(--red)}
+.pts{font-family:var(--disp);font-size:18px;min-width:56px;text-align:end}
+.qcard{margin-bottom:12px}
+.gold .qcard{background:#FFF2C4;border-color:#8a6300;box-shadow:5px 5px 0 #8a6300}
+.goldtag{background:var(--yel);border:2px solid var(--ink);border-radius:8px;padding:1px 7px;color:var(--ink);font-family:var(--disp);font-size:14px}
+.foot{position:sticky;bottom:0;padding-top:8px;padding-bottom:max(6px,env(safe-area-inset-bottom));background:linear-gradient(rgba(242,232,213,0),var(--paper) 30%)}
+.tools{display:flex;gap:8px;margin-bottom:8px}
+.tool{display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:12px;background:var(--card);padding:6px 10px;font-weight:700;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+.tool[disabled]{opacity:.4}
+/* mystery box */
+.boxc{text-align:center;padding:24px 16px}
+.boxc svg{width:150px;height:150px;animation:wob 1.2s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translate3d(0,-4px,0)}}
+/* dash */
+.dash{position:fixed;inset:0;z-index:40;background:#2b2a27;touch-action:none}
+.dash canvas{display:block;width:100%;height:100%}
+.dhud{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:8px;pointer-events:none}
+.dhud .tb{flex:1;height:12px;border:2.5px solid var(--ink);border-radius:7px;background:#fff;overflow:hidden;position:relative}
+.dhud .tb b{position:absolute;inset:0;background:var(--yel);transform-origin:left center}
+.dhud .cc{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:2.5px solid var(--ink);border-radius:999px;padding:3px 10px;font-family:var(--disp);font-size:20px}
+.dintro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center;padding:20px;pointer-events:none}
+.dintro h2{font-family:var(--disp);font-weight:400;font-size:44px;margin:0;color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+.dintro p{margin:0;font-weight:700;font-size:16px}
+/* results */
+.res{text-align:center}
+.res .stars{display:flex;justify-content:center;gap:4px;margin:4px 0}
+.res .stars svg{animation:kPop .4s cubic-bezier(.3,1.6,.5,1) both}
+.res .stars svg:nth-child(2){animation-delay:.15s}.res .stars svg:nth-child(3){animation-delay:.3s}
+.rtitle{font-family:var(--disp);font-size:26px;margin:2px 0 10px}
+details.rv{border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:8px 10px;text-align:start;margin-top:8px}
+details.rv summary{font-weight:700;cursor:pointer;line-height:1.6}
+details.rv div{margin-top:6px;line-height:1.75;font-size:14.5px}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+</style></head>
+<body><div class="app" id="app"></div>
+<script>window.KBUILD='12191420';</script>
+<script src="/statics/kit/core.js?b=12191420"></script>
+<script>/* Version 1: exam round with rewards. Calm questions (retrieval practice), instant worked feedback, adaptive level,
+   wrong answers come back later in the round (spaced retry), streak multiplier, a 10-second dash as the reward, one mystery box. */
+(function(){
+const {st, save, t, L, num, pick, I, sfx, buzz, pickQ, qView, BANK, esc} = K;
+const ar = () => L()==='ar';
+const X = {
+ title:{ar:'جولة امتحان',en:'Exam Round'},
+ sub:{ar:'١٠ أسئلة بنظام الوزارة في ٤ دقايق، ومكافأة جري كل ٣ أسئلة.',en:'10 ministry-style questions in 4 minutes, with a reward dash every 3.'},
+ best:{ar:'أحسن درجة',en:'Best'}, days:{ar:'أيام ورا بعض',en:'Day streak'}, coins:{ar:'عملاتك',en:'Coins'},
+ mixed:{ar:'جولة شاملة',en:'Full round'}, mixedS:{ar:'كل الدروس متلخبطة زي الامتحان',en:'All lessons mixed, like the exam'},
+ orLesson:{ar:'أو راجع درس واحد',en:'Or revise one lesson'},
+ next:{ar:'التالي',en:'Next'}, hint:{ar:'شيل إجابتين',en:'Remove two'}, retry:{ar:'فرصة تانية',en:'Second chance'},
+ golden:{ar:'سؤال ذهبي ×٣',en:'Golden ×3'},
+ box:{ar:'صندوق مفاجأة!',en:'Mystery box!'}, boxS:{ar:'افتحه وشوف حظك',en:'Open it and see'}, open:{ar:'افتح',en:'Open'},
+ gGold:{ar:'السؤال الجاي ذهبي: نقطه ×٣',en:'Next question is golden: ×3 points'}, gHint:{ar:'كسبت مساعدة زيادة',en:'You got an extra hint'}, gCoins:{ar:'مطر عملات: +١٥٠',en:'Coin rain: +150'},
+ dash:{ar:'دَش!',en:'DASH!'}, dashS:{ar:'اسحب يمين وشمال ولم العملات. ١٠ ثواني بس',en:'Swipe left and right, grab coins. 10 seconds'},
+ dashX:m=>({ar:`كل عملة بـ ${num(m)} نقط على حسب سلسلتك`,en:`Each coin is worth ${m} on your streak`}),
+ send:{ar:'ابعت تقريرك للمستر',en:'Send your report to your teacher'}, sendN:{ar:'ابعت تقريرك للمدرس',en:'Send your report to a teacher'},
+ again:{ar:'جولة تانية',en:'Another round'}, home:{ar:'الرئيسية',en:'Home'}, review:{ar:'راجع اللي غلطت فيه',en:'Review your mistakes'},
+ t3:{ar:'وحش الاستاتيكا',en:'Statics beast'}, t2:{ar:'ماشي حلو، كمّل',en:'Solid, keep going'}, t1:{ar:'محتاج تقوية، بس هتوصل',en:'Needs work, you will get there'},
+ of:(a,b)=>({ar:`${num(a)} من ${num(b)}`,en:`${a} of ${b}`}), pts:{ar:'نقطة',en:'pts'}, ansFirst:{ar:'جاوب الأول',en:'Answer first'}
+};
+const D = st.v1 || (st.v1 = {best:0, coins:0, days:0, last:'', m:{}});
+const app = document.getElementById('app');
+let RD = null; // current round
+
+function today(){ const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function mastery(i){ const m = D.m[i]; return m && m.n ? m.ok/m.n : 0; }
+const art = `<svg class="art" viewBox="0 0 160 160"><g stroke="#17140F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="34" y="26" width="86" height="108" rx="6" fill="#FFFBF1" transform="rotate(-8 77 80)"/><rect x="44" y="18" width="86" height="108" rx="6" fill="#FFFBF1" transform="rotate(6 87 72)"/>
+ <path d="M62 44h46M62 58h40M62 72h46" fill="none" transform="rotate(6 87 72)"/><path d="M70 92l8 9 18-22" fill="none" stroke="#E4412E" stroke-width="6" transform="rotate(6 87 72)"/>
+ <path d="M118 96 96 126h16l-6 22 26-34h-16l8-18z" fill="#E4412E"/></g></svg>`;
+
+function home(){
+ if(D.last && D.last!==today()){ const y = new Date(Date.now()-864e5); if(D.last!==y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate()) D.days = 0; }
+ app.innerHTML = K.topBar() + `<div class="card hero in"><h1>${t(X.title)}</h1><p>${t(X.sub)}</p>${art}</div>
+  <div class="stats"><div class="stat"><b>${D.best?num(D.best)+'/'+num(10):'–'}</b><span>${t(X.best)}</span></div><div class="stat"><b>${num(D.days||0)}</b><span>${t(X.days)}</span></div><div class="stat"><b>${num(D.coins||0)}</b><span>${t(X.coins)}</span></div></div>
+  <button class="btn red" data-a="go" data-l="-1">${t(X.mixed)}<small>· ${t(X.mixedS)}</small></button>
+  <p class="sec">${t(X.orLesson)}</p>
+  <div class="ls">${BANK.lessons.map((Lx,i)=>`<button class="lt" data-a="go" data-l="${i}"><span class="n">${esc(t(Lx.n))}</span><span class="tp">${esc(t(Lx.topic))}</span><span class="mm"><b style="background:${Lx.color};transform:scaleX(${mastery(i).toFixed(2)})"></b></span></button>`).join('')}</div>`;
+}
+
+function start(li){
+ RD = {li: li<0 ? null : li, i:0, n:10, lv:1, used:new Set(), res:[], pts:0, streak:0, hints:2, retry:[], boxAt:3+Math.floor(Math.random()*4), gold:false, t0:Date.now(), coinsWon:0};
+ K.meter.start(); nextQ();
+}
+function mult(){ return RD.streak>=5 ? 3 : RD.streak>=2 ? 2 : 1; }
+function header(){ const segs = Array.from({length:RD.n},(_,k)=>{ const r = RD.res[k]; return `<i class="${r ? (r.ok?'ok':'no') : k===RD.i ? 'cur' : ''}"></i>`; }).join('');
+ return `<div class="rhd"><button class="ib" data-a="quit" aria-label="back">${I.back()}</button><div class="segs">${segs}</div><span class="mult ${mult()>1?'hot':''}">${I.bolt(mult()>1?'#E4412E':'#F5B301')}×${num(mult())}</span><span class="pts">${num(RD.pts)}</span></div>`; }
+
+function nextQ(){
+ if(RD.i===RD.boxAt && !RD.boxed){ RD.boxed = true; return mysteryBox(); }
+ // a missed question comes back two questions later, as a second chance (no points, but it sticks)
+ let item, again = false;
+ const due = RD.retry.find(r=>r.at<=RD.i && !r.done);
+ if(due && RD.i<RD.n){ due.done = true; item = due.item; again = true; }
+ else if(RD.i>=RD.n){ const left = RD.retry.find(r=>!r.done); if(left){ left.done = true; item = left.item; again = true; } else return results(); }
+ else item = pickQ(RD.li, RD.lv, RD.used);
+ const gold = RD.gold && !again; RD.gold = false;
+ app.innerHTML = header() + `<div class="${gold?'gold':''}"><div class="card qcard"></div></div><div class="foot"><div class="tools"><button class="tool" data-a="hint" ${RD.hints&&item.q.t!=='tf'?'':'disabled'}>${I.bulb(16)}${t(X.hint)} ×${num(RD.hints)}</button></div><button class="btn hide" data-a="next">${t(X.next)}</button></div>`;
+ const badge = again ? `<span class="goldtag" style="background:#FFFBF1">${t(X.retry)}</span>` : gold ? `<span class="goldtag">${t(X.golden)}</span>` : '';
+ const v = qView(item, {badge, onAnswer(ok){
+  if(!again){ RD.res.push({ok, li:item.li, item}); const m = D.m[item.li] || (D.m[item.li] = {ok:0,n:0}); m.n++; if(ok) m.ok++; }
+  if(ok){ RD.streak++; const p = (gold?3:1)*100*mult()*(again?0:1); RD.pts += p; sfx.ok(); if(p) K.toast('+'+num(p)); if(RD.streak===2||RD.streak===5) setTimeout(()=>{ sfx.combo(); K.toast(ar()?`سلسلة! نقطك ×${num(mult())}`:`Streak! ×${mult()}`, '#E4412E'); }, 500); RD.lv = Math.min(3, RD.lv+1); }
+  else { RD.streak = 0; sfx.bad(); buzz(40); RD.lv = Math.max(1, RD.lv-1); if(!again && RD.retry.length<3) RD.retry.push({item, at:RD.i+3}); }
+  if(!again) RD.i++;
+  app.querySelector('.rhd').outerHTML = header();
+  const nb = app.querySelector('[data-a="next"]'); nb.classList.remove('hide'); nb.classList.add('pop'); app.querySelector('.tools').classList.add('hide');
+  RD.after = !again && (RD.i===3 || RD.i===6 || RD.i===9) ? 'dash' : null;
+ }});
+ app.querySelector('.qcard').appendChild(v); RD.view = v; scrollTo(0,0);
+}
+
+function mysteryBox(){
+ app.innerHTML = header() + `<div class="card boxc pop"><svg viewBox="0 0 120 120"><g stroke="#17140F" stroke-width="4" stroke-linejoin="round"><path d="M18 50h84v52H18z" fill="#E4412E"/><path d="M12 34h96v18H12z" fill="#F5B301"/><path d="M52 34h16v68H52z" fill="#F5B301"/><path d="M60 34c-14-20-34-14-26 0M60 34c14-20 34-14 26 0" fill="none"/></g></svg>
+  <p class="disp" style="font-size:32px;margin:6px 0 0">${t(X.box)}</p><p class="muted" style="margin:4px 0 14px">${t(X.boxS)}</p><button class="btn" data-a="openbox">${t(X.open)}</button></div>`;
+}
+function openBox(){
+ sfx.open(); buzz(20); const r = Math.random(); let msg;
+ if(r<.45){ RD.gold = true; msg = X.gGold; } else if(r<.75){ RD.hints++; msg = X.gHint; } else { RD.pts += 150; D.coins = (D.coins||0)+15; msg = X.gCoins; K.confetti(60); }
+ K.toast(t(msg)); setTimeout(nextQ, 900);
+}
+
+/* ---------- the dash: a 10 second reward on a light 2D canvas, sprites drawn once ---------- */
+function dash(done){
+ const m = mult(), el = document.createElement('div'); el.className = 'dash';
+ el.innerHTML = `<canvas></canvas><div class="dhud"><div class="tb"><b></b></div><span class="cc">${I.coin(20)}<span>0</span></span></div><div class="dintro"><h2>${t(X.dash)}</h2><p>${t(X.dashS)}</p><p style="opacity:.8;font-size:14px">${t(X.dashX(m*10))}</p></div>`;
+ document.body.appendChild(el);
+ const cv = el.querySelector('canvas'), g = cv.getContext('2d', {alpha:false}), dpr = Math.min(2, window.devicePixelRatio||1);
+ let W = 0, H = 0; const size = ()=>{ W = innerWidth; H = innerHeight; cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); g.setTransform(dpr,0,0,dpr,0,0); }; size();
+ const RW = Math.min(W*.86, 380), LW = RW/3, x0 = (W-RW)/2, lx = l => x0 + LW*(l+1.5);
+ const spr = (w,h,fn)=>{ const c = document.createElement('canvas'); c.width = w*dpr; c.height = h*dpr; const x = c.getContext('2d'); x.scale(dpr,dpr); fn(x); return c; };
+ const coin = spr(40,40,x=>{ x.lineWidth = 3.5; x.strokeStyle = '#17140F'; x.fillStyle = '#F5B301'; x.beginPath(); x.arc(20,20,15,0,7); x.fill(); x.stroke(); x.beginPath(); x.arc(20,20,8,0,7); x.stroke(); });
+ const cone = spr(48,56,x=>{ x.lineWidth = 3.5; x.strokeStyle = '#17140F'; x.lineJoin = 'round'; x.fillStyle = '#E4412E'; x.beginPath(); x.moveTo(24,4); x.lineTo(40,46); x.lineTo(8,46); x.closePath(); x.fill(); x.stroke(); x.fillStyle = '#FFFBF1'; x.fillRect(14,26,20,7); x.strokeRect(14,26,20,7); x.fillStyle = '#17140F'; x.fillRect(4,46,40,6); });
+ const hero = spr(64,96,x=>{ x.lineWidth = 3.5; x.strokeStyle = '#17140F'; x.lineJoin = 'round'; x.lineCap = 'round';
+  x.fillStyle = '#2747E8'; x.beginPath(); x.roundRect ? x.roundRect(14,40,36,40,10) : x.rect(14,40,36,40); x.fill(); x.stroke(); // hoodie from behind
+  x.fillStyle = '#F5B301'; x.beginPath(); x.roundRect ? x.roundRect(20,46,24,22,6) : x.rect(20,46,24,22); x.fill(); x.stroke(); // bag
+  x.fillStyle = '#1b120c'; x.beginPath(); x.arc(32,26,14,0,7); x.fill(); x.stroke(); // head
+  x.fillStyle = '#17140F'; x.fillRect(18,80,10,12); x.fillRect(36,80,10,12); });
+ const objs = []; let tL = 10, lane = 0, px = lx(0), got = 0, sp = 340, spawnT = .35, last = 0, run = false, hitT = 0, dashOff = 0, fin = false;
+ const hudN = el.querySelector('.cc span'), bar = el.querySelector('.tb b');
+ const move = d => { const n = Math.max(-1, Math.min(1, lane+d)); if(n!==lane){ lane = n; sfx.whoosh(); } };
+ let sx = null; el.addEventListener('pointerdown', e=>{ sx = {x:e.clientX, y:e.clientY, u:false}; });
+ el.addEventListener('pointermove', e=>{ if(!sx || sx.u) return; const dx = e.clientX-sx.x; if(Math.abs(dx)>24){ sx.u = true; move(dx>0?1:-1); } });
+ el.addEventListener('pointerup', e=>{ if(sx && !sx.u) move(e.clientX<W/2 ? -1 : 1); sx = null; });
+ const key = e=>{ if(e.key==='ArrowLeft') move(-1); else if(e.key==='ArrowRight') move(1); }; addEventListener('keydown', key);
+ function draw(){
+  g.fillStyle = '#C9B48E'; g.fillRect(0,0,W,H);
+  g.fillStyle = '#2f2e2b'; g.fillRect(x0,0,RW,H); g.fillStyle = '#17140F'; g.fillRect(x0-4,0,4,H); g.fillRect(x0+RW,0,4,H);
+  g.fillStyle = '#F2E8D5'; for(let k=1;k<3;k++){ const x = x0+LW*k-3; for(let y=(dashOff%60)-60; y<H; y+=60) g.fillRect(x,y,6,30); }
+  for(const o of objs){ if(o.gone) continue; const s = o.k==='c' ? coin : cone, w = o.k==='c' ? 40 : 48, h = o.k==='c' ? 40 : 56; g.drawImage(s, lx(o.l)-w/2, o.y-h/2, w, h); }
+  const hy = H*.8; if(!(hitT>0 && Math.floor(hitT*20)%2)) g.drawImage(hero, px-32, hy-48, 64, 96);
+ }
+ function step(now){
+  if(fin) return; requestAnimationFrame(step);
+  const dt = Math.min(.033, last ? (now-last)/1000 : .016); last = now; if(!run){ draw(); return; }
+  tL -= dt; sp += 18*dt; dashOff += sp*dt; hitT = Math.max(0, hitT-dt); px += (lx(lane)-px)*Math.min(1, dt*16);
+  spawnT -= dt; if(spawnT<=0){ spawnT = .42; const l = [-1,0,1][Math.floor(Math.random()*3)]; if(Math.random()<.72){ for(let k=0;k<3;k++) objs.push({k:'c', l, y:-30-k*52}); } else { objs.push({k:'x', l, y:-40}); const l2 = [-1,0,1].filter(v=>v!==l)[Math.floor(Math.random()*2)]; objs.push({k:'c', l:l2, y:-40}); } }
+  const hy = H*.8;
+  for(const o of objs){ if(o.gone) continue; o.y += sp*dt; if(o.y>H+60){ o.gone = true; continue; }
+   if(Math.abs(o.y-hy)<34 && Math.abs(lx(o.l)-px)<LW*.45){ o.gone = true; if(o.k==='c'){ got++; hudN.textContent = num(got*m*10); if(got%2) sfx.coin(); } else { hitT = .6; got = Math.max(0, got-2); hudN.textContent = num(got*m*10); sfx.hit(); buzz(30); } } }
+  if(objs.length>60) objs.splice(0, objs.findIndex(o=>!o.gone)>0 ? objs.findIndex(o=>!o.gone) : 0);
+  bar.style.transform = `scaleX(${Math.max(0,tL/10).toFixed(3)})`;
+  draw();
+  if(tL<=0){ fin = true; removeEventListener('keydown', key); const won = got*m*10; RD.pts += won; RD.coinsWon += got; D.coins = (D.coins||0)+got; save(); sfx.win();
+   K.toast('+'+num(won)); setTimeout(()=>{ el.remove(); done(); }, 900); }
+ }
+ requestAnimationFrame(step);
+ setTimeout(()=>{ el.querySelector('.dintro').style.opacity = '0'; el.querySelector('.dintro').style.transition = 'opacity .3s'; run = true; last = 0; }, 1500);
+}
+
+function results(){
+ const ok = RD.res.filter(r=>r.ok).length, n = RD.res.length, stars = ok>=9?3:ok>=6?2:ok>=3?1:0;
+ D.best = Math.max(D.best||0, ok); if(D.last!==today()){ D.days = (D.days||0)+1; D.last = today(); } save();
+ const per = BANK.lessons.map((Lx,i)=>{ const r = RD.res.filter(x=>x.li===i); return {i, ok:r.filter(x=>x.ok).length, n:r.length}; }).filter(x=>x.n);
+ const weak = per.filter(x=>x.ok/x.n<.6).map(x=>t(BANK.lessons[x.i].n));
+ const wrong = RD.res.filter(r=>!r.ok);
+ RD.report = {v:'v1', score:ok, of:n, ls:per.map(x=>[x.i,x.ok,x.n]), w:weak};
+ app.innerHTML = K.topBar() + `<div class="card res pop"><div class="stars">${[0,1,2].map(k=>K.I.star(k<stars,46)).join('')}</div>
+  <div class="grade">${num(ok)}<span style="font-size:30px">/${num(n)}</span></div><p class="rtitle">${t(stars===3?X.t3:stars>=2?X.t2:X.t1)}</p>
+  <div class="bars">${per.map(x=>`<div class="bar ${x.ok/x.n<.6?'weak':''}"><span>${esc(t(BANK.lessons[x.i].n))}</span><i><b style="transform:scaleX(${(x.ok/x.n).toFixed(2)})"></b></i><span>${num(x.ok)}/${num(x.n)}</span></div>`).join('')}</div>
+  <p class="muted" style="margin:12px 0 0;font-weight:700">${num(RD.pts)} ${t(X.pts)} · ${I.coin(16)} ${num(RD.coinsWon)}</p></div>
+  ${wrong.length?`<p class="sec">${t(X.review)}</p>${wrong.map(r=>`<details class="rv"><summary>${r.item.q.q[L()]}</summary><div>${r.item.q.exp[L()]}</div></details>`).join('')}`:''}
+  <div class="stack"><button class="btn blue" data-a="send">${I.send()}${t(st.teacher?X.send:X.sendN)}</button><div class="row"><button class="btn ghost" data-a="home">${t(X.home)}</button><button class="btn" data-a="again">${t(X.again)}</button></div></div>${K.dbgLine('v1')}`;
+ if(stars>=2){ sfx.win(); K.confetti(stars===3?120:60); }
+}
+
+app.addEventListener('click', e=>{
+ const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a;
+ if(a==='go'){ sfx.tap(); start(+b.dataset.l); }
+ else if(a==='next'){ sfx.tap(); if(RD.after==='dash'){ RD.after = null; dash(nextQ); } else nextQ(); }
+ else if(a==='hint'){ if(RD.hints>0 && RD.view && RD.view.hint()){ RD.hints--; sfx.tap(); b.disabled = true; } }
+ else if(a==='openbox') openBox();
+ else if(a==='quit'){ RD = null; K.meter.stop(); home(); }
+ else if(a==='home'){ RD = null; home(); }
+ else if(a==='again'){ start(RD && RD.li!=null ? RD.li : -1); }
+ else if(a==='send'){ K.askName(()=>K.sendReport(RD.report)); }
+});
+home();
+window.__v1 = {get RD(){ return RD; }, start, nextQ, results};
+})();
+</script>
+</body></html>

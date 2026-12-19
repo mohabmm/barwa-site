@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F2E8D5"><title>Statics · Student report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/statics/kit/core.css?b=12191420">
+<style>.rep h1{font-family:var(--disp);font-weight:400;font-size:30px;margin:0}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.big{display:flex;align-items:baseline;gap:8px;justify-content:center;margin:6px 0 12px}
+.big .grade{font-size:72px}
+.pct{font-family:var(--disp);font-size:26px;color:var(--ink2)}
+.tip{border:2.5px dashed var(--ink);border-radius:14px;padding:12px;background:#fff;line-height:1.7;margin-top:14px}
+.tip b{font-family:var(--disp);font-weight:400;font-size:19px;display:block}
+</style></head>
+<body><div class="app" id="app"></div>
+<script>window.KBUILD='12191420';</script>
+<script src="/statics/kit/core.js?b=12191420"></script>
+<script>/* Teacher view of one student's result. Everything comes from the link itself: no account, no server. */
+(function(){
+const {t, num, esc, BANK, VNAME} = K;
+const app = document.getElementById('app');
+let r = null; try{ const s = (new URLSearchParams(location.search).get('d')||'').replace(/-/g,'+').replace(/_/g,'/'); r = JSON.parse(decodeURIComponent(escape(atob(s)))); }catch(e){ r = null; }
+const ar = K.L()==='ar';
+if(!r || typeof r.s!=='number' || typeof r.of!=='number' || !Array.isArray(r.ls)){ app.innerHTML = K.topBar()+`<div class="card"><p class="disp" style="font-size:24px;margin:0">${ar?'اللينك ده ناقص':'This link is incomplete'}</p><p class="muted">${ar?'اطلب من الطالب يبعته تاني من آخر الجولة.':'Ask the student to send it again from the end of the round.'}</p></div>`; return; }
+const clean = s => String(s||'').replace(/[<>&"'`\\]/g,'').slice(0,40);
+const n = clean(r.n), tc = clean(r.tc), v = VNAME[r.v] ? t(VNAME[r.v]) : '', when = new Date(+r.at||Date.now());
+const ls = r.ls.filter(x=>Array.isArray(x) && BANK.lessons[x[0]] && x[2]>0).map(x=>({i:x[0], ok:Math.min(+x[1]||0, +x[2]||0), n:+x[2]||0}));
+const weak = ls.filter(x=>x.ok/x.n<.6), pct = r.of ? Math.round(r.s/r.of*100) : 0;
+app.innerHTML = K.topBar({title: ar?'تقرير طالب':'Student report'}) + `<div class="card rep in">
+ <h1>${n ? esc(n) : (ar?'طالب':'A student')}</h1>
+ <div class="who">${tc?`<span class="chip">${K.I.teach()}<span>${ar?'مستر':'Teacher'} ${esc(tc)}</span></span>`:''}<span class="chip">${esc(v)}</span><span class="chip">${when.toLocaleDateString(ar?'ar-EG':'en-GB',{day:'numeric',month:'long'})} · ${when.toLocaleTimeString(ar?'ar-EG':'en-GB',{hour:'numeric',minute:'2-digit'})}</span></div>
+ <div class="big"><span class="grade">${num(r.s)}<span style="font-size:34px">/${num(r.of)}</span></span><span class="pct">${num(pct)}٪</span></div>
+ <div class="bars">${ls.map(x=>`<div class="bar ${x.ok/x.n<.6?'weak':''}"><span>${esc(t(BANK.lessons[x.i].n))}</span><i><b style="transform:scaleX(${(x.ok/x.n).toFixed(2)})"></b></i><span>${num(x.ok)}/${num(x.n)}</span></div>`).join('')}</div>
+ <div class="tip"><b>${ar?'يحتاج منك إيه؟':'What they need from you'}</b>${weak.length ? (ar?'ضعيف في: ':'Weak in: ')+weak.map(x=>esc(t(BANK.lessons[x.i].n))+' '+esc(t(BANK.lessons[x.i].topic))).join('، ') + (ar?'. ابدأ معاه بالدرس ده في الحصة الجاية.':'. Start there next class.') : (ar?'كويس في كل الدروس اللي جاوب فيها. زوّده تمارين المستوى الأصعب.':'Solid on every lesson answered. Push harder level questions.')}</div>
+</div>`;
+})();
+</script>
+</body></html>
