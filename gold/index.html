@@ -221,7 +221,7 @@ function showPrice(){
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "لو بعت للصاغة: " + fmt(P.k21.buy); }
   var t = $("ptime");
   t.textContent = loading ? "بنجيب سعر النهارده..." : live ? ("آخر تحديث للسعر: " + (P.srcTime || "النهارده")) : ("السعر ده من " + (P.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
-  t.className = "ptime" + (live ? "" : " old");
+  t.className = "ptime" + (live || loading ? "" : " old");
   var h = P.hist || [];
   var old = h.length ? h[h.length-1] : null;
   if (old && old.k24 > 1000) {
