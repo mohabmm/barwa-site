@@ -698,7 +698,7 @@ const LAB = {
   calc:v=>({x:100*Math.cos(rad(v.th)), y:100*Math.sin(rad(v.th))}),
   read:(v,c)=>[['θ',v.th+'°'],['F cos θ',fmt(c.x)+' N'],['F sin θ',fmt(c.y)+' N']],
   draw:(v,c)=>{
-   const cx=70, cy=170, s=1.25, tx=cx+c.x*s, ty=cy-c.y*s;
+   const cx=92, cy=170, s=1.45, tx=cx+c.x*s, ty=cy-c.y*s;
    let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><rect x="0" y="186" width="320" height="34" class="ground"/>`;
    for(let k=0;k<16;k++) g += `<line x1="${k*20}" y1="186" x2="${k*20+10}" y2="196" class="hatch"/>`;
    g += `<rect x="${cx-28}" y="${cy-16}" width="34" height="32" rx="3" class="crate"/><path d="M${cx-28} ${cy-16} l34 32 M${cx+6} ${cy-16} l-34 32" class="crateX"/>`;
@@ -706,13 +706,13 @@ const LAB = {
    if(c.x>0.5) g += arrow(cx,cy,tx,cy,COL.b,4);
    if(c.y>0.5) g += arrow(cx,cy,cx,ty,COL.c,4);
    g += arrow(cx,cy,tx,ty,'ink',5) + arcAt(cx,cy,24,0,v.th);
-   g += txt(clamp(tx,60,290), cy+26-(c.x<0.5?100:0), `${fmt(c.x)} N`, 'flab', `style="fill:${COL.b}"`);
-   g += txt(cx-50, clamp(ty,20,170)+(c.y<0.5?-30:4), `${fmt(c.y)} N`, 'flab', `style="fill:${COL.c}"`);
-   g += txt(clamp(tx+6,40,300), clamp(ty-14,14,200), 'F = 100 N', 'flab big');
+   g += txt(clamp(tx,70,290), cy+26, `${fmt(c.x)} N`, 'flab', `style="fill:${COL.b}"`);
+   g += txt(cx-48, clamp(ty,24,150)+4, `${fmt(c.y)} N`, 'flab', `style="fill:${COL.c}"`);
+   g += txt(clamp(tx+(v.th>60?44:6),40,280), clamp(ty-14,16,200), 'F = 100 N', 'flab big');
    g += handle(tx,ty);
    return g;
   },
-  drag:(x,y)=>{ let a = deg(Math.atan2(170-y, x-70)); return {th: clamp(snapTo(a,5),0,90)}; },
+  drag:(x,y)=>{ let a = deg(Math.atan2(170-y, x-92)); return {th: clamp(snapTo(a,5),0,90)}; },
   goals:[{ok:v=>v.th===30},{ok:v=>v.th===60},{ok:v=>v.th===90}]
  },
  /* 1-2 A box on a smooth ramp held by a rope that snaps above 20 N */
