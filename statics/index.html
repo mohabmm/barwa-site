@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* دخول بكود المدرس: نسخة GitHub بتروح لـ Vercel، وعلى Vercel لو الجهاز مالوش كود شغال بيروح لصفحة الكود */(function(){var h=location.hostname;if(/github\.io$/i.test(h)){location.replace("https://qureo-practice-zeyo.vercel.app"+location.pathname.replace(/^\/qureo-practice/,"")+location.search+location.hash);return}if(!/\.vercel\.app$/i.test(h)||!window.fetch)return;fetch("/api/access?g=statics",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.ok===false)location.replace("/gate/?g=statics"+location.hash)}).catch(function(){})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Statics Run · Unit 1: Forces &amp; Equilibrium</title>
+<title>Statics Run · Port Force</title>
 <meta name="description" content="A 5-minute-a-mission game for 2nd secondary Statics (language schools): resultant of two forces, resolution, equilibrium and Lami's rule.">
 <meta property="og:title" content="Statics Run · Unit 1">
 <meta property="og:description" content="4 missions, 5 minutes each. Forces, resultant, resolution, equilibrium.">
@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme: light;
+  color-scheme: light;--lv0:#D7E8FF;--lv1:#A9C8F5;--lv2:#EEF2FB;--lv3:#C9CFDF;--lv4:#9AA3B8;--lv5:#DCE1EE;
   --bg:#E6EAF5; --dot:#C9D0E4; --card:#FFFFFF; --card2:#F3F5FB; --ink:#141622; --muted:#585E74;
   --edge:#141622; --shadow:#141622; --good-bg:#DDF7EA; --bad-bg:#FFE4DD; --gold:#B98A00;
   --blue:#2E5BFF; --yellow:#FFD23F; --coral:#FF6A4B; --mint:#22C77F;
@@ -29,7 +29,7 @@
     --ink:light-dark(#141622,#EEF0F7); --muted:light-dark(#585E74,#A2A8BB);
     --edge:light-dark(#141622,#3B4154); --shadow:light-dark(#141622,#05060A);
     --good-bg:light-dark(#DDF7EA,#11372A); --bad-bg:light-dark(#FFE4DD,#3D1E18);
-    --gold:light-dark(#B98A00,#FFD23F);
+    --gold:light-dark(#B98A00,#FFD23F);--lv0:light-dark(#D7E8FF,#13233D);--lv1:light-dark(#A9C8F5,#25406B);--lv2:light-dark(#EEF2FB,#161A24);--lv3:light-dark(#C9CFDF,#2A3040);--lv4:light-dark(#9AA3B8,#4A5268);--lv5:light-dark(#DCE1EE,#232837);
   }
 }
 [data-theme="light"]{color-scheme:light}
@@ -244,6 +244,55 @@ html[lang=ar] .disp{letter-spacing:0}
 .fsvg,.qfig,.vfig{direction:ltr}
 bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .langb{font-weight:700;font-size:14px;padding-inline:10px;background:var(--yellow);color:#141622}
+/* ---- journey ---- */
+.labsvg{width:100%;height:auto;display:block;direction:ltr;touch-action:none;user-select:none;-webkit-user-select:none}
+.scene{margin:10px 0 8px;border:2.5px solid var(--edge);border-radius:var(--r);overflow:hidden;box-shadow:4px 4px 0 var(--shadow);background:var(--card);touch-action:none;cursor:grab}
+.scene.still{cursor:default;margin:8px 0 12px}
+.labsvg .water{fill:var(--lv0)} .labsvg .wave{fill:none;stroke:var(--lv1);stroke-width:2;stroke-linecap:round}
+.labsvg .sky{fill:var(--lv2)} .labsvg .dock,.labsvg .ground{fill:var(--lv3)} .labsvg .ceil{fill:var(--lv3)}
+.labsvg .hatch{stroke:var(--lv4);stroke-width:2}
+.labsvg .ship{fill:#FF6A4B;stroke:#141622;stroke-width:2.5;stroke-linejoin:round} .labsvg .ship2{fill:#fff;stroke:#141622;stroke-width:2}
+.labsvg .tugb{fill:#2E5BFF;stroke:#141622;stroke-width:2}
+.labsvg .crate{fill:#E8A33C;stroke:#141622;stroke-width:2.5} .labsvg .crateX{stroke:#141622;stroke-width:1.6;opacity:.5}
+.labsvg .rampf{fill:var(--lv5);stroke:var(--edge);stroke-width:2.5;stroke-linejoin:round}
+.labsvg .pulley{fill:var(--card);stroke:var(--edge);stroke-width:2.5}
+.labsvg .rope{stroke:#8B5E34;stroke-width:3;stroke-linecap:round} .labsvg .rope.bad{stroke:#E5484D;stroke-dasharray:6 5}
+.labsvg .limit rect{fill:var(--card);stroke:var(--edge);stroke-width:2} .labsvg .limit.bad rect{fill:#FFE4DD;stroke:#E5484D}
+.labsvg .pad{fill:none;stroke:#22C77F;stroke-width:2.5;stroke-dasharray:5 5}
+.labsvg .drone rect{fill:#FFD23F;stroke:#141622;stroke-width:2.5} .labsvg .drone line{stroke:#141622;stroke-width:3;stroke-linecap:round}
+.labsvg .drift{opacity:.35}
+.labsvg .signb{fill:#141622;stroke:#FFD23F;stroke-width:2.5} .labsvg .signt{fill:#FFD23F;font:400 17px var(--display)}
+.labsvg .arc{fill:none;stroke:var(--muted);stroke-width:1.8} .labsvg .dash{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 4}
+.labsvg .flab{fill:var(--ink);font:700 13px "Readex Pro",system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.labsvg .flab.big{font-size:15px} .labsvg .flab.sm{font-size:11px;fill:var(--muted)} .labsvg .flab.sm2{font-size:11.5px;stroke:none}
+.labsvg .hdl{fill:#FFD23F;stroke:#141622;stroke-width:3} .labsvg .hring{fill:#FFD23F;opacity:.35;transform-box:fill-box;transform-origin:center;animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:.55}100%{transform:scale(1.35);opacity:0}}
+.reads{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;direction:ltr}
+.rd{display:inline-flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:10px;background:var(--card);border:2px solid var(--edge);font-weight:700}
+.rd i{font-style:normal;color:var(--muted);font-size:13px} .rd b{font-size:17px}
+.ctls{display:grid;gap:8px;margin-top:10px}
+.ctl{display:grid;gap:2px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.ctl span{display:flex;justify-content:space-between;align-items:center;gap:8px} .ctl b{color:var(--ink);font-size:15px;direction:ltr}
+.ctl input{width:100%;height:36px;accent-color:#2E5BFF;direction:ltr}
+.hint{margin-top:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.tag.good{background:var(--mint);display:inline-flex;align-items:center;gap:4px} .tag.good .i{width:14px;height:14px}
+.dh{text-align:center;color:var(--muted);font-size:13.5px;font-weight:600;padding:8px 0}
+.intro{padding:14px;text-align:start} .intro .introfig{margin:-14px -14px 12px;border-bottom:2.5px solid var(--edge)}
+.intro h1{font-size:34px;margin:4px 0 2px} .lead{font-size:18px;font-weight:700;margin-bottom:6px} .intro p{color:var(--muted);line-height:1.7;margin-bottom:14px}
+.story h1{font-size:32px;margin:6px 0 0}
+.map{position:relative;display:grid;gap:14px;margin:20px 0 8px;padding:4px 0}
+.map::before{content:"";position:absolute;inset-block:20px;inset-inline-start:50%;border-inline-start:3px dashed var(--dot)}
+.node{position:relative;display:flex;align-items:center;gap:10px;width:78%;padding:8px;border-radius:18px;text-align:start;background:var(--card);border:2.5px solid var(--edge);box-shadow:3px 3px 0 var(--shadow)}
+.node.r{margin-inline-start:auto} .node.locked{opacity:.6;box-shadow:none} .node.cur{outline:3px dashed var(--blue);outline-offset:4px}
+.node .nb{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--c);border:2.5px solid var(--edge);color:#141622}
+.node.cur .nb{animation:bob 1.8s ease-in-out infinite}
+.node .ni{width:28px;height:28px} .node.locked .ni{display:none}
+.node .nl{display:grid;gap:1px;min-width:0} .node small{font-size:11.5px;font-weight:700;color:var(--muted)} .node b{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2}
+.node em{font-style:normal;font-size:12.5px;color:var(--muted)} .node .stars .i{width:18px;height:18px}
+.daily{display:grid;gap:2px;width:100%;margin-top:14px;padding:14px;text-align:start;background:var(--yellow);color:#141622;position:relative}
+.daily b{font-family:var(--display);font-weight:400;font-size:22px} .daily p{font-size:13.5px;display:flex;gap:6px;align-items:center}
+.daily .go{position:absolute;inset-inline-end:14px;top:50%;margin-top:-22px;background:#fff}
+.daily.done{background:var(--card);color:var(--ink)}
 </style>
 
 </head>
@@ -349,28 +398,28 @@ const MISSIONS_EN = [
 ];
 
 const MISSIONS_AR_RAW = [
- {n:'$١-١$', title:'قوتين ونتيجة واحدة', topic:'القوة ومحصلة قوتين', q:[
+ {n:'١-١', title:'قوتين ونتيجة واحدة', topic:'القوة ومحصلة قوتين', q:[
   {q:'قوتان مقدارهما 3 و4 نيوتن بيأثروا في نقطة واحدة والزاوية بينهم قائمة. مقدار المحصلة كام؟', o:['5 نيوتن','7 نيوتن','1 نيوتن','12 نيوتن'], exp:'$R² = 3² + 4² + 2(3)(4) cos 90° = 25$، يعني المحصلة 5 نيوتن. عند الزاوية القائمة جتا الزاوية بصفر، فهي فيثاغورث عادي.'},
   {q:'النيوتن الواحد = $10⁵$ داين.', exp:'الوحدات المطلقة: النيوتن = $10⁵$ داين. ووحدات الثقل: ث كجم = $9.8$ نيوتن، وث جم = 980 داين.'},
   {q:'قوتان كل واحدة 5 نيوتن. رتّب الزاوية بينهم من أكبر محصلة لأصغر محصلة', items:['$θ = 0°$','$θ = 60°$','$θ = 90°$','$θ = 120°$','$θ = 180°$'], exp:'كل ما الزاوية تكبر المحصلة تصغر: 10، و$5√3$، و$5√2$، و5، وبعدين صفر. نفس الاتجاه بيدي أكبر محصلة (مجموع القوتين)، وعكس بعض بيدي أصغر محصلة (الفرق بينهم).'},
   {q:'قوتان متساويتان، كل واحدة 6 نيوتن، والزاوية بينهم $120°$. المحصلة =', o:['6 نيوتن','12 نيوتن','$6√3$ نيوتن','صفر'], exp:'للقوتين المتساويتين: $R = 2F cos(θ/2) = 2 × 6 × cos 60° = 6$ نيوتن، والمحصلة بتنصّف الزاوية بينهم.'},
   {q:'أنهي رقم ما ينفعش يكون محصلة قوتين مقدارهما 5 و12 نيوتن؟', o:['18 نيوتن','7 نيوتن','13 نيوتن','17 نيوتن'], exp:'المحصلة دايمًا بين الفرق والمجموع، يعني من 7 لـ 17 نيوتن. والـ 18 برّه الحدود.'}
  ]},
- {n:'$١-٢$', title:'فكّكها', topic:'تحليل القوى', q:[
+ {n:'١-٢', title:'فكّكها', topic:'تحليل القوى', q:[
   {q:'قوة 10 نيوتن بتميل بزاوية $30°$ على الأفقي. مركبتها الأفقية كام؟', o:['$5√3$ نيوتن','5 نيوتن','10 نيوتن','$10√3$ نيوتن'], exp:'المركبة الأفقية = $F cos θ = 10 cos 30° = 5√3 ≈ 8.66$ نيوتن، والرأسية = $F sin θ = 5$ نيوتن.'},
   {q:'ممكن مركبة من المركبتين المتعامدتين لقوة تبقى أكبر من القوة نفسها.', exp:'كل مركبة = $F cos θ$ أو $F sin θ$، والجيب وجيب التمام عمرهم ما يعدّوا الواحد. يعني أقصى حاجة المركبة تساوي القوة.'},
   {q:'قوة مركبتها على محور السينات 8 نيوتن وعلى محور الصادات 6 نيوتن. مقدار القوة؟', o:['10 نيوتن','14 نيوتن','2 نيوتن','48 نيوتن'], exp:'القوة = $√(8² + 6²) = √100 = 10$ نيوتن. المركبتين متعامدتين، ففيثاغورث بيرجّعهم قوة واحدة.'},
   {q:'قوة 20 نيوتن بتعمل زاوية θ مع محور السينات. وصّل كل زاوية بمركبتيها', pairs:[['$θ = 0°$','$x = 20 , y = 0$'],['$θ = 90°$','$x = 0 , y = 20$'],['$θ = 60°$','$x = 10 , y = 10√3$']], exp:'$x = 20 cos θ$ و$y = 20 sin θ$. عند $60°$: $20 × ½ = 10$ و$20 × (√3/2) = 10√3$.'},
   {q:'صندوق وزنه 40 نيوتن على مستوى أملس مائل بزاوية $30°$. مركبة وزنه في اتجاه المستوى =', o:['20 نيوتن','$20√3$ نيوتن','40 نيوتن','صفر'], exp:'في اتجاه المستوى: $W sin θ = 40 sin 30° = 20$ نيوتن. وعمودي على المستوى: $W cos θ = 20√3$ نيوتن.'}
  ]},
- {n:'$١-٣$', title:'جيش قوى', topic:'محصلة عدة قوى مستوية متلاقية في نقطة', q:[
+ {n:'١-٣', title:'جيش قوى', topic:'محصلة عدة قوى مستوية متلاقية في نقطة', q:[
   {q:'عندك كذا قوة متلاقية في نقطة. رتّب خطوات إيجاد المحصلة', items:['حلّل كل قوة لمركبتين على السينات والصادات','اجمع كل مركبات السينات يطلع $X$','اجمع كل مركبات الصادات يطلع $Y$','$R = √(X² + Y²)$','$tan α = Y / X$ بتديك الاتجاه'], exp:'حلّل، اجمع، ركّب، وبعدين الاتجاه. الدرس كله في 5 حركات.'},
   {q:'قوى 4 نيوتن شرقًا، و3 نيوتن شمالًا، و4 نيوتن غربًا متلاقية في نقطة. المحصلة =', o:['3 نيوتن شمالًا','11 نيوتن','5 نيوتن شمال شرق','صفر'], exp:'الشرق والغرب لغوا بعض، يعني $X = 0$ و$Y = 3$. المحصلة 3 نيوتن ناحية الشمال.'},
   {q:'بعد ما جمعت المركبات طلع $X = 5$ و$Y = 5$. المحصلة بتعمل زاوية كام مع الاتجاه الموجب لمحور السينات؟', o:['$45°$','$30°$','$60°$','$90°$'], exp:'$tan α = Y / X = 5 / 5 = 1$، يعني $α = 45°$. ومقدار المحصلة $5√2$ نيوتن.'},
   {q:'لو $X = 0$ و$Y = 0$ يبقى محصلة القوى بصفر.', exp:'$R = √(0 + 0) = 0$. خليها في دماغك: ده بالظبط شرط الاتزان في المهمة الجاية.'},
   {q:'تلات قوى متساوية، كل واحدة 10 نيوتن، متلاقية في نقطة والزاوية بين كل اتنين $120°$. المحصلة =', o:['صفر','10 نيوتن','30 نيوتن','$10√3$ نيوتن'], exp:'بالتماثل بيلغوا بعض: $X = 0$ و$Y = 0$، يعني المحصلة صفر. القوى المتساوية الموزعة بالتساوي حوالين نقطة دايمًا متزنة.'}
  ]},
- {n:'$١-٤$', title:'توازن مظبوط', topic:'الاتزان تحت تأثير قوى مستوية متلاقية في نقطة', q:[
+ {n:'١-٤', title:'توازن مظبوط', topic:'الاتزان تحت تأثير قوى مستوية متلاقية في نقطة', q:[
   {q:'لو جسم متزن تحت تأثير قوتين بس، يبقى القوتين متساويتين في المقدار ومتضادتين في الاتجاه.', exp:'القوتين يتزنوا بس لو متساويتين ومتضادتين وعلى خط عمل واحد.'},
   {q:'ثقل 20 نيوتن متعلق ومتزن بخيط رأسي. الشد في الخيط =', o:['20 نيوتن','10 نيوتن','40 نيوتن','صفر'], exp:'قوتين متزنتين: الشد لفوق = الوزن لتحت، يعني $T = 20$ نيوتن.'},
   {q:'قاعدة لامي: لو تلات قوى متزنة، كل قوة بتتناسب مع…', o:['جيب الزاوية المحصورة بين القوتين التانيين','جيب تمام الزاوية المحصورة بين القوتين التانيين','قياس الزاوية المحصورة بين القوتين التانيين','جيب زاويتها هي مع الأفقي'], exp:'$F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃$، و$θ₁$ هي الزاوية المحصورة بين القوتين التانيين.'},
@@ -519,7 +568,7 @@ const quip = s => (S.lang==='en' && isAr(s)) ? `<span class="arq" dir="rtl">${s}
 
 /* ============ State & storage ============ */
 const KEY = 'statics-u1-v1';
-const def = () => ({xp:0, streak:0, last:null, done:{}, sound:true, u2:null, contact:false, cval:null, interests:{video:false, u2:false}, pending:[], dev:null, test:false, lang:null});
+const def = () => ({xp:0, streak:0, last:null, done:{}, sound:true, u2:null, contact:false, cval:null, interests:{video:false, u2:false}, pending:[], dev:null, test:false, lang:null, seenIntro:false, daily:null});
 let S = def(), run = null, u2step = null, cmode = 'phone';
 function fix(o){ o.interests = {...def().interests, ...(o.interests||{})}; return o; }
 function load(){ try{ const r = localStorage.getItem(KEY); if(r) return fix({...def(), ...JSON.parse(r)}); }catch(e){} return def(); }
@@ -602,6 +651,244 @@ function confetti(n){
   document.body.appendChild(c); setTimeout(()=>c.remove(), 2000);
  }
 }
+
+/* ============ Labs: learn by doing. Each lab = a scene you drag + goals that unlock in order ============ */
+const clamp = (x,a,b) => Math.max(a, Math.min(b, x));
+const snapTo = (x,s) => Math.round(x/s)*s;
+const fmt = n => { const r = Math.round(n*10)/10; return (Math.abs(r)<0.05 ? 0 : r).toString(); };
+const deg = r => r*180/Math.PI;
+const P = (x,y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+const txt = (x,y,s,cls,extra) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${cls||'flab'}" text-anchor="middle" ${extra||''}>${s}</text>`;
+const handle = (x,y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="20" class="hring"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" class="hdl"/>`;
+const arcAt = (ox,oy,r,a1,a2) => { const x1=ox+r*Math.cos(rad(a1)), y1=oy-r*Math.sin(rad(a1)), x2=ox+r*Math.cos(rad(a2)), y2=oy-r*Math.sin(rad(a2)); return `<path d="M${P(x1,y1)} A${r} ${r} 0 ${Math.abs(a2-a1)>180?1:0} ${a2>a1?0:1} ${P(x2,y2)}" class="arc"/>`; };
+const VB = '0 0 320 220';
+
+const LAB = {
+ /* 1-1 Two tugboats pull a ship: angle between the ropes decides the resultant */
+ tug:{
+  init:()=>({th:45}), ctl:[{k:'th',min:0,max:180,step:5,u:'°'}],
+  calc:(v,p)=>{ const r = rad(v.th); const R = Math.sqrt(p.F1*p.F1+p.F2*p.F2+2*p.F1*p.F2*Math.cos(r)); const al = R<1e-6?0:deg(Math.atan2(p.F2*Math.sin(r), p.F1+p.F2*Math.cos(r))); return {R, al}; },
+  read:(v,c,p)=>[['θ',v.th+'°'],['R',fmt(c.R)+' N'],['α',fmt(c.al)+'°']],
+  draw:(v,c,p)=>{
+   const ox=104, oy=138, s=Math.min(1.7, 165/(p.F1+p.F2));
+   const r = rad(v.th), f1=[ox+p.F1*s, oy], f2=[ox+p.F2*s*Math.cos(r), oy-p.F2*s*Math.sin(r)], rt=[f1[0]+f2[0]-ox, f1[1]+f2[1]-oy];
+   let g = `<rect x="0" y="0" width="320" height="220" class="water"/>`;
+   for(let k=0;k<4;k++){ const y=30+k*52; g += `<path d="M${10+(k%2)*24} ${y} q10 -6 20 0 t20 0 t20 0" class="wave"/>`; }
+   g += `<rect x="0" y="196" width="320" height="24" class="dock"/>`;
+   g += `<line x1="${f1[0].toFixed(1)}" y1="${f1[1].toFixed(1)}" x2="${rt[0].toFixed(1)}" y2="${rt[1].toFixed(1)}" class="dash"/>`;
+   g += `<line x1="${f2[0].toFixed(1)}" y1="${f2[1].toFixed(1)}" x2="${rt[0].toFixed(1)}" y2="${rt[1].toFixed(1)}" class="dash"/>`;
+   g += arcAt(ox,oy,22,0,v.th) + txt(ox+36*Math.cos(rad(v.th/2)), oy-36*Math.sin(rad(v.th/2))+5, 'θ', 'flab sm');
+   g += arrow(ox,oy,f1[0],f1[1],COL.b,4) + arrow(ox,oy,f2[0],f2[1],COL.c,4);
+   if(c.R>0.5) g += arrow(ox,oy,rt[0],rt[1],'ink',5);
+   g += `<g transform="translate(${ox} ${oy})"><path d="M-22 -9 h36 l10 9 l-10 9 h-36 z" class="ship"/><rect x="-14" y="-15" width="14" height="8" rx="2" class="ship2"/></g>`;
+   g += `<circle cx="${f1[0].toFixed(1)}" cy="${f1[1].toFixed(1)}" r="7" class="tugb"/>`;
+   g += txt(f1[0]+4, f1[1]+24, `F₁ = ${p.F1}`, 'flab', `style="fill:${COL.b}"`);
+   g += txt(f2[0]+(Math.cos(r)>0?26:-26), f2[1]-14, `F₂ = ${p.F2}`, 'flab', `style="fill:${COL.c}"`);
+   if(c.R>0.5) g += txt(clamp(rt[0]+18,30,300), clamp(rt[1]-12,16,190), `R = ${fmt(c.R)}`, 'flab big');
+   g += handle(f2[0], f2[1]);
+   return g;
+  },
+  drag:(x,y,v)=>{ let a = deg(Math.atan2(138-y, x-104)); if(a<0) a = a<-90 ? 180 : 0; return {th: clamp(snapTo(a,5),0,180)}; },
+  goals:[{ok:(v,c)=>v.th===90},{ok:(v,c)=>v.th===0},{ok:(v,c)=>v.th===180}]
+ },
+ /* 1-2 A crane rope: one force, two jobs */
+ crane:{
+  init:()=>({th:15}), ctl:[{k:'th',min:0,max:90,step:5,u:'°'}],
+  calc:v=>({x:100*Math.cos(rad(v.th)), y:100*Math.sin(rad(v.th))}),
+  read:(v,c)=>[['θ',v.th+'°'],['F cos θ',fmt(c.x)+' N'],['F sin θ',fmt(c.y)+' N']],
+  draw:(v,c)=>{
+   const cx=70, cy=170, s=1.25, tx=cx+c.x*s, ty=cy-c.y*s;
+   let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><rect x="0" y="186" width="320" height="34" class="ground"/>`;
+   for(let k=0;k<16;k++) g += `<line x1="${k*20}" y1="186" x2="${k*20+10}" y2="196" class="hatch"/>`;
+   g += `<rect x="${cx-28}" y="${cy-16}" width="34" height="32" rx="3" class="crate"/><path d="M${cx-28} ${cy-16} l34 32 M${cx+6} ${cy-16} l-34 32" class="crateX"/>`;
+   g += `<line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${cy}" class="dash"/><line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${cx}" y2="${ty.toFixed(1)}" class="dash"/>`;
+   if(c.x>0.5) g += arrow(cx,cy,tx,cy,COL.b,4);
+   if(c.y>0.5) g += arrow(cx,cy,cx,ty,COL.c,4);
+   g += arrow(cx,cy,tx,ty,'ink',5) + arcAt(cx,cy,24,0,v.th);
+   g += txt(clamp(tx,60,290), cy+26-(c.x<0.5?100:0), `${fmt(c.x)} N`, 'flab', `style="fill:${COL.b}"`);
+   g += txt(cx-50, clamp(ty,20,170)+(c.y<0.5?-30:4), `${fmt(c.y)} N`, 'flab', `style="fill:${COL.c}"`);
+   g += txt(clamp(tx+6,40,300), clamp(ty-14,14,200), 'F = 100 N', 'flab big');
+   g += handle(tx,ty);
+   return g;
+  },
+  drag:(x,y)=>{ let a = deg(Math.atan2(170-y, x-70)); return {th: clamp(snapTo(a,5),0,90)}; },
+  goals:[{ok:v=>v.th===30},{ok:v=>v.th===60},{ok:v=>v.th===90}]
+ },
+ /* 1-2 A box on a smooth ramp held by a rope that snaps above 20 N */
+ ramp:{
+  init:()=>({th:10}), ctl:[{k:'th',min:0,max:60,step:5,u:'°'}],
+  calc:v=>({a:40*Math.sin(rad(v.th)), n:40*Math.cos(rad(v.th))}),
+  read:(v,c)=>[['θ',v.th+'°'],['W sin θ',fmt(c.a)+' N'],['W cos θ',fmt(c.n)+' N']],
+  draw:(v,c)=>{
+   const t = rad(v.th), Ax=24, Ay=196, Lr=196, Bx=Ax+Lr*Math.cos(t), Ty=Ay-Lr*Math.sin(t);
+   const d=96, Px=Ax+d*Math.cos(t), Py=Ay-d*Math.sin(t), nx=-Math.sin(t), ny=-Math.cos(t), Qx=Px+15*nx, Qy=Py+15*ny, s=1.3;
+   const snap = c.a>20.01;
+   let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><polygon points="${P(Ax,Ay)} ${P(Bx,Ay)} ${P(Bx,Ty)}" class="rampf"/>`;
+   g += `<rect x="0" y="196" width="320" height="24" class="ground"/>`;
+   g += `<circle cx="${Bx.toFixed(1)}" cy="${(Ty-4).toFixed(1)}" r="6" class="pulley"/>`;
+   const rx = Qx+18*Math.cos(t), ry = Qy-18*Math.sin(t);
+   if(!snap) g += `<line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${Bx.toFixed(1)}" y2="${(Ty-4).toFixed(1)}" class="rope"/>`;
+   else { const mx=(rx+Bx)/2, my=(ry+Ty-4)/2; g += `<line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(mx-8*Math.cos(t)).toFixed(1)}" y2="${(my+8*Math.sin(t)).toFixed(1)}" class="rope bad"/><line x1="${(mx+8*Math.cos(t)).toFixed(1)}" y1="${(my-8*Math.sin(t)).toFixed(1)}" x2="${Bx.toFixed(1)}" y2="${(Ty-4).toFixed(1)}" class="rope bad"/>`+txt(mx, my-16, '💥', 'flab big'); }
+   g += `<g transform="rotate(${(-v.th).toFixed(1)} ${Qx.toFixed(1)} ${Qy.toFixed(1)})"><rect x="${(Qx-18).toFixed(1)}" y="${(Qy-14).toFixed(1)}" width="36" height="28" rx="3" class="crate"/></g>`;
+   g += arrow(Qx,Qy,Qx,Qy+40*s,'ink',4);
+   if(c.a>0.5) g += arrow(Qx,Qy,Qx-c.a*s*Math.cos(t),Qy+c.a*s*Math.sin(t),COL.c,4);
+   g += arrow(Qx,Qy,Qx+c.n*s*Math.sin(t),Qy+c.n*s*Math.cos(t),COL.b,3);
+   g += txt(Qx+16, Qy+40*s+14, 'W = 40', 'flab');
+   g += arcAt(Ax,Ay,30,0,v.th);
+   g += `<g class="limit ${snap?'bad':''}"><rect x="216" y="10" width="96" height="26" rx="13"/>${txt(264,28,(snap?'✕ ':'')+'max 20 N','flab sm2')}</g>`;
+   g += handle(Bx, Ty);
+   return g;
+  },
+  drag:(x,y)=>{ let a = deg(Math.atan2(196-y, x-24)); return {th: clamp(snapTo(a,5),0,60)}; },
+  goals:[{ok:v=>v.th===30}]
+ },
+ /* 1-3 A drone pulled by two cables: add your own thruster so it hovers */
+ drone:{
+  init:()=>({x:0,y:0}), ctl:[{k:'x',min:-10,max:10,step:1,u:' N',lab:'X'},{k:'y',min:-10,max:10,step:1,u:' N',lab:'Y'}],
+  calc:v=>{ const X = 6+v.x, Y = 8+v.y; return {X, Y, R:Math.sqrt(X*X+Y*Y)}; },
+  read:(v,c)=>[['ΣX',fmt(c.X)+' N'],['ΣY',fmt(c.Y)+' N'],['R',fmt(c.R)+' N']],
+  draw:(v,c)=>{
+   const ox=160, oy=118, s=6, dx=clamp(c.X*2.4,-60,60), dy=clamp(-c.Y*2.4,-60,60);
+   let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><rect x="0" y="200" width="320" height="20" class="dock"/>`;
+   g += `<circle cx="${ox}" cy="${oy}" r="30" class="pad"/>${txt(ox, oy+46, '⌖', 'flab sm')}`;
+   g += `<g transform="translate(${dx.toFixed(1)} ${dy.toFixed(1)})">`;
+   g += arrow(ox,oy,ox+6*s,oy,COL.b,4) + arrow(ox,oy,ox,oy-8*s,COL.c,4);
+   if(v.x||v.y) g += arrow(ox,oy,ox+v.x*s,oy-v.y*s,COL.m,4);
+   g += `<g class="drone"><rect x="${ox-16}" y="${oy-6}" width="32" height="12" rx="6"/><line x1="${ox-24}" y1="${oy-10}" x2="${ox-8}" y2="${oy-10}"/><line x1="${ox+8}" y1="${oy-10}" x2="${ox+24}" y2="${oy-10}"/></g>`;
+   g += txt(ox+6*s+16, oy+5, '6', 'flab', `style="fill:${COL.b}"`) + txt(ox+12, oy-8*s-6, '8', 'flab', `style="fill:${COL.c}"`);
+   g += handle(ox+v.x*s, oy-v.y*s) + `</g>`;
+   if(c.R>0.4) g += `<g class="drift">${arrow(ox,oy,ox+dx*1.6,oy+dy*1.6,'ink',2.4)}</g>`;
+   return g;
+  },
+  drag:(x,y,v,c)=>{ const dx=clamp(c.X*2.4,-60,60), dy=clamp(-c.Y*2.4,-60,60); return {x: clamp(Math.round((x-dx-160)/6),-10,10), y: clamp(Math.round((118+dy-y)/6),-10,10)}; },
+  goals:[{ok:(v,c)=>c.X===0},{ok:(v,c)=>c.X===0 && c.Y===0}]
+ },
+ /* 1-4 A café sign on two strings that snap above 10 N: Lami's rule and the triangle of forces */
+ sign:{
+  init:()=>({ph:25}), ctl:[{k:'ph',min:0,max:75,step:5,u:'°'}],
+  calc:v=>({T:5/Math.cos(rad(v.ph))}),
+  read:(v,c)=>[['φ',v.ph+'°'],['T',fmt(c.T)+' N'],['W','10 N']],
+  draw:(v,c,p)=>{
+   const L=96, f=rad(v.ph), kx=128, ky=18+L*Math.cos(f), a1=kx-L*Math.sin(f), a2=kx+L*Math.sin(f), snap=c.T>10.01;
+   let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><rect x="0" y="0" width="320" height="18" class="ceil"/>`;
+   for(let k=0;k<16;k++) g += `<line x1="${k*20}" y1="18" x2="${k*20+10}" y2="8" class="hatch"/>`;
+   const sx = snap ? 'rope bad' : 'rope';
+   g += `<line x1="${a1.toFixed(1)}" y1="18" x2="${kx}" y2="${ky.toFixed(1)}" class="${sx}"/>`;
+   if(!snap) g += `<line x1="${a2.toFixed(1)}" y1="18" x2="${kx}" y2="${ky.toFixed(1)}" class="rope"/>`;
+   else g += `<line x1="${a2.toFixed(1)}" y1="18" x2="${((a2*2+kx)/3).toFixed(1)}" y2="${((18*2+ky)/3).toFixed(1)}" class="rope bad"/>` + txt((a2+kx)/2+10, (18+ky)/2, '💥', 'flab big');
+   const sg = `<line x1="${kx}" y1="${ky.toFixed(1)}" x2="${kx}" y2="${(ky+12).toFixed(1)}" class="rope"/><rect x="${kx-40}" y="${(ky+12).toFixed(1)}" width="80" height="34" rx="6" class="signb"/>${txt(kx, ky+35, p.word, 'flab signt')}`;
+   g += snap ? `<g transform="rotate(18 ${kx} ${ky.toFixed(1)})">${sg}</g>` : sg;
+   g += arrow(kx, ky+46, kx, ky+46+34, 'ink', 3.4) + txt(kx+26, ky+76, 'W', 'flab');
+   g += txt((a1+kx)/2-18, (18+ky)/2+4, fmt(c.T), 'flab', `style="fill:${snap?'#E5484D':COL.b}"`);
+   if(!snap) g += txt((a2+kx)/2+18, (18+ky)/2+4, fmt(c.T), 'flab', `style="fill:${COL.b}"`);
+   if(v.ph>0) g += arcAt(kx,ky,20,90,90+v.ph);
+   // triangle of forces, head to tail
+   const S0=[262,64], k=3.4, p1=[S0[0], S0[1]+10*k], p2=[p1[0]+Math.sin(f)*c.T*k, p1[1]-Math.cos(f)*c.T*k], p3=[p2[0]-Math.sin(f)*c.T*k, p2[1]-Math.cos(f)*c.T*k];
+   if(!snap){ g += `<g class="tri">${arrow(S0[0],S0[1],p1[0],p1[1],'ink',2.4)}${arrow(p1[0],p1[1],p2[0],p2[1],COL.b,2.4)}${arrow(p2[0],p2[1],p3[0],p3[1],COL.b,2.4)}</g>`; }
+   g += txt(262, 200, p.tri, 'flab sm');
+   g += handle(a2, 18);
+   return g;
+  },
+  drag:(x)=>({ph: clamp(snapTo(deg(Math.asin(clamp((x-128)/96,0,0.999))),5),0,75)}),
+  goals:[{ok:v=>v.ph===0},{ok:v=>v.ph===60}]
+ }
+};
+
+/* Which steps each station has: story → lab(s) → notes → 3 exam-style checks */
+const JOURNEY = {
+ m1:[{k:'story'},{k:'lab',id:'tug'},{k:'notes'},{k:'q',i:3},{k:'q',i:4},{k:'q',i:1}],
+ m2:[{k:'story'},{k:'lab',id:'crane'},{k:'lab',id:'ramp'},{k:'notes'},{k:'q',i:0},{k:'q',i:2},{k:'q',i:3}],
+ m3:[{k:'story'},{k:'lab',id:'drone'},{k:'notes'},{k:'q',i:0},{k:'q',i:1},{k:'q',i:4}],
+ m4:[{k:'story'},{k:'lab',id:'sign'},{k:'notes'},{k:'q',i:2},{k:'q',i:3},{k:'q',i:4}]
+};
+/* Daily puzzle: new numbers every day, seeded by the date */
+function dailyParams(){
+ const d = today(); let h = 0; for(const ch of d) h = (h*31 + ch.charCodeAt(0)) >>> 0;
+ const pairs = [[30,40],[50,50],[20,20],[30,30],[40,40],[60,80],[50,120]], angs = [60,90,120];
+ const [F1,F2] = pairs[h % pairs.length], th = angs[(h>>3) % angs.length];
+ const R = Math.sqrt(F1*F1+F2*F2+2*F1*F2*Math.cos(rad(th)));
+ return {F1, F2, th, R};
+}
+
+/* ============ Journey words: story, stations, lab goals ============ */
+Object.assign(T.en, {
+ world:'Port Force', worldSub:'Alexandria port · Unit 1',
+ introH:'The port\'s crane computer just crashed.', introP:'Ships are stuck, crates are piling up, and Vecto needs a force engineer tonight. That\'s you. Fix the port one station at a time, and every station teaches you a lesson from the book.', introGo:'I\'m in',
+ ST:['The Harbour','The Crane Yard','The Drone Deck','The Café Sign'],
+ STORY:[
+  'A cargo ship is stuck at the dock. Two tugboats are tied to it. You choose the angle between their ropes, and the ship goes where the forces send it.',
+  'Crates everywhere. The crane pulls with 100 N, always. Your job: decide how much of that pull lifts and how much drags.',
+  'The delivery drone is caught between two cables. One pulls east, one pulls north. Give it a thruster that makes it hover dead still.',
+  'The port café ordered a big new sign. It hangs from two strings. Spread them wide so it looks good, but each string snaps above 10 N.'
+ ],
+ lesson:n=>`Book lesson ${n}`, letsGo:'Start the job', stationN:n=>`Station ${n}`,
+ friction:'Friction Hill', frictionSub:'Lessons 1-5 and 1-6 · coming soon', soon:'Soon',
+ dragHint:'Drag the yellow handle, or use the slider', goalN:(k,n)=>`Goal ${k} of ${n}`, nextGoal:'Next goal', labDone:'Job done', tryMore:'Not yet. Keep adjusting.',
+ hintPre:'Hint: ', notesH:'Field notes', notesP:'What you just did, in the book\'s words. Swipe.', gotIt:'Got it, test me', checkTag:'Exam check',
+ dailyH:'Daily puzzle', dailyP:'New numbers every day. Keep your streak alive.', dailyDone:'Done for today. New puzzle tomorrow', dailyGo:'Play today\'s puzzle', dailyWin:'Daily puzzle solved. See you tomorrow',
+ checks:(a,b)=>`${a}/${b} exam checks`,
+ LAB:{
+  tug:{name:'Two tugs, one ship', ctl:['Angle between the ropes θ'], goals:[
+   {ask:'The dock needs exactly 50 N to free the ship. Set the angle between the ropes.', hint:'Try a right angle.', win:'Right angle: R = √(30² + 40²) = 50 N. Pythagoras, but in a harbour.'},
+   {ask:'Storm coming. Get the BIGGEST pull you possibly can.', hint:'Point both ropes the same way.', win:'Same direction: R = F₁ + F₂ = 70 N. It can never be bigger than this.'},
+   {ask:'Now the opposite: make the two tugs fight each other. What\'s left?', hint:'Open the angle all the way.', win:'Opposite: R = F₂ − F₁ = 10 N. The smallest it can ever be.'}]},
+  crane:{name:'One rope, two jobs', ctl:['Rope angle θ'], goals:[
+   {ask:'The crate lifts only with exactly 50 N going UP. Find the rope angle.', hint:'sin of which angle is ½?', win:'F sin θ = 100 sin 30° = 50 N. The rest slides it sideways.'},
+   {ask:'Now slide it: the sideways part must be exactly 50 N.', hint:'cos of which angle is ½?', win:'F cos θ = 100 cos 60° = 50 N. Same rope, different job.'},
+   {ask:'Make the sideways part disappear completely.', hint:'Straight up.', win:'At 90°, F cos 90° = 0. All 100 N goes up.'}]},
+  ramp:{name:'The slope', ctl:['Slope angle θ'], goals:[
+   {ask:'This rope snaps above 20 N. Make the slope as STEEP as you can without snapping it.', hint:'W sin θ = 20, and W = 40.', win:'W sin θ = 40 × sin 30° = 20 N. One click steeper and it snaps.'}]},
+  drone:{name:'Hover', ctl:['Your thruster: x part','Your thruster: y part'], goals:[
+   {ask:'The drone drifts. First kill the sideways drift: make ΣX = 0.', hint:'The cable pulls 6 N east. Push 6 N west.', win:'ΣX = 6 + (−6) = 0. No more sideways drift.'},
+   {ask:'Now make it hover dead still: ΣX = 0 and ΣY = 0.', hint:'The other cable pulls 8 N north.', win:'Hover! Your thruster is √(6² + 8²) = 10 N, exactly opposite the two cables. Resolve, add, cancel.'}]},
+  sign:{name:'Hang the sign', ctl:['String angle from vertical φ'], word:'CAFÉ', tri:'triangle of forces', goals:[
+   {ask:'First hang it simply: both strings straight up. How much does each one hold?', hint:'Drag the handle all the way in.', win:'Straight up, each string holds half the weight: T = 5 N.'},
+   {ask:'The café wants the strings spread as WIDE as possible. They snap above 10 N.', hint:'Watch T as you spread them. Stop just before it passes 10.', win:'At 60°, all three angles between the forces are 120°. Lami: the three forces are equal, T = W = 10 N. See the triangle close?'}]},
+  daily:{name:'Daily puzzle', ctl:['Angle between the forces θ'], goals:[
+   {ask:'', hint:'Try 60°, 90° and 120°.', win:'Solved.'}]}
+ },
+ dailyAsk:(p)=>`Two forces, ${p.F1} N and ${p.F2} N. Set the angle so the resultant is ${fmt(p.R)} N.`
+});
+Object.assign(T.ar, {
+ world:'ميناء القوى', worldSub:'ميناء إسكندرية · الوحدة الأولى',
+ introH:'كمبيوتر أوناش الميناء لسه واقع.', introP:'المراكب واقفة والصناديق متكومة، وفيكتو محتاج مهندس قوى الليلة دي. وده انت. صلّح الميناء محطة محطة، وكل محطة بتعلّمك درس من الكتاب.', introGo:'أنا معاك',
+ ST:['الرصيف','ساحة الونش','سطح الدرون','يافطة الكافيه'],
+ STORY:[
+  'مركب شحن واقفة على الرصيف. فيه قاطرتين مربوطين فيها. انت اللي بتحدد الزاوية بين الحبلين، والمركب هتروح مطرح ما القوى تبعتها.',
+  'صناديق في كل حتة. الونش بيشد بـ 100 نيوتن دايمًا. شغلتك تحدد قد إيه من الشدة دي بيرفع وقد إيه بيسحب.',
+  'درون التوصيل متعلق بين حبلين. واحد بيشد شرق وواحد بيشد شمال. ادّيله موتور يخليه واقف في الهوا من غير ما يتحرك.',
+  'كافيه الميناء طالب يافطة جديدة كبيرة متعلقة بخيطين. وسّعهم علشان شكلها يبقى حلو، بس كل خيط بيتقطع لو الشد عدّى 10 نيوتن.'
+ ],
+ lesson:n=>`درس ${n} في الكتاب`, letsGo:'يلا نشتغل', stationN:n=>`محطة ${n}`,
+ friction:'تل الاحتكاك', frictionSub:'الدرسين ١-٥ و١-٦ · قريب', soon:'قريب',
+ dragHint:'اسحب الدايرة الصفرا، أو استخدم الشريط', goalN:(k,n)=>`هدف ${k} من ${n}`, nextGoal:'الهدف اللي بعده', labDone:'الشغلانة خلصت', tryMore:'لسه. كمّل ظبط.',
+ hintPre:'تلميح: ', notesH:'كشكول الميدان', notesP:'اللي انت لسه عامله، بكلام الكتاب. اسحب.', gotIt:'فهمت، امتحنّي', checkTag:'سؤال امتحان',
+ dailyH:'لغز النهارده', dailyP:'أرقام جديدة كل يوم. خلّي الستريك شغال.', dailyDone:'خلّصت لغز النهارده. لغز جديد بكرة', dailyGo:'العب لغز النهارده', dailyWin:'حلّيت لغز النهارده. نشوفك بكرة',
+ checks:(a,b)=>`${a}/${b} أسئلة امتحان`,
+ LAB:{
+  tug:{name:'قاطرتين ومركب', ctl:['الزاوية بين الحبلين θ'], goals:[
+   {ask:'الرصيف محتاج محصلة 50 نيوتن بالظبط علشان المركب تتحرك. ظبّط الزاوية بين الحبلين.', hint:'جرّب زاوية قائمة.', win:'زاوية قائمة: $R = √(30² + 40²) = 50$ نيوتن. فيثاغورث بس في الميناء.'},
+   {ask:'العاصفة جاية. طلّع أكبر محصلة ممكنة.', hint:'خلّي الحبلين في نفس الاتجاه.', win:'نفس الاتجاه: $R = F₁ + F₂ = 70$ نيوتن. أكبر من كده مستحيل.'},
+   {ask:'دلوقتي العكس: خلّي القاطرتين يشدّوا ضد بعض. فاضل كام؟', hint:'افتح الزاوية لآخرها.', win:'عكس بعض: $R = F₂ − F₁ = 10$ نيوتن. أصغر محصلة ممكنة.'}]},
+  crane:{name:'حبل واحد وشغلتين', ctl:['زاوية الحبل θ'], goals:[
+   {ask:'الصندوق مش هيترفع غير بـ 50 نيوتن بالظبط لفوق. لاقي زاوية الحبل.', hint:'جا أنهي زاوية = ½؟', win:'$F sin θ = 100 sin 30° = 50$ نيوتن. والباقي بيسحبه على الجنب.'},
+   {ask:'دلوقتي اسحبه: المركبة الأفقية لازم تبقى 50 نيوتن بالظبط.', hint:'جتا أنهي زاوية = ½؟', win:'$F cos θ = 100 cos 60° = 50$ نيوتن. نفس الحبل، شغلانة تانية.'},
+   {ask:'خلّي المركبة الأفقية تختفي خالص.', hint:'لفوق على طول.', win:'عند $90°$: $F cos 90° = 0$. الـ 100 نيوتن كلهم لفوق.'}]},
+  ramp:{name:'المستوى المائل', ctl:['زاوية ميل المستوى θ'], goals:[
+   {ask:'الحبل ده بيتقطع لو الشد عدّى 20 نيوتن. خلّي الميل أكبر ما يمكن من غير ما يتقطع.', hint:'$W sin θ = 20$ و$W = 40$', win:'$W sin θ = 40 × sin 30° = 20$ نيوتن. درجة كمان ويتقطع.'}]},
+  drone:{name:'وقّفه في الهوا', ctl:['موتورك: المركبة السينية','موتورك: المركبة الصادية'], goals:[
+   {ask:'الدرون بيزحف. الأول وقّف الزحف على الجنب: خلّي $ΣX = 0$.', hint:'الحبل بيشد 6 نيوتن شرق. ادفع 6 نيوتن غرب.', win:'$ΣX = 6 + (−6) = 0$. خلاص مفيش زحف على الجنب.'},
+   {ask:'دلوقتي خلّيه واقف تمامًا: $ΣX = 0$ و$ΣY = 0$.', hint:'الحبل التاني بيشد 8 نيوتن شمال.', win:'وقف! موتورك = $√(6² + 8²) = 10$ نيوتن، عكس الحبلين بالظبط. حلّل، اجمع، الغي.'}]},
+  sign:{name:'علّق اليافطة', ctl:['زاوية الخيط مع الرأسي φ'], word:'قهوة', tri:'مثلث القوى', goals:[
+   {ask:'الأول علّقها عادي: الخيطين رأسي. كل خيط شايل كام؟', hint:'اسحب الدايرة لجوه على الآخر.', win:'رأسي: كل خيط شايل نص الوزن، $T = 5$ نيوتن.'},
+   {ask:'الكافيه عايز الخيطين واسعين على قد ما نقدر. كل خيط بيتقطع لو الشد عدّى 10 نيوتن.', hint:'بص على الشد وانت بتوسّع. اقف قبل ما يعدّي 10.', win:'عند $60°$ الزوايا التلاتة بين القوى كلها $120°$. قاعدة لامي: التلات قوى متساوية، $T = W = 10$ نيوتن. شايف المثلث قفل؟'}]},
+  daily:{name:'لغز النهارده', ctl:['الزاوية بين القوتين θ'], goals:[
+   {ask:'', hint:'جرّب $60°$ و$90°$ و$120°$.', win:'اتحل.'}]}
+ },
+ dailyAsk:(p)=>`قوتين، ${p.F1} و${p.F2} نيوتن. ظبّط الزاوية بينهم علشان المحصلة تبقى $${fmt(p.R)}$ نيوتن.`
+});
+Object.assign(T.en, {heroP:'Fix the port one station at a time. Every station is a lesson from your book, learned by doing.', ctaCont:n=>`Continue: ${n}`, ctaStart:'Start Station 1', ctaAgain:'Replay a station'});
+Object.assign(T.ar, {heroP:'صلّح الميناء محطة محطة. كل محطة درس من كتابك، بتتعلمه وانت بتجرّب بإيدك.', ctaCont:n=>`كمّل: ${n}`, ctaStart:'ابدأ المحطة الأولى', ctaAgain:'العب محطة تاني'});
 /* ============ Icons & mascot ============ */
 const I = {
  bolt:'<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"/></svg>',
@@ -637,24 +924,6 @@ function mascot(mood, cls, style){
 }
 const starsHtml = (n, cls) => `<div class="${cls||'stars'}">${[0,1,2].map(i=>I.star.replace('class="i"', `class="i ${i<n?'':'off'}"`)).join('')}</div>`;
 
-/* ============ Screens ============ */
-const app = document.getElementById('app');
-const unlocked = i => i===0 || !!S.done[MISSIONS_()[i-1].id];
-const nextIdx = () => { const i = MISSIONS_().findIndex(m=>!S.done[m.id]); return i<0 ? 0 : i; };
-const allDone = () => MISSIONS_().every(m=>S.done[m.id]);
-
-function header(){
- const t = L();
- return `<header class="top">
-  <div class="logo">${mascot('idle','','width:34px;height:34px')}<span>${t.brand}</span></div>
-  <div class="pills">
-   <button class="pill langb" data-act="lang" aria-label="${t.langAria}" lang="${S.lang==='ar'?'en':'ar'}">${t.langBtn}</button>
-   <div class="pill" title="${t.streakT}"><span class="fl">${I.flame}</span>${num(liveStreak())}</div>
-   <div class="pill" title="${t.ptsT}"><span class="bo">${I.bolt}</span>${num(S.xp)}</div>
-   <button class="pill snd" data-act="sound" aria-label="${S.sound?t.mute:t.soundOn}">${S.sound?I.on:I.off}</button>
-  </div></header>`;
-}
-
 /* One interest form: explainer videos or the friction lessons. The student is asked for a number once only */
 function capForm(reason){
  const vid = reason==='video', t = L();
@@ -688,66 +957,6 @@ function u2card(){
  return capForm('u2');
 }
 
-function home(){
- const t = L(), M = MISSIONS_();
- const l = lvl(S.xp), p = Math.round((S.xp % PER_LVL)/PER_LVL*100);
- const ni = nextIdx();
- const started = Object.keys(S.done).length>0;
- const ctaLabel = allDone() ? t.ctaAgain : started ? t.ctaCont(M[ni].n) : t.ctaStart;
- const cards = M.map((m,i)=>{
-  const ok = unlocked(i), d = S.done[m.id];
-  const side = !ok ? `<span style="color:var(--muted)">${I.lock}</span>` : d ? starsHtml(d.stars) : `<span class="go">${I.go}</span>`;
-  return `<button class="box mcard ${!ok?'locked':''} ${ok&&!d&&i===ni?'next':''}" data-act="${ok?'intro':'locked'}" data-i="${i}">
-   <div class="mnum" style="background:${m.color};${i===0?'color:#fff':''}">${m.n}</div>
-   <div><h3>${m.title}</h3><small>${!ok?t.locked:d?t.doneS:m.topic+t.min5}</small></div>
-   ${side}</button>`;
- }).join('');
- const bots = BOT_PTS.map((b,k)=>[t.BOT[k], b[0], b[1]]);
- const me = [t.me, S.xp, '#FFD23F', true];
- const rows = [...bots, me].sort((a,b)=>b[1]-a[1]).map((r,i)=>`
-  <div class="row ${r[3]?'me':''}"><div class="rk">${num(i+1)}</div>
-   <div><span class="av" style="background:${r[2]}">${r[0][0]}</span><b>${r[0]}</b></div>
-   <div style="display:flex;align-items:center;gap:4px;font-weight:700"><span class="${r[3]?'':'bo'}">${I.bolt}</span>${num(r[1])}</div></div>`).join('');
- app.innerHTML = `${header()}
- <section class="box hero enter">
-  <div><span class="tag">${t.heroTag}</span><h1 class="disp">${t.heroH}</h1><p>${t.heroP}</p></div>
-  <div>${mascot('idle','bob')}</div>
-  <div class="lvl"><span>${t.lvl(num(l), lvlName(l))}</span><div class="bar"><i style="width:${p}%"></i></div></div>
-  <button class="btn b-yellow wide cta" data-act="intro" data-i="${allDone()?0:ni}">${I.play}${ctaLabel}</button>
- </section>
- ${allDone()?u2card():''}
- <h2 class="sec">${t.missions}</h2>
- <div class="mlist">${cards}</div>
- <h2 class="sec"><span style="color:var(--coral)">${I.trophy}</span>${t.board}</h2>
- <div class="box board">${rows}</div>
- <p class="note">${t.note}</p>`;
- scrollTo(0,0);
-}
-
-function intro(i){
- const t = L(), m = MISSIONS_()[i], cards = CONTENT[S.lang].E[m.id], n = cards.length;
- app.innerHTML = `<button class="back" data-act="home">${I.back}${t.back}</button>
- <div class="enter">
-  <span class="tag" style="margin:8px 0 4px">${t.mTag(m.n, m.topic)}</span>
-  <h1 class="disp" style="font-size:30px">${m.title}</h1>
-  <p style="color:var(--muted);margin-bottom:10px;font-size:14px">${t.swipe(num(n))}</p>
-  <div class="cards" id="cards" aria-label="${t.expA}">
-   ${cards.map((c,k)=>`<article class="ecard"><span class="cn">${t.ofN(num(k+1),num(n))}</span><h3>${c.h}</h3><div class="vis">${bidi(c.v(m.color))}</div><p>${c.p}</p></article>`).join('')}
-  </div>
-  <div class="dots" id="dots">${cards.map((_,k)=>`<button data-act="dot" data-i="${k}" class="${k?'':'on'}" aria-label="${t.cardA(num(k+1))}"><i></i></button>`).join('')}</div>
-  <div id="vslot">${vidSlot()}</div>
-  <div id="cap"></div>
-  <div class="facts"><span class="fact">${t.q5}</span><span class="fact">${t.m5}</span><span class="fact">${t.upTo(num(m.q.length*20+20))}</span></div>
-  <div class="dock"><button class="btn b-blue wide" data-act="start" data-i="${i}">${I.play}${t.ready}</button></div>
- </div>`;
- const tr = document.getElementById('cards');
- if(tr) tr.addEventListener('scroll', ()=>{
-  const f = tr.firstElementChild; if(!f) return;
-  const k = Math.min(n-1, Math.round(Math.abs(tr.scrollLeft)/(f.offsetWidth+12)));
-  document.querySelectorAll('#dots button').forEach((d,j)=>d.classList.toggle('on', j===k));
- }, {passive:true});
- scrollTo(0,0);
-}
 function showCap(){
  const c = document.getElementById('cap'), v = document.getElementById('vslot');
  if(c) c.innerHTML = capForm('video');
@@ -764,21 +973,278 @@ function addInterest(k){
  return true;
 }
 
-function start(i){
- run = {m:i, qi:0, ok:0, combo:0, best:0, gain:0, marks:[], lvlBefore:lvl(S.xp), replay:!!S.done[MISSIONS_()[i].id]};
- prepQ(); play();
+function rerenderU2(){
+ const old = document.querySelector('.next2:not(#capv)'); if(!old) return;
+ const tmp = document.createElement('div'); tmp.innerHTML = u2card().trim();
+ old.replaceWith(tmp.firstElementChild);
 }
+const toLatin = s => s.replace(/[٠-٩]/g, d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+function sendContact(){
+ const f = document.getElementById('cfield'), e = document.getElementById('cerr');
+ if(!f) return;
+ let v = toLatin((f.value||'').trim());
+ if(cmode==='phone'){
+  v = v.replace(/[\s\-()]/g,'').replace(/^\+?20(?=1)/,'0');
+  if(!/^01[0125]\d{8}$/.test(v)){ e.textContent = L().phoneErr; f.focus(); SFX.bad(); return; }
+ } else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ e.textContent = L().emailErr; f.focus(); SFX.bad(); return; }
+ const reason = (f.closest('[data-reason]')||{dataset:{}}).dataset.reason || 'u2';
+ S.contact = true; S.cval = {type:cmode, v}; S.interests[reason] = true; if(reason==='u2') S.u2 = 'yes'; save();
+ queue('reserve', {type:cmode, contact:v, from:reason});
+ SFX.win(); confetti(30);
+ if(reason==='video'){ closeCap(); toast(L().tVid); }
+ else { u2step = null; rerenderU2(); }
+}
+
+function toast(msg){
+ const old = document.querySelector('.toast'); if(old) old.remove();
+ const el = document.createElement('div'); el.className='toast'; el.textContent = msg;
+ document.body.appendChild(el); setTimeout(()=>el.remove(), 2200);
+}
+const focusField = () => setTimeout(()=>{ const f = document.getElementById('cfield'); if(f) f.focus(); }, 50);
+
+/* ============ Screens ============ */
+const app = document.getElementById('app');
+const unlocked = i => i===0 || !!S.done[MISSIONS_()[i-1].id];
+const nextIdx = () => { const i = MISSIONS_().findIndex(m=>!S.done[m.id]); return i<0 ? 0 : i; };
+const allDone = () => MISSIONS_().every(m=>S.done[m.id]);
+const LT = id => L().LAB[id];
+
+function header(){
+ const t = L();
+ return `<header class="top">
+  <div class="logo">${mascot('idle','','width:34px;height:34px')}<span>${t.brand}</span></div>
+  <div class="pills">
+   <button class="pill langb" data-act="lang" aria-label="${t.langAria}" lang="${S.lang==='ar'?'en':'ar'}">${t.langBtn}</button>
+   <div class="pill" title="${t.streakT}"><span class="fl">${I.flame}</span>${num(liveStreak())}</div>
+   <div class="pill" title="${t.ptsT}"><span class="bo">${I.bolt}</span>${num(S.xp)}</div>
+   <button class="pill snd" data-act="sound" aria-label="${S.sound?t.mute:t.soundOn}">${S.sound?I.on:I.off}</button>
+  </div></header>`;
+}
+const NODE_ICON = [
+ '<path d="M5 14h14l-2 4H7z M9 14V9h6l2 5" fill="currentColor"/>',
+ '<path d="M4 20h16M7 20V8l9-4v4M16 8v5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="13" y="13" width="6" height="5" rx="1" fill="currentColor"/>',
+ '<rect x="7" y="10" width="10" height="5" rx="2.5" fill="currentColor"/><path d="M3 8h6M15 8h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ '<path d="M5 3l7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/><rect x="5" y="11" width="14" height="8" rx="2" fill="currentColor"/>'
+];
+function home(){
+ const t = L(), M = MISSIONS_();
+ if(!S.seenIntro){ introScreen(); return; }
+ const l = lvl(S.xp), p = Math.round((S.xp % PER_LVL)/PER_LVL*100);
+ const ni = nextIdx(), started = Object.keys(S.done).length>0;
+ const ctaLabel = allDone() ? t.ctaAgain : started ? t.ctaCont(t.ST[ni]) : t.ctaStart;
+ const nodes = M.map((m,i)=>{
+  const ok = unlocked(i), d = S.done[m.id], cur = ok && !d && i===ni;
+  return `<button class="node ${i%2?'r':'l'} ${!ok?'locked':''} ${cur?'cur':''} ${d?'done':''}" data-act="${ok?'go':'locked'}" data-i="${i}">
+   <span class="nb" style="--c:${m.color}"><svg viewBox="0 0 24 24" class="ni">${ok?NODE_ICON[i]:''}</svg>${ok?'':I.lock}</span>
+   <span class="nl"><small>${t.stationN(num(i+1))} · ${m.n}</small><b>${t.ST[i]}</b><em>${d?starsHtml(d.stars):ok?m.topic:t.locked}</em></span></button>`;
+ }).join('') + `<button class="node ${M.length%2?'r':'l'} locked fric" data-act="fric"><span class="nb" style="--c:#9AA0B4">${I.lock}</span>
+   <span class="nl"><small>${t.stationN(num(5))}</small><b>${t.friction}</b><em>${t.frictionSub}</em></span></button>`;
+ const bots = BOT_PTS.map((b,k)=>[t.BOT[k], b[0], b[1]]);
+ const rows = [...bots, [t.me, S.xp, '#FFD23F', true]].sort((a,b)=>b[1]-a[1]).map((r,i)=>`
+  <div class="row ${r[3]?'me':''}"><div class="rk">${num(i+1)}</div>
+   <div><span class="av" style="background:${r[2]}">${r[0][0]}</span><b>${r[0]}</b></div>
+   <div style="display:flex;align-items:center;gap:4px;font-weight:700"><span class="${r[3]?'':'bo'}">${I.bolt}</span>${num(r[1])}</div></div>`).join('');
+ const dailyCard = S.done.m1 ? (S.daily===today()
+   ? `<section class="box daily done"><span class="tag">${t.dailyH}</span><p>${I.check}${t.dailyDone}</p></section>`
+   : `<button class="box daily" data-act="daily"><span class="tag">${t.dailyH}</span><b>${t.dailyGo}</b><p>${t.dailyP}</p><span class="go">${I.go}</span></button>`) : '';
+ app.innerHTML = `${header()}
+ <section class="box hero enter">
+  <div><span class="tag">${t.worldSub}</span><h1 class="disp">${t.world}</h1><p>${t.heroP}</p></div>
+  <div>${mascot('idle','bob')}</div>
+  <div class="lvl"><span>${t.lvl(num(l), lvlName(l))}</span><div class="bar"><i style="width:${p}%"></i></div></div>
+  <button class="btn b-yellow wide cta" data-act="go" data-i="${allDone()?0:ni}">${I.play}${ctaLabel}</button>
+ </section>
+ ${dailyCard}
+ ${allDone()?u2card():''}
+ <div class="map">${nodes}</div>
+ <div id="fricslot"></div>
+ <h2 class="sec"><span style="color:var(--coral)">${I.trophy}</span>${t.board}</h2>
+ <div class="box board">${rows}</div>
+ <p class="note">${t.note}</p>`;
+ scrollTo(0,0);
+}
+function introScreen(){
+ const t = L();
+ app.innerHTML = `${header()}
+ <section class="box intro enter">
+  <div class="introfig">${svgWrap(LAB.tug.draw({th:60}, LAB.tug.calc({th:60},{F1:30,F2:40}), {F1:30,F2:40}).replace(/<circle[^>]*class="hring"[^>]*\/><circle[^>]*class="hdl"[^>]*\/>/,''))}</div>
+  <span class="tag">${t.worldSub}</span>
+  <h1 class="disp">${t.world}</h1>
+  <h2 class="lead">${t.introH}</h2>
+  <p>${t.introP}</p>
+  <button class="btn b-yellow wide" data-act="intro">${I.play}${t.introGo}</button>
+ </section>`;
+ scrollTo(0,0);
+}
+const svgWrap = inner => `<svg class="labsvg" viewBox="${VB}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+
+/* ---------- a station = a list of steps ---------- */
+function startMission(i){
+ const m = MISSIONS_()[i];
+ run = {m:i, steps:JOURNEY[m.id], si:0, ok:0, nq:JOURNEY[m.id].filter(s=>s.k==='q').length, combo:0, best:0, gain:0, marks:{}, lvlBefore:lvl(S.xp), replay:!!S.done[m.id]};
+ renderStep();
+}
+function startDaily(){
+ const p = dailyParams();
+ run = {daily:true, steps:[{k:'lab', id:'daily'}], si:0, ok:0, nq:0, combo:0, best:0, gain:0, marks:{}, lvlBefore:lvl(S.xp), replay:false, p};
+ renderStep();
+}
+function nextStep(){ run.si++; if(run.si >= run.steps.length){ run.daily ? finishDaily() : finish(); } else renderStep(); }
+function renderStep(){
+ const st = run.steps[run.si];
+ if(st.k==='story') storyScreen();
+ else if(st.k==='lab') labStart(st.id);
+ else if(st.k==='notes') notesScreen();
+ else if(st.k==='q'){ prepQ(); play(); }
+ scrollTo(0,0);
+}
+function topbar(){
+ const dots = run.steps.map((s,i)=>`<i class="${run.marks[i]===true?'ok':run.marks[i]===false?'no':i<run.si?'ok':i===run.si?'now':''} k-${s.k}"></i>`).join('');
+ return `<div class="ptop"><button class="x" data-act="quit" aria-label="${L().exit}">${I.x}</button><div class="prog">${dots}</div>
+  <div class="combo">${run.combo>=2?I.flame+'×'+num(run.combo):''}</div></div>`;
+}
+function storyScreen(){
+ const t = L(), m = MISSIONS_()[run.m], first = run.steps.find(s=>s.k==='lab');
+ const def = LAB[first.id], v0 = def.init(), p0 = labParams(first.id);
+ const prev = def.draw(v0, def.calc(v0,p0), p0).replace(/<circle[^>]*class="hring"[^>]*\/><circle[^>]*class="hdl"[^>]*\/>/,'');
+ app.innerHTML = `${topbar()}
+ <section class="story enter">
+  <span class="tag">${t.stationN(num(run.m+1))} · ${t.lesson(m.n)}</span>
+  <h1 class="disp">${t.ST[run.m]}</h1>
+  <div class="scene still">${svgWrap(prev)}</div>
+  <div class="qhead">${mascot('idle','bob')}<div class="box bubble"><div class="qtext">${t.STORY[run.m]}</div></div></div>
+ </section>
+ <div class="dock"><button class="btn b-yellow wide" data-act="next">${I.play}${t.letsGo}</button></div>`;
+}
+function notesScreen(){
+ const t = L(), m = MISSIONS_()[run.m], cards = CONTENT[S.lang].E[m.id], n = cards.length;
+ app.innerHTML = `${topbar()}
+ <div class="enter">
+  <span class="tag" style="margin:4px 0">${t.lesson(m.n)} · ${m.topic}</span>
+  <h1 class="disp" style="font-size:28px">${t.notesH}</h1>
+  <p style="color:var(--muted);margin-bottom:10px;font-size:14px">${t.notesP}</p>
+  <div class="cards" id="cards" aria-label="${t.expA}">
+   ${cards.map((c,k)=>`<article class="ecard"><span class="cn">${t.ofN(num(k+1),num(n))}</span><h3>${c.h}</h3><div class="vis">${bidi(c.v(m.color))}</div><p>${c.p}</p></article>`).join('')}
+  </div>
+  <div class="dots" id="dots">${cards.map((_,k)=>`<button data-act="dot" data-i="${k}" class="${k?'':'on'}" aria-label="${t.cardA(num(k+1))}"><i></i></button>`).join('')}</div>
+  <div id="vslot">${vidSlot()}</div>
+  <div id="cap"></div>
+  <div class="dock"><button class="btn b-blue wide" data-act="next">${t.gotIt}${I.go}</button></div>
+ </div>`;
+ const tr = document.getElementById('cards');
+ if(tr) tr.addEventListener('scroll', ()=>{
+  const f = tr.firstElementChild; if(!f) return;
+  const k = Math.min(n-1, Math.round(Math.abs(tr.scrollLeft)/(f.offsetWidth+12)));
+  document.querySelectorAll('#dots button').forEach((d,j)=>d.classList.toggle('on', j===k));
+ }, {passive:true});
+}
+
+/* ---------- labs ---------- */
+LAB.daily = {...LAB.tug, init:()=>({th:45}), goals:[{ok:(v,c,p)=>Math.abs(c.R-p.R)<0.05}]};
+function labParams(id){
+ const t = L();
+ if(id==='daily') return run.p;
+ if(id==='tug') return {F1:30, F2:40};
+ if(id==='sign') return {word:t.LAB.sign.word, tri:t.LAB.sign.tri};
+ return {};
+}
+function labStart(id){
+ const def = LAB[id];
+ run.lab = {id, def, p:labParams(id), v:def.init(), gi:0, solved:false, tries:0, last:null};
+ labScreen();
+}
+function labCalc(){ const b = run.lab; return b.def.calc(b.v, b.p); }
+function labBubble(){
+ const t = L(), b = run.lab, tx = LT(b.id), g = tx.goals[b.gi], n = b.def.goals.length;
+ const ask = b.id==='daily' ? t.dailyAsk(b.p) : g.ask;
+ if(b.solved) return `<span class="tag good">${I.check}${t.goalN(num(b.gi+1),num(n))}</span><div class="qtext">${bidi(g.win)}</div>`;
+ return `<span class="tag">${t.goalN(num(b.gi+1),num(n))}</span><div class="qtext">${bidi(ask)}</div>${b.tries>=2?`<div class="hint">${t.hintPre}${bidi(g.hint)}</div>`:''}`;
+}
+function labDock(){
+ const t = L(), b = run.lab;
+ if(!b.solved) return `<p class="dh">${t.dragHint}</p>`;
+ const last = b.gi >= b.def.goals.length-1;
+ return `<button class="btn b-blue wide" data-act="lnext">${last?t.labDone:t.nextGoal}${I.go}</button>`;
+}
+function labScreen(){
+ const t = L(), b = run.lab, c = labCalc(), tx = LT(b.id);
+ app.innerHTML = `${topbar()}
+ <div class="qhead">${mascot(b.solved?'happy':'idle','')}<div class="box bubble" id="lbub">${labBubble()}</div></div>
+ <div class="scene" id="scene">${svgWrap(b.def.draw(b.v,c,b.p))}</div>
+ <div class="reads" id="reads">${labReads(c)}</div>
+ <div class="ctls">${b.def.ctl.map((k,j)=>`<label class="ctl"><span>${bidi(tx.ctl[j]||'')}<b id="cv${j}">${b.v[k.k]}${k.u}</b></span>
+   <input type="range" min="${k.min}" max="${k.max}" step="${k.step}" value="${b.v[k.k]}" data-k="${k.k}" data-j="${j}"></label>`).join('')}</div>
+ <div class="dock" id="ldock">${labDock()}</div>`;
+}
+function labReads(c){ return run.lab.def.read(run.lab.v,c,run.lab.p).map(([a,b])=>`<span class="rd"><i>${a}</i><b>${b}</b></span>`).join(''); }
+function labUpdate(){
+ const b = run.lab, c = labCalc();
+ const sc = document.getElementById('scene'); if(sc) sc.innerHTML = svgWrap(b.def.draw(b.v,c,b.p));
+ const rd = document.getElementById('reads'); if(rd) rd.innerHTML = labReads(c);
+ b.def.ctl.forEach((k,j)=>{ const el = document.querySelector(`input[data-j="${j}"]`); if(el && +el.value!==b.v[k.k]) el.value = b.v[k.k]; const cv = document.getElementById('cv'+j); if(cv) cv.textContent = b.v[k.k]+k.u; });
+}
+function labCheck(){
+ const b = run.lab; if(b.solved) return;
+ const key = JSON.stringify(b.v); if(key===b.last) return; b.last = key;
+ const c = labCalc();
+ if(b.def.goals[b.gi].ok(b.v,c,b.p)){
+  b.solved = true;
+  const g = b.id==='daily' ? 30 : (run.replay?5:15);
+  run.gain += g; run.labGain = g;
+  SFX.good(); confetti(18);
+  document.getElementById('lbub').innerHTML = labBubble();
+  document.querySelector('.qhead').insertAdjacentHTML('beforeend', `<div class="xpfly">+${num(g)}</div>`);
+  const mc = document.querySelector('.qhead svg.mascot'); if(mc) mc.outerHTML = mascot('happy','bob');
+  document.getElementById('ldock').innerHTML = labDock();
+ } else {
+  b.tries++;
+  if(b.tries===2){ document.getElementById('lbub').innerHTML = labBubble(); }
+ }
+}
+function labNext(){
+ const b = run.lab;
+ if(b.gi < b.def.goals.length-1){ b.gi++; b.solved=false; b.tries=0; b.last=JSON.stringify(b.v); SFX.tap(); labScreen(); }
+ else { SFX.tap(); nextStep(); }
+}
+/* drag on the scene */
+let dragging = false;
+function scenePoint(e){
+ const svg = document.querySelector('#scene svg'); if(!svg) return null;
+ const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+ const m = svg.getScreenCTM(); if(!m) return null;
+ return pt.matrixTransform(m.inverse());
+}
+function sceneMove(e){
+ const q = scenePoint(e); if(!q) return;
+ const b = run.lab, nv = b.def.drag(q.x, q.y, b.v, labCalc(), b.p);
+ const changed = Object.keys(nv).some(k=>nv[k]!==b.v[k]);
+ if(changed){ Object.assign(b.v, nv); labUpdate(); if(S.sound) tone([[300+Object.values(b.v)[0]*3,.03,'triangle']]); }
+}
+app.addEventListener('pointerdown', e=>{
+ const sc = e.target.closest('#scene'); if(!sc || !run || !run.lab || run.steps[run.si].k!=='lab') return;
+ dragging = true; try{ sc.setPointerCapture(e.pointerId); }catch(x){} sceneMove(e); e.preventDefault();
+});
+app.addEventListener('pointermove', e=>{ if(dragging) sceneMove(e); });
+const endDrag = ()=>{ if(dragging){ dragging = false; labCheck(); } };
+app.addEventListener('pointerup', endDrag); app.addEventListener('pointercancel', endDrag);
+app.addEventListener('input', e=>{
+ const el = e.target;
+ if(el && el.matches && el.matches('input[type=range][data-k]') && run && run.lab){ run.lab.v[el.dataset.k] = +el.value; labUpdate(); }
+ if(el && el.id==='cfield'){ const er = document.getElementById('cerr'); if(er) er.textContent=''; }
+});
+app.addEventListener('change', e=>{ const el = e.target; if(el && el.matches && el.matches('input[type=range][data-k]')) labCheck(); });
+
+/* ---------- exam-style checks ---------- */
+function curQ(){ return MISSIONS_()[run.m].q[run.steps[run.si].i]; }
 function prepQ(){
- const q = MISSIONS_()[run.m].q[run.qi];
- run.ans = false; run.right = null; run.pick = null; run.fast = false; run.t0 = Date.now();
+ const q = curQ();
+ run.ans = false; run.right = null; run.pick = null; run.fast = false; run.t0 = Date.now(); run.lab = null;
  if(q.t==='mc') run.order = shuffle([...q.o.keys()]);
  if(q.t==='order'){ run.order = shuffleNot(q.items.length); run.seq = []; }
  if(q.t==='match'){ run.order = shuffleNot(q.pairs.length); run.pairs = {}; run.sel = null; }
 }
-
 function play(){
- const t = L(), m = MISSIONS_()[run.m], q = m.q[run.qi];
- const prog = m.q.map((_,i)=>`<i class="${run.marks[i]===true?'ok':run.marks[i]===false?'no':i===run.qi?'now':''}"></i>`).join('');
+ const t = L(), m = MISSIONS_()[run.m], q = curQ();
  const mood = !run.ans ? 'idle' : run.right ? 'happy' : 'oops';
  let body = '';
  if(q.t==='mc'){
@@ -821,24 +1287,22 @@ function play(){
  }
  const needConfirm = (q.t==='order'||q.t==='match') && !run.ans;
  const ready = q.t==='order' ? run.seq.length===q.items.length : q.t==='match' ? Object.keys(run.pairs).length===q.pairs.length : false;
- const last = run.qi===m.q.length-1;
+ const last = run.si===run.steps.length-1;
  const dock = run.ans
   ? `<button class="btn b-blue wide" data-act="next">${last?t.seeScore:t.next}${I.go}</button>`
   : needConfirm ? `<button class="btn b-yellow wide" data-act="confirm" ${ready?'':'disabled'}>${ready?t.lockIn:t.finishFirst}</button>` : '';
- app.innerHTML = `<div class="ptop"><button class="x" data-act="quit" aria-label="${t.exit}">${I.x}</button><div class="prog">${prog}</div>
-  <div class="combo">${run.combo>=2?I.flame+'×'+num(run.combo):''}</div></div>
+ app.innerHTML = `${topbar()}
  <div class="qhead">${mascot(mood, run.ans&&!run.right?'shake':'')}
-  <div class="box bubble ${run.ans?'':'enter'}"><span class="tag">${t.TYPE[q.t]}</span><div class="qtext">${q.q}</div></div>
+  <div class="box bubble ${run.ans?'':'enter'}"><span class="tag">${t.checkTag} · ${t.TYPE[q.t]}</span><div class="qtext">${q.q}</div></div>
   ${run.ans&&run.right&&run.lastGain?`<div class="xpfly">+${num(run.lastGain)}</div>`:''}</div>
  ${q.fig?`<div class="qfig">${q.fig()}</div>`:''}
  ${body}${fb}
  ${dock?`<div class="dock">${dock}</div>`:''}`;
  if(run.ans){ const el = document.getElementById('fb'); if(el && el.scrollIntoView) el.scrollIntoView({block:'nearest', behavior: reduced?'auto':'smooth'}); }
 }
-
 function answer(right){
- const q = MISSIONS_()[run.m].q[run.qi];
- run.ans = true; run.right = right; run.marks[run.qi] = right; run.lastGain = 0;
+ const q = curQ();
+ run.ans = true; run.right = right; run.marks[run.si] = right; run.lastGain = 0;
  if(right){
   run.ok++; run.combo++; run.best = Math.max(run.best, run.combo);
   const limit = (q.t==='mc'||q.t==='tf') ? 15000 : 30000;
@@ -855,7 +1319,7 @@ function answer(right){
 }
 
 function finish(){
- const t = L(), M = MISSIONS_(), m = M[run.m], n = m.q.length;
+ const t = L(), M = MISSIONS_(), m = M[run.m], n = run.nq;
  const stars = run.ok===n ? 3 : run.ok>=n-1 ? 2 : 1;
  const prev = S.done[m.id];
  run.gain += prev ? 0 : 20;
@@ -870,6 +1334,7 @@ function finish(){
  const teaser = run.m===1 && !allDone() ? `<div class="teaser">${I.shield}<span>${t.teaser}</span></div>` : '';
  app.innerHTML = `<section class="box res enter">
   ${mascot(stars>=2?'happy':'idle','bob')}
+  <span class="tag">${t.stationN(num(run.m+1))} · ${t.ST[run.m]}</span>
   <h1 class="disp">${words}</h1>
   <p style="color:var(--muted);font-weight:600">${sub}</p>
   ${starsHtml(stars,'bigstars')}
@@ -882,66 +1347,56 @@ function finish(){
   ${newDay&&S.streak>1?`<p style="font-weight:700">${t.alive}</p>`:newDay?`<p style="font-weight:700">${t.day1}</p>`:''}
   ${teaser}
   <div class="stack">
-   ${nxt!==null?`<button class="btn b-yellow wide" data-act="intro" data-i="${nxt}">${I.play}${t.nextM}</button>`:''}
-   <button class="btn b-plain wide" data-act="start" data-i="${run.m}">${t.replay}</button>
+   ${nxt!==null?`<button class="btn b-yellow wide" data-act="go" data-i="${nxt}">${I.play}${t.stationN(num(nxt+1))}: ${t.ST[nxt]}</button>`:''}
+   <button class="btn b-plain wide" data-act="go" data-i="${run.m}">${t.replay}</button>
    <button class="btn b-plain wide" data-act="home">${t.home}</button>
   </div></section>
   ${nxt===null?u2card():''}`;
  scrollTo(0,0);
  SFX.win(); confetti(stars===3?36:22);
- const target = run.gain, el = document.getElementById('cnt'), t0 = performance.now();
+ countUp(run.gain);
+}
+function finishDaily(){
+ const t = L();
+ S.xp += run.gain; S.daily = today(); const newDay = bumpStreak(); save();
+ app.innerHTML = `<section class="box res enter">${mascot('happy','bob')}
+  <span class="tag">${t.dailyH}</span><h1 class="disp">${t.w3}</h1><p style="color:var(--muted);font-weight:600">${t.dailyWin}</p>
+  <div class="grid3"><div class="stat"><b style="color:var(--gold)">+<span id="cnt">${num(0)}</span></b><small>${t.points}</small></div>
+   <div class="stat"><b style="color:var(--coral)">${num(liveStreak())}</b><small>${t.streak}</small></div><div class="stat"><b>${num(lvl(S.xp))}</b><small>${lvlName(lvl(S.xp))}</small></div></div>
+  ${newDay&&S.streak>1?`<p style="font-weight:700">${t.alive}</p>`:''}
+  <div class="stack"><button class="btn b-yellow wide" data-act="home">${t.home}</button></div></section>`;
+ SFX.win(); confetti(30); countUp(run.gain);
+}
+function countUp(target){
+ const el = document.getElementById('cnt'), t0 = performance.now();
  const step = now => { const k = Math.min(1,(now-t0)/700); if(el) el.textContent = num(Math.round(target*k)); if(k<1) requestAnimationFrame(step); };
- if(reduced || !window.requestAnimationFrame) el.textContent = num(target); else requestAnimationFrame(step);
+ if(reduced || !window.requestAnimationFrame){ if(el) el.textContent = num(target); } else requestAnimationFrame(step);
 }
-
-function rerenderU2(){
- const old = document.querySelector('.next2:not(#capv)'); if(!old) return;
- const tmp = document.createElement('div'); tmp.innerHTML = u2card().trim();
- old.replaceWith(tmp.firstElementChild);
-}
-const toLatin = s => s.replace(/[٠-٩]/g, d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-function sendContact(){
- const f = document.getElementById('cfield'), e = document.getElementById('cerr');
- if(!f) return;
- let v = toLatin((f.value||'').trim());
- if(cmode==='phone'){
-  v = v.replace(/[\s\-()]/g,'').replace(/^\+?20(?=1)/,'0');
-  if(!/^01[0125]\d{8}$/.test(v)){ e.textContent = L().phoneErr; f.focus(); SFX.bad(); return; }
- } else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ e.textContent = L().emailErr; f.focus(); SFX.bad(); return; }
- const reason = (f.closest('[data-reason]')||{dataset:{}}).dataset.reason || 'u2';
- S.contact = true; S.cval = {type:cmode, v}; S.interests[reason] = true; if(reason==='u2') S.u2 = 'yes'; save();
- queue('reserve', {type:cmode, contact:v, from:reason});
- SFX.win(); confetti(30);
- if(reason==='video'){ closeCap(); toast(L().tVid); }
- else { u2step = null; rerenderU2(); }
-}
-
-function toast(msg){
- const old = document.querySelector('.toast'); if(old) old.remove();
- const el = document.createElement('div'); el.className='toast'; el.textContent = msg;
- document.body.appendChild(el); setTimeout(()=>el.remove(), 2200);
-}
-const focusField = () => setTimeout(()=>{ const f = document.getElementById('cfield'); if(f) f.focus(); }, 50);
 
 /* ============ Interaction ============ */
 app.addEventListener('click', e=>{
  const b = e.target.closest('[data-act]'); if(!b) return;
  const act = b.dataset.act, v = b.dataset.v, i = +b.dataset.i;
- const q = run ? MISSIONS_()[run.m].q[run.qi] : null;
+ const st = run && run.steps ? run.steps[run.si] : null;
+ const q = st && st.k==='q' ? curQ() : null;
  switch(act){
-  case 'home': SFX.tap(); home(); break;
+  case 'home': SFX.tap(); run = null; home(); break;
   case 'lang': SFX.tap(); S.lang = S.lang==='ar' ? 'en' : 'ar'; save(); applyLang(); home(); toast(L().tLang); break;
   case 'sound': S.sound = !S.sound; save(); SFX.tap(); b.innerHTML = S.sound?I.on:I.off; b.setAttribute('aria-label', S.sound?L().mute:L().soundOn); break;
   case 'locked': SFX.bad(); toast(L().tLocked); break;
-  case 'intro': SFX.tap(); intro(i); break;
+  case 'intro': SFX.win(); S.seenIntro = true; save(); home(); break;
+  case 'go': SFX.tap(); startMission(i); break;
+  case 'daily': SFX.tap(); startDaily(); break;
+  case 'fric': { SFX.tap(); const s = document.getElementById('fricslot'); if(s){ s.innerHTML = u2card(); s.scrollIntoView && s.scrollIntoView({block:'center', behavior: reduced?'auto':'smooth'}); } break; }
   case 'dot': { SFX.tap(); const tr = document.getElementById('cards'); const c = tr && tr.children[i]; if(c) tr.scrollTo({left: c.offsetLeft - tr.firstElementChild.offsetLeft, behavior: reduced?'auto':'smooth'}); break; }
   case 'vwant': SFX.tap();
    if(S.contact){ addInterest('video'); SFX.good(); closeCap(); toast(L().tList); }
    else { showCap(); focusField(); }
    break;
   case 'capclose': SFX.tap(); closeCap(); break;
-  case 'start': SFX.tap(); start(i); break;
-  case 'quit': home(); break;
+  case 'next': SFX.tap(); if(st && st.k==='q' && !run.ans) break; nextStep(); break;
+  case 'lnext': labNext(); break;
+  case 'quit': run = null; home(); break;
   case 'mc': if(!run.ans){ run.pick = +v; answer(+v===0); } break;
   case 'tf': if(!run.ans){ const val = v==='true'; run.pick = val; answer(val===q.a); } break;
   case 'ord': { if(run.ans) break; SFX.tap(); const n = +v, p = run.seq.indexOf(n); if(p>=0) run.seq.splice(p,1); else run.seq.push(n); play(); break; }
@@ -959,7 +1414,6 @@ app.addEventListener('click', e=>{
    if(q.t==='match') answer(q.pairs.every((_,k)=>run.pairs[k]===k));
    break;
   }
-  case 'next': SFX.tap(); if(run.qi < MISSIONS_()[run.m].q.length-1){ run.qi++; prepQ(); play(); scrollTo(0,0); } else finish(); break;
   case 'u2yes': SFX.tap();
    if(S.contact){ addInterest('u2'); SFX.win(); confetti(24); u2step=null; rerenderU2(); }
    else { if(S.u2!=='yes'){ S.u2='yes'; save(); queue('interest', {answer:'u2-yes'}); } u2step='form'; rerenderU2(); focusField(); }
@@ -970,7 +1424,6 @@ app.addEventListener('click', e=>{
  }
 });
 app.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target && e.target.id==='cfield'){ e.preventDefault(); sendContact(); } });
-app.addEventListener('input', e=>{ if(e.target && e.target.id==='cfield'){ const er = document.getElementById('cerr'); if(er) er.textContent=''; } });
 
 function boot(){
  S = load();
