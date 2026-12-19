@@ -293,6 +293,8 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .daily b{font-family:var(--display);font-weight:400;font-size:22px} .daily p{font-size:13.5px;display:flex;gap:6px;align-items:center}
 .daily .go{position:absolute;inset-inline-end:14px;top:50%;margin-top:-22px;background:#fff}
 .daily.done{background:var(--card);color:var(--ink)}
+.labsvg .cable{stroke:#6B7280;stroke-width:2;stroke-dasharray:2 3} .labsvg .trail{stroke:var(--muted);stroke-width:2.4;stroke-linecap:round;opacity:.6}
+.labsvg .inset{fill:var(--card);stroke:var(--edge);stroke-width:2;opacity:.9}
 </style>
 
 </head>
@@ -749,19 +751,19 @@ const LAB = {
   calc:v=>{ const X = 6+v.x, Y = 8+v.y; return {X, Y, R:Math.sqrt(X*X+Y*Y)}; },
   read:(v,c)=>[['ΣX',fmt(c.X)+' N'],['ΣY',fmt(c.Y)+' N'],['R',fmt(c.R)+' N']],
   draw:(v,c)=>{
-   const ox=160, oy=118, s=6, dx=clamp(c.X*2.4,-60,60), dy=clamp(-c.Y*2.4,-60,60);
-   let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><rect x="0" y="200" width="320" height="20" class="dock"/>`;
-   g += `<circle cx="${ox}" cy="${oy}" r="30" class="pad"/>${txt(ox, oy+46, '⌖', 'flab sm')}`;
-   g += `<g transform="translate(${dx.toFixed(1)} ${dy.toFixed(1)})">`;
-   g += arrow(ox,oy,ox+6*s,oy,COL.b,4) + arrow(ox,oy,ox,oy-8*s,COL.c,4);
-   if(v.x||v.y) g += arrow(ox,oy,ox+v.x*s,oy-v.y*s,COL.m,4);
-   g += `<g class="drone"><rect x="${ox-16}" y="${oy-6}" width="32" height="12" rx="6"/><line x1="${ox-24}" y1="${oy-10}" x2="${ox-8}" y2="${oy-10}"/><line x1="${ox+8}" y1="${oy-10}" x2="${ox+24}" y2="${oy-10}"/></g>`;
-   g += txt(ox+6*s+16, oy+5, '6', 'flab', `style="fill:${COL.b}"`) + txt(ox+12, oy-8*s-6, '8', 'flab', `style="fill:${COL.c}"`);
-   g += handle(ox+v.x*s, oy-v.y*s) + `</g>`;
-   if(c.R>0.4) g += `<g class="drift">${arrow(ox,oy,ox+dx*1.6,oy+dy*1.6,'ink',2.4)}</g>`;
+   const ox=150, oy=122, s=8, dx=clamp(c.X*3,-70,70), dy=clamp(-c.Y*3,-60,60), X0=ox+dx, Y0=oy+dy;
+   let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><rect x="0" y="0" width="320" height="8" class="ceil"/><rect x="310" y="0" width="10" height="220" class="ceil"/><rect x="0" y="204" width="320" height="16" class="dock"/>`;
+   g += `<circle cx="${ox}" cy="${oy}" r="24" class="pad"/>`;
+   g += `<line x1="${X0+18}" y1="${Y0}" x2="310" y2="${Y0}" class="cable"/><line x1="${X0}" y1="${Y0-8}" x2="${X0}" y2="8" class="cable"/>`;
+   if(c.R>0.4){ const ln=Math.hypot(dx,dy)||1, ux=-dx/ln, uy=-dy/ln; for(let k=0;k<3;k++){ const ox2=X0+ux*(24+k*4)+(-uy)*(k-1)*8, oy2=Y0+uy*(24+k*4)+(ux)*(k-1)*8; g += `<line x1="${ox2.toFixed(1)}" y1="${oy2.toFixed(1)}" x2="${(ox2+ux*14).toFixed(1)}" y2="${(oy2+uy*14).toFixed(1)}" class="trail"/>`; } }
+   g += arrow(X0,Y0,X0+6*s,Y0,COL.b,4.5) + arrow(X0,Y0,X0,Y0-8*s,COL.c,4.5);
+   if(v.x||v.y) g += arrow(X0,Y0,X0+v.x*s,Y0-v.y*s,COL.m,5);
+   g += `<g class="drone"><rect x="${X0-18}" y="${Y0-7}" width="36" height="14" rx="7"/><line x1="${X0-28}" y1="${Y0-12}" x2="${X0-10}" y2="${Y0-12}"/><line x1="${X0+10}" y1="${Y0-12}" x2="${X0+28}" y2="${Y0-12}"/></g>`;
+   g += txt(X0+6*s+10, Y0-10, '6 N', 'flab', `style="fill:${COL.b}"`) + txt(X0-22, Y0-8*s+4, '8 N', 'flab', `style="fill:${COL.c}"`);
+   g += handle(X0+v.x*s, Y0-v.y*s);
    return g;
   },
-  drag:(x,y,v,c)=>{ const dx=clamp(c.X*2.4,-60,60), dy=clamp(-c.Y*2.4,-60,60); return {x: clamp(Math.round((x-dx-160)/6),-10,10), y: clamp(Math.round((118+dy-y)/6),-10,10)}; },
+  drag:(x,y,v,c)=>{ const X0=150+clamp(c.X*3,-70,70), Y0=122+clamp(-c.Y*3,-60,60); return {x: clamp(Math.round((x-X0)/8),-10,10), y: clamp(Math.round((Y0-y)/8),-10,10)}; },
   goals:[{ok:(v,c)=>c.X===0},{ok:(v,c)=>c.X===0 && c.Y===0}]
  },
  /* 1-4 A café sign on two strings that snap above 10 N: Lami's rule and the triangle of forces */
@@ -780,13 +782,14 @@ const LAB = {
    const sg = `<line x1="${kx}" y1="${ky.toFixed(1)}" x2="${kx}" y2="${(ky+12).toFixed(1)}" class="rope"/><rect x="${kx-40}" y="${(ky+12).toFixed(1)}" width="80" height="34" rx="6" class="signb"/>${txt(kx, ky+35, p.word, 'flab signt')}`;
    g += snap ? `<g transform="rotate(18 ${kx} ${ky.toFixed(1)})">${sg}</g>` : sg;
    g += arrow(kx, ky+46, kx, ky+46+34, 'ink', 3.4) + txt(kx+26, ky+76, 'W', 'flab');
-   g += txt((a1+kx)/2-18, (18+ky)/2+4, fmt(c.T), 'flab', `style="fill:${snap?'#E5484D':COL.b}"`);
-   if(!snap) g += txt((a2+kx)/2+18, (18+ky)/2+4, fmt(c.T), 'flab', `style="fill:${COL.b}"`);
-   if(v.ph>0) g += arcAt(kx,ky,20,90,90+v.ph);
+   g += txt((a1+kx)/2-24, (18+ky)/2+4, fmt(c.T)+' N', 'flab', `style="fill:${snap?'#E5484D':COL.b}"`);
+   if(!snap) g += txt((a2+kx)/2+24, (18+ky)/2+4, fmt(c.T)+' N', 'flab', `style="fill:${COL.b}"`);
+   if(v.ph>0) g += arcAt(kx,ky,22,90,90+v.ph) + txt(kx-10, ky-28, 'φ', 'flab sm');
    // triangle of forces, head to tail
-   const S0=[262,64], k=3.4, p1=[S0[0], S0[1]+10*k], p2=[p1[0]+Math.sin(f)*c.T*k, p1[1]-Math.cos(f)*c.T*k], p3=[p2[0]-Math.sin(f)*c.T*k, p2[1]-Math.cos(f)*c.T*k];
-   if(!snap){ g += `<g class="tri">${arrow(S0[0],S0[1],p1[0],p1[1],'ink',2.4)}${arrow(p1[0],p1[1],p2[0],p2[1],COL.b,2.4)}${arrow(p2[0],p2[1],p3[0],p3[1],COL.b,2.4)}</g>`; }
-   g += txt(262, 200, p.tri, 'flab sm');
+   const S0=[260,76], k=5, p1=[S0[0], S0[1]+10*k], p2=[p1[0]+Math.sin(f)*c.T*k, p1[1]-Math.cos(f)*c.T*k], p3=[p2[0]-Math.sin(f)*c.T*k, p2[1]-Math.cos(f)*c.T*k];
+   g += `<rect x="222" y="38" width="92" height="150" rx="10" class="inset"/>` + txt(268, 58, p.tri, 'flab sm');
+   if(!snap){ g += `<g class="tri">${arrow(S0[0],S0[1],p1[0],p1[1],'ink',3)}${v.ph>0||true?arrow(p1[0],p1[1],p2[0]+(v.ph?0:6),p2[1],COL.b,3):''}${arrow(p2[0]+(v.ph?0:6),p2[1],p3[0]+(v.ph?0:6),p3[1],COL.b,3)}</g>`; g += txt(S0[0]-12, (S0[1]+p1[1])/2+4, 'W', 'flab sm'); }
+   else g += txt(268, 120, '✕', 'flab big', 'style="fill:#E5484D"');
    g += handle(a2, 18);
    return g;
   },
