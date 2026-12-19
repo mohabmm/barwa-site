@@ -720,7 +720,7 @@ const LAB = {
    g += txt((ox+f1[0])/2+6, oy+24, `F₁ = ${p.F1}`, 'flab', `style="fill:${COL.b}"`);
    const mx=(ox+f2[0])/2, my=(oy+f2[1])/2, ln=Math.hypot(f2[0]-ox,f2[1]-oy)||1, px=-(f2[1]-oy)/ln, py=(f2[0]-ox)/ln;
    g += txt(clamp(mx-px*22,28,292), clamp(my-py*22+5,14,192), `F₂ = ${p.F2}`, 'flab', `style="fill:${COL.c}"`);
-   if(c.R>0.5){ const rl=Math.hypot(rt[0]-ox,rt[1]-oy)||1; const back=(rt[0]-ox)<-8&&Math.abs(rt[1]-oy)<30; g += back ? txt(clamp(rt[0]+22,34,286), rt[1]-24, `R = ${fmt(c.R)}`, 'flab big') : txt(clamp(rt[0]+(rt[0]-ox)/rl*30,34,286), clamp(rt[1]+(rt[1]-oy)/rl*20+5,14,192), `R = ${fmt(c.R)}`, 'flab big'); }
+   if(c.R>0.5){ const rl=Math.hypot(rt[0]-ox,rt[1]-oy)||1; const back=(rt[0]-ox)<-8&&Math.abs(rt[1]-oy)<30; g += back ? txt(clamp(rt[0]-34,40,286), rt[1]-22, `R = ${fmt(c.R)}`, 'flab big') : txt(clamp(rt[0]+(rt[0]-ox)/rl*30,34,286), clamp(rt[1]+(rt[1]-oy)/rl*20+5,14,192), `R = ${fmt(c.R)}`, 'flab big'); }
    g += handle(f2[0], f2[1]);
    return g;
   },
