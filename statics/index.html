@@ -372,6 +372,10 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .wtabs button{min-height:40px;padding:4px 12px;border-radius:10px;border:2px solid var(--edge);background:var(--card2);font-weight:700;color:var(--ink)}
 .wtabs button.on{background:var(--yellow);color:#141622}
 .wcard .next2{margin-top:12px}
+.wwk{margin-inline-start:4px;color:#FFD23F}
+.wev{position:absolute;top:calc(84px + env(safe-area-inset-top));inset-inline-start:8px;max-width:60%;padding:5px 11px;border-radius:12px;border:2.5px solid #141622;box-shadow:2px 2px 0 #141622;color:#fff;font-weight:800;font-size:13px;line-height:1.35;text-align:start;pointer-events:auto}
+.wkt{display:inline-block;color:#fff;border-radius:8px;padding:1px 8px;font-weight:800;font-size:12.5px;background:#FF2E63;border:2px solid #141622}
+.wbd{font-size:22px;letter-spacing:4px}
 </style>
 
 </head>
@@ -906,7 +910,8 @@ const WTX = {
      ], bye:'May God bless you! Take one lantern on the house 🌙', sticker:'🏮', stName:'Lantern' }
   },
   guard:['Closed for filming, finish with Uncle Hassan first 😅','Hold on, Eng. Sara first','Coach Moody first, then you pass','Hajj Fathy first, then the ferry'],
-  scn:{F1:'F₁', F2:'F₂', you:'You', flag:'Flag', line:'Line'}
+  scn:{F1:'F₁', F2:'F₂', you:'You', flag:'Flag', line:'Line'},
+  weekPts:n=>`+${n} this week`, badges:'Weekly badges'
  },
  ar:{
   title:'فيزيا في الشارع · الاستاتيكا', brand:'فيزيا في الشارع',
@@ -962,7 +967,8 @@ const WTX = {
      ], bye:'ربنا يكرمك! خد فانوس هدية من المحل 🌙', sticker:'🏮', stName:'فانوس' }
   },
   guard:['مقفول للتصوير، خلّص مع عم حسن الأول 😅','استنى، م. سارة الأول','كابتن مودي الأول وبعدين تعدّي','الحاج فتحي الأول وبعدين المعدية'],
-  scn:{F1:'F₁', F2:'F₂', you:'إنت', flag:'العلم', line:'الخط'}
+  scn:{F1:'F₁', F2:'F₂', you:'إنت', flag:'العلم', line:'الخط'},
+  weekPts:n=>`+${n} الأسبوع ده`, badges:'ستيكرز الأسابيع'
  }
 };
 const WT = () => WTX[S.lang];
@@ -1188,6 +1194,7 @@ function tick(now){
    if(d<42 && i<=k && nearNpc!==q.id){ nearNpc = q.id; P.tx = P.ty = null; openQuest(i); }
    if(d>90 && nearNpc===q.id) nearNpc = null;
   });
+  if(WEEK){ const dw = Math.hypot(P.x-WSPOT.x, P.y-WSPOT.y); if(dw<40 && nearNpc!=='wk'){ nearNpc='wk'; P.tx=P.ty=null; openWeek(); } if(dw>90 && nearNpc==='wk') nearNpc=null; }
   const df = Math.hypot(P.x-FERRY.x, P.y-FERRY.y);
   if(df<42 && nearNpc!=='ferry'){ nearNpc='ferry'; P.tx=P.ty=null; openFerry(); }
   if(df>90 && nearNpc==='ferry') nearNpc=null;
@@ -1234,6 +1241,7 @@ function draw(t,now){
  if(vis(380)) for(let r=0;r<3;r++){ const yy = 300+r*80; c.strokeStyle='rgba(80,60,40,.5)'; c.lineWidth=1; c.beginPath(); c.moveTo(310,yy); for(let x=310;x<=750;x+=44) c.quadraticCurveTo(x+22,yy+14,x+44,yy); c.stroke();
   for(let x=332;x<750;x+=44){ const on = S.done.m4 || allMode(); const cc = ['#FFD23F','#FF6A4B','#22C77F','#2E5BFF','#B06CFF'][((x/44)|0)%5]; c.fillStyle = on ? cc : 'rgba(120,110,100,.6)';
    if(on){ c.globalAlpha = .55+.45*Math.sin(t*3+x); c.shadowColor=cc; c.shadowBlur=12; } c.beginPath(); c.arc(x,yy+7,4,0,7); c.fill(); c.globalAlpha=1; c.shadowBlur=0; } }
+ if(WEEK && vis(1320)) weekDecor(c,t);
  // people, sorted by depth
  const sprites = [];
  QUESTS.forEach((q,i)=>sprites.push({y:q.y, f:()=>person(c,q.x,q.y,1.12,LOOK[q.npc],t,false,q.x<300?1:-1, i===k)}));
@@ -1242,11 +1250,13 @@ function draw(t,now){
  QUESTS.forEach((q,i)=>{ if(i>=k) sprites.push({y:q.gate+2, f:()=>person(c,452,q.gate+2,1,LOOK.guard,t,false,1,false)}); });
  WALKERS.forEach(o=>{ if(vis(o.y)) sprites.push({y:o.y, f:()=>person(c,o.x,o.y,1,LOOK[o.lk],t+o.i,o.walk,o.face,false)}); });
  sprites.push({y:CAT.y, f:()=>cat(c,CAT,t)});
+ if(WEEK) sprites.push({y:WSPOT.y, f:()=>person(c,WSPOT.x,WSPOT.y,1.12,LOOK.week,t,false,-1,!weekDone())});
  sprites.push({y:P.y, f:()=>person(c,P.x,P.y,1.15,LOOK.you,t,P.walk,P.face,false)});
  sprites.sort((a,b)=>a.y-b.y).forEach(s=>s.f());
  // markers over quest people
  QUESTS.forEach((q,i)=>{ if(!vis(q.y)) return; const hy = q.y-52+Math.sin(t*4)*3;
   if(i===k) badge(c,q.x,hy,'!','#FFD23F','#141622'); else if(i<k && S.done[q.id]) badge(c,q.x,hy,'✓','#22C77F','#fff'); });
+ if(WEEK && vis(WSPOT.y)) badge(c,WSPOT.x,WSPOT.y-52+Math.sin(t*4+1)*3,weekDone()?'✓':'★',weekDone()?'#22C77F':WEEK.accent,'#fff');
  if(k>=4 && vis(FERRY.y)) badge(c,FERRY.x,FERRY.y-52+Math.sin(t*4)*3,'?','#B06CFF','#fff');
  if(tapMark && now-tapMark.t<700){ const a = (now-tapMark.t)/700; c.strokeStyle=`rgba(46,91,255,${1-a})`; c.lineWidth=3; c.beginPath(); c.ellipse(tapMark.x,tapMark.y,8+a*14,(8+a*14)*.45,0,0,7); c.stroke(); }
  // speech bubbles
@@ -1308,12 +1318,27 @@ function onTap(ex,ey){
  const hit = (o,r) => Math.hypot(o.x-x, o.y-15-y) < (r||24);
  const k = curK();
  for(let i=0;i<QUESTS.length;i++){ const q = QUESTS[i]; if(hit(q)){ if(i>k){ say(q, WT().lockedGate); return; } if(Math.hypot(P.x-q.x,P.y-q.y)<60){ nearNpc=q.id; openQuest(i); return; } walkTo(q.x+(q.x<300?28:-26), q.y+6); nearNpc=null; return; } }
+ if(WEEK && hit(WSPOT)){ if(Math.hypot(P.x-WSPOT.x,P.y-WSPOT.y)<60){ nearNpc='wk'; openWeek(); } else walkTo(WSPOT.x-28,WSPOT.y+6); return; }
  if(hit(FERRY)){ if(Math.hypot(P.x-FERRY.x,P.y-FERRY.y)<60){ nearNpc='ferry'; openFerry(); } else walkTo(FERRY.x+28,FERRY.y+6); return; }
- for(const o of WALKERS) if(hit(o)){ say(o, pick(WT().ambient)); SFX.tap(); return; }
+ for(const o of WALKERS) if(hit(o)){ say(o, pick(WEEK && weekTx().ambient && weekTx().ambient.length && Math.random()<.6 ? weekTx().ambient : WT().ambient)); SFX.tap(); return; }
  if(hit(CAT,18)){ say(CAT, WT().cat); SFX.tap(); return; }
  walkTo(x,y);
 }
 function walkTo(x,y){ P.tx = x; P.ty = y; tapMark = {x,y,t:performance.now()}; }
+
+function weekDecor(c,t){
+ const cols = [WEEK.accent,'#FFD23F','#22C77F','#2E5BFF','#FFFFFF'];
+ // bunting over the event corner
+ [[520,1268,660,1268],[520,1268,520,1380]].forEach(([x0,y0,x1,y1])=>{ c.strokeStyle='rgba(60,40,30,.55)'; c.lineWidth=1.2; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke();
+  const n = Math.round(Math.hypot(x1-x0,y1-y0)/14); for(let k=0;k<n;k++){ const x = x0+(x1-x0)*k/n, y = y0+(y1-y0)*k/n; c.fillStyle=cols[k%cols.length]; c.beginPath(); c.moveTo(x,y); c.lineTo(x+10,y); c.lineTo(x+5,y+10+Math.sin(t*3+k)*1.5); c.closePath(); c.fill(); } });
+ // balloons
+ [[612,1296],[628,1290],[602,1288]].forEach(([x,y],i)=>{ const yy = y+Math.sin(t*2+i)*3; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=1; c.beginPath(); c.moveTo(x,yy+9); c.lineTo(WSPOT.x+8,WSPOT.y-20); c.stroke(); c.fillStyle=cols[i]; c.beginPath(); c.ellipse(x,yy,7,9,0,0,7); c.fill(); c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.arc(x-2,yy-3,2,0,7); c.fill(); });
+ // banner over the corniche
+ const by = 1388; c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(210,by+4,64,20); c.fillStyle=WEEK.accent; c.fillRect(206,by-22,72,40); c.strokeStyle='#141622'; c.lineWidth=2; c.strokeRect(206,by-22,72,40);
+ c.save(); c.fillStyle='#fff'; c.font='800 10px "Readex Pro",system-ui'; c.textAlign='center'; c.direction = S.lang==='ar'?'rtl':'ltr';
+ const words = weekTx().name.split(' '), lines = []; let cur=''; words.forEach(w=>{ const tr = cur?cur+' '+w:w; if(c.measureText(tr).width>64 && cur){ lines.push(cur); cur=w; } else cur=tr; }); lines.push(cur);
+ lines.slice(0,3).forEach((l,i)=>c.fillText(l,242,by-8+i*12-(Math.min(3,lines.length)-1)*4)); c.restore();
+}
 
 /* ---------- Hands-on scenes: your forces change what happens ---------- */
 const D2R = Math.PI/180;
@@ -1341,10 +1366,11 @@ const SCN = {
  buoy:{p:{A:[6,0],B:[0,8],T:[0,10]}, v:{x:-2,y:-2}, ctl:[{k:'x',min:-10,max:10,step:1,lab:'X',u:' N'},{k:'y',min:-10,max:10,step:1,lab:'Y',u:' N'}], btn:'go'},
  buoy2:{p:{A:[6,0],B:[0,8],T:[0,0]}, v:{x:-6,y:2}, ctl:[{k:'x',min:-10,max:10,step:1,lab:'X',u:' N'},{k:'y',min:-10,max:10,step:1,lab:'Y',u:' N'}], btn:'go'},
  hang:{p:{W:10,lim:10,t:60}, v:{ph:45}, ctl:[{k:'ph',min:40,max:80,step:5,lab:'φ',u:'°'}], btn:'hang'},
+ hang2:{p:{W:20,lim:20,t:120}, v:{th:90}, ctl:[{k:'th',min:80,max:160,step:10,lab:'θ',u:'°'}], btn:'hang'},
  swing:{p:{W:10,t:10}, v:{P:4}, ctl:[{k:'P',min:0,max:20,step:1,lab:'P',u:' N'}], btn:'release'}
 };
-function judge(key,v){
- const s = SCN[key], p = s.p;
+function judge(key,v,pp){
+ const p = pp || SCN[key].p;
  if(key==='boat'||key==='boat2'){ const R = resolve2(p.F1,p.F2,v.th), T = resolve2(p.F1,p.F2,p.tTh), r = Math.hypot(R.x,R.y), tr = Math.hypot(T.x,T.y);
   return Math.hypot(R.x-T.x,R.y-T.y)<.5 ? 'win' : r<tr-.3 ? 'short' : r>tr+.3 ? 'long' : 'side'; }
  if(key==='cart'){ const fx = p.F*Math.cos(v.th*D2R); return Math.abs(fx-p.tFx)<.3 ? 'win' : fx<p.tFx ? 'short' : 'long'; }
@@ -1352,18 +1378,20 @@ function judge(key,v){
  if(key==='buoy'||key==='buoy2'){ const R = [p.A[0]+p.B[0]+v.x, p.A[1]+p.B[1]+v.y]; if(R[0]===p.T[0] && R[1]===p.T[1]) return 'win'; if(R[0]!==p.T[0]) return 'side'; return R[1]<p.T[1] ? 'short' : 'long'; }
  if(key==='hang') return v.ph===p.t ? 'win' : v.ph<p.t ? 'short' : 'long';
  if(key==='swing') return v.P===p.t ? 'win' : v.P<p.t ? 'short' : 'long';
+ if(key==='hang2') return v.th===p.t ? 'win' : v.th<p.t ? 'short' : 'long';
 }
-function readouts(key,v){
- const p = SCN[key].p;
+function readouts(key,v,pp){
+ const p = pp || SCN[key].p;
  if(key==='boat'||key==='boat2'){ const R = resolve2(p.F1,p.F2,v.th); return [['θ',v.th+'°'],['R',fmt1(Math.hypot(R.x,R.y))+' N']]; }
  if(key==='cart'){ const r = v.th*D2R; return [['θ',v.th+'°'],['F cos θ',fmt1(p.F*Math.cos(r))+' N'],['F sin θ',fmt1(p.F*Math.sin(r))+' N']]; }
  if(key==='ramp') return [['P',v.P+' N'],['W sin 30°','25 N']];
  if(key==='buoy'||key==='buoy2'){ const X = p.A[0]+p.B[0]+v.x, Y = p.A[1]+p.B[1]+v.y; return [['ΣX',X+' N'],['ΣY',Y+' N'],['R',fmt1(Math.hypot(X,Y))+' N']]; }
  if(key==='hang') return [['φ',v.ph+'°'],['T',fmt1(p.W/(2*Math.cos(v.ph*D2R)))+' N']];
  if(key==='swing') return [['P',v.P+' N'],['φ',fmt1(Math.atan2(v.P,p.W)/D2R)+'°'],['T',fmt1(Math.hypot(v.P,p.W))+' N']];
+ if(key==='hang2'){ const T = p.W/(2*Math.cos(v.th/2*D2R)); return [['θ',v.th+'°'],['T',fmt1(T)+' N'],['2T cos(θ/2)',fmt1(2*T*Math.cos(v.th/2*D2R))+' N']]; }
 }
-function drawScene(c,key,v,t,an){
- const p = SCN[key].p, k = an ? ease(Math.min(1,(performance.now()-an.t0)/1200)) : 0, res = an && an.res;
+function drawScene(c,key,v,t,an,pp){
+ const p = pp || SCN[key].p, k = an ? ease(Math.min(1,(performance.now()-an.t0)/1200)) : 0, res = an && an.res;
  c.clearRect(0,0,360,240);
  if(key==='boat'||key==='boat2'){
   water(c,t); const O = {x:165,y:196}, kk = 2;
@@ -1446,6 +1474,27 @@ function drawScene(c,key,v,t,an){
   person(c,36,236,1.05,LOOK.you,t,false,1,false);
   if(!an){ carrow(c,lx-60,ly,lx-14,ly,'#2E5BFF',3,'P = '+v.P); carrow(c,lx,ly+18,lx,ly+60,'#141622',3,'W = 10'); }
  }
+ if(key==='hang2'){
+  const g = c.createLinearGradient(0,0,0,240); g.addColorStop(0,'#BFE3FF'); g.addColorStop(1,'#FCE9D2'); c.fillStyle=g; c.fillRect(0,0,360,240);
+  [[0,'#E8B68E'],[316,'#F0C9A0']].forEach(([x,col])=>{ c.fillStyle=col; c.fillRect(x,0,44,240); c.fillStyle='rgba(60,40,30,.25)'; for(let y=60;y<240;y+=60){ c.fillRect(x+10,y,24,30); } });
+  c.fillStyle='#6B4A2A'; c.fillRect(36,44,28,6); c.fillRect(296,44,28,6); c.strokeStyle='#6B4A2A'; c.lineWidth=2; for(let k=0;k<4;k++){ c.beginPath(); c.moveTo(40+k*7,44); c.lineTo(40+k*7,28); c.moveTo(300+k*7,44); c.lineTo(300+k*7,28); c.stroke(); }
+  person(c,26,44,.9,LOOK.w2,t,false,1,true); person(c,334,44,.9,LOOK.w3,t,false,-1,true);
+  const ph = v.th/2*D2R, by0 = 44+128/Math.tan(ph), snap = res==='long';
+  const by = snap ? by0 + (226-by0)*Math.min(1,Math.max(0,(k-.35)/.65))**2 : by0, bx = 180;
+  c.strokeStyle='#5a3a1a'; c.lineWidth=2;
+  if(!(snap && k>.35)){ c.beginPath(); c.moveTo(52,44); c.lineTo(bx,by-14); c.lineTo(308,44); c.stroke(); }
+  else { c.beginPath(); c.moveTo(52,44); c.lineTo(90,70); c.moveTo(308,44); c.lineTo(270,70); c.stroke(); }
+  c.save(); c.translate(bx,by);
+  if(res==='win' && k>=1){ c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=2; for(let s2=-1;s2<=1;s2++){ c.beginPath(); c.moveTo(s2*6,-16); c.quadraticCurveTo(s2*6+4*Math.sin(t*4+s2),-26,s2*6,-36); c.stroke(); } }
+  c.fillStyle='#C68B46'; c.beginPath(); c.moveTo(-16,-12); c.lineTo(16,-12); c.lineTo(12,10); c.lineTo(-12,10); c.closePath(); c.fill();
+  c.strokeStyle='#8A5A26'; c.lineWidth=1.4; for(let yy=-8;yy<10;yy+=5){ c.beginPath(); c.moveTo(-15,yy); c.lineTo(15,yy); c.stroke(); }
+  c.strokeStyle='#8A5A26'; c.lineWidth=2; c.beginPath(); c.arc(0,-12,12,Math.PI,0); c.stroke();
+  c.fillStyle='rgba(255,255,255,.85)'; c.fillRect(-9,-18,5,7); c.fillRect(4,-18,5,7); c.fillStyle='#B5552B'; c.fillRect(-9,-14,5,3); c.fillRect(4,-14,5,3);
+  c.restore();
+  if(snap && k>=1){ c.fillStyle='rgba(181,85,43,.55)'; c.beginPath(); c.ellipse(bx,232,40,6,0,0,7); c.fill(); }
+  if(!an){ const T = p.W/(2*Math.cos(ph)), kk = 3.2, bad = T>p.lim+.01; carrow(c,bx,by-14,bx-Math.sin(ph)*T*kk,by-14-Math.cos(ph)*T*kk,bad?'#E8453C':'#2E5BFF',3,'T'); carrow(c,bx,by-14,bx+Math.sin(ph)*T*kk,by-14-Math.cos(ph)*T*kk,bad?'#E8453C':'#2E5BFF',3,'T'); carrow(c,bx,by+12,bx,by+40,'#141622',3,'W = '+p.W);
+   c.strokeStyle='rgba(20,22,34,.6)'; c.lineWidth=1.5; c.beginPath(); c.arc(bx,by-14,18,-Math.PI/2-ph,-Math.PI/2+ph); c.stroke(); c.fillStyle='#141622'; c.font='700 11px system-ui'; c.textAlign='center'; c.direction='ltr'; c.fillText('θ',bx,by-36); }
+ }
 }
 function fanoos(c,x,y,t,lit){
  c.save(); c.translate(x,y);
@@ -1463,6 +1512,54 @@ function dragScene(key,px,py,v){
  return null;
 }
 
+/* ---------- This week's street event: statics/weeks/YYYY-Www.json ---------- */
+let WEEK = null;
+const WSPOT = {x:585, y:1322};
+function isoWeek(d){ const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-day); const y0 = new Date(Date.UTC(t.getUTCFullYear(),0,1)); return t.getUTCFullYear()+'-W'+String(Math.ceil(((t-y0)/864e5+1)/7)).padStart(2,'0'); }
+const weekIds = () => [0,1,2,3].map(k=>isoWeek(new Date(Date.now()-k*7*864e5)));
+const safeCol = c => typeof c==='string' && /^#[0-9a-fA-F]{6}$/.test(c) ? c : null;
+function deepClean(o){ if(typeof o==='string') return o.replace(/[<>]/g,'').slice(0,600); if(Array.isArray(o)) return o.map(deepClean); if(o && typeof o==='object'){ const r = {}; for(const k in o) r[k] = deepClean(o[k]); return r; } return o; }
+function validWeek(w){
+ const okL = t => t && Array.isArray(t.hi) && Array.isArray(t.tasks) && Array.isArray(t.nour) && t.name && t.npc && t.bye;
+ return w && /^\d{4}-W\d{2}$/.test(w.id||'') && w.text && okL(w.text.en) && okL(w.text.ar) && Array.isArray(w.scenes) && w.scenes.length && w.scenes.every((x,i)=>SCN[x.type] && w.text.en.tasks[i] && w.text.ar.tasks[i]) && Array.isArray(w.quiz) && w.quiz.length && w.quiz.every(z=>(z.t==='mc'&&z.o&&z.o.en&&z.o.ar)||(z.t==='tf'&&typeof z.a==='boolean'));
+}
+async function loadWeek(){
+ const forced = S.test && (location.hash+location.search).match(/\bweek=(\d{4}-W\d{2})\b/);
+ for(const id of (forced ? [forced[1]] : weekIds())){
+  try{ const r = await fetch(`weeks/${id}.json`, {cache:'no-cache'}); if(!r || !r.ok) continue; const w = deepClean(await r.json()); if(validWeek(w) && w.id===id){ WEEK = w; break; } }catch(e){}
+ }
+ if(!WEEK) return;
+ if(!S.wk || S.wk.id!==WEEK.id){ S.wk = {id:WEEK.id, xp:0}; save(); }
+ const lk = WEEK.look||{};
+ LOOK.week = {body:safeCol(lk.body)||'#B06CFF', legs:safeCol(lk.legs)||'#1F2A44', skin:safeCol(lk.skin)||'#C98C60', hair:safeCol(lk.hair)||'#222222', hijab:safeCol(lk.hijab)||undefined, cap:safeCol(lk.cap)||'#FF2E63', style:['short','cap','pony','taqiyah'].includes(lk.style)?lk.style:'cap'};
+ if(!LOOK.week.hijab) delete LOOK.week.hijab;
+ WEEK.accent = safeCol(WEEK.accent)||'#FF2E63';
+ refreshHud();
+ if(S.seenStreet && S.weekSeen!==WEEK.id) setTimeout(()=>{ if(!sheetOpen) weekNews(); }, 700);
+}
+const weekTx = () => WEEK.text[S.lang];
+const weekDone = () => !!(WEEK && S.weeks && S.weeks[WEEK.id]);
+const WQ = () => ({id:'wk', npc:'week', x:WSPOT.x, y:WSPOT.y, scenes:WEEK.scenes.map(x=>x.type)});
+const qQ = () => QS.wk ? WQ() : QUESTS[QS.i];
+const qT = () => QS.wk ? weekTx() : WT().Q[QUESTS[QS.i].id];
+function qM(){
+ if(!QS.wk) return MISSIONS_()[QS.i];
+ const l = S.lang, t = weekTx();
+ return {n:t.lesson||'1-1', topic:t.topic||'', q:WEEK.quiz.map(z=>({t:z.t, q:z.q[l], o:z.o?z.o[l]:undefined, a:z.a, exp:z.exp[l]}))};
+}
+function sceneDef(q,ti){
+ if(!QS.wk) return SCN[q.scenes[ti]];
+ const sc = WEEK.scenes[ti], base = SCN[sc.type];
+ return {...base, p:{...base.p, ...(sc.p||{})}, v:{...base.v, ...(sc.v||{})}, ctl: base.ctl.map(c=>({...c, ...((sc.ctl||{})[c.k]||{})}))};
+}
+function openWeek(){ if(!WEEK) return; QS = {wk:true, i:-1, ti:0, line:0, qz:WEEK.quiz.map((_,j)=>j).slice(0,2), qi:0, ok:0}; SFX.tap(); questTalk(); }
+function weekNews(){
+ if(!WEEK) return; const t = weekTx(); S.weekSeen = WEEK.id; save();
+ openSheet(`<div class="wchat"><div class="wchatH">${portrait('nour')}<div><b>${npcName('nour')}</b><span class="wkt" style="background:${WEEK.accent}">${t.name}</span></div></div>
+  ${t.nour.map(m=>`<p class="msg">${bidi(m)}</p>`).join('')}</div>
+  <div class="wbtns"><button class="btn b-ghost" data-act="wclose">${WT().later}</button><button class="btn b-yellow" data-act="wkgo">${weekDone()?WT().close:WT().help}${I.go}</button></div>`,'chat');
+}
+
 /* ---------- Screens on top of the street ---------- */
 const BOOK_I = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 7h6"/></svg>';
 const FOL_I = '<svg class="i" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="4"/><path d="M1.5 21c.6-4.2 3.7-6.5 7.5-6.5s6.9 2.3 7.5 6.5z"/><circle cx="17.5" cy="7" r="3"/><path d="M17 13c3.2 0 5.3 1.9 5.8 5.5H19c-.3-2.2-1.2-4-2.7-5.4z"/></svg>';
@@ -1478,7 +1575,8 @@ function hud(){
    <button class="wpill" data-act="lang" aria-label="${L().langAria}">${L().langBtn}</button>
    <button class="wpill" data-act="sound" aria-label="${S.sound?L().mute:L().soundOn}">${S.sound?I.on:I.off}</button>
   </div></div>
-  <div class="wlv"><span>${t.LV[l]}</span><i style="--p:${l>=4?100:Math.round((S.xp-LVT[l])/(LVT[l+1]-LVT[l])*100)}%"></i></div>
+  <div class="wlv"><span>${t.LV[l]}</span><i style="--p:${l>=4?100:Math.round((S.xp-LVT[l])/(LVT[l+1]-LVT[l])*100)}%"></i>${WEEK && S.wk ? `<span class="wwk">${t.weekPts(num(S.wk.xp||0))}</span>` : ''}</div>
+  ${WEEK ? `<button class="wev" data-act="wknews" style="background:${WEEK.accent}">${weekDone()?'✓':'🔥'} ${weekTx().name}</button>` : ''}
   <div class="wobj" id="wobj"><span class="nav">${S.lang==='ar'?'ن':'N'}</span><p>${k>=4 && QUESTS.every(q=>S.done[q.id]) ? t.objDone : t.obj[Math.min(k,4)]}</p></div>`;
 }
 function world(){
@@ -1492,7 +1590,7 @@ function world(){
 }
 function refreshHud(){ const h = document.getElementById('whud'); if(h) h.innerHTML = hud(); }
 function addXP(n){
- const before = wlvl(S.xp); S.xp += n; save(); floatTxt(WT().plusF(num(n)));
+ const before = wlvl(S.xp); S.xp += n; if(S.wk && WEEK && S.wk.id===WEEK.id) S.wk.xp = (S.wk.xp||0)+n; save(); floatTxt(WT().plusF(num(n)));
  if(wlvl(S.xp)>before){ setTimeout(()=>{ floatTxt(WT().lvUp(WT().LV[wlvl(S.xp)]),'#22C77F'); SFX.combo(); }, 700); }
  refreshHud();
 }
@@ -1508,7 +1606,7 @@ function paintPortraits(root){
   g.fillStyle = {hasan:'#CFE6FF',sara:'#FFE1D6',moody:'#D6F5E4',fathy:'#FFF1C2',ferry:'#E5E0FF',nour:'#F3E1FF',guard:'#E3E8F2'}[c.dataset.who]||'#EEE'; g.beginPath(); g.arc(28,28,28,0,7); g.fill();
   g.save(); g.beginPath(); g.arc(28,28,28,0,7); g.clip(); person(g,28,74,1.55,LOOK[c.dataset.who]||LOOK.you,1,false,1,false); g.restore(); });
 }
-const npcName = who => WT().NPC[who];
+const npcName = who => who==='week' ? weekTx().npc : WT().NPC[who];
 function say2(who,html,extra){ return `<div class="wsay">${portrait(who)}<div><b>${npcName(who)}</b><p>${html}</p></div></div>${extra||''}`; }
 
 /* intro: Nour texts you */
@@ -1531,15 +1629,15 @@ function openQuest(i){
  SFX.tap(); questTalk();
 }
 function questTalk(){
- const q = QUESTS[QS.i], tx = WT().Q[q.id], last = QS.line>=tx.hi.length-1;
- openSheet(`<span class="tag">${L().ref(MISSIONS_()[QS.i].n)} · ${MISSIONS_()[QS.i].topic}</span>${say2(q.npc, bidi(tx.hi[QS.line]))}
+ const q = qQ(), tx = qT(), m = qM(), last = QS.line>=tx.hi.length-1;
+ openSheet(`${QS.wk?`<span class="tag wkt">${tx.name}</span> `:''}<span class="tag">${L().ref(m.n)} · ${m.topic}</span>${say2(q.npc, bidi(tx.hi[QS.line]))}
   <div class="wbtns">${last ? `<button class="btn b-ghost" data-act="wclose">${WT().later}</button><button class="btn b-yellow" data-act="wstart">${WT().help}${I.go}</button>` : `<button class="btn b-yellow wide" data-act="wline">${WT().cont}${I.go}</button>`}</div>`);
 }
 function startScene(){
- const q = QUESTS[QS.i], key = q.scenes[QS.ti], def = SCN[key];
+ const q = qQ(), key = q.scenes[QS.ti], def = sceneDef(q,QS.ti);
  const keep = SS && SS.key.startsWith('buoy') && key==='buoy2' ? {...SS.v} : null;
- SS = {key, v: keep || {...def.v}, an:null, fails:0, res:null};
- const tx = WT().Q[q.id].tasks[QS.ti], n = q.scenes.length;
+ SS = {key, p:def.p, def, v: keep || {...def.v}, an:null, fails:0, res:null};
+ const tx = qT().tasks[QS.ti], n = q.scenes.length;
  openSheet(`<div class="wtask">${portrait(q.npc)}<div><span class="tag">${WT().task(num(QS.ti+1),num(n))}</span><p id="sask">${bidi(tx.ask)}</p></div></div>
   <div class="scw"><canvas id="scv" width="720" height="480"></canvas></div>
   <div class="reads" id="sread"></div>
@@ -1551,7 +1649,7 @@ function startScene(){
  sc_.addEventListener('pointermove', e=>{ if(e.buttons) sceneDrag(e); });
  document.getElementById('sctl').addEventListener('input', e=>{ const j = +e.target.dataset.j; if(isNaN(j) || SS.an) return; SS.v[def.ctl[j].k] = +e.target.value; syncCtl(); });
  syncCtl();
- const loop = now => { if(!SS || !document.getElementById('scv')) return; g.setTransform(2,0,0,2,0,0); drawScene(g,SS.key,SS.v,(now-T0)/1000,SS.an); sceneRAF = requestAnimationFrame(loop); };
+ const loop = now => { if(!SS || !document.getElementById('scv')) return; g.setTransform(2,0,0,2,0,0); drawScene(g,SS.key,SS.v,(now-T0)/1000,SS.an,SS.p); sceneRAF = requestAnimationFrame(loop); };
  cancelAnimationFrame(sceneRAF); if(g) sceneRAF = requestAnimationFrame(loop);
 }
 function sceneDrag(e){
@@ -1560,18 +1658,18 @@ function sceneDrag(e){
  if(nv){ const ch = Object.keys(nv).some(k=>nv[k]!==SS.v[k]); Object.assign(SS.v,nv); if(ch){ syncCtl(); SFX.tap(); } }
 }
 function syncCtl(){
- const def = SCN[SS.key];
+ const def = SS.def || SCN[SS.key];
  def.ctl.forEach((c,j)=>{ const el = document.querySelector(`#sctl input[data-j="${j}"]`), b = document.getElementById('cv'+j); if(el && +el.value!==SS.v[c.k]) el.value = SS.v[c.k]; if(b) b.textContent = SS.v[c.k]+c.u; });
- const rd = document.getElementById('sread'); if(rd) rd.innerHTML = readouts(SS.key,SS.v).map(([a,b])=>`<span><i>${a}</i>${b}</span>`).join('');
+ const rd = document.getElementById('sread'); if(rd) rd.innerHTML = readouts(SS.key,SS.v,SS.p).map(([a,b])=>`<span><i>${a}</i>${b}</span>`).join('');
 }
 function sceneAct(){
  if(!SS || SS.an) return;
- const res = judge(SS.key, SS.v); SS.an = {t0:performance.now(), res}; SS.res = res; SFX.tap();
+ const res = judge(SS.key, SS.v, SS.p); SS.an = {t0:performance.now(), res}; SS.res = res; SFX.tap();
  document.querySelectorAll('#sctl input').forEach(x=>x.disabled = true);
  document.getElementById('sbtn').innerHTML = '';
  setTimeout(()=>{
   if(!SS) return;
-  const q = QUESTS[QS.i], tx = WT().Q[q.id].tasks[QS.ti];
+  const tx = qT().tasks[QS.ti];
   const box = document.getElementById('sres');
   if(res==='win'){ SFX.win(); confetti(22); addXP(60);
    box.innerHTML = `<div class="fb good"><h4>${I.check} ${pick(WT().right)}</h4><p>${bidi(tx.win)}</p></div>`;
@@ -1583,19 +1681,19 @@ function sceneAct(){
   const r = document.getElementById('sres'); if(r && r.scrollIntoView) r.scrollIntoView({block:'nearest', behavior: reduced?'auto':'smooth'});
  }, 1350);
 }
-function retry(){ SS.an = null; SS.res = null; document.getElementById('sres').innerHTML = ''; document.querySelectorAll('#sctl input').forEach(x=>x.disabled = false); document.getElementById('sbtn').innerHTML = `<button class="btn b-blue wide" data-act="wact">${WT()[SCN[SS.key].btn]}</button>`; SFX.tap(); }
+function retry(){ SS.an = null; SS.res = null; document.getElementById('sres').innerHTML = ''; document.querySelectorAll('#sctl input').forEach(x=>x.disabled = false); document.getElementById('sbtn').innerHTML = `<button class="btn b-blue wide" data-act="wact">${WT()[(SS.def||SCN[SS.key]).btn]}</button>`; SFX.tap(); }
 function afterTask(){
- const q = QUESTS[QS.i];
+ const q = qQ();
  if(QS.ti < q.scenes.length-1){ QS.ti++; startScene(); return; }
  cancelAnimationFrame(sceneRAF); QS.qi = 0; quiz();
 }
 function quiz(){
- const q = QUESTS[QS.i], m = MISSIONS_()[QS.i], qq = m.q[QS.qz[QS.qi]];
+ const m = qM(), qq = m.q[QS.qz[QS.qi]];
  QS.order = qq.t==='mc' ? shuffleNot(qq.o.length) : null; QS.ans = null;
  renderQuiz();
 }
 function renderQuiz(){
- const q = QUESTS[QS.i], m = MISSIONS_()[QS.i], qq = m.q[QS.qz[QS.qi]], t = WT(), a = QS.ans;
+ const q = qQ(), m = qM(), qq = m.q[QS.qz[QS.qi]], t = WT(), a = QS.ans;
  let opts;
  if(qq.t==='mc') opts = QS.order.map(j=>{ const cl = a===null ? '' : j===0 ? 'good' : j===a ? 'bad' : 'dim'; return `<button class="opt ${cl}" data-act="wq" data-v="${j}" ${a!==null?'disabled':''}><span>${bidi(qq.o[j])}</span></button>`; }).join('');
  else opts = [true,false].map(v=>{ const cl = a===null ? '' : v===qq.a ? 'good' : v===a ? 'bad' : 'dim'; return `<button class="opt ${cl}" data-act="wq" data-v="${v}" ${a!==null?'disabled':''}><span>${v?t.T:t.F}</span></button>`; }).join('');
@@ -1606,25 +1704,26 @@ function renderQuiz(){
   ${a!==null?`<div class="fb ${ok?'good':'bad'}"><h4>${ok?I.check:I.x} ${pick(ok?t.right:t.wrong)}</h4><p>${bidi(qq.exp)}</p></div><div class="wbtns"><button class="btn b-yellow wide" data-act="wqn">${t.cont}${I.go}</button></div>`:''}`);
 }
 function answerQ(v){
- const qq = MISSIONS_()[QS.i].q[QS.qz[QS.qi]]; if(QS.ans!==null) return;
+ const qq = qM().q[QS.qz[QS.qi]]; if(QS.ans!==null) return;
  QS.ans = qq.t==='mc' ? +v : v==='true';
  const ok = qq.t==='mc' ? QS.ans===0 : QS.ans===qq.a;
  if(ok){ QS.ok++; SFX.good(); addXP(40); } else SFX.bad();
  renderQuiz();
 }
 function finishQuest(){
- const q = QUESTS[QS.i], tx = WT().Q[q.id], first = !S.done[q.id];
- S.done[q.id] = {at:Date.now(), ok:QS.ok}; bumpStreak(); save();
+ const q = qQ(), first = QS.wk ? !(S.weeks||{})[WEEK.id] : !S.done[q.id];
+ if(QS.wk){ S.weeks = S.weeks||{}; S.weeks[WEEK.id] = {at:Date.now(), ok:QS.ok, badge:qT().badge}; } else S.done[q.id] = {at:Date.now(), ok:QS.ok}; bumpStreak(); save();
  const bonus = first ? 100 : 20; addXP(bonus); SFX.win(); confetti(40);
  QS.got = 120+QS.ok*40+bonus; QS.finished = first; rewardScreen();
 }
 function rewardScreen(){
- const q = QUESTS[QS.i], tx = WT().Q[q.id];
+ const q = qQ(), tx = qT();
  openSheet(`${say2(q.npc, bidi(tx.bye))}
   <div class="wpost"><div class="stk">${tx.sticker}</div><div><b>${WT().posted(num(QS.got))}</b><span>${WT().sticker}: ${tx.stName}</span></div></div>
-  <div class="wbtns"><button class="btn b-ghost" data-act="wnote" data-i="${QS.i}">${BOOK_I}${WT().notesBtn}</button><button class="btn b-yellow" data-act="wdone">${WT().cont}${I.go}</button></div>`);
+  <div class="wbtns">${QS.wk?'':`<button class="btn b-ghost" data-act="wnote" data-i="${QS.i}">${BOOK_I}${WT().notesBtn}</button>`}<button class="btn b-yellow" data-act="wdone">${WT().cont}${I.go}</button></div>`);
 }
 function questDone(){
+ if(QS && QS.wk){ QS = null; closeSheet(); return; }
  const i = QS.i, first = QS.finished; closeSheet();
  if(first && i<3){ const g = QUESTS[i].gate; gateAnim[i] = performance.now(); camTarget = {x:470, y:g}; camHold = performance.now()+1900; setTimeout(()=>{ floatTxt(WT().gateOpen,'#fff'); SFX.combo(); }, 500); }
  if(first && i===3) setTimeout(finale, 900);
@@ -1637,10 +1736,12 @@ function openFerry(){ SFX.tap(); openSheet(`<span class="tag">${WT().ferryH}</sp
 /* notebook */
 function notebook(i){
  const t = WT(), list = QUESTS.map((q,j)=>j).filter(j=>S.done[QUESTS[j].id] || allMode());
- if(!list.length){ openSheet(`<h2 class="disp wh">${t.notesH}</h2><p class="wsub">${t.notesEmpty}</p><div class="wbtns"><button class="btn b-ghost wide" data-act="wclose">${t.close}</button></div>`); return; }
+ const bd0 = Object.values(S.weeks||{}).map(x=>x.badge).filter(Boolean), bdl = bd0.length?`<p class="wsub">${t.badges}: <span class="wbd">${bd0.join(' ')}</span></p>`:'';
+ if(!list.length){ openSheet(`<h2 class="disp wh">${t.notesH}</h2>${bdl}<p class="wsub">${t.notesEmpty}</p><div class="wbtns"><button class="btn b-ghost wide" data-act="wclose">${t.close}</button></div>`); return; }
  if(i===undefined || !list.includes(i)) i = list[list.length-1];
  const m = MISSIONS_()[i], cards = CONTENT[S.lang].E[m.id], n = cards.length, st = WT().Q[m.id];
- openSheet(`<h2 class="disp wh">${t.notesH}</h2><p class="wsub">${t.notesSub}</p>
+ const bd = Object.values(S.weeks||{}).map(x=>x.badge).filter(Boolean);
+ openSheet(`<h2 class="disp wh">${t.notesH}</h2><p class="wsub">${t.notesSub}</p>${bd.length?`<p class="wsub">${t.badges}: <span class="wbd">${bd.join(' ')}</span></p>`:''}
   <div class="wtabs">${list.map(j=>`<button class="${j===i?'on':''}" data-act="wnt" data-i="${j}">${WT().Q[QUESTS[j].id].sticker} ${MISSIONS_()[j].n}</button>`).join('')}</div>
   <span class="tag">${L().ref(m.n)} · ${m.topic}</span>
   <div class="cards" id="cards">${cards.map((c,k)=>`<article class="ecard"><span class="cn">${L().ofN(num(k+1),num(n))}</span><h3>${c.h}</h3><div class="vis">${bidi(c.v(m.color))}</div><p>${c.p}</p></article>`).join('')}</div>
@@ -1659,7 +1760,7 @@ app.addEventListener('click', e=>{
   case 'lang': SFX.tap(); S.lang = S.lang==='ar' ? 'en' : 'ar'; save(); applyLang(); buildStatic(); closeSheet(); toast(WT().tLang); break;
   case 'sound': S.sound = !S.sound; save(); SFX.tap(); b.innerHTML = S.sound?I.on:I.off; b.setAttribute('aria-label', S.sound?L().mute:L().soundOn); break;
   case 'wintro': intro.next(); break;
-  case 'wintroskip': S.seenStreet = true; save(); closeSheet(); SFX.win(); camTarget = {x:QUESTS[0].x+60, y:QUESTS[0].y}; camHold = performance.now()+1500; break;
+  case 'wintroskip': S.seenStreet = true; save(); closeSheet(); SFX.win(); if(WEEK && S.weekSeen!==WEEK.id) setTimeout(weekNews, 1700); camTarget = {x:QUESTS[0].x+60, y:QUESTS[0].y}; camHold = performance.now()+1500; break;
   case 'wclose': SFX.tap(); closeSheet(); QS = null; break;
   case 'wline': SFX.tap(); QS.line++; questTalk(); break;
   case 'wstart': SFX.tap(); QS.ti = 0; startScene(); break;
@@ -1669,6 +1770,8 @@ app.addEventListener('click', e=>{
   case 'wq': answerQ(v); break;
   case 'wqn': SFX.tap(); if(QS.qi < QS.qz.length-1){ QS.qi++; quiz(); } else finishQuest(); break;
   case 'wdone': questDone(); break;
+  case 'wknews': SFX.tap(); weekNews(); break;
+  case 'wkgo': SFX.tap(); closeSheet(); if(!weekDone()){ camTarget = {x:WSPOT.x, y:WSPOT.y}; camHold = performance.now()+1400; walkTo(WSPOT.x-28, WSPOT.y+6); nearNpc = null; } break;
   case 'wnote': SFX.tap(); notebook(isNaN(i)?undefined:i); break;
   case 'wnt': SFX.tap(); notebook(i); break;
   case 'wback': SFX.tap(); rewardScreen(); break;
@@ -1702,12 +1805,12 @@ function boot(){
  if(S.lang!=='ar' && S.lang!=='en') S.lang = 'en';
  Object.assign(T.en,{title:WTX.en.title}); Object.assign(T.ar,{title:WTX.ar.title});
  if(S.px && S.py && walkable(S.px,S.py)){ P.x = S.px; P.y = S.py; }
- applyLang(); save(); world(); flush();
+ applyLang(); save(); world(); flush(); loadWeek();
  cam.x = Math.max(0,Math.min(WW-vw,P.x-30-vw/2)); cam.y = Math.max(0,Math.min(WH-vh,P.y-40-vh/2));
  requestAnimationFrame(tick);
  const qh = S.test && (location.hash+location.search).match(/\bq=([1-4])\b/); if(qh){ S.seenStreet = true; P.x = 400; P.y = 1300; setTimeout(()=>{ openQuest(+qh[1]-1); QS.ti = 0; startScene(); }, 300); }
 }
-window.__w = {openQuest, openFerry, finale, notebook, get QS(){return QS}, get SS(){return SS}, P, get S(){return S}};
+window.__w = {openWeek, weekNews, get WEEK(){return WEEK}, openQuest, openFerry, finale, notebook, get QS(){return QS}, get SS(){return SS}, P, get S(){return S}};
 boot();
 }
 
