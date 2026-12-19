@@ -649,7 +649,7 @@ const quip = s => (S.lang==='en' && isAr(s)) ? `<span class="arq" dir="rtl">${s}
 
 /* ============ State & storage ============ */
 const KEY = 'statics-u1-v1';
-const def = () => ({xp:0, streak:0, last:null, done:{}, sound:true, u2:null, contact:false, cval:null, interests:{video:false, u2:false}, pending:[], dev:null, test:false, lang:null, seenIntro:false, px:null, py:null});
+const def = () => ({xp:0, streak:0, last:null, done:{}, sound:true, u2:null, contact:false, cval:null, interests:{video:false, u2:false}, pending:[], dev:null, test:false, lang:null, seenStreet:false, px:null, py:null});
 let S = def(), run = null, u2step = null, cmode = 'phone';
 function fix(o){ o.interests = {...def().interests, ...(o.interests||{})}; return o; }
 function load(){ try{ const r = localStorage.getItem(KEY); if(r) return fix({...def(), ...JSON.parse(r)}); }catch(e){} return def(); }
@@ -1120,7 +1120,7 @@ function drawStatic(c){
 
 /* ---------- Live things ---------- */
 let cv, cx, dpr = 1, sc = 1, vw = 400, vh = 700, cam = {x:0,y:0}, camTarget = null, camHold = 0;
-let P = {x:470, y:1440, tx:null, ty:null, face:1, walk:false}, tapMark = null, bubbles = [], floaters = [];
+let P = {x:300, y:1446, tx:null, ty:null, face:1, walk:false}, tapMark = null, bubbles = [], floaters = [];
 let lastT = 0, T0 = performance.now(), sheetOpen = false, nearNpc = null, guardSaid = 0, gateAnim = {};
 const CARS = Array.from({length:7},(_,i)=>({lane:i%2?258:224, y:Math.random()*WH, v:(i%2?-1:1)*(40+Math.random()*35), tuk:i%3===0, col:['#FFD23F','#FFFFFF','#E8453C','#2E5BFF','#22C77F','#111111','#FF8A3D'][i]}));
 const BOATS = Array.from({length:4},(_,i)=>({x:40+i*32, y:Math.random()*WH, v:(i%2?-1:1)*(12+Math.random()*10), sail:['#FFF8E8','#FFE3A3','#FFFFFF','#FFD0C2'][i]}));
@@ -1193,7 +1193,7 @@ function tick(now){
   if(df>90 && nearNpc==='ferry') nearNpc=null;
  }
  // camera
- let fx = P.x, fy = P.y-40;
+ let fx = P.x-30, fy = P.y-40;
  if(camTarget && now<camHold){ fx = camTarget.x; fy = camTarget.y; } else camTarget = null;
  const gx = Math.max(0, Math.min(WW-vw, fx-vw/2)), gy = Math.max(0, Math.min(WH-vh, fy-vh/2));
  cam.x += (gx-cam.x)*Math.min(1,dt*4); cam.y += (gy-cam.y)*Math.min(1,dt*4);
@@ -1488,7 +1488,7 @@ function world(){
  let down = null;
  cv.addEventListener('pointerdown', e=>{ down = {x:e.clientX, y:e.clientY, t:performance.now()}; });
  cv.addEventListener('pointerup', e=>{ if(!down || sheetOpen) return; const r = cv.getBoundingClientRect(); if(Math.hypot(e.clientX-down.x,e.clientY-down.y)<14) onTap(e.clientX-r.left, e.clientY-r.top); down = null; });
- if(!S.seenIntro) setTimeout(intro, 350);
+ if(!S.seenStreet) setTimeout(intro, 350);
 }
 function refreshHud(){ const h = document.getElementById('whud'); if(h) h.innerHTML = hud(); }
 function addXP(n){
@@ -1659,7 +1659,7 @@ app.addEventListener('click', e=>{
   case 'lang': SFX.tap(); S.lang = S.lang==='ar' ? 'en' : 'ar'; save(); applyLang(); buildStatic(); closeSheet(); toast(WT().tLang); break;
   case 'sound': S.sound = !S.sound; save(); SFX.tap(); b.innerHTML = S.sound?I.on:I.off; b.setAttribute('aria-label', S.sound?L().mute:L().soundOn); break;
   case 'wintro': intro.next(); break;
-  case 'wintroskip': S.seenIntro = true; save(); closeSheet(); SFX.win(); camTarget = {x:QUESTS[0].x+60, y:QUESTS[0].y}; camHold = performance.now()+1500; break;
+  case 'wintroskip': S.seenStreet = true; save(); closeSheet(); SFX.win(); camTarget = {x:QUESTS[0].x+60, y:QUESTS[0].y}; camHold = performance.now()+1500; break;
   case 'wclose': SFX.tap(); closeSheet(); QS = null; break;
   case 'wline': SFX.tap(); QS.line++; questTalk(); break;
   case 'wstart': SFX.tap(); QS.ti = 0; startScene(); break;
@@ -1703,7 +1703,7 @@ function boot(){
  Object.assign(T.en,{title:WTX.en.title}); Object.assign(T.ar,{title:WTX.ar.title});
  if(S.px && S.py && walkable(S.px,S.py)){ P.x = S.px; P.y = S.py; }
  applyLang(); save(); world(); flush();
- cam.x = Math.max(0,Math.min(WW-vw,P.x-vw/2)); cam.y = Math.max(0,Math.min(WH-vh,P.y-40-vh/2));
+ cam.x = Math.max(0,Math.min(WW-vw,P.x-30-vw/2)); cam.y = Math.max(0,Math.min(WH-vh,P.y-40-vh/2));
  requestAnimationFrame(tick);
 }
 window.__w = {openQuest, openFerry, finale, notebook, get QS(){return QS}, get SS(){return SS}, P, get S(){return S}};
