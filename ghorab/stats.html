@@ -33,11 +33,12 @@ button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;backg
 (function(){
 var NS="ghorab_demo_2026";
 var GROUPS=[
- ["الأساسي",[["visit","فتح الصفحة (مرات)"],["visitor","أجهزة جديدة"],["calc","مرات الحساب"],["calc_dev","أجهزة حسبت مرة على الأقل"]]],
- ["واتساب المحل",[["reserve_wa","ضغطوا «احجز السبيكة دي»"],["ask_wa","ضغطوا «كلّم المحل»"]]],
- ["المشاركة",[["share_wa","ابعتها لصاحبك"],["share_img","صورة النتيجة"]]],
- ["جاي منين",[["src_wa","واتساب"],["src_fb","فيسبوك"],["src_ig","انستجرام"],["src_tiktok","تيك توك"],["src_google","بحث جوجل"],["src_qr","QR في المحل (src=qr)"],["src_other","مواقع تانية"],["src_direct","من غير مصدر"]]],
- ["تفاصيل",[["table","فتحوا جدول الأسعار"],["settings_open","فتحوا إعدادات المحل"],["settings_save","حفظوا إعدادات"],["settings_link","عملوا لينك بالإعدادات"],["price_live","زيارات جالها السعر الحي"],["price_old","زيارات ما جالهاش السعر الحي"]]]
+ ["الأساسي",[["visit","فتح الصفحة (مرات)"],["visitor","أجهزة جديدة"],["calc_ex","حسبات تبديل (قديم وجديد)"],["calc_ex_dev","أجهزة عملت حسبة تبديل"],["cond","كتبوا خصم حالة قطعة"],["calc_bud","حسبوا «معايا فلوس»"],["calc","حسبات سبايك"]]],
+ ["واتساب المحل",[["send_ex","بعتوا حسبة التبديل للمحل"],["send_bud","سألوا عن قطع في ميزانيتهم"],["send_bar","سألوا عن سبايك"],["ask_wa","ضغطوا «كلّم المحل»"]]],
+ ["المشاركة",[["share_ex","بعتوا حسبة التبديل لحد"],["share_wa","بعتوا حسبة السبايك لحد"],["share_img","صورة نتيجة السبايك"]]],
+ ["التابات",[["tab_ex","فتحوا تبديل"],["tab_bud","فتحوا معايا فلوس"],["tab_bar","فتحوا سبايك"]]],
+ ["جاي منين",[["src_wa","واتساب"],["src_fb","فيسبوك"],["src_ig","انستجرام"],["src_tiktok","تيك توك"],["src_google","بحث جوجل"],["src_qr","كود في المحل (src=qr)"],["src_other","مواقع تانية"],["src_direct","من غير مصدر"]]],
+ ["تفاصيل",[["table","فتحوا جدول السبايك"],["settings_open","فتحوا إعدادات المحل"],["settings_save","حفظوا إعدادات"],["settings_link","عملوا لينك بالإعدادات"],["price_live","زيارات جالها السعر الحي"],["price_old","زيارات ما جالهاش السعر الحي"]]]
 ];
 var cache={}; try{cache=JSON.parse(localStorage.getItem("ghorab_stats")||"{}")}catch(e){}
 var box=document.getElementById("box"), h="";
@@ -54,9 +55,9 @@ function fresh(k){
  return fetch("https://abacus.jasoncameron.dev/create/"+NS+"/"+k+"?initializer=0",{cache:"no-store"}).then(function(r){ if(r.ok) return 0; throw 0; });
 }
 function verdict(){
- var c=cache.calc, v=cache.visitor, r=cache.reserve_wa, q=cache.ask_wa;
- var t = c==null ? "بنحمّل..." : "اتحسبت "+c+" مرة من "+(v||0)+" جهاز، وجت "+((r||0)+(q||0))+" ضغطة على واتساب المحل ("+(r||0)+" حجز و"+(q||0)+" سؤال).";
- document.getElementById("verdict").textContent=t;
+ var e=cache.calc_ex, v=cache.visitor, w=(cache.send_ex||0)+(cache.send_bud||0)+(cache.send_bar||0)+(cache.ask_wa||0);
+ var tx = e==null ? "بنحمّل..." : "اتعمل "+e+" حسبة تبديل من "+(v||0)+" جهاز، وجت "+w+" ضغطة على واتساب المحل.";
+ document.getElementById("verdict").textContent=tx;
 }
 function load(){
  var i=0;
