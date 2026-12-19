@@ -1704,7 +1704,7 @@ function boot(){
  applyLang(); save(); world(); flush();
  cam.x = Math.max(0,Math.min(WW-vw,P.x-30-vw/2)); cam.y = Math.max(0,Math.min(WH-vh,P.y-40-vh/2));
  requestAnimationFrame(tick);
- const qh = S.test && (location.hash+location.search).match(/\bq=([1-4])\b/); if(qh){ S.seenStreet = true; setTimeout(()=>{ openQuest(+qh[1]-1); QS.ti = 0; startScene(); }, 300); }
+ const qh = S.test && (location.hash+location.search).match(/\bq=([1-4])\b/); if(qh){ S.seenStreet = true; P.x = 400; P.y = 1300; setTimeout(()=>{ openQuest(+qh[1]-1); QS.ti = 0; startScene(); }, 300); }
 }
 window.__w = {openQuest, openFerry, finale, notebook, get QS(){return QS}, get SS(){return SS}, P, get S(){return S}};
 boot();
