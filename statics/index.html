@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* دخول بكود المدرس: نسخة GitHub بتروح لـ Vercel، وعلى Vercel لو الجهاز مالوش كود شغال بيروح لصفحة الكود */(function(){var h=location.hostname;if(/github\.io$/i.test(h)){location.replace("https://qureo-practice-zeyo.vercel.app"+location.pathname.replace(/^\/qureo-practice/,"")+location.search+location.hash);return}if(!/\.vercel\.app$/i.test(h)||!window.fetch)return;fetch("/api/access?g=statics",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.ok===false)location.replace("/gate/?g=statics"+location.hash)}).catch(function(){})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Statics Run · Port Force</title>
+<title>Pyramid Escape · Statics Run</title>
 <meta name="description" content="A 5-minute-a-mission game for 2nd secondary Statics (language schools): resultant of two forces, resolution, equilibrium and Lami's rule.">
 <meta property="og:title" content="Statics Run · Unit 1">
 <meta property="og:description" content="4 missions, 5 minutes each. Forces, resultant, resolution, equilibrium.">
@@ -295,6 +295,34 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .daily.done{background:var(--card);color:var(--ink)}
 .labsvg .cable{stroke:#6B7280;stroke-width:2;stroke-dasharray:2 3} .labsvg .trail{stroke:var(--muted);stroke-width:2.4;stroke-linecap:round;opacity:.6}
 .labsvg .inset{fill:var(--card);stroke:var(--edge);stroke-width:2;opacity:.9}
+/* ---- pyramid escape theme ---- */
+.labsvg .wallbg{fill:var(--eg0)} .labsvg .brick{stroke:var(--eg1);stroke-width:1.5} .labsvg .floor{fill:var(--eg2)} .labsvg .pit{fill:#14110C}
+.labsvg .glyphs{fill:none;stroke:var(--eg1);stroke-width:2.2;stroke-linecap:round;opacity:.9} .labsvg .glyphs circle{fill:var(--eg1)}
+.labsvg .stone{fill:#B89B6A;stroke:#141622;stroke-width:2.5} .labsvg .carve{stroke:#6E5634;stroke-width:2;stroke-linecap:round}
+.labsvg .camel ellipse,.labsvg .camel circle,.labsvg .camel path{fill:#C98B3B;stroke:#141622;stroke-width:2} .labsvg .camel line{stroke:#141622;stroke-width:3;stroke-linecap:round}
+.labsvg .coffin{fill:#8C5A2B;stroke:#141622;stroke-width:2.5} .labsvg .lid{fill:#E2B23C;stroke:#141622;stroke-width:2.5} .labsvg .lidface{fill:#2E5BFF;stroke:#141622;stroke-width:1.5}
+.labsvg .statue{fill:#E2B23C;stroke:#141622;stroke-width:2} .labsvg .nemes{fill:#2E5BFF;stroke:#141622;stroke-width:2} .labsvg .statueface{fill:#C98B3B;stroke:#141622;stroke-width:1.5}
+.labsvg .vent{fill:#5A4A33} .labsvg .wind{fill:none;stroke:#9FB8D8;stroke-width:2.2;stroke-linecap:round}
+.labsvg .scarab ellipse{fill:#E2B23C;stroke:#141622;stroke-width:2.5} .labsvg .scarab path,.labsvg .scarab line{fill:none;stroke:#141622;stroke-width:2}
+.labsvg .chain{stroke:#B8862B;stroke-width:4;stroke-dasharray:6 3;stroke-linecap:round} .labsvg .chain.bad{stroke:#E5484D}
+.labsvg .key circle,.labsvg .key rect{fill:#F2C230;stroke:#141622;stroke-width:2} .labsvg .key .hole{fill:var(--eg0)}
+.labsvg .ceil{fill:var(--eg2)}
+.hero{background:linear-gradient(160deg,#1F2C55 0%,#5A3878 100%);position:relative;isolation:isolate}
+.hero::after{content:"";position:absolute;inset-inline-end:-8px;bottom:-4px;width:170px;height:92px;background:#E2B23C;clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.28;z-index:-1}
+.boss{padding:10px 12px;margin-bottom:10px;background:#1F1A2E;color:#fff;border-color:#141622}
+.boss .bn{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.boss .hearts{font-size:15px;letter-spacing:1px;direction:ltr}
+.boss .hp{height:12px;border-radius:99px;background:#3A2F4F;margin-top:6px;overflow:hidden;border:2px solid #000}
+.boss .hp i{display:block;height:100%;background:linear-gradient(90deg,#FF6A4B,#FFD23F);transition:width .5s}
+.boss p{margin-top:6px;font-size:13.5px;opacity:.9}
+.boss.hitfx{animation:shake .35s}
+.choices{display:grid;gap:10px;margin-top:14px}
+.reveal{margin-top:14px;padding:16px;text-align:center} .reveal p{font-weight:600;line-height:1.7;margin-top:6px}
+.relic{font-style:normal;font-size:22px} .relic.big{font-size:56px;display:block;animation:pop .4s ease-out}
+.relics{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;border-radius:14px;border:2.5px dashed var(--edge)}
+.relics b{font-family:var(--display);font-weight:400;font-size:18px;white-space:nowrap} .relics span{display:flex;gap:6px;flex-wrap:wrap} .relics em{font-style:normal;font-size:13px;color:var(--muted)}
+.failm{margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFE4DD;color:#7A1F12;font-weight:700;font-size:14px}
+.ending{margin-top:16px;padding:16px;background:var(--yellow);color:#141622} .ending h2{font-size:24px} .ending p{margin-top:4px;font-weight:600}
 </style>
 
 </head>
@@ -570,7 +598,7 @@ const quip = s => (S.lang==='en' && isAr(s)) ? `<span class="arq" dir="rtl">${s}
 
 /* ============ State & storage ============ */
 const KEY = 'statics-u1-v1';
-const def = () => ({xp:0, streak:0, last:null, done:{}, sound:true, u2:null, contact:false, cval:null, interests:{video:false, u2:false}, pending:[], dev:null, test:false, lang:null, seenIntro:false, daily:null});
+const def = () => ({xp:0, streak:0, last:null, done:{}, sound:true, u2:null, contact:false, cval:null, interests:{video:false, u2:false}, pending:[], dev:null, test:false, lang:null, seenIntro:false, daily:null, relics:{}});
 let S = def(), run = null, u2step = null, cmode = 'phone';
 function fix(o){ o.interests = {...def().interests, ...(o.interests||{})}; return o; }
 function load(){ try{ const r = localStorage.getItem(KEY); if(r) return fix({...def(), ...JSON.parse(r)}); }catch(e){} return def(); }
@@ -664,6 +692,10 @@ const txt = (x,y,s,cls,extra) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" 
 const handle = (x,y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="20" class="hring"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" class="hdl"/>`;
 const arcAt = (ox,oy,r,a1,a2) => { const x1=ox+r*Math.cos(rad(a1)), y1=oy-r*Math.sin(rad(a1)), x2=ox+r*Math.cos(rad(a2)), y2=oy-r*Math.sin(rad(a2)); return `<path d="M${P(x1,y1)} A${r} ${r} 0 ${Math.abs(a2-a1)>180?1:0} ${a2>a1?0:1} ${P(x2,y2)}" class="arc"/>`; };
 const VB = '0 0 320 220';
+const ankh = (x,y) => `<g class="glyphs"><ellipse cx="${x}" cy="${y}" rx="5" ry="7"/><line x1="${x}" y1="${y+7}" x2="${x}" y2="${y+26}"/><line x1="${x-9}" y1="${y+12}" x2="${x+9}" y2="${y+12}"/></g>`;
+const eye = (x,y) => `<g class="glyphs"><path d="M${x-14} ${y} q14 -12 28 0 q-14 12 -28 0z"/><circle cx="${x}" cy="${y}" r="3.5"/><path d="M${x-4} ${y+6} l-4 12 M${x+6} ${y+5} q6 8 12 6"/></g>`;
+const glyphs = () => ankh(36,30) + eye(268,52) + ankh(292,150);
+const camel = (x,y,dir) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${dir} 1)" class="camel"><ellipse cx="0" cy="0" rx="14" ry="8"/><circle cx="-2" cy="-8" r="6"/><path d="M12 -2 q8 -14 14 -16 l2 4 q-6 2 -10 14z"/><line x1="-8" y1="6" x2="-8" y2="16"/><line x1="8" y1="6" x2="8" y2="16"/></g>`;
 
 const LAB = {
  /* 1-1 Two tugboats pull a ship: angle between the ropes decides the resultant */
@@ -672,26 +704,27 @@ const LAB = {
   calc:(v,p)=>{ const r = rad(v.th); const R = Math.sqrt(p.F1*p.F1+p.F2*p.F2+2*p.F1*p.F2*Math.cos(r)); const al = R<1e-6?0:deg(Math.atan2(p.F2*Math.sin(r), p.F1+p.F2*Math.cos(r))); return {R, al}; },
   read:(v,c,p)=>[['θ',v.th+'°'],['R',fmt(c.R)+' N'],['α',fmt(c.al)+'°']],
   draw:(v,c,p)=>{
-   const ox=104, oy=138, s=Math.min(2.2, 160/(p.F1+p.F2));
+   const ox=104, oy=134, s=Math.min(2.2, 160/(p.F1+p.F2));
    const r = rad(v.th), f1=[ox+p.F1*s, oy], f2=[ox+p.F2*s*Math.cos(r), oy-p.F2*s*Math.sin(r)], rt=[f1[0]+f2[0]-ox, f1[1]+f2[1]-oy];
-   let g = `<rect x="0" y="0" width="320" height="220" class="water"/>`;
-   for(let k=0;k<4;k++){ const y=30+k*52; g += `<path d="M${10+(k%2)*24} ${y} q10 -6 20 0 t20 0 t20 0" class="wave"/>`; }
-   g += `<rect x="0" y="200" width="320" height="20" class="dock"/>`;
-   g += `<g transform="translate(${ox} ${oy})"><path d="M-30 -10 h34 l12 10 l-12 10 h-34 z" class="ship"/><rect x="-22" y="-18" width="14" height="8" rx="2" class="ship2"/></g>`;
+   let g = `<rect x="0" y="0" width="320" height="220" class="wallbg"/>`;
+   for(let k=0;k<6;k++) g += `<line x1="0" y1="${18+k*32}" x2="320" y2="${18+k*32}" class="brick"/>`;
+   g += glyphs();
+   g += `<rect x="0" y="196" width="320" height="24" class="floor"/>`;
    g += `<line x1="${f1[0].toFixed(1)}" y1="${f1[1].toFixed(1)}" x2="${rt[0].toFixed(1)}" y2="${rt[1].toFixed(1)}" class="dash"/>`;
    g += `<line x1="${f2[0].toFixed(1)}" y1="${f2[1].toFixed(1)}" x2="${rt[0].toFixed(1)}" y2="${rt[1].toFixed(1)}" class="dash"/>`;
+   g += `<g transform="translate(${ox} ${oy})"><rect x="-34" y="-24" width="40" height="48" rx="3" class="stone"/><path d="M-26 -14h22M-26 -4h16M-26 6h22M-26 16h12" class="carve"/></g>`;
    if(v.th>0) g += arcAt(ox,oy,24,0,v.th) + txt(ox+38*Math.cos(rad(v.th/2)), oy-38*Math.sin(rad(v.th/2))+5, 'θ', 'flab sm');
    if(c.R>0.5) g += arrow(ox,oy,rt[0],rt[1],'ink',6);
    g += arrow(ox,oy,f2[0],f2[1],COL.c,4.5) + arrow(ox,oy,f1[0],f1[1],COL.b,4.5);
-   g += `<circle cx="${f1[0].toFixed(1)}" cy="${f1[1].toFixed(1)}" r="6" class="tugb"/>`;
-   g += txt((ox+f1[0])/2+6, oy+22, `F₁ = ${p.F1}`, 'flab', `style="fill:${COL.b}"`);
+   g += camel(f1[0]+14, f1[1]+2, 1);
+   g += txt((ox+f1[0])/2+6, oy+24, `F₁ = ${p.F1}`, 'flab', `style="fill:${COL.b}"`);
    const mx=(ox+f2[0])/2, my=(oy+f2[1])/2, ln=Math.hypot(f2[0]-ox,f2[1]-oy)||1, px=-(f2[1]-oy)/ln, py=(f2[0]-ox)/ln;
-   g += txt(clamp(mx-px*22,28,292), clamp(my-py*22+5,14,196), `F₂ = ${p.F2}`, 'flab', `style="fill:${COL.c}"`);
-   if(c.R>0.5){ const rl=Math.hypot(rt[0]-ox,rt[1]-oy)||1; g += txt(clamp(rt[0]+(rt[0]-ox)/rl*30,34,286), clamp(rt[1]+(rt[1]-oy)/rl*20+5,14,196), `R = ${fmt(c.R)}`, 'flab big'); }
+   g += txt(clamp(mx-px*22,28,292), clamp(my-py*22+5,14,192), `F₂ = ${p.F2}`, 'flab', `style="fill:${COL.c}"`);
+   if(c.R>0.5){ const rl=Math.hypot(rt[0]-ox,rt[1]-oy)||1; g += txt(clamp(rt[0]+(rt[0]-ox)/rl*30,34,286), clamp(rt[1]+(rt[1]-oy)/rl*20+5,14,192), `R = ${fmt(c.R)}`, 'flab big'); }
    g += handle(f2[0], f2[1]);
    return g;
   },
-  drag:(x,y,v)=>{ let a = deg(Math.atan2(138-y, x-104)); if(a<0) a = a<-90 ? 180 : 0; return {th: clamp(snapTo(a,5),0,180)}; },
+  drag:(x,y,v)=>{ let a = deg(Math.atan2(134-y, x-104)); if(a<0) a = a<-90 ? 180 : 0; return {th: clamp(snapTo(a,5),0,180)}; },
   goals:[{ok:(v,c)=>v.th===90},{ok:(v,c)=>v.th===0},{ok:(v,c)=>v.th===180}]
  },
  /* 1-2 A crane rope: one force, two jobs */
@@ -700,21 +733,22 @@ const LAB = {
   calc:v=>({x:100*Math.cos(rad(v.th)), y:100*Math.sin(rad(v.th))}),
   read:(v,c)=>[['θ',v.th+'°'],['F cos θ',fmt(c.x)+' N'],['F sin θ',fmt(c.y)+' N']],
   draw:(v,c)=>{
-   const cx=92, cy=170, s=1.45, tx=cx+c.x*s, ty=cy-c.y*s;
-   let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><rect x="0" y="186" width="320" height="34" class="ground"/>`;
-   for(let k=0;k<16;k++) g += `<line x1="${k*20}" y1="186" x2="${k*20+10}" y2="196" class="hatch"/>`;
-   g += `<rect x="${cx-28}" y="${cy-16}" width="34" height="32" rx="3" class="crate"/><path d="M${cx-28} ${cy-16} l34 32 M${cx+6} ${cy-16} l-34 32" class="crateX"/>`;
+   const cx=92, cy=168, s=1.45, tx=cx+c.x*s, ty=cy-c.y*s;
+   let g = `<rect x="0" y="0" width="320" height="220" class="wallbg"/>`;
+   for(let k=0;k<6;k++) g += `<line x1="0" y1="${18+k*32}" x2="320" y2="${18+k*32}" class="brick"/>`;
+   g += `<rect x="0" y="186" width="320" height="34" class="floor"/>`;
+   g += `<rect x="${cx-62}" y="${cy-4}" width="78" height="22" rx="4" class="coffin"/><g transform="rotate(${(-Math.min(v.th,30)/6).toFixed(1)} ${cx} ${cy})"><rect x="${cx-64}" y="${cy-16}" width="82" height="14" rx="6" class="lid"/><circle cx="${cx-48}" cy="${cy-9}" r="5" class="lidface"/></g>`;
    g += `<line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${cy}" class="dash"/><line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${cx}" y2="${ty.toFixed(1)}" class="dash"/>`;
    if(c.x>0.5) g += arrow(cx,cy,tx,cy,COL.b,4);
    if(c.y>0.5) g += arrow(cx,cy,cx,ty,COL.c,4);
    g += arrow(cx,cy,tx,ty,'ink',5) + arcAt(cx,cy,24,0,v.th);
-   g += txt(clamp(tx,70,290), cy+26, `${fmt(c.x)} N`, 'flab', `style="fill:${COL.b}"`);
-   g += txt(cx-48, clamp(ty,24,150)+4, `${fmt(c.y)} N`, 'flab', `style="fill:${COL.c}"`);
+   g += txt(clamp(tx,70,290), cy+30, `${fmt(c.x)} N`, 'flab', `style="fill:${COL.b}"`);
+   g += txt(cx-48, clamp(ty,24,140)+4, `${fmt(c.y)} N`, 'flab', `style="fill:${COL.c}"`);
    g += txt(clamp(tx+(v.th>60?44:6),40,280), clamp(ty-14,16,200), 'F = 100 N', 'flab big');
    g += handle(tx,ty);
    return g;
   },
-  drag:(x,y)=>{ let a = deg(Math.atan2(170-y, x-92)); return {th: clamp(snapTo(a,5),0,90)}; },
+  drag:(x,y)=>{ let a = deg(Math.atan2(168-y, x-92)); return {th: clamp(snapTo(a,5),0,90)}; },
   goals:[{ok:v=>v.th===30},{ok:v=>v.th===60},{ok:v=>v.th===90}]
  },
  /* 1-2 A box on a smooth ramp held by a rope that snaps above 20 N */
@@ -724,25 +758,27 @@ const LAB = {
   read:(v,c)=>[['θ',v.th+'°'],['W sin θ',fmt(c.a)+' N'],['W cos θ',fmt(c.n)+' N']],
   draw:(v,c)=>{
    const t = rad(v.th), Ax=24, Ay=196, Lr=196, Bx=Ax+Lr*Math.cos(t), Ty=Ay-Lr*Math.sin(t);
-   const d=96, Px=Ax+d*Math.cos(t), Py=Ay-d*Math.sin(t), nx=-Math.sin(t), ny=-Math.cos(t), Qx=Px+15*nx, Qy=Py+15*ny, s=1.3;
+   const d=96, Px=Ax+d*Math.cos(t), Py=Ay-d*Math.sin(t), nx=-Math.sin(t), ny=-Math.cos(t), Qx=Px+17*nx, Qy=Py+17*ny, s=1.3;
    const snap = c.a>20.01;
-   let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><polygon points="${P(Ax,Ay)} ${P(Bx,Ay)} ${P(Bx,Ty)}" class="rampf"/>`;
-   g += `<rect x="0" y="196" width="320" height="24" class="ground"/>`;
+   let g = `<rect x="0" y="0" width="320" height="220" class="wallbg"/>`;
+   for(let k=0;k<6;k++) g += `<line x1="0" y1="${18+k*32}" x2="320" y2="${18+k*32}" class="brick"/>`;
+   g += `<polygon points="${P(Ax,Ay)} ${P(Bx,Ay)} ${P(Bx,Ty)}" class="rampf"/><rect x="0" y="196" width="320" height="24" class="floor"/>`;
    g += `<circle cx="${Bx.toFixed(1)}" cy="${(Ty-4).toFixed(1)}" r="6" class="pulley"/>`;
-   const rx = Qx+18*Math.cos(t), ry = Qy-18*Math.sin(t);
+   const rx = Qx+16*Math.cos(t), ry = Qy-16*Math.sin(t);
    if(!snap) g += `<line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${Bx.toFixed(1)}" y2="${(Ty-4).toFixed(1)}" class="rope"/>`;
    else { const mx=(rx+Bx)/2, my=(ry+Ty-4)/2; g += `<line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(mx-8*Math.cos(t)).toFixed(1)}" y2="${(my+8*Math.sin(t)).toFixed(1)}" class="rope bad"/><line x1="${(mx+8*Math.cos(t)).toFixed(1)}" y1="${(my-8*Math.sin(t)).toFixed(1)}" x2="${Bx.toFixed(1)}" y2="${(Ty-4).toFixed(1)}" class="rope bad"/>`+txt(mx, my-16, '💥', 'flab big'); }
-   g += `<g transform="rotate(${(-v.th).toFixed(1)} ${Qx.toFixed(1)} ${Qy.toFixed(1)})"><rect x="${(Qx-18).toFixed(1)}" y="${(Qy-14).toFixed(1)}" width="36" height="28" rx="3" class="crate"/></g>`;
+   g += `<g transform="rotate(${(-v.th).toFixed(1)} ${Qx.toFixed(1)} ${Qy.toFixed(1)})"><rect x="${(Qx-11).toFixed(1)}" y="${(Qy-8).toFixed(1)}" width="22" height="25" rx="3" class="statue"/><path d="M${(Qx-12).toFixed(1)} ${(Qy-8).toFixed(1)} l12 -14 l12 14z" class="nemes"/><circle cx="${Qx.toFixed(1)}" cy="${(Qy-12).toFixed(1)}" r="5" class="statueface"/></g>`;
    g += arrow(Qx,Qy,Qx,Qy+40*s,'ink',4);
    if(c.a>0.5) g += arrow(Qx,Qy,Qx-c.a*s*Math.cos(t),Qy+c.a*s*Math.sin(t),COL.c,4);
    g += arrow(Qx,Qy,Qx+c.n*s*Math.sin(t),Qy+c.n*s*Math.cos(t),COL.b,3);
-   g += txt(Qx+16, Qy+40*s+14, 'W = 40', 'flab');
+   g += txt(Qx+18, Qy+40*s+14, 'W = 40', 'flab');
    g += arcAt(Ax,Ay,30,0,v.th);
    g += `<g class="limit ${snap?'bad':''}"><rect x="216" y="10" width="96" height="26" rx="13"/>${txt(264,28,(snap?'✕ ':'')+'max 20 N','flab sm2')}</g>`;
    g += handle(Bx, Ty);
    return g;
   },
   drag:(x,y)=>{ let a = deg(Math.atan2(196-y, x-24)); return {th: clamp(snapTo(a,5),0,60)}; },
+  fail:(v,c)=>c.a>20.01,
   goals:[{ok:v=>v.th===30}]
  },
  /* 1-3 A drone pulled by two cables: add your own thruster so it hovers */
@@ -751,19 +787,21 @@ const LAB = {
   calc:v=>{ const X = 6+v.x, Y = 8+v.y; return {X, Y, R:Math.sqrt(X*X+Y*Y)}; },
   read:(v,c)=>[['ΣX',fmt(c.X)+' N'],['ΣY',fmt(c.Y)+' N'],['R',fmt(c.R)+' N']],
   draw:(v,c)=>{
-   const ox=150, oy=122, s=8, dx=clamp(c.X*3,-70,70), dy=clamp(-c.Y*3,-60,60), X0=ox+dx, Y0=oy+dy;
-   let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><rect x="0" y="0" width="320" height="8" class="ceil"/><rect x="310" y="0" width="10" height="220" class="ceil"/><rect x="0" y="204" width="320" height="16" class="dock"/>`;
+   const ox=150, oy=112, s=8, dx=clamp(c.X*3,-70,70), dy=clamp(-c.Y*3,-55,55), X0=ox+dx, Y0=oy+dy;
+   let g = `<rect x="0" y="0" width="320" height="220" class="wallbg"/><rect x="0" y="168" width="320" height="52" class="pit"/>`;
+   g += `<rect x="0" y="160" width="70" height="12" class="floor"/><rect x="250" y="160" width="70" height="12" class="floor"/>`;
+   for(let k=0;k<3;k++) g += `<path d="M${12+k*6} ${70+k*14} q10 -6 20 0 t20 0" class="wind"/>`;
+   g += `<rect x="0" y="60" width="10" height="50" class="vent"/><rect x="120" y="200" width="60" height="10" class="vent"/>`;
    g += `<circle cx="${ox}" cy="${oy}" r="24" class="pad"/>`;
-   g += `<line x1="${X0+18}" y1="${Y0}" x2="310" y2="${Y0}" class="cable"/><line x1="${X0}" y1="${Y0-8}" x2="${X0}" y2="8" class="cable"/>`;
-   if(c.R>0.4){ const ln=Math.hypot(dx,dy)||1, ux=-dx/ln, uy=-dy/ln; for(let k=0;k<3;k++){ const ox2=X0+ux*(24+k*4)+(-uy)*(k-1)*8, oy2=Y0+uy*(24+k*4)+(ux)*(k-1)*8; g += `<line x1="${ox2.toFixed(1)}" y1="${oy2.toFixed(1)}" x2="${(ox2+ux*14).toFixed(1)}" y2="${(oy2+uy*14).toFixed(1)}" class="trail"/>`; } }
+   if(c.R>0.4){ const ln=Math.hypot(dx,dy)||1, ux=-dx/ln, uy=-dy/ln; for(let k=0;k<3;k++){ const ox2=X0+ux*(26+k*4)+(-uy)*(k-1)*8, oy2=Y0+uy*(26+k*4)+(ux)*(k-1)*8; g += `<line x1="${ox2.toFixed(1)}" y1="${oy2.toFixed(1)}" x2="${(ox2+ux*14).toFixed(1)}" y2="${(oy2+uy*14).toFixed(1)}" class="trail"/>`; } }
+   g += `<g class="scarab"><ellipse cx="${X0}" cy="${Y0}" rx="24" ry="9"/><path d="M${X0-14} ${Y0-6} q14 -14 28 0" /><line x1="${X0}" y1="${Y0-9}" x2="${X0}" y2="${Y0+9}"/></g>`;
    g += arrow(X0,Y0,X0+6*s,Y0,COL.b,4.5) + arrow(X0,Y0,X0,Y0-8*s,COL.c,4.5);
    if(v.x||v.y) g += arrow(X0,Y0,X0+v.x*s,Y0-v.y*s,COL.m,5);
-   g += `<g class="drone"><rect x="${X0-18}" y="${Y0-7}" width="36" height="14" rx="7"/><line x1="${X0-28}" y1="${Y0-12}" x2="${X0-10}" y2="${Y0-12}"/><line x1="${X0+10}" y1="${Y0-12}" x2="${X0+28}" y2="${Y0-12}"/></g>`;
-   g += txt(X0+6*s+10, Y0-10, '6 N', 'flab', `style="fill:${COL.b}"`) + txt(X0-22, Y0-8*s+4, '8 N', 'flab', `style="fill:${COL.c}"`);
+   g += txt(X0+6*s+12, Y0-10, '6 N', 'flab', `style="fill:${COL.b}"`) + txt(X0-22, Y0-8*s+4, '8 N', 'flab', `style="fill:${COL.c}"`);
    g += handle(X0+v.x*s, Y0-v.y*s);
    return g;
   },
-  drag:(x,y,v,c)=>{ const X0=150+clamp(c.X*3,-70,70), Y0=122+clamp(-c.Y*3,-60,60); return {x: clamp(Math.round((x-X0)/8),-10,10), y: clamp(Math.round((Y0-y)/8),-10,10)}; },
+  drag:(x,y,v,c)=>{ const X0=150+clamp(c.X*3,-70,70), Y0=112+clamp(-c.Y*3,-55,55); return {x: clamp(Math.round((x-X0)/8),-10,10), y: clamp(Math.round((Y0-y)/8),-10,10)}; },
   goals:[{ok:(v,c)=>c.X===0},{ok:(v,c)=>c.X===0 && c.Y===0}]
  },
  /* 1-4 A café sign on two strings that snap above 10 N: Lami's rule and the triangle of forces */
@@ -772,38 +810,37 @@ const LAB = {
   calc:v=>({T:5/Math.cos(rad(v.ph))}),
   read:(v,c)=>[['φ',v.ph+'°'],['T',fmt(c.T)+' N'],['W','10 N']],
   draw:(v,c,p)=>{
-   const L=96, f=rad(v.ph), kx=128, ky=18+L*Math.cos(f), a1=kx-L*Math.sin(f), a2=kx+L*Math.sin(f), snap=c.T>10.01;
-   let g = `<rect x="0" y="0" width="320" height="220" class="sky"/><rect x="0" y="0" width="320" height="18" class="ceil"/>`;
+   const L=92, f=rad(v.ph), kx=128, ky=18+L*Math.cos(f), a1=kx-L*Math.sin(f), a2=kx+L*Math.sin(f), snap=c.T>10.01;
+   let g = `<rect x="0" y="0" width="320" height="220" class="wallbg"/><rect x="0" y="0" width="320" height="18" class="ceil"/><rect x="0" y="196" width="320" height="24" class="pit"/>`;
    for(let k=0;k<16;k++) g += `<line x1="${k*20}" y1="18" x2="${k*20+10}" y2="8" class="hatch"/>`;
-   const sx = snap ? 'rope bad' : 'rope';
-   g += `<line x1="${a1.toFixed(1)}" y1="18" x2="${kx}" y2="${ky.toFixed(1)}" class="${sx}"/>`;
-   if(!snap) g += `<line x1="${a2.toFixed(1)}" y1="18" x2="${kx}" y2="${ky.toFixed(1)}" class="rope"/>`;
-   else g += `<line x1="${a2.toFixed(1)}" y1="18" x2="${((a2*2+kx)/3).toFixed(1)}" y2="${((18*2+ky)/3).toFixed(1)}" class="rope bad"/>` + txt((a2+kx)/2+10, (18+ky)/2, '💥', 'flab big');
-   const sg = `<line x1="${kx}" y1="${ky.toFixed(1)}" x2="${kx}" y2="${(ky+12).toFixed(1)}" class="rope"/><rect x="${kx-40}" y="${(ky+12).toFixed(1)}" width="80" height="34" rx="6" class="signb"/>${txt(kx, ky+35, p.word, 'flab signt')}`;
-   g += snap ? `<g transform="rotate(18 ${kx} ${ky.toFixed(1)})">${sg}</g>` : sg;
-   g += arrow(kx, ky+46, kx, ky+46+34, 'ink', 3.4) + txt(kx+26, ky+76, 'W', 'flab');
+   g += `<line x1="${a1.toFixed(1)}" y1="18" x2="${kx}" y2="${ky.toFixed(1)}" class="chain ${snap?'bad':''}"/>`;
+   if(!snap) g += `<line x1="${a2.toFixed(1)}" y1="18" x2="${kx}" y2="${ky.toFixed(1)}" class="chain"/>`;
+   else g += `<line x1="${a2.toFixed(1)}" y1="18" x2="${((a2*2+kx)/3).toFixed(1)}" y2="${((18*2+ky)/3).toFixed(1)}" class="chain bad"/>` + txt((a2+kx)/2+10, (18+ky)/2, '💥', 'flab big');
+   const key = (x,y,rot)=>`<g transform="rotate(${rot} ${x} ${y})" class="key"><circle cx="${x}" cy="${y+14}" r="11"/><circle cx="${x}" cy="${y+14}" r="4.5" class="hole"/><rect x="${x-3}" y="${y+24}" width="6" height="34" rx="2"/><rect x="${x+3}" y="${y+46}" width="9" height="5"/><rect x="${x+3}" y="${y+53}" width="6" height="5"/></g>`;
+   g += snap ? key(kx+20, 150, 70) : key(kx, ky, 0);
+   if(!snap){ g += arrow(kx+22, ky+30, kx+22, ky+70, 'ink', 3.4) + txt(kx+36, ky+64, 'W', 'flab'); }
    g += txt((a1+kx)/2-24, (18+ky)/2+4, fmt(c.T)+' N', 'flab', `style="fill:${snap?'#E5484D':COL.b}"`);
    if(!snap) g += txt((a2+kx)/2+24, (18+ky)/2+4, fmt(c.T)+' N', 'flab', `style="fill:${COL.b}"`);
    if(v.ph>0) g += arcAt(kx,ky,22,90,90+v.ph) + txt(kx-10, ky-28, 'φ', 'flab sm');
-   // triangle of forces, head to tail
    const S0=[260,76], k=5, p1=[S0[0], S0[1]+10*k], p2=[p1[0]+Math.sin(f)*c.T*k, p1[1]-Math.cos(f)*c.T*k], p3=[p2[0]-Math.sin(f)*c.T*k, p2[1]-Math.cos(f)*c.T*k];
    g += `<rect x="222" y="38" width="92" height="150" rx="10" class="inset"/>` + txt(268, 58, p.tri, 'flab sm');
-   if(!snap){ g += `<g class="tri">${arrow(S0[0],S0[1],p1[0],p1[1],'ink',3)}${v.ph>0||true?arrow(p1[0],p1[1],p2[0]+(v.ph?0:6),p2[1],COL.b,3):''}${arrow(p2[0]+(v.ph?0:6),p2[1],p3[0]+(v.ph?0:6),p3[1],COL.b,3)}</g>`; g += txt(S0[0]-12, (S0[1]+p1[1])/2+4, 'W', 'flab sm'); }
+   if(!snap){ g += `<g class="tri">${arrow(S0[0],S0[1],p1[0],p1[1],'ink',3)}${arrow(p1[0],p1[1],p2[0]+(v.ph?0:6),p2[1],COL.b,3)}${arrow(p2[0]+(v.ph?0:6),p2[1],p3[0]+(v.ph?0:6),p3[1],COL.b,3)}</g>`; g += txt(S0[0]-12, (S0[1]+p1[1])/2+4, 'W', 'flab sm'); }
    else g += txt(268, 120, '✕', 'flab big', 'style="fill:#E5484D"');
    g += handle(a2, 18);
    return g;
   },
-  drag:(x)=>({ph: clamp(snapTo(deg(Math.asin(clamp((x-128)/96,0,0.999))),5),0,75)}),
+  drag:(x)=>({ph: clamp(snapTo(deg(Math.asin(clamp((x-128)/92,0,0.999))),5),0,75)}),
+  fail:(v,c)=>c.T>10.01,
   goals:[{ok:v=>v.ph===0},{ok:v=>v.ph===60}]
  }
 };
 
 /* Which steps each station has: story → lab(s) → notes → 3 exam-style checks */
 const JOURNEY = {
- m1:[{k:'story'},{k:'lab',id:'tug'},{k:'notes'},{k:'q',i:3},{k:'q',i:4},{k:'q',i:1}],
- m2:[{k:'story'},{k:'lab',id:'crane'},{k:'lab',id:'ramp'},{k:'notes'},{k:'q',i:0},{k:'q',i:2},{k:'q',i:3}],
- m3:[{k:'story'},{k:'lab',id:'drone'},{k:'notes'},{k:'q',i:0},{k:'q',i:1},{k:'q',i:4}],
- m4:[{k:'story'},{k:'lab',id:'sign'},{k:'notes'},{k:'q',i:2},{k:'q',i:3},{k:'q',i:4}]
+ m1:[{k:'story'},{k:'choice'},{k:'lab',id:'tug'},{k:'notes'},{k:'q',i:3},{k:'q',i:4},{k:'q',i:1}],
+ m2:[{k:'story'},{k:'choice'},{k:'lab',id:'crane'},{k:'lab',id:'ramp'},{k:'notes'},{k:'q',i:0},{k:'q',i:2},{k:'q',i:3}],
+ m3:[{k:'story'},{k:'choice'},{k:'lab',id:'drone'},{k:'notes'},{k:'q',i:0},{k:'q',i:1},{k:'q',i:4}],
+ m4:[{k:'story'},{k:'choice'},{k:'lab',id:'sign'},{k:'notes'},{k:'q',i:2},{k:'q',i:3},{k:'q',i:4}]
 };
 /* Daily puzzle: new numbers every day, seeded by the date */
 function dailyParams(){
@@ -814,85 +851,127 @@ function dailyParams(){
  return {F1, F2, th, R};
 }
 
-/* ============ Journey words: story, stations, lab goals ============ */
+/* ============ Adventure words: Pyramid Escape with Zizo ============ */
 Object.assign(T.en, {
- world:'Port Force', worldSub:'Alexandria port · Unit 1',
- introH:'The port\'s crane computer just crashed.', introP:'Ships are stuck, crates are piling up, and Vecto needs a force engineer tonight. That\'s you. Fix the port one station at a time, and every station teaches you a lesson from the book.', introGo:'I\'m in',
- ST:['The Harbour','The Crane Yard','The Drone Deck','The Café Sign'],
+ title:'Pyramid Escape · Statics Run', brand:'Pyramid Escape',
+ world:'Pyramid Escape', worldSub:'School trip · Unit 1 · Statics',
+ heroP:'You fell into a secret chamber under the pyramid and the bus leaves at 4. Crack 4 force locks and get out.',
+ ctaCont:n=>`Continue: ${n}`, ctaStart:'Enter chamber 1', ctaAgain:'Replay a chamber',
+ introH:'School trip. Giza. You wandered off for ONE photo.', introP:'The floor opened and now you\'re in a secret chamber under the pyramid. Phone at 12%. Zizo, your phone\'s way-too-honest assistant, is awake. Every door here is locked by forces. Crack them before the bus leaves without you.', introGo:'Let\'s get out',
+ ST:['The Camel Gate','The Coffin Room','Wind Bridge','The Golden Key'],
+ BOSS:['Gate Guardian','The Awake Mummy','Bridge Bat','Mini Sphinx'],
  STORY:[
-  'A cargo ship is stuck at the dock. Two tugboats are tied to it. You choose the angle between their ropes, and the ship goes where the forces send it.',
-  'Crates everywhere. The crane pulls with 100 N, always. Your job: decide how much of that pull lifts and how much drags.',
-  'The delivery drone is caught between two cables. One pulls east, one pulls north. Give it a thruster that makes it hover dead still.',
-  'The port café ordered a big new sign. It hangs from two strings. Spread them wide so it looks good, but each string snaps above 10 N.'
+  'Chamber 1. A massive stone door blocks the way. Two camels are tied to it with ropes. Zizo: "Bro, the resultant has to be exact or this door isn\'t moving." You pick the angle between the ropes.',
+  'Chamber 2. A coffin with a heavy lid, and the way out is inside it. The rope always pulls 100 N, but the angle decides how much lifts and how much drags. After that, a statue has to go up a ramp on a rope that snaps easily.',
+  'Chamber 3. A golden scarab platform floats over a pit. Two air vents push it, one east and one north, so it keeps drifting. Your phone has a fan (don\'t ask). Make the platform hover dead still, then cross.',
+  'Chamber 4. The last door. The golden key has to hang from two chains for the door to open. The pharaoh wanted it fancy, so the chains go wide. But each chain snaps above 10 N, and the key falls into the pit.'
  ],
- lesson:n=>`Book lesson ${n}`, letsGo:'Start the job', stationN:n=>`Station ${n}`,
- friction:'Friction Hill', frictionSub:'Lessons 1-5 and 1-6 · coming soon', soon:'Soon',
- dragHint:'Drag the yellow handle, or use the slider', goalN:(k,n)=>`Goal ${k} of ${n}`, nextGoal:'Next goal', labDone:'Job done', tryMore:'Not yet. Keep adjusting.',
- hintPre:'Hint: ', notesH:'Field notes', notesP:'What you just did, in the book\'s words. Swipe.', gotIt:'Got it, test me', checkTag:'Exam check',
- dailyH:'Daily puzzle', dailyP:'New numbers every day. Keep your streak alive.', dailyDone:'Done for today. New puzzle tomorrow', dailyGo:'Play today\'s puzzle', dailyWin:'Daily puzzle solved. See you tomorrow',
- checks:(a,b)=>`${a}/${b} exam checks`,
+ CHOICE:[
+  {q:'Before you start, there\'s a weird sound behind the wall.', a:['Go check it out','Ignore it, focus'], r:['It was a cat 😂 next to a tiny golden scarab. You took it.','Zizo: "Respect, focus mode." And you found an Eye of Horus on the floor.'], relic:['🪲','👁️']},
+  {q:'The coffin has hieroglyphs on it.', a:['Take a photo','Touch them'], r:['Zizo translated it: "Whoever gets components gets through." You found a pharaoh ring.','The floor shook a bit 😬 but an old papyrus fell out.'], relic:['💍','📜']},
+  {q:'Zizo: "Battery at 7%, chief."', a:['Turn off the flashlight','Move fast'], r:['Smart. Battery saved, and a battery-shaped amulet appeared? Weird. Took it.','Speedrun mode. You grabbed a sun disk on the way.'], relic:['🔋','☀️']},
+  {q:'Two chains in front of you: gold and copper.', a:['Gold, obviously','Copper'], r:['Fancy but heavy. You found a tiny crown.','Practical king. Inside a jar: a small treasure.'], relic:['👑','🏺']}
+ ],
+ relicsH:'Your treasures', noRelics:'Nothing yet. Every chamber hides one.',
+ lesson:n=>`Book lesson ${n}`, letsGo:'Crack the lock', stationN:n=>`Chamber ${n}`, choiceGo:'Keep going',
+ friction:'The Slide', frictionSub:'Friction · lessons 1-5 & 1-6 · soon', soon:'Soon',
+ dragHint:'Drag the yellow handle, or use the slider', goalN:(k,n)=>`Lock ${k} of ${n}`, nextGoal:'Next lock', labDone:'Door open', tryMore:'Not yet.',
+ hintPre:'Zizo: ', notesH:'Zizo\'s notes', notesP:'What you just did, in the book\'s words. Swipe. (Not cheating. It\'s literally the book.)', gotIt:'Got it. Bring the boss', checkTag:'Boss',
+ bossIntro:n=>`${n} woke up! Answer right to hit it. Every mistake costs a heart.`, hit:'Hit! 💥', hurt:'You took a hit 💔', bossHp:'Boss HP', hearts:'Hearts',
+ failMsg:'💥 It snapped! Zizo caught it last second. Try again, carefully.',
+ w3:'Boss down!', w2:'Boss down!', w1:'You made it… barely 😅', s3:'Zero hearts lost. Not normal.', s2:'One heart gone. Still a W.', s1:'Replay it to take all 3 stars.',
+ nextM:'Next chamber', replay:'Replay', home:'Map',
+ endH:'You\'re OUT! The bus was literally leaving 🚌', endP:'But Zizo found a second tunnel… full of rough slopes and things that slide. Friction is next.',
+ dailyH:'Pharaoh\'s daily riddle', dailyP:'New numbers every day. Keep the streak alive.', dailyDone:'Riddle done. New one tomorrow', dailyGo:'Play today\'s riddle', dailyWin:'Riddle cracked. See you tomorrow',
+ u2H:'Part 2: The Slide', u2AskP:'A second secret tunnel: rough slopes, things sliding, μ everywhere. Want in first?', iWant:'Let me in', later:'Later', u2SavedH:'You\'re first in line for Part 2',
+ capVidH:'Where do we send the videos when they drop?', privVid:'One message only. No spam, and we never sell your number. Promise.', privU2:'One message when it drops. No spam, promise.',
+ LEVELS:['Tourist','Explorer','Tomb raider','Pharaoh\'s pick','Legend','Final boss'],
+ BOT:['Ramses Bot','Nefertiti Bot','Tut Bot','Cleo Bot','Sphinx Bot','Rookie Bot'], board:'You vs the bots',
+ YES:['W','Let him cook','Big brain','Clean.','Ate that','Zizo is shook','No way 🔥'],
+ NO:['Ouch','So close, bro','Happens to legends','Shake it off','The boss is laughing rn'],
+ COMBO:{3:'On fire 🔥', 4:'Nobody can stop you', 5:'5 in a row. Legend'},
  LAB:{
-  tug:{name:'Two tugs, one ship', ctl:['Angle between the ropes θ'], goals:[
-   {ask:'The dock needs exactly 50 N to free the ship. Set the angle between the ropes.', hint:'Try a right angle.', win:'Right angle: R = √(30² + 40²) = 50 N. Pythagoras, but in a harbour.'},
-   {ask:'Storm coming. Get the BIGGEST pull you possibly can.', hint:'Point both ropes the same way.', win:'Same direction: R = F₁ + F₂ = 70 N. It can never be bigger than this.'},
-   {ask:'Now the opposite: make the two tugs fight each other. What\'s left?', hint:'Open the angle all the way.', win:'Opposite: R = F₂ − F₁ = 10 N. The smallest it can ever be.'}]},
-  crane:{name:'One rope, two jobs', ctl:['Rope angle θ'], goals:[
-   {ask:'The crate lifts only with exactly 50 N going UP. Find the rope angle.', hint:'sin of which angle is ½?', win:'F sin θ = 100 sin 30° = 50 N. The rest slides it sideways.'},
-   {ask:'Now slide it: the sideways part must be exactly 50 N.', hint:'cos of which angle is ½?', win:'F cos θ = 100 cos 60° = 50 N. Same rope, different job.'},
-   {ask:'Make the sideways part disappear completely.', hint:'Straight up.', win:'At 90°, F cos 90° = 0. All 100 N goes up.'}]},
-  ramp:{name:'The slope', ctl:['Slope angle θ'], goals:[
-   {ask:'This rope snaps above 20 N. Make the slope as STEEP as you can without snapping it.', hint:'W sin θ = 20, and W = 40.', win:'W sin θ = 40 × sin 30° = 20 N. One click steeper and it snaps.'}]},
-  drone:{name:'Hover', ctl:['Your thruster: x part','Your thruster: y part'], goals:[
-   {ask:'The drone drifts. First kill the sideways drift: make ΣX = 0.', hint:'The cable pulls 6 N east. Push 6 N west.', win:'ΣX = 6 + (−6) = 0. No more sideways drift.'},
-   {ask:'Now make it hover dead still: ΣX = 0 and ΣY = 0.', hint:'The other cable pulls 8 N north.', win:'Hover! Your thruster is √(6² + 8²) = 10 N, exactly opposite the two cables. Resolve, add, cancel.'}]},
-  sign:{name:'Hang the sign', ctl:['String angle from vertical φ'], word:'CAFÉ', tri:'force triangle', goals:[
-   {ask:'First hang it simply: both strings straight up. How much does each one hold?', hint:'Drag the handle all the way in.', win:'Straight up, each string holds half the weight: T = 5 N.'},
-   {ask:'The café wants the strings spread as WIDE as possible. They snap above 10 N.', hint:'Watch T as you spread them. Stop just before it passes 10.', win:'At 60°, all three angles between the forces are 120°. Lami: the three forces are equal, T = W = 10 N. See the triangle close?'}]},
-  daily:{name:'Daily puzzle', ctl:['Angle between the forces θ'], goals:[
-   {ask:'', hint:'Try 60°, 90° and 120°.', win:'Solved.'}]}
+  tug:{name:'Camel Gate', ctl:['Angle between the ropes θ'], goals:[
+   {ask:'The door needs exactly 50 N to move. Set the angle between the camels\' ropes.', hint:'Try a right angle, chief.', win:'The door moved! Right angle: R = √(30² + 40²) = 50 N. Pythagoras went to Giza.'},
+   {ask:'It got stuck halfway! We need the BIGGEST pull possible.', hint:'Both camels, same direction.', win:'BOOM. Same direction: R = F₁ + F₂ = 70 N. Can\'t get bigger than that.'},
+   {ask:'Zizo: "Wait, what if they pull against each other?" Try it.', hint:'Open the angle all the way.', win:'The camels are fighting 😂 Opposite: R = F₂ − F₁ = 10 N. The smallest it can be.'}]},
+  crane:{name:'Coffin lid', ctl:['Rope angle θ'], goals:[
+   {ask:'The lid only lifts with exactly 50 N going UP. Find the rope angle.', hint:'sin of which angle is ½? 👀', win:'Lid lifted! F sin θ = 100 sin 30° = 50 N. The rest drags it sideways.'},
+   {ask:'Now slide the lid off: the sideways part must be exactly 50 N.', hint:'cos of which angle is ½?', win:'F cos θ = 100 cos 60° = 50 N. Same rope, different job.'},
+   {ask:'Make the sideways part disappear completely.', hint:'Straight up, bro.', win:'At 90°, F cos 90° = 0. All 100 N goes up. Inside: the map to the next chamber 🗺️'}]},
+  ramp:{name:'Statue ramp', ctl:['Ramp angle θ'], goals:[
+   {ask:'The statue has to go up the ramp. The rope snaps above 20 N. Make the ramp as STEEP as possible without snapping it.', hint:'W sin θ = 20 and W = 40. So sin θ = ?', win:'Statue\'s up! W sin θ = 40 × sin 30° = 20 N. One click steeper and the rope was gone.'}]},
+  drone:{name:'Scarab platform', ctl:['Your fan: x part','Your fan: y part'], goals:[
+   {ask:'The platform drifts sideways. Stop it: make ΣX = 0.', hint:'The vent pushes 6 N east. Push 6 N west.', win:'ΣX = 6 + (−6) = 0. Sideways drift gone… but it\'s still rising 👀'},
+   {ask:'Now make it dead still: ΣX = 0 and ΣY = 0. Then cross.', hint:'The other vent pushes 8 N north.', win:'It\'s still, you crossed! Your fan = √(6² + 8²) = 10 N, exactly against the vents. Resolve, add, cancel.'}]},
+  sign:{name:'Golden key', ctl:['Chain angle from vertical φ'], word:'', tri:'force triangle', goals:[
+   {ask:'Hang the key first with both chains straight up. How much does each one hold?', hint:'Drag the handle all the way in.', win:'Straight up: each chain holds half, T = 5 N. Nice, but the pharaoh wants it fancier.'},
+   {ask:'The pharaoh wants the chains as WIDE as possible. Each one snaps above 10 N and the key drops into the pit.', hint:'Watch T while you spread them. Stop right before it passes 10.', win:'THE DOOR IS OPEN!! At 60° all three angles are 120°, so Lami says all three forces are equal: T = W = 10 N. See the triangle close?'}]},
+  daily:{name:'Daily riddle', ctl:['Angle between the forces θ'], goals:[
+   {ask:'', hint:'Try 60°, 90° and 120°.', win:'Cracked.'}]}
  },
- dailyAsk:(p)=>`Two forces, ${p.F1} N and ${p.F2} N. Set the angle so the resultant is ${fmt(p.R)} N.`
+ dailyAsk:(p)=>`The pharaoh\'s riddle: two forces, ${p.F1} N and ${p.F2} N. Set the angle so the resultant is ${fmt(p.R)} N.`
 });
 Object.assign(T.ar, {
- world:'ميناء القوى', worldSub:'ميناء إسكندرية · الوحدة الأولى',
- introH:'كمبيوتر أوناش الميناء لسه واقع.', introP:'المراكب واقفة والصناديق متكومة، وفيكتو محتاج مهندس قوى الليلة دي. وده انت. صلّح الميناء محطة محطة، وكل محطة بتعلّمك درس من الكتاب.', introGo:'أنا معاك',
- ST:['الرصيف','ساحة الونش','سطح الدرون','يافطة الكافيه'],
+ title:'الهروب من الهرم · الاستاتيكا', brand:'الهروب من الهرم',
+ world:'الهروب من الهرم', worldSub:'رحلة المدرسة · الوحدة الأولى · الاستاتيكا',
+ heroP:'وقعت في أوضة سرية تحت الهرم والأتوبيس ماشي الساعة ٤. فك ٤ أقفال بالقوى واطلع.',
+ ctaCont:n=>`كمّل: ${n}`, ctaStart:'ادخل الأوضة الأولى', ctaAgain:'العب أوضة تاني',
+ introH:'رحلة المدرسة. الهرم. وانت بعدت عشان صورة واحدة بس.', introP:'الأرض اتفتحت تحتك ووقعت في أوضة سرية تحت الهرم. الموبايل ١٢٪، وزيزو، المساعد اللي في موبايلك واللي لسانه طويل شوية، صاحي. كل باب هنا مقفول بالقوى. فكّهم قبل ما الأتوبيس يمشي من غيرك.', introGo:'يلا نطلع',
+ ST:['بوابة الجمال','أوضة التابوت','جسر الريح','المفتاح الدهب'],
+ BOSS:['حارس البوابة','المومياء الصاحية','خفاش الجسر','أبو الهول الصغير'],
  STORY:[
-  'مركب شحن واقفة على الرصيف. فيه قاطرتين مربوطين فيها. انت اللي بتحدد الزاوية بين الحبلين، والمركب هتروح مطرح ما القوى تبعتها.',
-  'صناديق في كل حتة. الونش بيشد بـ 100 نيوتن دايمًا. شغلتك تحدد قد إيه من الشدة دي بيرفع وقد إيه بيسحب.',
-  'درون التوصيل متعلق بين حبلين. واحد بيشد شرق وواحد بيشد شمال. ادّيله موتور يخليه واقف في الهوا من غير ما يتحرك.',
-  'كافيه الميناء طالب يافطة جديدة كبيرة متعلقة بخيطين. وسّعهم علشان شكلها يبقى حلو، بس كل خيط بيتقطع لو الشد عدّى 10 نيوتن.'
+  'الأوضة الأولى. باب حجر ضخم قافل الطريق، وفيه جملين مربوطين فيه بحبال. زيزو: «يا معلم المحصلة لازم تبقى مظبوطة، غير كده الباب ده مش هيتزحزح». انت اللي هتظبط الزاوية بين الحبلين.',
+  'الأوضة التانية. تابوت عليه غطا تقيل، وطريق الخروج جواه. الحبل بيشد بـ 100 نيوتن دايمًا، بس الزاوية هي اللي بتحدد قد إيه بيرفع وقد إيه بيسحب. وبعدها لازم تطلّع تمثال على منحدر بحبل بيتقطع بسهولة.',
+  'الأوضة التالتة. منصة جعران دهب طايرة فوق حفرة. فيه فتحتين هوا بيزقّوها، واحدة شرق وواحدة شمال، فهي عمالة تزحف. موبايلك فيه مروحة (متسألش). خلّي المنصة ثابتة خالص وعدّي عليها.',
+  'الأوضة الرابعة. آخر باب. المفتاح الدهب لازم يتعلق بسلسلتين علشان الباب يتفتح. الفرعون كان عايزه شيك، يعني السلاسل واسعة، بس كل سلسلة بتتقطع لو الشد عدّى 10 نيوتن، والمفتاح هيقع في الحفرة.'
  ],
- lesson:n=>`درس ${n} في الكتاب`, letsGo:'يلا نشتغل', stationN:n=>`محطة ${n}`,
- friction:'تل الاحتكاك', frictionSub:'الدرسين ١-٥ و١-٦ · قريب', soon:'قريب',
- dragHint:'اسحب الدايرة الصفرا، أو استخدم الشريط', goalN:(k,n)=>`هدف ${k} من ${n}`, nextGoal:'الهدف اللي بعده', labDone:'الشغلانة خلصت', tryMore:'لسه. كمّل ظبط.',
- hintPre:'تلميح: ', notesH:'كشكول الميدان', notesP:'اللي انت لسه عامله، بكلام الكتاب. اسحب.', gotIt:'فهمت، امتحنّي', checkTag:'سؤال امتحان',
- dailyH:'لغز النهارده', dailyP:'أرقام جديدة كل يوم. خلّي الستريك شغال.', dailyDone:'خلّصت لغز النهارده. لغز جديد بكرة', dailyGo:'العب لغز النهارده', dailyWin:'حلّيت لغز النهارده. نشوفك بكرة',
- checks:(a,b)=>`${a}/${b} أسئلة امتحان`,
+ CHOICE:[
+  {q:'قبل ما تبدأ، سامع صوت غريب جاي من ورا الحيطة.', a:['أروح أشوف','أطنّش وأركّز'], r:['طلعت قطة 😂 وجنبها جعران دهب صغير. خدته.','زيزو: «احترام، مود التركيز». ولقيت عين حورس على الأرض.'], relic:['🪲','👁️']},
+  {q:'التابوت عليه كتابة هيروغليفي.', a:['أصوّرها','ألمسها'], r:['زيزو ترجمها: «اللي يفهم المركبات يعدّي». ولقيت خاتم فرعوني.','الأرض اتهزت شوية 😬 بس وقعت منها بردية قديمة.'], relic:['💍','📜']},
+  {q:'زيزو: «الشحن ٧٪ يا كبير».', a:['أقفل الكشاف','أخلّص بسرعة'], r:['حركة ذكية. الشحن اتحفظ، وظهرلك تميمة شكلها بطارية؟ غريبة. خدتها.','مود السرعة. خطفت قرص الشمس وانت معدّي.'], relic:['🔋','☀️']},
+  {q:'قدامك سلسلتين: دهب ونحاس.', a:['الدهب طبعًا','النحاس'], r:['شيك بس تقيلة شوية. لقيت تاج صغير.','عملي يا ملك. وجوه جرّة لقيت كنز صغير.'], relic:['👑','🏺']}
+ ],
+ relicsH:'كنوزك', noRelics:'لسه مفيش. كل أوضة مخبّية كنز.',
+ lesson:n=>`درس ${n} في الكتاب`, letsGo:'يلا نفك القفل', stationN:n=>`أوضة ${n}`, choiceGo:'كمّل',
+ friction:'الزحليقة', frictionSub:'الاحتكاك · الدرسين ١-٥ و١-٦ · قريب', soon:'قريب',
+ dragHint:'اسحب الدايرة الصفرا، أو استخدم الشريط', goalN:(k,n)=>`قفل ${k} من ${n}`, nextGoal:'القفل اللي بعده', labDone:'الباب اتفتح', tryMore:'لسه.',
+ hintPre:'زيزو: ', notesH:'ورقة زيزو', notesP:'اللي انت لسه عامله، بكلام الكتاب. اسحب. (مش غش، ده الكتاب نفسه.)', gotIt:'فهمت، هات الحارس', checkTag:'الحارس',
+ bossIntro:n=>`${n} صحي! جاوب صح علشان تضربه، وكل غلطة بقلب.`, hit:'ضربة! 💥', hurt:'خدت ضربة 💔', bossHp:'صحة الحارس', hearts:'قلوبك',
+ failMsg:'💥 اتقطعت! زيزو لحقها في آخر ثانية. جرّب تاني بس على مهلك.',
+ w3:'الحارس وقع!', w2:'الحارس وقع!', w1:'عدّيت بالعافية 😅', s3:'ولا قلب راح. انت مش طبيعي.', s2:'قلب واحد راح. برضو كسبان.', s1:'عيدها وخد التلات نجوم.',
+ nextM:'الأوضة اللي بعدها', replay:'عيدها', home:'الخريطة',
+ endH:'طلعت!! الأتوبيس كان بيتحرك فعلًا 🚌', endP:'بس زيزو لقى نفق تاني… كله منحدرات خشنة وحاجات بتتزحلق. الاحتكاك جاي.',
+ dailyH:'لغز الفرعون اليومي', dailyP:'أرقام جديدة كل يوم. خلّي الستريك شغال.', dailyDone:'حلّيت لغز النهارده. لغز جديد بكرة', dailyGo:'العب لغز النهارده', dailyWin:'اللغز اتحل. نشوفك بكرة',
+ u2H:'الجزء التاني: الزحليقة', u2AskP:'نفق سري تاني: منحدرات خشنة، وحاجات بتتزحلق، ومعامل احتكاك في كل حتة. عايز تبقى أول واحد يدخل؟', iWant:'أيوه دخّلني', later:'بعدين', u2SavedH:'انت أول واحد في الطابور للجزء التاني',
+ capVidH:'نبعتلك الفيديوهات فين أول ما تنزل؟', privVid:'رسالة واحدة بس. مفيش سبام، ورقمك مش هيروح لحد، وعد.', privU2:'رسالة واحدة لما ينزل. مفيش سبام، وعد.',
+ LEVELS:['سايح','مستكشف','صايد مقابر','حبيب الفرعون','أسطورة','الأسطورة نفسها'],
+ BOT:['رمسيس بوت','نفرتيتي بوت','توت بوت','كليو بوت','أبو الهول بوت','روكي بوت'], board:'انت ضد الروبوتات',
+ YES:['عاش يا وحش','إيه الجمدان ده','يا بني انت عبقري','قفشتها','ده شغل عالي','نايس يا برو','الحارس بيعيط 😂'],
+ NO:['آه، دي وجعت','قرّبت يا معلم','بتحصل للكبار','ولا يهمك، ركّز','الحارس بيضحك عليك دلوقتي'],
+ COMBO:{3:'انت داخل نار 🔥', 4:'محدش قادر عليك', 5:'خمسة ورا بعض! ليفل أسطورة'},
  LAB:{
-  tug:{name:'قاطرتين ومركب', ctl:['الزاوية بين الحبلين θ'], goals:[
-   {ask:'الرصيف محتاج محصلة 50 نيوتن بالظبط علشان المركب تتحرك. ظبّط الزاوية بين الحبلين.', hint:'جرّب زاوية قائمة.', win:'زاوية قائمة: $R = √(30² + 40²) = 50$ نيوتن. فيثاغورث بس في الميناء.'},
-   {ask:'العاصفة جاية. طلّع أكبر محصلة ممكنة.', hint:'خلّي الحبلين في نفس الاتجاه.', win:'نفس الاتجاه: $R = F₁ + F₂ = 70$ نيوتن. أكبر من كده مستحيل.'},
-   {ask:'دلوقتي العكس: خلّي القاطرتين يشدّوا ضد بعض. فاضل كام؟', hint:'افتح الزاوية لآخرها.', win:'عكس بعض: $R = F₂ − F₁ = 10$ نيوتن. أصغر محصلة ممكنة.'}]},
-  crane:{name:'حبل واحد وشغلتين', ctl:['زاوية الحبل θ'], goals:[
-   {ask:'الصندوق مش هيترفع غير بـ 50 نيوتن بالظبط لفوق. لاقي زاوية الحبل.', hint:'جا أنهي زاوية = ½؟', win:'$F sin θ = 100 sin 30° = 50$ نيوتن. والباقي بيسحبه على الجنب.'},
-   {ask:'دلوقتي اسحبه: المركبة الأفقية لازم تبقى 50 نيوتن بالظبط.', hint:'جتا أنهي زاوية = ½؟', win:'$F cos θ = 100 cos 60° = 50$ نيوتن. نفس الحبل، شغلانة تانية.'},
-   {ask:'خلّي المركبة الأفقية تختفي خالص.', hint:'لفوق على طول.', win:'عند $90°$: $F cos 90° = 0$. الـ 100 نيوتن كلهم لفوق.'}]},
-  ramp:{name:'المستوى المائل', ctl:['زاوية ميل المستوى θ'], goals:[
-   {ask:'الحبل ده بيتقطع لو الشد عدّى 20 نيوتن. خلّي الميل أكبر ما يمكن من غير ما يتقطع.', hint:'$W sin θ = 20$ و$W = 40$', win:'$W sin θ = 40 × sin 30° = 20$ نيوتن. درجة كمان ويتقطع.'}]},
-  drone:{name:'وقّفه في الهوا', ctl:['موتورك: المركبة السينية','موتورك: المركبة الصادية'], goals:[
-   {ask:'الدرون بيزحف. الأول وقّف الزحف على الجنب: خلّي $ΣX = 0$.', hint:'الحبل بيشد 6 نيوتن شرق. ادفع 6 نيوتن غرب.', win:'$ΣX = 6 + (−6) = 0$. خلاص مفيش زحف على الجنب.'},
-   {ask:'دلوقتي خلّيه واقف تمامًا: $ΣX = 0$ و$ΣY = 0$.', hint:'الحبل التاني بيشد 8 نيوتن شمال.', win:'وقف! موتورك = $√(6² + 8²) = 10$ نيوتن، عكس الحبلين بالظبط. حلّل، اجمع، الغي.'}]},
-  sign:{name:'علّق اليافطة', ctl:['زاوية الخيط مع الرأسي φ'], word:'قهوة', tri:'مثلث القوى', goals:[
-   {ask:'الأول علّقها عادي: الخيطين رأسي. كل خيط شايل كام؟', hint:'اسحب الدايرة لجوه على الآخر.', win:'رأسي: كل خيط شايل نص الوزن، $T = 5$ نيوتن.'},
-   {ask:'الكافيه عايز الخيطين واسعين على قد ما نقدر. كل خيط بيتقطع لو الشد عدّى 10 نيوتن.', hint:'بص على الشد وانت بتوسّع. اقف قبل ما يعدّي 10.', win:'عند $60°$ الزوايا التلاتة بين القوى كلها $120°$. قاعدة لامي: التلات قوى متساوية، $T = W = 10$ نيوتن. شايف المثلث قفل؟'}]},
-  daily:{name:'لغز النهارده', ctl:['الزاوية بين القوتين θ'], goals:[
+  tug:{name:'بوابة الجمال', ctl:['الزاوية بين الحبلين θ'], goals:[
+   {ask:'الباب محتاج 50 نيوتن بالظبط علشان يتزحزح. ظبّط الزاوية بين حبلين الجملين.', hint:'جرّب زاوية قائمة يا معلم.', win:'الباب اتحرك! زاوية قائمة: $R = √(30² + 40²) = 50$ نيوتن. فيثاغورث نزل الهرم.'},
+   {ask:'الباب علّق في النص! عايزين أكبر شدة ممكنة.', hint:'خلّي الجملين يشدّوا في نفس الاتجاه.', win:'بوووم! نفس الاتجاه: $R = F₁ + F₂ = 70$ نيوتن. أكبر من كده مفيش.'},
+   {ask:'زيزو: «استنى، لو شدّوا عكس بعض يحصل إيه؟» جرّب.', hint:'افتح الزاوية على الآخر.', win:'الجملين بيتخانقوا 😂 عكس بعض: $R = F₂ − F₁ = 10$ نيوتن. أصغر محصلة ممكنة.'}]},
+  crane:{name:'غطا التابوت', ctl:['زاوية الحبل θ'], goals:[
+   {ask:'الغطا مش هيترفع غير بـ 50 نيوتن لفوق بالظبط. لاقي زاوية الحبل.', hint:'جا أنهي زاوية بنص؟ 👀', win:'الغطا اترفع! $F sin θ = 100 sin 30° = 50$ نيوتن، والباقي بيسحب على الجنب.'},
+   {ask:'دلوقتي زقّ الغطا على الجنب: المركبة الأفقية لازم تبقى 50 نيوتن بالظبط.', hint:'جتا أنهي زاوية بنص؟', win:'$F cos θ = 100 cos 60° = 50$ نيوتن. نفس الحبل، شغلانة تانية.'},
+   {ask:'خلّي المركبة الأفقية تختفي خالص.', hint:'لفوق على طول يا برو.', win:'عند $90°$: $F cos 90° = 0$. الـ 100 كلهم لفوق. وجوه التابوت لقيت خريطة الأوضة الجاية 🗺️'}]},
+  ramp:{name:'منحدر التمثال', ctl:['زاوية ميل المنحدر θ'], goals:[
+   {ask:'التمثال لازم يطلع المنحدر، والحبل بيتقطع لو الشد عدّى 20 نيوتن. خلّي المنحدر أعلى ما يمكن من غير ما يتقطع.', hint:'$W sin θ = 20$ و$W = 40$، يعني جا الزاوية كام؟', win:'التمثال طلع! $W sin θ = 40 × sin 30° = 20$ نيوتن. درجة كمان وكان الحبل راح في داهية.'}]},
+  drone:{name:'منصة الجعران', ctl:['مروحتك: المركبة السينية','مروحتك: المركبة الصادية'], goals:[
+   {ask:'المنصة بتزحف على الجنب. وقّف الزحف ده: خلّي $ΣX = 0$.', hint:'الهوا بيزق 6 نيوتن شرق، زقّ انت 6 نيوتن غرب.', win:'$ΣX = 6 + (−6) = 0$. الزحف على الجنب وقف… بس لسه بتطلع لفوق 👀'},
+   {ask:'خلّيها ثابتة خالص: $ΣX = 0$ و$ΣY = 0$، وبعدين عدّي.', hint:'الفتحة التانية بتزق 8 نيوتن شمال.', win:'المنصة وقفت وعدّيت! مروحتك = $√(6² + 8²) = 10$ نيوتن، عكس الهوا بالظبط. حلّل، اجمع، الغي.'}]},
+  sign:{name:'المفتاح الدهب', ctl:['زاوية السلسلة مع الرأسي φ'], word:'', tri:'مثلث القوى', goals:[
+   {ask:'علّق المفتاح الأول بالسلسلتين رأسي. كل سلسلة شايلة كام؟', hint:'اسحب الدايرة لجوه على الآخر.', win:'رأسي: كل سلسلة شايلة نص الوزن، $T = 5$ نيوتن. حلو، بس الفرعون عايزه أشيك.'},
+   {ask:'الفرعون عايز السلاسل واسعة على قد ما نقدر. كل سلسلة بتتقطع لو الشد عدّى 10 نيوتن، والمفتاح هيقع في الحفرة.', hint:'بص على الشد وانت بتوسّع، واقف قبل ما يعدّي 10.', win:'الباب اتفتححح! عند $60°$ التلات زوايا $120°$، وقاعدة لامي بتقول التلات قوى متساوية: $T = W = 10$ نيوتن. شايف المثلث قفل؟'}]},
+  daily:{name:'لغز الفرعون', ctl:['الزاوية بين القوتين θ'], goals:[
    {ask:'', hint:'جرّب $60°$ و$90°$ و$120°$.', win:'اتحل.'}]}
  },
- dailyAsk:(p)=>`قوتين، ${p.F1} و${p.F2} نيوتن. ظبّط الزاوية بينهم علشان المحصلة تبقى $${fmt(p.R)}$ نيوتن.`
+ dailyAsk:(p)=>`لغز الفرعون: قوتين، ${p.F1} و${p.F2} نيوتن. ظبّط الزاوية بينهم علشان المحصلة تبقى $${fmt(p.R)}$ نيوتن.`
 });
-Object.assign(T.en, {title:'Statics Run · Port Force', heroP:'Fix the port one station at a time. Every station is a lesson from your book, learned by doing.', ctaCont:n=>`Continue: ${n}`, ctaStart:'Start Station 1', ctaAgain:'Replay a station'});
-Object.assign(T.ar, {title:'مشوار الاستاتيكا · ميناء القوى', heroP:'صلّح الميناء محطة محطة. كل محطة درس من كتابك، بتتعلمه وانت بتجرّب بإيدك.', ctaCont:n=>`كمّل: ${n}`, ctaStart:'ابدأ المحطة الأولى', ctaAgain:'العب محطة تاني'});
 /* ============ Icons & mascot ============ */
 const I = {
  bolt:'<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"/></svg>',
@@ -919,7 +998,7 @@ function mascot(mood, cls, style){
   ? '<path d="M52 70q8-5 16 0" stroke="#FF6A4B" stroke-width="4" fill="none" stroke-linecap="round"/>'
   : '<path d="M52 66q8 8 16 0" stroke="#22C77F" stroke-width="4" fill="none" stroke-linecap="round"/>';
  /* arrow antenna instead of a ball: it's a force bot */
- return `<svg class="mascot ${cls||''}" ${style?`style="${style}"`:''} viewBox="0 0 120 120" role="img" aria-label="Vecto the force bot">
+ return `<svg class="mascot ${cls||''}" ${style?`style="${style}"`:''} viewBox="0 0 120 120" role="img" aria-label="Zizo">
   <line x1="60" y1="22" x2="60" y2="9" stroke="#141622" stroke-width="4"/><polygon points="60,0 69,12 51,12" fill="#FF6A4B" stroke="#141622" stroke-width="3" stroke-linejoin="round"/>
   <rect x="20" y="22" width="80" height="76" rx="18" fill="#FFD23F" stroke="#141622" stroke-width="4"/>
   <rect x="31" y="35" width="58" height="46" rx="11" fill="#141622"/>${eyes}${mouth}
@@ -1058,6 +1137,7 @@ function home(){
   <div class="lvl"><span>${t.lvl(num(l), lvlName(l))}</span><div class="bar"><i style="width:${p}%"></i></div></div>
   <button class="btn b-yellow wide cta" data-act="go" data-i="${allDone()?0:ni}">${I.play}${ctaLabel}</button>
  </section>
+ ${relicRow()}
  ${dailyCard}
  ${allDone()?u2card():''}
  <div class="map">${nodes}</div>
@@ -1085,7 +1165,7 @@ const svgWrap = inner => `<svg class="labsvg" viewBox="${VB}" preserveAspectRati
 /* ---------- a station = a list of steps ---------- */
 function startMission(i){
  const m = MISSIONS_()[i];
- run = {m:i, steps:JOURNEY[m.id], si:0, ok:0, nq:JOURNEY[m.id].filter(s=>s.k==='q').length, combo:0, best:0, gain:0, marks:{}, lvlBefore:lvl(S.xp), replay:!!S.done[m.id]};
+ run = {m:i, steps:JOURNEY[m.id], si:0, ok:0, nq:JOURNEY[m.id].filter(s=>s.k==='q').length, combo:0, best:0, gain:0, marks:{}, lvlBefore:lvl(S.xp), replay:!!S.done[m.id], hearts:3};
  renderStep();
 }
 function startDaily(){
@@ -1097,6 +1177,7 @@ function nextStep(){ run.si++; if(run.si >= run.steps.length){ run.daily ? finis
 function renderStep(){
  const st = run.steps[run.si];
  if(st.k==='story') storyScreen();
+ else if(st.k==='choice') choiceScreen();
  else if(st.k==='lab') labStart(st.id);
  else if(st.k==='notes') notesScreen();
  else if(st.k==='q'){ prepQ(); play(); }
@@ -1120,6 +1201,19 @@ function storyScreen(){
  </section>
  <div class="dock"><button class="btn b-yellow wide" data-act="next">${I.play}${t.letsGo}</button></div>`;
 }
+function choiceScreen(picked){
+ const t = L(), ch = t.CHOICE[run.m], m = MISSIONS_()[run.m];
+ const body = picked===undefined
+  ? `<div class="choices">${ch.a.map((a,k)=>`<button class="btn b-plain wide" data-act="pick" data-v="${k}">${a}</button>`).join('')}</div>`
+  : `<div class="box reveal enter"><span class="relic big">${ch.relic[picked]}</span><p>${ch.r[picked]}</p></div><div class="dock"><button class="btn b-yellow wide" data-act="next">${t.choiceGo}${I.go}</button></div>`;
+ app.innerHTML = `${topbar()}
+ <section class="story enter">
+  <span class="tag">${t.stationN(num(run.m+1))} · ${t.ST[run.m]}</span>
+  <div class="qhead">${mascot(picked===undefined?'idle':'happy','bob')}<div class="box bubble"><div class="qtext">${ch.q}</div></div></div>
+  ${body}
+ </section>`;
+}
+const relicRow = () => { const t = L(), r = Object.values(S.relics||{}); return `<section class="relics"><b>${t.relicsH}</b><span>${r.length?r.map(x=>`<i class="relic">${x}</i>`).join(''):`<em>${t.noRelics}</em>`}</span></section>`; };
 function notesScreen(){
  const t = L(), m = MISSIONS_()[run.m], cards = CONTENT[S.lang].E[m.id], n = cards.length;
  app.innerHTML = `${topbar()}
@@ -1202,7 +1296,9 @@ function labCheck(){
   document.getElementById('ldock').innerHTML = labDock();
  } else {
   b.tries++;
-  if(b.tries===2){ document.getElementById('lbub').innerHTML = labBubble(); }
+  const bub = document.getElementById('lbub');
+  if(b.def.fail && b.def.fail(b.v,c,b.p)){ SFX.bad(); try{ if(navigator.vibrate) navigator.vibrate([60,40,60]); }catch(e){} bub.innerHTML = labBubble() + `<div class="failm">${L().failMsg}</div>`; const mc = document.querySelector('.qhead svg.mascot'); if(mc) mc.outerHTML = mascot('oops','shake'); }
+  else if(b.tries>=2){ bub.innerHTML = labBubble(); }
  }
 }
 function labNext(){
@@ -1286,7 +1382,7 @@ function play(){
   const fast = run.fast ? `<span class="mini">${t.fast}</span>` : '';
   const cm = run.right && t.COMBO[run.combo] ? `<span class="mini" style="background:var(--coral);color:#fff">${quip(t.COMBO[run.combo])}</span>` : '';
   fb = `<div class="fb ${run.right?'good':'bad'} enter" id="fb">
-   <h4>${run.right ? I.check : I.x}${quip(run.quip)}${fast}${cm}</h4>
+   <h4>${run.right ? I.check : I.x}${run.right?t.hit:t.hurt} ${quip(run.quip)}${fast}${cm}</h4>
    ${extra}<p>${q.exp}</p><span class="ref">${t.ref(m.n)}</span></div>`;
  }
  const needConfirm = (q.t==='order'||q.t==='match') && !run.ans;
@@ -1295,9 +1391,12 @@ function play(){
  const dock = run.ans
   ? `<button class="btn b-blue wide" data-act="next">${last?t.seeScore:t.next}${I.go}</button>`
   : needConfirm ? `<button class="btn b-yellow wide" data-act="confirm" ${ready?'':'disabled'}>${ready?t.lockIn:t.finishFirst}</button>` : '';
+ const qIdx = run.steps.slice(0,run.si+1).filter(s=>s.k==='q').length, hp = Math.max(0, run.nq - run.ok), bossName = t.BOSS[run.m];
+ const bossBar = `<div class="boss box ${run.ans&&run.right?'hitfx':''}"><div class="bn"><b>👾 ${bossName}</b><span class="hearts" aria-label="${t.hearts}">${'❤️'.repeat(run.hearts)}${'🖤'.repeat(3-run.hearts)}</span></div><div class="hp" aria-label="${t.bossHp}"><i style="width:${Math.round(hp/run.nq*100)}%"></i></div>${qIdx===1&&!run.ans?`<p>${t.bossIntro(bossName)}</p>`:''}</div>`;
  app.innerHTML = `${topbar()}
+ ${bossBar}
  <div class="qhead">${mascot(mood, run.ans&&!run.right?'shake':'')}
-  <div class="box bubble ${run.ans?'':'enter'}"><span class="tag">${t.checkTag} · ${t.TYPE[q.t]}</span><div class="qtext">${q.q}</div></div>
+  <div class="box bubble ${run.ans?'':'enter'}"><span class="tag">${t.TYPE[q.t]} · ${num(qIdx)}/${num(run.nq)}</span><div class="qtext">${q.q}</div></div>
   ${run.ans&&run.right&&run.lastGain?`<div class="xpfly">+${num(run.lastGain)}</div>`:''}</div>
  ${q.fig?`<div class="qfig">${q.fig()}</div>`:''}
  ${body}${fb}
@@ -1316,7 +1415,7 @@ function answer(right){
   run.quip = pick(L().YES);
   if(L().COMBO[run.combo]){ SFX.combo(); confetti(14); } else SFX.good();
  } else {
-  run.combo = 0; run.quip = pick(L().NO); SFX.bad();
+  run.combo = 0; run.hearts = Math.max(0, run.hearts-1); run.quip = pick(L().NO); SFX.bad();
   try{ if(navigator.vibrate) navigator.vibrate(60); }catch(e){}
  }
  play();
@@ -1324,7 +1423,7 @@ function answer(right){
 
 function finish(){
  const t = L(), M = MISSIONS_(), m = M[run.m], n = run.nq;
- const stars = run.ok===n ? 3 : run.ok>=n-1 ? 2 : 1;
+ const stars = run.hearts>=3 ? 3 : run.hearts===2 ? 2 : 1;
  const prev = S.done[m.id];
  run.gain += prev ? 0 : 20;
  S.xp += run.gain;
@@ -1355,7 +1454,7 @@ function finish(){
    <button class="btn b-plain wide" data-act="go" data-i="${run.m}">${t.replay}</button>
    <button class="btn b-plain wide" data-act="home">${t.home}</button>
   </div></section>
-  ${nxt===null?u2card():''}`;
+  ${nxt===null?`<section class="box ending enter"><h2 class="disp">${t.endH}</h2><p>${t.endP}</p></section>`+u2card():''}`;
  scrollTo(0,0);
  SFX.win(); confetti(stars===3?36:22);
  countUp(run.gain);
@@ -1390,6 +1489,7 @@ app.addEventListener('click', e=>{
   case 'locked': SFX.bad(); toast(L().tLocked); break;
   case 'intro': SFX.win(); S.seenIntro = true; save(); home(); break;
   case 'go': SFX.tap(); startMission(i); break;
+  case 'pick': { SFX.win(); confetti(16); const k = +v, ch = L().CHOICE[run.m]; S.relics = S.relics||{}; S.relics[MISSIONS_()[run.m].id] = ch.relic[k]; save(); choiceScreen(k); break; }
   case 'daily': SFX.tap(); startDaily(); break;
   case 'fric': { SFX.tap(); const s = document.getElementById('fricslot'); if(s){ s.innerHTML = u2card(); s.scrollIntoView && s.scrollIntoView({block:'center', behavior: reduced?'auto':'smooth'}); } break; }
   case 'dot': { SFX.tap(); const tr = document.getElementById('cards'); const c = tr && tr.children[i]; if(c) tr.scrollTo({left: c.offsetLeft - tr.firstElementChild.offsetLeft, behavior: reduced?'auto':'smooth'}); break; }
