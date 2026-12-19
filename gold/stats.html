@@ -46,7 +46,11 @@ Array.prototype.forEach.call(document.querySelectorAll("td.n"),function(td){ if(
 var keys=[]; GROUPS.forEach(function(g){ g[1].forEach(function(k){ keys.push(k[0]); }); });
 function get(k,tries){
  return fetch("https://abacus.jasoncameron.dev/get/"+NS+"/"+k,{cache:"no-store"}).then(function(r){ if(r.status===404) return 0; if(!r.ok) throw 0; return r.json().then(function(j){ return j.value||0; }); })
-  .catch(function(){ if(tries>0) return new Promise(function(ok){ setTimeout(ok,1500*(4-tries)); }).then(function(){ return get(k,tries-1); }); throw 0; });
+  .catch(function(){ if(tries>0) return new Promise(function(ok){ setTimeout(ok,1500*(4-tries)); }).then(function(){ return get(k,tries-1); }); return fresh(k); });
+}
+// العدّاد اللي لسه محدش عمله بيرجّع خطأ، فبنعمله بصفر. لو كان موجود ده معناه إن النت هو اللي وقع
+function fresh(k){
+ return fetch("https://abacus.jasoncameron.dev/create/"+NS+"/"+k+"?initializer=0",{cache:"no-store"}).then(function(r){ if(r.ok) return 0; throw 0; });
 }
 function verdict(){
  var c=cache.calc, v=cache.visitor;
@@ -59,7 +63,7 @@ function load(){
  (function next(){
   var part=keys.slice(i,i+6); if(!part.length){ localStorage.setItem("gold_stats",JSON.stringify(cache)); verdict(); return; }
   i+=6;
-  Promise.all(part.map(function(k){ return get(k,3).then(function(v){ cache[k]=v; var td=document.getElementById("k_"+k); td.textContent=v; td.classList.remove("old"); },function(){}); }))
+  Promise.all(part.map(function(k){ return get(k,1).then(function(v){ cache[k]=v; var td=document.getElementById("k_"+k); td.textContent=v; td.classList.remove("old"); },function(){}); }))
    .then(function(){ verdict(); setTimeout(next,2500); });
  })();
 }
