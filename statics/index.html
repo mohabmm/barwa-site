@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme: light;--lv0:#D7E8FF;--lv1:#A9C8F5;--lv2:#EEF2FB;--lv3:#C9CFDF;--lv4:#9AA3B8;--lv5:#DCE1EE;
+  color-scheme: light;--eg0:#EAD9B5;--eg1:#D3BC8C;--eg2:#C9AE78;--lv0:#D7E8FF;--lv1:#A9C8F5;--lv2:#EEF2FB;--lv3:#C9CFDF;--lv4:#9AA3B8;--lv5:#DCE1EE;
   --bg:#E6EAF5; --dot:#C9D0E4; --card:#FFFFFF; --card2:#F3F5FB; --ink:#141622; --muted:#585E74;
   --edge:#141622; --shadow:#141622; --good-bg:#DDF7EA; --bad-bg:#FFE4DD; --gold:#B98A00;
   --blue:#2E5BFF; --yellow:#FFD23F; --coral:#FF6A4B; --mint:#22C77F;
@@ -29,7 +29,7 @@
     --ink:light-dark(#141622,#EEF0F7); --muted:light-dark(#585E74,#A2A8BB);
     --edge:light-dark(#141622,#3B4154); --shadow:light-dark(#141622,#05060A);
     --good-bg:light-dark(#DDF7EA,#11372A); --bad-bg:light-dark(#FFE4DD,#3D1E18);
-    --gold:light-dark(#B98A00,#FFD23F);--lv0:light-dark(#D7E8FF,#13233D);--lv1:light-dark(#A9C8F5,#25406B);--lv2:light-dark(#EEF2FB,#161A24);--lv3:light-dark(#C9CFDF,#2A3040);--lv4:light-dark(#9AA3B8,#4A5268);--lv5:light-dark(#DCE1EE,#232837);
+    --gold:light-dark(#B98A00,#FFD23F);--eg0:light-dark(#EAD9B5,#2B2418);--eg1:light-dark(#D3BC8C,#4A3D27);--eg2:light-dark(#C9AE78,#3A301F);--lv0:light-dark(#D7E8FF,#13233D);--lv1:light-dark(#A9C8F5,#25406B);--lv2:light-dark(#EEF2FB,#161A24);--lv3:light-dark(#C9CFDF,#2A3040);--lv4:light-dark(#9AA3B8,#4A5268);--lv5:light-dark(#DCE1EE,#232837);
   }
 }
 [data-theme="light"]{color-scheme:light}
@@ -1104,10 +1104,10 @@ function header(){
   </div></header>`;
 }
 const NODE_ICON = [
- '<path d="M5 14h14l-2 4H7z M9 14V9h6l2 5" fill="currentColor"/>',
- '<path d="M4 20h16M7 20V8l9-4v4M16 8v5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="13" y="13" width="6" height="5" rx="1" fill="currentColor"/>',
- '<rect x="7" y="10" width="10" height="5" rx="2.5" fill="currentColor"/><path d="M3 8h6M15 8h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
- '<path d="M5 3l7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/><rect x="5" y="11" width="14" height="8" rx="2" fill="currentColor"/>'
+ '<rect x="5" y="3" width="14" height="18" rx="1.5" fill="currentColor"/><path d="M8 7h8M8 11h6M8 15h8" stroke="#fff" stroke-width="1.6"/>',
+ '<path d="M8 2h8l3 6-3 14H8L5 8z" fill="currentColor"/><circle cx="12" cy="7" r="2.2" fill="#fff"/>',
+ '<ellipse cx="12" cy="13" rx="8" ry="6" fill="currentColor"/><path d="M12 7v12M6 6l3 3M18 6l-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 7v12" stroke="#fff" stroke-width="1.4"/>',
+ '<circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11.5 11.5L20 20M16 16l2-2M18.5 18.5l2-2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
 ];
 function home(){
  const t = L(), M = MISSIONS_();
