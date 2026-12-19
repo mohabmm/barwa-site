@@ -519,7 +519,7 @@ const EXPLAIN_AR = {
  ]
 };
 /* $…$ → a left-to-right island inside Arabic text */
-const bidi = s => typeof s==='string' ? s.replace(/\$([^$]+)\$/g, '<bdi dir="ltr" class="m">$1</bdi>') : s;
+const bidi = s => typeof s==='string' ? s.replace(/\$([^$]+)\$/g, '<bdi dir="ltr" class="m">\u2066$1\u2069</bdi>') : s;
 function deepBidi(o){ if(Array.isArray(o)) return o.map(deepBidi); if(o && typeof o==='object'){ const r = {}; for(const k in o) r[k] = typeof o[k]==='function' ? o[k] : deepBidi(o[k]); return r; } return bidi(o); }
 const MISSIONS_AR = MISSIONS_EN.map((m,i)=>{
  const a = deepBidi(MISSIONS_AR_RAW[i]);
