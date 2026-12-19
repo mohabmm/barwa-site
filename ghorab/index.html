@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>
+// نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
+(function(){try{if(/github\.io$/i.test(location.hostname)){location.replace("https://qureo-practice-zeyo.vercel.app/ghorab/"+location.search+location.hash);}}catch(e){}})();
+</script>
+<script>
+(function(){try{if(!/\.vercel\.app$/i.test(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>حاسبة السبايك - غراب جيولري (نسخة تجريبية)</title>
+<meta name="description" content="نسخة تجريبية مقترحة: اكتب المبلغ اللي معاك وشوف تجيب سبيكة كام جرام، واحجزها على واتساب.">
+<meta property="og:title" content="بفلوسك تجيب سبيكة كام جرام؟ - غراب جيولري">
+<meta property="og:description" content="احسبها في ثانية واحجز السبيكة على واتساب. (نسخة تجريبية)">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14110c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='18' width='52' height='28' rx='6' fill='%23e3b341'/%3E%3Crect x='12' y='24' width='40' height='16' rx='3' fill='%23f6d77a'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
+body{position:relative;width:100%;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:#14110c;color:#f5efe3;line-height:1.6;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+a{color:#f6d77a}
+.demo{background:#5a2a12;color:#ffe2c7;text-align:center;font-size:.86rem;padding:7px 10px;line-height:1.5}
+.demo b{color:#fff}
+.wrap{max-width:560px;margin:0 auto;padding:10px 14px 40px}
+header{text-align:center;padding:12px 4px 4px}
+.brand{display:inline-block;border:2px solid #e3b341;border-radius:14px;padding:6px 18px 4px;margin-bottom:8px}
+.brand .n1{display:block;font-size:2rem;font-weight:900;color:#f6d77a;letter-spacing:1px;line-height:1.2}
+.brand .n2{display:block;font-size:.95rem;color:#e8d7a8;letter-spacing:4px}
+h1{font-size:1.35rem;margin:6px 0 2px;color:#fff;line-height:1.4}
+.sub{margin:0;color:#d9ccb3;font-size:.95rem}
+.card{background:#211a10;border:1px solid #4a3a1c;border-radius:16px;padding:14px;margin-top:14px;min-width:0}
+.price{display:flex;gap:8px;flex-wrap:wrap}
+.pbox{flex:1 1 140px;min-width:0;background:#2b2214;border-radius:12px;padding:8px 10px}
+.pbox b{display:block;font-size:1.25rem;color:#fff}
+.pbox span{font-size:.82rem;color:#cdbb95}
+.ptime{font-size:.82rem;color:#bfae8a;margin:8px 0 0}
+.ptime.old{color:#ffb4a2}
+label.big{display:block;font-weight:700;font-size:1.12rem;margin-bottom:6px}
+input[type=text],input[type=tel]{width:100%;min-width:0;max-width:100%;font-size:1.35rem;padding:12px;border-radius:12px;border:2px solid #6b5426;background:#fffaf0;color:#1b1408;font-family:inherit;direction:ltr;text-align:right}
+input:focus{outline:none;border-color:#f6d77a}
+.hint{min-height:1.4em;font-size:.9rem;color:#cdbb95;margin:4px 2px 0}
+.hint.err{color:#ffb4a2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid #6b5426;background:#2b2214;color:#f5efe3;border-radius:999px;padding:8px 12px;font-size:.95rem;font-family:inherit;cursor:pointer}
+.btn{display:block;width:100%;max-width:100%;border:0;border-radius:14px;padding:14px;font-size:1.15rem;font-weight:800;font-family:inherit;cursor:pointer;margin-top:12px;background:linear-gradient(180deg,#f6d77a,#d9a52b);color:#1b1408;touch-action:manipulation}
+.btn.alt{background:#2b2214;color:#f6d77a;border:1px solid #6b5426;font-weight:700;font-size:1rem}
+.btn.wa{background:#1fa855;color:#fff}
+.btn.res{background:#1fa855;color:#fff;font-size:1.2rem;padding:16px}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1;min-width:0}
+.hide{display:none!important}
+.big-res{font-size:1.25rem;font-weight:800;margin:0 0 4px;line-height:1.5}
+.big-res em{font-style:normal;color:#f6d77a;font-size:1.6rem}
+.combo{color:#d9ccb3;margin:0 0 10px;font-size:.95rem}
+.lines{width:100%;border-collapse:collapse;font-size:1rem}
+.lines td{padding:7px 2px;border-top:1px solid #3a2d16;vertical-align:top}
+.lines td:last-child{text-align:left;font-weight:700;white-space:nowrap}
+.lines tr.diff td{color:#ffcfa8}
+.note{background:#2b2214;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.95rem}
+.note.good{background:#163021}
+.small{font-size:.85rem;color:#bfae8a}
+.demo-tag{display:inline-block;background:#5a2a12;color:#ffe2c7;border-radius:6px;padding:1px 7px;font-size:.78rem;margin-top:6px}
+h2{font-size:1.15rem;margin:0 0 8px;color:#f6d77a}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{padding:6px 3px;border-top:1px solid #3a2d16;text-align:right}
+.tbl td.n{direction:ltr;text-align:left;white-space:nowrap}
+.tbl th:not(:first-child){text-align:left}
+details summary{cursor:pointer;font-weight:700;color:#f6d77a}
+.set{border:1px dashed #8a6a2a}
+.fld{margin:10px 0}
+.fld label{display:block;font-weight:700;margin-bottom:4px;font-size:.98rem}
+.fld input{font-size:1.1rem;padding:9px}
+.stbl{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+.stbl th,.stbl td{padding:4px 2px;border-top:1px solid #3a2d16;text-align:center}
+.stbl input[type=text]{font-size:1rem;padding:6px 4px;text-align:center;border-width:1px;border-radius:8px}
+.stbl input[type=checkbox]{width:20px;height:20px}
+.toast{position:fixed;bottom:16px;right:12px;left:12px;max-width:520px;margin:0 auto;background:#f6d77a;color:#1b1408;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
+</style>
+</head>
+<body>
+<div class="demo"><b>نسخة تجريبية مقترحة لمحل غراب جيولري.</b> الأسعار والمصنعية والرقم هنا للتجربة، وصاحب المحل بيغيرها من «إعدادات المحل» تحت.</div>
+<div class="wrap">
+ <header>
+  <div class="brand"><span class="n1">غراب</span><span class="n2">جيولري</span></div>
+  <h1>بفلوسك تجيب سبيكة كام جرام؟</h1>
+  <p class="sub">اكتب المبلغ اللي معاك، نقولك الجرامات والمصنعية، واحجز سبيكتك على الواتساب قبل ما تيجي.</p>
+ </header>
+
+ <section class="card">
+  <div class="price">
+   <div class="pbox"><span>جرام عيار 24 عندنا النهارده</span><b id="p24s">...</b><span id="p24b"></span></div>
+   <div class="pbox"><span>جرام عيار 21</span><b id="p21s">...</b><span id="p21b"></span></div>
+  </div>
+  <p class="ptime" id="ptime">بنجيب سعر النهارده...</p>
+ </section>
+
+ <section class="card">
+  <label class="big" for="amt">معاك كام جنيه؟</label>
+  <input type="text" id="amt" inputmode="numeric" autocomplete="off" placeholder="مثلا 50000" maxlength="14">
+  <p class="hint" id="amtHint"></p>
+  <div class="chips" id="chips">
+   <button class="chip" data-v="10000">10 آلاف</button>
+   <button class="chip" data-v="25000">25 ألف</button>
+   <button class="chip" data-v="50000">50 ألف</button>
+   <button class="chip" data-v="100000">100 ألف</button>
+   <button class="chip" data-v="250000">250 ألف</button>
+   <button class="chip" data-v="500000">نص مليون</button>
+  </div>
+  <button class="btn" id="go">احسب</button>
+ </section>
+
+ <section class="card hide" id="res">
+  <p class="big-res" id="rBig"></p>
+  <p class="combo" id="rCombo"></p>
+  <table class="lines"><tbody id="rLines"></tbody></table>
+  <div class="note" id="rNote"></div>
+  <div class="note good hide" id="rTip"></div>
+  <button class="btn res" id="reserve">احجز السبيكة دي على واتساب</button>
+  <p class="small" id="waDemo" style="margin:6px 2px 0">الزرار ده بيفتح رقم تجريبي دلوقتي، وبيتغير لرقم المحل.</p>
+  <div class="row2">
+   <button class="btn alt" id="shWa">ابعتها لصاحبك</button>
+   <button class="btn alt" id="shImg">صورة النتيجة</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <details id="tblBox">
+   <summary>أسعار السبايك النهارده بكل الأوزان</summary>
+   <table class="tbl"><thead><tr><th>الوزن</th><th>تشتريها بـ</th><th>المحل يشتريها منك بـ</th></tr></thead><tbody id="tblBody"></tbody></table>
+   <p class="small" id="tblNote"></p>
+  </details>
+ </section>
+
+ <section class="card">
+  <h2>عندك سؤال؟</h2>
+  <p class="small" style="margin:0">ابعت للمحل على الواتساب وهنرد عليك.</p>
+  <button class="btn wa" id="ask">كلّم المحل على واتساب</button>
+ </section>
+
+ <section class="card set">
+  <details id="setBox">
+   <summary>إعدادات المحل (لصاحب المحل)</summary>
+   <p class="small">كل القيم اللي هنا <b>تجريبية</b> للعرض بس: المصنعية والكاش باك من جدول سبايك BTC يوم 19 ديسمبر 2026، مش أسعار المحل. غيّرها بأرقامك واضغط «احفظ».</p>
+   <div class="fld"><label for="sWa">رقم واتساب المحل</label><input type="tel" id="sWa" inputmode="tel" maxlength="14" placeholder="01xxxxxxxxx"><p class="hint" id="sWaHint"></p></div>
+   <div class="fld"><label for="sBrand">نوع السبايك اللي بتبيعها</label><input type="text" id="sBrand" maxlength="30" style="direction:rtl"></div>
+   <div class="fld"><label for="sAdd">زيادة على سعر جرام 24 في السوق (جنيه)</label><input type="text" id="sAdd" inputmode="decimal" maxlength="6"><p class="small" style="margin:2px">0 يعني نفس سعر السوق.</p></div>
+   <div class="fld"><label for="sLess">لما المحل يشتري الجرام، بيقل عن سعر السوق كام (جنيه)</label><input type="text" id="sLess" inputmode="decimal" maxlength="6"></div>
+   <p style="font-weight:700;margin:12px 0 0">المصنعية والكاش باك لكل وزن (للجرام)</p>
+   <table class="stbl"><thead><tr><th>متاح</th><th>الوزن</th><th>مصنعية</th><th>كاش باك</th></tr></thead><tbody id="sRows"></tbody></table>
+   <p class="small">الكاش باك: اللي المحل بيرجّعه للزبون في الجرام لما يبيع السبيكة وهي مقفولة.</p>
+   <button class="btn" id="sSave">احفظ</button>
+   <div class="row2"><button class="btn alt" id="sLink">انسخ لينك بالإعدادات دي</button><button class="btn alt" id="sReset">رجّع القيم التجريبية</button></div>
+   <p class="small">«احفظ» بيحفظ على الموبايل ده بس. «انسخ لينك» بيعمل لينك فيه أرقامك، تبعته لأي حد يشوف الحاسبة بأسعارك.</p>
+  </details>
+ </section>
+
+ <footer>
+  سعر الجرام بيتحدث طول اليوم من مواقع أسعار الصاغة، والسعر النهائي بيتأكد في المحل.<br>
+  نسخة تجريبية مقترحة، مش موقع المحل الرسمي.
+ </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var LS = (function(){ try{ var k="__t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return localStorage; }catch(e){ var m={}; return {getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}; } })();
+
+/* ===== القيم التجريبية ===== */
+var DEMO_WA = "01156039209"; // رقم تجريبي للعرض، مش رقم المحل
+var DEF = {
+  wa: DEMO_WA, brand: "BTC", add: 0, less: 0,
+  // [الوزن، مصنعية الجرام، كاش باك الجرام، متاح]
+  bars: [[1,187,28.5,1],[2.5,112,28.5,1],[5,87,28.5,1],[10,84,28.5,1],[20,82,28.5,1],[31.1,81,28.5,1],[50,79,28.5,1],[100,77,28.5,1],[250,35,12.2,1],[500,32.5,12.1,1],[1000,31.5,12.05,1]]
+};
+var FALLBACK = {k24:{sell:6630,buy:6585},k21:{sell:5800,buy:5760},srcTime:"السبت 19 ديسمبر، 2:36 مساءً"};
+var NS = "ghorab_demo_2026";
+var SITE = "https://qureo-practice-zeyo.vercel.app/ghorab/";
+var AR = "٠١٢٣٤٥٦٧٨٩";
+function toNum(s){ s = String(s==null?"":s).replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[٫]/g,".").replace(/[,٬\s]/g,""); if (s==="") return NaN; var n = Number(s); return isFinite(n) ? n : NaN; }
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function ej(n){ return '<span dir="ltr">' + fmt(n) + "</span> ج"; }
+function g1(n){ return (Math.round(n*10)/10).toLocaleString("en-US"); }
+function pct(n){ return (Math.round(n*1000)/10).toLocaleString("en-US") + "%"; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+var toastT;
+function toast(t){ var e=$("toast"); e.textContent=t; e.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(function(){e.classList.remove("on")},2600); }
+function phoneOk(p){ return /^01[0125]\d{8}$/.test(p); }
+function cleanPhone(v){ return String(v||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/\D/g,"").replace(/^20(?=1)/,"0").replace(/^(?=1[0125]\d{8}$)/,"0"); }
+
+/* ===== العدّاد ===== */
+var params = new URLSearchParams(location.search);
+if (location.hash === "#test") LS.setItem("ghorab_me","1");
+var ME = LS.getItem("ghorab_me") === "1" || !/\.vercel\.app$/i.test(location.hostname);
+function bump(k){
+  if (ME || !window.fetch) return;
+  try{ fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
+}
+function once(k, store){ var key="ghorab_once_"+k; var s = store||sessionStorage; try{ if(s.getItem(key)) return; s.setItem(key,"1"); }catch(e){} bump(k); }
+(function(){
+  bump("visit");
+  if (!LS.getItem("ghorab_seen")) { LS.setItem("ghorab_seen","1"); bump("visitor"); }
+  var src = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
+  if (!src) {
+    var r = ""; try{ r = document.referrer ? new URL(document.referrer).hostname : ""; }catch(e){}
+    src = /google\./.test(r) ? "google" : /facebook|fb\./.test(r) ? "fb" : /instagram/.test(r) ? "ig" : /tiktok/.test(r) ? "tiktok" : r ? "other" : "direct";
+  }
+  once("src_"+src);
+})();
+
+/* ===== الإعدادات ===== */
+function clean(o){
+  var d = JSON.parse(JSON.stringify(DEF));
+  if (!o || typeof o !== "object") return d;
+  var p = cleanPhone(o.wa); if (phoneOk(p)) d.wa = p;
+  if (typeof o.brand === "string") d.brand = o.brand.replace(/[<>]/g,"").trim().slice(0,30) || d.brand;
+  var a = toNum(o.add); if (a >= 0 && a <= 2000) d.add = a;
+  var l = toNum(o.less); if (l >= 0 && l <= 2000) d.less = l;
+  if (Array.isArray(o.bars)) {
+    var rows = [];
+    o.bars.slice(0,20).forEach(function(b){
+      if (!Array.isArray(b)) return;
+      var w = toNum(b[0]), mk = toNum(b[1]), cb = toNum(b[2]);
+      if (w > 0 && w <= 1000 && mk >= 0 && mk < 5000 && cb >= 0 && cb < 5000) rows.push([w, mk, cb, b[3] ? 1 : 0]);
+    });
+    if (rows.length) d.bars = rows.sort(function(x,y){ return x[0]-y[0]; });
+  }
+  return d;
+}
+function b64e(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function b64d(s){ s = s.replace(/-/g,"+").replace(/_/g,"/"); while (s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); }
+var S = DEF, fromLink = false;
+try{ var pc = params.get("c"); if (pc) { S = clean(JSON.parse(b64d(pc))); fromLink = true; } }catch(e){}
+if (!fromLink) { try{ var sv = LS.getItem("ghorab_set"); if (sv) S = clean(JSON.parse(sv)); else S = clean(null); }catch(e){ S = clean(null); } }
+function isDemoWa(){ return S.wa === DEMO_WA; }
+function avail(){ return S.bars.filter(function(b){ return b[3]; }); }
+
+/* ===== السعر ===== */
+var M = null, live = false, loading = true;
+try{ var c = JSON.parse(LS.getItem("gold_price")||"null"); if (c && c.k24 && c.k24.sell > 1000) M = c; }catch(e){}
+if (!M) M = FALLBACK;
+function sell24(){ return M.k24.sell + S.add; }
+function buy24(){ return Math.max(0, M.k24.buy - S.less); }
+function showPrice(){
+  $("p24s").textContent = fmt(sell24()) + " ج";
+  $("p24b").textContent = "المحل يشتري منك بـ " + fmt(buy24());
+  if (M.k21) { $("p21s").textContent = fmt(M.k21.sell + S.add*21/24) + " ج"; $("p21b").textContent = "المحل يشتري منك بـ " + fmt(Math.max(0, M.k21.buy - S.less*21/24)); }
+  var t = $("ptime");
+  t.textContent = loading ? "بنجيب سعر النهارده..." : live ? ("آخر تحديث للسعر: " + (M.srcTime || "النهارده")) : ("السعر ده من " + (M.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
+  t.className = "ptime" + (live || loading ? "" : " old");
+  fillTable();
+}
+function loadPrice(){
+  if (!window.fetch) { loading = false; showPrice(); return; }
+  var ctl = window.AbortController ? new AbortController() : null;
+  var tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 9000);
+  fetch("/api/gold", {cache:"no-store", signal: ctl ? ctl.signal : undefined}).then(function(r){ return r.json(); }).then(function(j){
+    clearTimeout(tm); loading = false;
+    if (j && j.ok && j.k24 && j.k24.sell > 1000) { M = {k24:j.k24, k21:j.k21, srcTime:j.srcTime, hist:j.hist||[], at:j.at}; live = true; LS.setItem("gold_price", JSON.stringify(M)); once("price_live"); }
+    else once("price_old");
+    showPrice(); if (last) calc(last.amount, true);
+  }).catch(function(){ clearTimeout(tm); loading = false; once("price_old"); showPrice(); });
+}
+
+/* ===== الحساب ===== */
+// أكبر عدد جرامات بالفلوس دي، وبأقل مصنعية (بالـ 0.1 جرام)، من الأوزان المتاحة بس
+function best(budget){
+  var B = avail(); if (!B.length) return null;
+  var s = sell24(), units = B.map(function(b){ return Math.round(b[0]*10); });
+  var costs = B.map(function(b){ return (s + b[1]) * b[0]; });
+  var minMk = Math.min.apply(null, B.map(function(b){ return b[1]; }));
+  var minU = Math.min.apply(null, units);
+  var maxU = Math.min(Math.floor(budget / (s + minMk) * 10), 30000);
+  if (maxU < minU) return null;
+  var cost = new Float64Array(maxU+1), pick = new Int8Array(maxU+1);
+  for (var u=1; u<=maxU; u++){ cost[u] = Infinity; pick[u] = -1;
+    for (var i=0;i<units.length;i++){ var w=units[i]; if (w<=u && cost[u-w]+costs[i] < cost[u]) { cost[u]=cost[u-w]+costs[i]; pick[u]=i; } } }
+  for (var u2=maxU; u2>=minU; u2--) if (cost[u2] <= budget + 0.001) {
+    var cnt = B.map(function(){return 0}), x=u2; while (x>0){ cnt[pick[x]]++; x -= units[pick[x]]; }
+    return {B:B, cnt:cnt, cost:cost[u2], capped: maxU === 30000};
+  }
+  return null;
+}
+var last = null, lastCounted = 0;
+function calc(amount, quiet){
+  var b = best(amount);
+  $("res").classList.remove("hide");
+  var s = sell24(), buy = buy24();
+  if (!b) {
+    var B = avail(), sm = B.length ? B[0] : null;
+    $("rBig").innerHTML = "الفلوس دي ما تكفيش أصغر سبيكة عندنا.";
+    $("rCombo").textContent = sm ? ("أصغر سبيكة " + g1(sm[0]) + " جرام، سعرها النهارده حوالي " + fmt((s + sm[1]) * sm[0]) + " جنيه بالمصنعية.") : "";
+    $("rLines").innerHTML = ""; $("rNote").classList.add("hide"); $("rTip").classList.add("hide"); $("shImg").classList.add("hide");
+    last = {amount:amount, none:true}; return;
+  }
+  $("shImg").classList.remove("hide");
+  var g=0, mk=0, cb=0, parts=[];
+  b.cnt.forEach(function(n,i){ if(!n) return; var w=b.B[i][0]; g+=n*w; mk+=n*w*b.B[i][1]; cb+=n*w*b.B[i][2]; parts.push((n>1? n+" × ":"") + "سبيكة " + g1(w) + " جرام"); });
+  var cost = b.cost, resale = buy*g + cb, diff = cost - resale, left = amount - cost;
+  var even = buy > 0 ? ((cost - cb)/g)/buy - 1 : 0;
+  last = {amount:amount, g:g, mk:mk, cb:cb, cost:cost, diff:diff, even:even, left:left, parts:parts.join(" + ")};
+  $("rBig").innerHTML = "تقدر تجيب <em>" + g1(g) + " جرام</em> سبايك " + esc(S.brand) + " عيار 24";
+  $("rCombo").textContent = last.parts;
+  $("rLines").innerHTML =
+    "<tr><td>هتدفع</td><td>" + ej(cost) + "</td></tr>" +
+    "<tr><td>منهم مصنعية</td><td>" + ej(mk) + "</td></tr>" +
+    "<tr><td>يفضل معاك</td><td>" + ej(left) + "</td></tr>" +
+    "<tr><td>لو رجعت بعتها للمحل بسعر النهارده</td><td>" + ej(resale) + "</td></tr>" +
+    '<tr class="diff"><td>الفرق (المصنعية وفرق البيع والشرا)</td><td>' + ej(diff) + "</td></tr>";
+  var nt = $("rNote"); nt.classList.remove("hide");
+  nt.textContent = "بنقولك الفرق بصراحة: عشان ترجّع فلوسك لو بعت، الجرام لازم يطلع حوالي " + pct(even) + ". السبايك تنفع للمدى الطويل مش للبيع السريع.";
+  var tip = $("rTip"), B0 = b.B[0];
+  if (g >= 2 && mk < g*B0[1] - 1) { tip.textContent = "لو جبت نفس الـ " + g1(g) + " جرام سبايك " + g1(B0[0]) + " جرام، كانت المصنعية هتزيد " + fmt(g*B0[1] - mk) + " جنيه. السبيكة الكبيرة مصنعيتها أقل."; tip.classList.remove("hide"); }
+  else tip.classList.add("hide");
+  if (b.capped) { tip.textContent = "المبلغ كبير، حسبنا لحد 3 كيلو بس."; tip.classList.remove("hide"); }
+  if (!quiet && amount !== lastCounted) { lastCounted = amount; bump("calc"); once("calc_dev", LS); }
+  if (!quiet) setTimeout(function(){ try{ $("res").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ $("res").scrollIntoView(); } }, 60);
+}
+function fillTable(){
+  var s=sell24(), buy=buy24(), h="";
+  avail().forEach(function(b){ var w=b[0]; h += "<tr><td>" + g1(w) + " جرام</td><td class='n'>" + fmt((s+b[1])*w) + "</td><td class='n'>" + fmt((buy+b[2])*w) + "</td></tr>"; });
+  $("tblBody").innerHTML = h || "<tr><td colspan='3'>مفيش أوزان متاحة.</td></tr>";
+  $("tblNote").textContent = "«المحل يشتريها منك» يعني السبيكة في غلافها المقفول. سبايك " + S.brand + "." + (isDemoWa() ? " المصنعية هنا قيم تجريبية." : "");
+}
+
+/* ===== الإدخال ===== */
+var amt = $("amt");
+amt.addEventListener("input", function(){
+  var n = toNum(amt.value), h = $("amtHint");
+  if (!amt.value.trim()) { h.textContent = ""; h.className="hint"; return; }
+  if (!(n > 0)) { h.textContent = "اكتب أرقام بس"; h.className="hint err"; return; }
+  h.textContent = "= " + fmt(n) + " جنيه"; h.className="hint";
+});
+function go(){
+  var n = toNum(amt.value), h = $("amtHint");
+  if (!(n > 0)) { h.textContent = "اكتب المبلغ الأول، مثلا 50000"; h.className="hint err"; try{amt.focus()}catch(e){} return; }
+  if (n > 50000000) { h.textContent = "المبلغ كبير قوي، جرّب رقم أصغر من 50 مليون"; h.className="hint err"; return; }
+  try{ amt.blur(); }catch(e){}
+  calc(Math.round(n));
+}
+$("go").addEventListener("click", go);
+amt.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); go(); } });
+$("chips").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".chip") : null; if (!b) return;
+  amt.value = b.getAttribute("data-v"); amt.dispatchEvent(new Event("input")); go();
+});
+$("tblBox").addEventListener("toggle", function(){ if ($("tblBox").open) once("table"); });
+
+/* ===== واتساب المحل ===== */
+function waTo(text){ return "https://wa.me/2" + S.wa + "?text=" + encodeURIComponent(text); }
+function waDemoNote(){ $("waDemo").classList.toggle("hide", !isDemoWa()); }
+$("reserve").addEventListener("click", function(){
+  if (!last || last.none) return;
+  bump("reserve_wa");
+  var t = "السلام عليكم، عايز أحجز سبايك " + S.brand + ":\n" + last.parts + "\n(" + g1(last.g) + " جرام عيار 24، حوالي " + fmt(last.cost) + " جنيه بسعر النهارده حسب الحاسبة)\nمتاحة؟ وأقدر أعدّي إمتى؟";
+  location.href = waTo(t);
+});
+$("ask").addEventListener("click", function(){ bump("ask_wa"); location.href = waTo("السلام عليكم، عندي سؤال عن السبايك."); });
+
+/* ===== المشاركة ===== */
+function shareLink(){ var pc = params.get("c"); return SITE + "?src=wa" + (pc ? "&c=" + encodeURIComponent(pc) : ""); }
+function shareText(){
+  if (!last || last.none) return "احسب بفلوسك تجيب سبيكة كام جرام من غراب جيولري: " + shareLink();
+  return "معايا " + fmt(last.amount) + " جنيه: أجيب " + g1(last.g) + " جرام سبايك، مصنعيتهم " + fmt(last.mk) + " جنيه.\nاحسبها لنفسك من غراب جيولري: " + shareLink();
+}
+$("shWa").addEventListener("click", function(){
+  bump("share_wa"); var t = shareText();
+  if (navigator.share) { navigator.share({text:t}).catch(function(){}); return; }
+  location.href = "https://wa.me/?text=" + encodeURIComponent(t);
+});
+$("shImg").addEventListener("click", function(){
+  if (!last || last.none) return;
+  bump("share_img");
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
+  var x = c.getContext("2d");
+  var gr = x.createLinearGradient(0,0,0,1080); gr.addColorStop(0,"#2a1e0c"); gr.addColorStop(1,"#120d06");
+  x.fillStyle = gr; x.fillRect(0,0,1080,1080);
+  var F = 'system-ui, "Noto Sans Arabic", Tahoma, sans-serif';
+  x.direction = "rtl"; x.textAlign = "center";
+  x.strokeStyle = "#e3b341"; x.lineWidth = 5; x.strokeRect(370,50,340,150);
+  x.font = "900 72px " + F; x.fillStyle = "#f6d77a"; x.fillText("غراب", 540, 130);
+  x.font = "600 34px " + F; x.fillStyle = "#e8d7a8"; x.fillText("جيولري", 540, 180);
+  x.textAlign = "right";
+  function line(t, y, size, color, weight){ x.font = (weight||"700") + " " + size + "px " + F; x.fillStyle = color; x.fillText(t, 1020, y); }
+  line("معايا " + fmt(last.amount) + " جنيه", 330, 60, "#f5efe3");
+  line("أجيب " + g1(last.g) + " جرام سبايك عيار 24", 440, 66, "#f6d77a", "800");
+  line(last.parts.length > 40 ? last.parts.slice(0,40) + "…" : last.parts, 530, 40, "#d9ccb3", "600");
+  line("المصنعية: " + fmt(last.mk) + " جنيه", 640, 50, "#f5efe3", "600");
+  line("سعر جرام 24 النهارده: " + fmt(sell24()) + " جنيه", 730, 44, "#d9ccb3", "500");
+  x.fillStyle = "#e3b341"; x.fillRect(60,830,960,6);
+  line("احسبها واحجز على الواتساب", 920, 44, "#f5efe3", "700");
+  x.textAlign = "center"; x.font = "500 28px " + F; x.fillStyle = "#bfae8a"; x.fillText("نسخة تجريبية", 540, 1010);
+  c.toBlob(function(blob){
+    if (!blob) { toast("مقدرناش نعمل الصورة"); return; }
+    if (params.get("preview") === "1" && ME) { var im = new Image(); im.src = URL.createObjectURL(blob); im.style.width = "100%"; $("res").appendChild(im); return; }
+    var file = null; try{ file = new File([blob], "ghorab.png", {type:"image/png"}); }catch(e){}
+    if (file && navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file], text: shareText()}).catch(function(){});
+    else { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ghorab.png"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast("الصورة اتحفظت عندك"); }
+  }, "image/png");
+});
+
+/* ===== شاشة الإعدادات ===== */
+function fillSettings(){
+  $("sWa").value = S.wa; $("sBrand").value = S.brand; $("sAdd").value = S.add; $("sLess").value = S.less;
+  var h = "";
+  S.bars.forEach(function(b,i){
+    h += "<tr><td><input type='checkbox' data-i='"+i+"' class='sOn'"+(b[3]?" checked":"")+" aria-label='متاح'></td><td>" + g1(b[0]) + " جم</td>" +
+      "<td><input type='text' inputmode='decimal' maxlength='6' class='sMk' data-i='"+i+"' value='"+b[1]+"' aria-label='مصنعية'></td>" +
+      "<td><input type='text' inputmode='decimal' maxlength='6' class='sCb' data-i='"+i+"' value='"+b[2]+"' aria-label='كاش باك'></td></tr>";
+  });
+  $("sRows").innerHTML = h;
+}
+function readSettings(){
+  var o = {wa:$("sWa").value, brand:$("sBrand").value, add:$("sAdd").value, less:$("sLess").value, bars:[]};
+  S.bars.forEach(function(b,i){
+    var mk = toNum(document.querySelector(".sMk[data-i='"+i+"']").value), cb = toNum(document.querySelector(".sCb[data-i='"+i+"']").value);
+    o.bars.push([b[0], mk >= 0 ? mk : b[1], cb >= 0 ? cb : b[2], document.querySelector(".sOn[data-i='"+i+"']").checked ? 1 : 0]);
+  });
+  return o;
+}
+function applyAll(){ showPrice(); waDemoNote(); if (last) calc(last.amount, true); }
+$("sWa").addEventListener("input", function(){
+  var p = cleanPhone(this.value), h = $("sWaHint");
+  if (!this.value.trim()) { h.textContent = ""; return; }
+  h.textContent = phoneOk(p) ? "✓ تمام" : "الرقم 11 رقم ويبدأ بـ 01"; h.className = "hint" + (phoneOk(p) ? "" : " err");
+});
+$("setBox").addEventListener("toggle", function(){ if ($("setBox").open) { fillSettings(); once("settings_open"); } });
+$("sSave").addEventListener("click", function(){
+  var o = readSettings();
+  if (!phoneOk(cleanPhone(o.wa))) { $("sWaHint").textContent = "اكتب رقم واتساب صح، 11 رقم ويبدأ بـ 01"; $("sWaHint").className = "hint err"; return; }
+  S = clean(o); LS.setItem("ghorab_set", JSON.stringify(S)); fillSettings(); applyAll(); bump("settings_save"); toast("اتحفظ، والحاسبة بقت بأرقامك");
+});
+$("sReset").addEventListener("click", function(){ S = clean(null); LS.removeItem("ghorab_set"); fillSettings(); applyAll(); toast("رجعنا للقيم التجريبية"); });
+$("sLink").addEventListener("click", function(){
+  var o = readSettings();
+  if (!phoneOk(cleanPhone(o.wa))) { $("sWaHint").textContent = "اكتب رقم واتساب صح الأول"; $("sWaHint").className = "hint err"; return; }
+  var cs = clean(o), url = SITE + "?c=" + b64e(JSON.stringify(cs));
+  bump("settings_link");
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ toast("اللينك اتنسخ"); }, function(){ window.prompt("انسخ اللينك:", url); });
+  else window.prompt("انسخ اللينك:", url);
+});
+
+waDemoNote(); showPrice(); loadPrice();
+var m0 = toNum(params.get("m"));
+if (m0 > 0 && m0 <= 50000000) { amt.value = String(Math.round(m0)); amt.dispatchEvent(new Event("input")); calc(Math.round(m0), true); }
+})();
+</script>
+</body>
+</html>

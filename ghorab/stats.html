@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){try{if(/github\.io$/i.test(location.hostname))location.replace("https://qureo-practice-zeyo.vercel.app/ghorab/stats.html");}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>أرقام حاسبة غراب جيولري (تجريبية)</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{font-family:system-ui,Tahoma,sans-serif;background:#16110a;color:#f5efe3;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+h1{color:#f6d77a;font-size:1.3rem;margin:6px 0}
+h2{color:#f6d77a;font-size:1.05rem;margin:18px 0 6px}
+.verdict{background:#231a0e;border:1px solid #4a3a1c;border-radius:14px;padding:12px;font-size:1.05rem}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 4px;border-top:1px solid #3a2d16}
+td.n{text-align:left;font-weight:800;font-size:1.15rem;direction:ltr}
+.old{color:#8f826a}
+small{color:#bfae8a}
+button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;background:#f6d77a;font-weight:800;font-family:inherit;font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>أرقام حاسبة غراب جيولري (تجريبية)</h1>
+<p class="verdict" id="verdict">بنحمّل الأرقام...</p>
+<div id="box"></div>
+<button id="re">حدّث الأرقام</button>
+<p><small>العدّ بدأ يوم 19 ديسمبر 2026. الضغطة على واتساب معناها إن الزبون فتح المحادثة، مش إنه بعت. الأجهزة اللي فتحت اللينك بـ #test في آخره ما بتتعدّش. الأرقام الرمادي من آخر مرة اتحملت.</small></p>
+</div>
+<script>
+(function(){
+var NS="ghorab_demo_2026";
+var GROUPS=[
+ ["الأساسي",[["visit","فتح الصفحة (مرات)"],["visitor","أجهزة جديدة"],["calc","مرات الحساب"],["calc_dev","أجهزة حسبت مرة على الأقل"]]],
+ ["واتساب المحل",[["reserve_wa","ضغطوا «احجز السبيكة دي»"],["ask_wa","ضغطوا «كلّم المحل»"]]],
+ ["المشاركة",[["share_wa","ابعتها لصاحبك"],["share_img","صورة النتيجة"]]],
+ ["جاي منين",[["src_wa","واتساب"],["src_fb","فيسبوك"],["src_ig","انستجرام"],["src_tiktok","تيك توك"],["src_google","بحث جوجل"],["src_qr","QR في المحل (src=qr)"],["src_other","مواقع تانية"],["src_direct","من غير مصدر"]]],
+ ["تفاصيل",[["table","فتحوا جدول الأسعار"],["settings_open","فتحوا إعدادات المحل"],["settings_save","حفظوا إعدادات"],["settings_link","عملوا لينك بالإعدادات"],["price_live","زيارات جالها السعر الحي"],["price_old","زيارات ما جالهاش السعر الحي"]]]
+];
+var cache={}; try{cache=JSON.parse(localStorage.getItem("ghorab_stats")||"{}")}catch(e){}
+var box=document.getElementById("box"), h="";
+GROUPS.forEach(function(g){ h+="<h2>"+g[0]+"</h2><table>"; g[1].forEach(function(k){ h+="<tr><td>"+k[1]+"</td><td class='n' id='k_"+k[0]+"'>"+(k[0] in cache?cache[k[0]]:"؟")+"</td></tr>"; }); h+="</table>"; });
+box.innerHTML=h;
+Array.prototype.forEach.call(document.querySelectorAll("td.n"),function(td){ if(td.textContent!=="؟") td.classList.add("old"); });
+var keys=[]; GROUPS.forEach(function(g){ g[1].forEach(function(k){ keys.push(k[0]); }); });
+function get(k,tries){
+ return fetch("https://abacus.jasoncameron.dev/get/"+NS+"/"+k,{cache:"no-store"}).then(function(r){ if(r.status===404) return 0; if(!r.ok) throw 0; return r.json().then(function(j){ return j.value||0; }); })
+  .catch(function(){ if(tries>0) return new Promise(function(ok){ setTimeout(ok,1500*(4-tries)); }).then(function(){ return get(k,tries-1); }); return fresh(k); });
+}
+// العدّاد اللي لسه محدش عمله بيرجّع خطأ، فبنعمله بصفر. لو كان موجود ده معناه إن النت هو اللي وقع
+function fresh(k){
+ return fetch("https://abacus.jasoncameron.dev/create/"+NS+"/"+k+"?initializer=0",{cache:"no-store"}).then(function(r){ if(r.ok) return 0; throw 0; });
+}
+function verdict(){
+ var c=cache.calc, v=cache.visitor, r=cache.reserve_wa, q=cache.ask_wa;
+ var t = c==null ? "بنحمّل..." : "اتحسبت "+c+" مرة من "+(v||0)+" جهاز، وجت "+((r||0)+(q||0))+" ضغطة على واتساب المحل ("+(r||0)+" حجز و"+(q||0)+" سؤال).";
+ document.getElementById("verdict").textContent=t;
+}
+function load(){
+ var i=0;
+ (function next(){
+  var part=keys.slice(i,i+6); if(!part.length){ localStorage.setItem("ghorab_stats",JSON.stringify(cache)); verdict(); return; }
+  i+=6;
+  Promise.all(part.map(function(k){ return get(k,1).then(function(v){ cache[k]=v; var td=document.getElementById("k_"+k); td.textContent=v; td.classList.remove("old"); },function(){}); }))
+   .then(function(){ verdict(); setTimeout(next,2500); });
+ })();
+}
+document.getElementById("re").onclick=load;
+verdict(); load();
+})();
+</script>
+</body>
+</html>
