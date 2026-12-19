@@ -2151,7 +2151,7 @@ function rStart(si){
  for(let k=0;k<3;k++) rSpawnCoins(26+k*6, 0, 4);
 }
 function rSchedule(fromZ){
- const appT = [8.5,11,14][R.lv-1], vs = R.vBase*.62, app = appT*vs;
+ const appT = [10,13,16][R.lv-1], vs = R.vBase*.55, app = appT*vs;
  R.gate = {at:fromZ+Math.max(110, R.vBase*7.5), app, vs, lv:R.lv, shown:false};
  R.gate.z = R.gate.at + app;
  if(R.done===0) { R.gate.at = fromZ; R.gate.z = fromZ+app; }
@@ -2283,6 +2283,7 @@ function rStep(dt){
   const same = Math.abs(R.x-o.lane) < .55;
   if(o.k==='coin'){ if(Math.abs(z)<.9 && same && Math.abs((R.y+.9)-o.h) < 1.1){ o.gone = true; R.fol += 5; R.combo++; tone([[880+Math.min(R.combo,12)*30,.035,'sine']]); const p = rProj(o.lane*LW, 0, o.h); rBurst(p[0],p[1],5,['#FF5C8A','#FFD23F']); rUpdHudLite(); } continue; }
   if(Math.abs(z)>(o.k==='bar'?.5:.7) || !same) continue;
+  if(o.k==='wall'){ o.gone = true; R.v *= .6; continue; }
   if(o.k==='bar'){ if(R.y < .55) rHit(o); }
   else if(o.k==='ban'){ if(R.slide<=0) rHit(o); }
   else rHit(o);
@@ -2367,7 +2368,7 @@ function rDraw(now){
   items.push({z:0.05, f:()=>rPlayer(c, now, st)}); }
  items.sort((a,b)=>b.z-a.z).forEach(it=>it.f());
  // fog toward horizon
- const fg = c.createLinearGradient(0,HY,0,HY+rH*.12); fg.addColorStop(0, st.night?'rgba(20,24,60,.85)':'rgba(255,240,220,.7)'); fg.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle = fg; c.fillRect(-20,HY-2,rW+40,rH*.12);
+ const fg = c.createLinearGradient(0,HY-rH*.06,0,HY+rH*.08), fc = st.night?'20,24,60':'255,240,220'; fg.addColorStop(0,`rgba(${fc},0)`); fg.addColorStop(.45,`rgba(${fc},${st.night?.75:.6})`); fg.addColorStop(1,`rgba(${fc},0)`); c.fillStyle = fg; c.fillRect(-20,HY-rH*.06,rW+40,rH*.14);
  if(st.tint){ c.fillStyle = st.tint; c.fillRect(-20,-20,rW+40,rH+40); }
  if(R){
   // speed lines
@@ -2571,6 +2572,7 @@ function rPlayer(c, now, st){
 function rLoop(now){
  rRAF = requestAnimationFrame(rLoop);
  if(!RUNON || document.hidden) { rLast = 0; return; }
+ if(!R && WEEK && !rMenu.wk && !document.getElementById('rscr').hidden && document.querySelector('.rsts')){ rMenu.wk = true; rMenu(); }
  const dt = Math.min(.05, (now-(rLast||now))/1000); rLast = now;
  rStep(dt); rDraw(now);
 }
