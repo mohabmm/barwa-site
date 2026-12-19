@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>أكواد المدرسين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#EEF1F8;--card:#fff;--ink:#141622;--muted:#585E74;--edge:#D3D8E6;--blue:#2E5BFF;--mint:#16A56A;--coral:#E0472A;--soft:#F3F5FB}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1117;--card:#191C26;--ink:#EEF0F7;--muted:#A2A8BB;--edge:#2D3242;--soft:#222632}}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Readex Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;padding:16px}
+.wrap{max-width:900px;margin:auto;display:grid;gap:14px}
+h1{font-size:22px}
+h2{font-size:17px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px}
+.muted{color:var(--muted);font-size:13.5px}
+input,select{font:inherit;padding:9px 11px;border:1px solid var(--edge);border-radius:10px;background:var(--soft);color:var(--ink);width:100%}
+button{font:600 15px "Readex Pro",sans-serif;padding:9px 14px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;white-space:nowrap}
+button.ghost{background:transparent;color:var(--blue)}
+button.danger{border-color:var(--coral);background:transparent;color:var(--coral)}
+button[disabled]{opacity:.55}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>label{flex:1 1 150px;display:grid;gap:4px;font-size:13.5px;color:var(--muted)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.sum div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.sum b{display:block;font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--edge);text-align:right;vertical-align:middle}
+th{color:var(--muted);font-weight:500;font-size:13px}
+td.n{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.code{font-family:ui-monospace,Menlo,monospace;direction:ltr;letter-spacing:1px}
+.ok{color:var(--mint)} .no{color:var(--muted)}
+.msg{padding:10px 12px;border-radius:10px;background:var(--soft);margin-top:10px;display:none}
+.msg.show{display:block}
+textarea{width:100%;min-height:140px;font:14px/1.6 ui-monospace,Menlo,monospace;direction:ltr;padding:10px;border:1px solid var(--edge);border-radius:10px;background:var(--soft);color:var(--ink)}
+.stack{display:grid;gap:14px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>أكواد المدرسين</h1>
+
+  <section class="card" id="login">
+    <h2>ادخل بكلمة سر الأدمن</h2>
+    <p class="muted">نفس الكلمة اللي حطيتها في Vercel باسم ADMIN_KEY. الجهاز ده هيفتكرها، وكمان هيقدر يفتح الألعاب من غير كود.</p>
+    <form class="row" id="loginF" style="margin-top:10px">
+      <label>كلمة السر<input type="password" id="key" autocomplete="current-password" required></label>
+      <button>دخول</button>
+    </form>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <div id="app" class="hide stack">
+    <section class="card">
+      <div class="sum" id="sum"></div>
+    </section>
+
+    <section class="card">
+      <h2>المدرسين</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>المدرس</th><th>الأكواد</th><th>اتفعّل</th><th>لسه</th><th>نصيبه عن الكود</th><th>حسابه</th><th></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+      <p class="muted" style="margin-top:8px">«اتفعّل» يعني طالب دخل بالكود فعلًا. حساب المدرس = اللي اتفعّل × نصيبه عن الكود.</p>
+    </section>
+
+    <section class="card">
+      <h2>ضيف مدرس</h2>
+      <form class="row" id="addF">
+        <label>الاسم<input id="tName" required maxlength="60"></label>
+        <label>الموبايل<input id="tPhone" inputmode="tel" maxlength="20"></label>
+        <label>نصيبه عن كل كود (جنيه)<input id="tRate" inputmode="decimal" value="0"></label>
+        <button>ضيف</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>ولّد أكواد</h2>
+      <form class="row" id="genF">
+        <label>المدرس<select id="gT"></select></label>
+        <label>اللعبة<select id="gG"><option value="game">البرمجة</option><option value="statics">الاستاتيكا</option><option value="all">الاتنين</option></select></label>
+        <label>العدد<input id="gN" type="number" min="1" max="500" value="50"></label>
+        <button>ولّد</button>
+      </form>
+      <div id="genOut" class="hide" style="margin-top:12px">
+        <p class="muted" id="genInfo"></p>
+        <textarea id="genTxt" readonly></textarea>
+        <div class="row" style="margin-top:8px"><button class="ghost" id="copyB" type="button">انسخ</button><button class="ghost" id="csvB" type="button">نزّلهم ملف</button></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>فكّ كود من جهاز</h2>
+      <p class="muted">لو طالب غيّر موبايله أو مسح بيانات المتصفح. الكود بيفضل محسوب للمدرس، والطالب يدخله تاني على الجهاز الجديد.</p>
+      <form class="row" id="findF" style="margin-top:10px">
+        <label>الكود<input id="fC" class="code" placeholder="XXXX-XXXX" required></label>
+        <button>دوّر</button>
+      </form>
+      <div class="msg" id="findMsg"></div>
+    </section>
+
+    <section class="card hide" id="codesBox">
+      <div class="row" style="justify-content:space-between;align-items:center"><h2 id="codesTitle" style="margin:0"></h2><button class="ghost" id="codesCsv" type="button">نزّلهم ملف</button></div>
+      <div class="scroll" style="margin-top:10px"><table>
+        <thead><tr><th>الكود</th><th>اللعبة</th><th>الحالة</th><th>اتفعّل يوم</th><th></th></tr></thead>
+        <tbody id="codesBody"></tbody>
+      </table></div>
+    </section>
+
+    <p class="muted" style="text-align:center"><a href="#" id="out">اخرج من الجهاز ده</a></p>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = ""; try{ KEY = localStorage.getItem("qa_admin") || ""; }catch(e){}
+  var $ = function(id){ return document.getElementById(id); };
+  var GN = {game:"البرمجة", statics:"الاستاتيكا", all:"الاتنين"};
+  var T = [];
+  var nf = function(n){ return Number(n||0).toLocaleString("ar-EG"); };
+  var day = function(ms){ return ms ? new Date(ms).toLocaleDateString("ar-EG", {day:"numeric", month:"short"}) : "-"; };
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function api(action, data){
+    return fetch("/api/admin", {method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json", "x-admin-key":KEY}, body: JSON.stringify(Object.assign({action:action}, data||{}))})
+      .then(function(r){ return r.json().catch(function(){ return {ok:false, why:"down"}; }); });
+  }
+  function msg(el, t){ el.textContent = t; el.classList.add("show"); }
+  var WHY = {key:"كلمة السر غلط.", setup:"المخزن أو ADMIN_KEY لسه مش متظبطين في Vercel، أو محتاج تعمل Redeploy.", slow:"محاولات كتير غلط. استنى ربع ساعة.", down:"في مشكلة في الاتصال. جرّب تاني."};
+  function csv(name, rows){
+    var b = new Blob(["\ufeff" + rows.map(function(r){ return r.map(function(x){ return '"' + String(x).replace(/"/g,'""') + '"'; }).join(","); }).join("\n")], {type:"text/csv;charset=utf-8"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function render(){
+    var tot = T.reduce(function(s,t){ s.c += t.total; s.u += t.used; s.m += t.money; return s; }, {c:0,u:0,m:0});
+    $("sum").innerHTML = "<div>المدرسين<b>" + nf(T.length) + "</b></div><div>أكواد اتعملت<b>" + nf(tot.c) + "</b></div><div>اتفعّل<b>" + nf(tot.u) + "</b></div><div>حساب المدرسين<b>" + nf(tot.m) + " ج</b></div>";
+    $("tbody").innerHTML = T.length ? T.map(function(t, i){
+      return "<tr><td><b>" + esc(t.name) + "</b><div class='muted'>" + esc(t.phone) + "</div></td><td class='n'>" + nf(t.total) + "</td><td class='n ok'>" + nf(t.used) + "</td><td class='n'>" + nf(t.unused) +
+        "</td><td class='n'>" + nf(t.rate) + " ج <a href='#' data-edit='" + i + "' class='muted'>عدّل</a></td><td class='n'><b>" + nf(t.money) + " ج</b></td><td><button class='ghost' data-codes='" + i + "'>الأكواد</button></td></tr>";
+    }).join("") : "<tr><td colspan='7' class='muted'>لسه مفيش مدرسين. ضيف أول واحد تحت.</td></tr>";
+    $("gT").innerHTML = T.map(function(t){ return "<option value='" + esc(t.id) + "'>" + esc(t.name) + "</option>"; }).join("");
+  }
+  function load(){ return api("list").then(function(d){ if(!d.ok) return d; T = d.teachers; render(); return d; }); }
+
+  function start(){
+    api("login").then(function(d){
+      if(!d.ok){ $("login").classList.remove("hide"); $("app").classList.add("hide"); if(KEY) msg($("loginMsg"), WHY[d.why] || WHY.down); return; }
+      try{ localStorage.setItem("qa_admin", KEY); }catch(e){}
+      $("login").classList.add("hide"); $("app").classList.remove("hide"); load();
+    });
+  }
+  $("loginF").addEventListener("submit", function(e){ e.preventDefault(); KEY = $("key").value; start(); });
+  $("out").addEventListener("click", function(e){ e.preventDefault(); try{ localStorage.removeItem("qa_admin"); }catch(x){} location.reload(); });
+
+  $("addF").addEventListener("submit", function(e){
+    e.preventDefault();
+    api("addTeacher", {name:$("tName").value, phone:$("tPhone").value, rate:$("tRate").value}).then(function(d){
+      if(!d.ok){ alert(WHY[d.why] || "اكتب اسم المدرس"); return; }
+      $("addF").reset(); $("tRate").value = "0";
+      load().then(function(){ $("gT").value = d.id; $("genF").scrollIntoView({behavior:"smooth"}); });
+    });
+  });
+
+  var lastGen = [];
+  $("genF").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = T.find(function(x){ return x.id === $("gT").value; });
+    if(!t){ alert("ضيف مدرس الأول"); return; }
+    var b = e.submitter || $("genF").querySelector("button"); b.disabled = true;
+    api("generate", {id:t.id, g:$("gG").value, count:$("gN").value}).then(function(d){
+      b.disabled = false;
+      if(!d.ok){ alert(d.why === "count" ? "العدد من ١ لحد ٥٠٠" : (WHY[d.why] || "حصلت مشكلة")); return; }
+      lastGen = d.codes.map(function(c){ return [c, t.name, GN[$("gG").value]]; });
+      $("genInfo").textContent = nf(d.codes.length) + " كود جديد لـ " + t.name + " (" + GN[$("gG").value] + "). ابعتهم للمدرس، وكل طالب ياخد كود واحد.";
+      $("genTxt").value = d.codes.join("\n");
+      $("genOut").classList.remove("hide"); load();
+    });
+  });
+  $("copyB").addEventListener("click", function(){ var t = $("genTxt"); t.select(); try{ navigator.clipboard.writeText(t.value); }catch(e){ document.execCommand("copy"); } this.textContent = "اتنسخ"; var b = this; setTimeout(function(){ b.textContent = "انسخ"; }, 1500); });
+  $("csvB").addEventListener("click", function(){ csv("codes.csv", [["الكود","المدرس","اللعبة"]].concat(lastGen)); });
+
+  var shown = null, shownCodes = [];
+  function showCodes(t){
+    shown = t;
+    api("codes", {id:t.id}).then(function(d){
+      if(!d.ok){ alert(WHY[d.why] || "حصلت مشكلة"); return; }
+      shownCodes = d.codes;
+      $("codesTitle").textContent = "أكواد " + t.name + " (" + nf(d.codes.length) + ")";
+      $("codesBody").innerHTML = d.codes.map(function(c){
+        var st = c.used ? (c.bound ? "<span class='ok'>شغال على جهاز</span>" : "<span class='no'>اتفك، مستني جهاز جديد</span>") : "<span class='no'>لسه</span>";
+        return "<tr><td class='code'>" + esc(c.code) + "</td><td>" + esc(GN[c.g] || "-") + "</td><td>" + st + (c.resets ? " <span class='muted'>(اتفك " + nf(c.resets) + ")</span>" : "") + "</td><td>" + day(c.used) + "</td><td>" + (c.bound ? "<button class='danger' data-reset='" + esc(c.code) + "'>فكّ</button>" : "") + "</td></tr>";
+      }).join("") || "<tr><td colspan='5' class='muted'>مفيش أكواد لسه.</td></tr>";
+      $("codesBox").classList.remove("hide"); $("codesBox").scrollIntoView({behavior:"smooth"});
+    });
+  }
+  $("codesCsv").addEventListener("click", function(){
+    if(!shown) return;
+    csv("codes-" + shown.name + ".csv", [["الكود","اللعبة","الحالة","اتفعّل يوم"]].concat(shownCodes.map(function(c){ return [c.code, GN[c.g]||"", c.used ? "اتفعّل" : "لسه", c.used ? new Date(c.used).toLocaleDateString("ar-EG") : ""]; })));
+  });
+
+  function reset(code, after){
+    if(!confirm("تفكّ الكود " + code + " من الجهاز القديم؟ الطالب هيدخله تاني على جهازه الجديد.")) return;
+    api("reset", {code:code}).then(function(d){ if(!d.ok){ alert(WHY[d.why] || "الكود مش موجود"); return; } after(); });
+  }
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("[data-codes],[data-reset],[data-edit],[data-freset]"); if(!el) return;
+    e.preventDefault();
+    if(el.dataset.codes) showCodes(T[+el.dataset.codes]);
+    else if(el.dataset.reset) reset(el.dataset.reset, function(){ showCodes(shown); });
+    else if(el.dataset.freset) reset(el.dataset.freset, function(){ $("findF").requestSubmit(); });
+    else if(el.dataset.edit){
+      var t = T[+el.dataset.edit];
+      var r = prompt("نصيب " + t.name + " عن كل كود (جنيه):", t.rate); if(r === null) return;
+      api("editTeacher", {id:t.id, name:t.name, phone:t.phone, rate:r}).then(function(){ load(); });
+    }
+  });
+
+  $("findF").addEventListener("submit", function(e){
+    e.preventDefault();
+    api("find", {code:$("fC").value}).then(function(d){
+      var m = $("findMsg");
+      if(!d.ok){ msg(m, d.why === "notfound" ? "الكود ده مش موجود." : (WHY[d.why] || "حصلت مشكلة")); return; }
+      m.innerHTML = "<b class='code'>" + esc(d.code) + "</b> · " + esc(d.teacher) + " · " + esc(GN[d.g] || "") + " · " +
+        (d.bound ? "شغال على جهاز من " + day(d.used) + " <button class='danger' data-freset='" + esc(d.code) + "'>فكّه</button>" : d.used ? "اتفك ومستني جهاز جديد" : "لسه ما اتفعّلش");
+      m.classList.add("show");
+    });
+  });
+
+  if(KEY) start();
+})();
+</script>
+</body>
+</html>

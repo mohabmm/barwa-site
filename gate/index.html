@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ادخل بكود مدرسك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#E6EAF5;--dot:#C9D0E4;--card:#fff;--ink:#141622;--muted:#585E74;--edge:#141622;--blue:#2E5BFF;--yellow:#FFD23F;--coral:#FF6A4B;--mint:#22C77F;--bad:#FFE4DD}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1117;--dot:#1E2230;--card:#191C26;--ink:#EEF0F7;--muted:#A2A8BB;--edge:#3B4154;--bad:#3D1E18}}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Readex Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.6px);background-size:22px 22px;min-height:100dvh;display:grid;place-items:center;padding:20px;font-size:16px;line-height:1.6}
+.card{width:min(420px,100%);background:var(--card);border:2.5px solid var(--edge);border-radius:20px;box-shadow:6px 6px 0 var(--edge);padding:26px 22px}
+.tag{display:inline-block;background:var(--yellow);color:#141622;border:2px solid var(--edge);border-radius:999px;padding:2px 12px;font-weight:600;font-size:14px}
+h1{font-family:"Lalezar","Readex Pro",sans-serif;font-weight:400;font-size:30px;line-height:1.3;margin:12px 0 6px}
+p{color:var(--muted)}
+label{display:block;font-weight:600;margin:18px 0 8px}
+input{width:100%;font:600 24px/1.2 "Readex Pro",monospace;letter-spacing:4px;text-align:center;direction:ltr;padding:14px;border:2.5px solid var(--edge);border-radius:14px;background:transparent;color:var(--ink);text-transform:uppercase}
+input:focus{outline:3px solid var(--blue);outline-offset:2px}
+button{width:100%;margin-top:14px;font:700 18px "Readex Pro",sans-serif;padding:14px;border:2.5px solid var(--edge);border-radius:14px;background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--edge);cursor:pointer}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+button[disabled]{opacity:.6}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;border:2px solid var(--edge);background:var(--bad);display:none}
+.msg.show{display:block}
+.note{font-size:13.5px;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+  <span class="tag" id="gname">لعبة المنهج</span>
+  <h1>ادخل الكود اللي خدته من مدرسك</h1>
+  <p>الكود بيشتغل على جهاز واحد بس، أول ما تفعّله هنا اللعبة هتفضل فاكراك.</p>
+  <form id="f" autocomplete="off">
+    <label for="code">الكود</label>
+    <input id="code" inputmode="text" maxlength="12" placeholder="XXXX-XXXX" autocapitalize="characters" spellcheck="false" required>
+    <button id="go" type="submit">يلا ندخل</button>
+  </form>
+  <div class="msg" id="msg" role="alert"></div>
+  <p class="note">خليك على نفس الموبايل ونفس المتصفح. لو مسحت بيانات المتصفح أو غيرت موبايلك، كلّم مدرسك يفكّ الكود عشان تدخل تاني.</p>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var g = q.get("g") === "statics" ? "statics" : "game";
+  document.getElementById("gname").textContent = g === "statics" ? "لعبة الاستاتيكا" : "لعبة البرمجة";
+  var DK = "qa_dev", CK = "qa_code_" + g;
+  function dev(){
+    var d = ""; try{ d = localStorage.getItem(DK) || ""; }catch(e){}
+    if(!/^[A-Za-z0-9_-]{16,64}$/.test(d)){
+      var a = new Uint8Array(18); crypto.getRandomValues(a);
+      d = Array.prototype.map.call(a, function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
+      try{ localStorage.setItem(DK, d); }catch(e){}
+    }
+    return d;
+  }
+  var box = document.getElementById("msg"), btn = document.getElementById("go"), inp = document.getElementById("code");
+  var WHY = {
+    notfound: "الكود ده مش مظبوط. راجعه حرف حرف وجرّب تاني.",
+    taken: "الكود ده اتفعّل على جهاز تاني قبل كده. لو ده موبايلك الجديد، كلّم مدرسك يفكّه ليك.",
+    othergame: "الكود ده بتاع اللعبة التانية. اتأكد إنك فاتح اللينك الصح.",
+    slow: "جربت كتير ورا بعض. استنى ربع ساعة وجرّب تاني.",
+    down: "في مشكلة عندنا دلوقتي. جرّب كمان شوية.",
+    bad: "حصلت حاجة غلط. اقفل الصفحة وافتحها تاني."
+  };
+  function say(t){ box.textContent = t; box.classList.add("show"); }
+  // لو رجعنا هنا كذا مرة ورا بعض، يبقى المتصفح مش بيحفظ الدخول (زي متصفح جوه تطبيق)
+  function loops(){ var n = 0; try{ var o = JSON.parse(sessionStorage.getItem("qa_loop") || "{}"); n = (Date.now() - (o.t||0) < 30000) ? (o.n||0) : 0; sessionStorage.setItem("qa_loop", JSON.stringify({n:n+1, t:Date.now()})); }catch(e){} return n; }
+  function enter(){
+    if(loops() >= 2){ say("المتصفح ده مش بيحفظ الدخول. افتح اللينك من كروم أو سفاري، مش من جوه فيسبوك أو تيك توك."); btn.disabled = false; return; }
+    location.replace("/" + g + "/" + location.hash);
+  }
+  function redeem(code, quiet){
+    btn.disabled = true;
+    return fetch("/api/redeem", {method:"POST", headers:{"Content-Type":"application/json"}, credentials:"same-origin", body: JSON.stringify({g:g, code:code, dev:dev()})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        btn.disabled = false;
+        if(d.ok){ try{ localStorage.setItem(CK, code); }catch(e){} enter(); return; }
+        if(!quiet) say(WHY[d.why] || WHY.bad);
+      })
+      .catch(function(){ btn.disabled = false; if(!quiet) say("النت فاصل؟ اتأكد إنك متوصل وجرّب تاني."); });
+  }
+  document.getElementById("f").addEventListener("submit", function(e){
+    e.preventDefault(); box.classList.remove("show");
+    var c = inp.value.trim();
+    if(c.replace(/[^A-Za-z0-9٠-٩]/g,"").length < 8){ say("الكود ٨ حروف وأرقام، زي ABCD-2345."); inp.focus(); return; }
+    redeem(c, false);
+  });
+  // لو الجهاز ده دخل قبل كده بالكود، نرجّعه من غير ما يكتبه تاني
+  var saved = ""; try{ saved = localStorage.getItem(CK) || ""; }catch(e){}
+  if(saved){ inp.value = saved; redeem(saved, true); } else { inp.focus(); }
+})();
+</script>
+</body>
+</html>
