@@ -453,6 +453,7 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 @keyframes rtaU{0%,100%{transform:translateY(8px)}50%{transform:translateY(-14px)}}
 @keyframes rtaD{0%,100%{transform:translateY(-8px)}50%{transform:translateY(14px)}}
 .rbtn.soft{background:#ecfbf3;box-shadow:0 3px 0 #c9efd9;color:#14532d;font-size:14.5px;padding:12px}
+.ro.ok{background:#22C77F!important;opacity:1!important}.ro.no{background:#9ca3af!important}
 </style>
 
 </head>
@@ -2240,7 +2241,7 @@ function rGateHit(o){
   R.ok++; R.combo++; const f = [40,70,110][g.lv-1]; R.fol += f; R.shield = 1; R.boost = 2.2; SFX.combo(); rBurst(rW/2, rH*.55, 26, ['#22C77F','#FFD23F','#fff']);
   rFlash(t.ok+'  '+t.fol(num(f)), '#7CFFB2'); if(R.lv<3) R.lv++;
  } else { R.combo = 0; SFX.bad(); R.v *= .75; rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
- el.className = 'rq '+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; });
+ el.className = 'rq '+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; const l = +b.dataset.l; if(right && l===right.lane) b.classList.add('ok'); else if(l===ln) b.classList.add('no'); });
  el.querySelector('.rbar').outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p>${bidi(q.exp)}</p>${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
  R.fbT = ok ? 4 : 99; if(!ok) R.learn = true;
  if(R.done>=R.nG){ R.gate = null; R.objs.push({k:'fin', z:o.z+R.vBase*5.5}); }
