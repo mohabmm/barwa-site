@@ -4,19 +4,84 @@
  "to": "2026-12-20",
  "trend": "«ماله حل» weird-inventions videos (Egyptian TikTok, early Dec 2026), reworded to target no nationality",
  "accent": "#FF2E63",
- "look": {"body": "#FF8A3D", "legs": "#1F2A44", "skin": "#C98C60", "hair": "#1B1B1B", "style": "cap", "cap": "#FF2E63"},
+ "look": {
+  "body": "#FF8A3D",
+  "legs": "#1F2A44",
+  "skin": "#C98C60",
+  "hair": "#1B1B1B",
+  "style": "cap",
+  "cap": "#FF2E63"
+ },
+ "chaser": {
+  "kind": "vacuum",
+  "color": "#FF2E63",
+  "name": {
+   "en": "Ziad's runaway robot vacuum",
+   "ar": "مكنسة زياد الروبوت"
+  }
+ },
  "scenes": [
-  {"type": "hang2", "p": {"W": 20, "lim": 20, "t": 120}, "v": {"th": 90}},
-  {"type": "hang2", "p": {"W": 20, "lim": 14.2, "t": 90}, "v": {"th": 120}}
+  {
+   "type": "hang2",
+   "p": {
+    "W": 20,
+    "lim": 20,
+    "t": 120
+   },
+   "v": {
+    "th": 90
+   }
+  },
+  {
+   "type": "hang2",
+   "p": {
+    "W": 20,
+    "lim": 14.2,
+    "t": 90
+   },
+   "v": {
+    "th": 120
+   }
+  }
  ],
  "quiz": [
-  {"t": "mc",
-   "q": {"en": "Two equal forces, 20 N each, with 120° between them. The resultant is…", "ar": "قوتان متساويتان، كل واحدة 20 نيوتن، والزاوية بينهما $120°$. المحصلة ="},
-   "o": {"en": ["20 N", "40 N", "20√3 N", "0 N"], "ar": ["20 نيوتن", "40 نيوتن", "$20√3$ نيوتن", "صفر"]},
-   "exp": {"en": "R = 2F cos(θ/2) = 2 × 20 × cos 60° = 20 N. At 120° two equal forces give a resultant equal to each one.", "ar": "$R = 2F cos(θ/2) = 2 × 20 × cos 60° = 20$ نيوتن. عند $120°$ القوتين المتساويتين محصلتهم بتساوي كل واحدة فيهم."}},
-  {"t": "tf", "a": false,
-   "q": {"en": "The wider the angle between the two ropes, the smaller the tension in each rope.", "ar": "كل ما الزاوية بين الحبلين تكبر، الشد في كل حبل يقل."},
-   "exp": {"en": "The opposite: T = W / (2 cos(θ/2)). As θ grows, cos(θ/2) shrinks, so T grows. That's why the rope snapped.", "ar": "بالعكس: $T = W / (2 cos(θ/2))$. لما θ تكبر $cos(θ/2)$ بتصغر، فالشد بيزيد. علشان كده الحبل اتقطع."}}
+  {
+   "t": "mc",
+   "q": {
+    "en": "Two equal forces, 20 N each, with 120° between them. The resultant is…",
+    "ar": "قوتان متساويتان، كل واحدة 20 نيوتن، والزاوية بينهما $120°$. المحصلة ="
+   },
+   "o": {
+    "en": [
+     "20 N",
+     "40 N",
+     "20√3 N",
+     "0 N"
+    ],
+    "ar": [
+     "20 نيوتن",
+     "40 نيوتن",
+     "$20√3$ نيوتن",
+     "صفر"
+    ]
+   },
+   "exp": {
+    "en": "R = 2F cos(θ/2) = 2 × 20 × cos 60° = 20 N. At 120° two equal forces give a resultant equal to each one.",
+    "ar": "$R = 2F cos(θ/2) = 2 × 20 × cos 60° = 20$ نيوتن. عند $120°$ القوتين المتساويتين محصلتهم بتساوي كل واحدة فيهم."
+   }
+  },
+  {
+   "t": "tf",
+   "a": false,
+   "q": {
+    "en": "The wider the angle between the two ropes, the smaller the tension in each rope.",
+    "ar": "كل ما الزاوية بين الحبلين تكبر، الشد في كل حبل يقل."
+   },
+   "exp": {
+    "en": "The opposite: T = W / (2 cos(θ/2)). As θ grows, cos(θ/2) shrinks, so T grows. That's why the rope snapped.",
+    "ar": "بالعكس: $T = W / (2 cos(θ/2))$. لما θ تكبر $cos(θ/2)$ بتصغر، فالشد بيزيد. علشان كده الحبل اتقطع."
+   }
+  }
  ],
  "text": {
   "en": {
@@ -24,30 +89,82 @@
    "npc": "Ziad the inventor",
    "lesson": "1-1 + 1-4",
    "topic": "Two equal forces and equilibrium",
-   "nour": ["Have you SEEN the \"no way\" inventions trend?? The whole FYP is people building wild gadgets 😂", "Ziad from our street built one. A basket on two ropes between two balconies to send tea to Am Sayed's café without anyone going downstairs.", "It's this week's challenge: help him before Sunday night and the video is ours. New event next week 👀"],
-   "hi": ["You saw the \"no way\" trend? I'm about to break the internet 😎", "Basket on two ropes, balcony to balcony. Problem: each rope holds 20 N max, and the basket with the tea is 20 N."],
+   "nour": [
+    "Have you SEEN the \"no way\" inventions trend?? The whole FYP is people building wild gadgets 😂",
+    "Ziad from our street built one. A basket on two ropes between two balconies to send tea to Am Sayed's café without anyone going downstairs.",
+    "It's this week's challenge: help him before Sunday night and the video is ours. New event next week 👀"
+   ],
+   "hi": [
+    "You saw the \"no way\" trend? I'm about to break the internet 😎",
+    "Basket on two ropes, balcony to balcony. Problem: each rope holds 20 N max, and the basket with the tea is 20 N."
+   ],
    "tasks": [
-    {"ask": "Set the angle θ between the two ropes so the basket goes as high as possible without a rope snapping.", "hint": "Two equal pulls T with angle θ: their resultant 2T cos(θ/2) must equal W = 20. With T = 20 you need cos(θ/2) = 1/2.", "win": "θ = 120°! Each rope holds exactly 20 N, and 2 × 20 × cos 60° = 20 = W. No way, it worked 🔥", "short": "Safe, but the basket is still low. Open the angle.", "long": "SNAP! The rope broke and the tea is on the street 😭 Close the angle."},
-    {"ask": "Ziad switched to a cheaper rope that holds only 14.2 N. What's the widest angle now?", "hint": "You need 20 / (2 cos(θ/2)) ≤ 14.2, so cos(θ/2) ≥ 0.705.", "win": "θ = 90°: T = 20 / (2 cos 45°) = 10√2 ≈ 14.1 N. Just under the limit.", "short": "Works, but it can go wider.", "long": "Snapped again 💀 The cheap rope can't take that."}
+    {
+     "ask": "Set the angle θ between the two ropes so the basket goes as high as possible without a rope snapping.",
+     "hint": "Two equal pulls T with angle θ: their resultant 2T cos(θ/2) must equal W = 20. With T = 20 you need cos(θ/2) = 1/2.",
+     "win": "θ = 120°! Each rope holds exactly 20 N, and 2 × 20 × cos 60° = 20 = W. No way, it worked 🔥",
+     "short": "Safe, but the basket is still low. Open the angle.",
+     "long": "SNAP! The rope broke and the tea is on the street 😭 Close the angle."
+    },
+    {
+     "ask": "Ziad switched to a cheaper rope that holds only 14.2 N. What's the widest angle now?",
+     "hint": "You need 20 / (2 cos(θ/2)) ≤ 14.2, so cos(θ/2) ≥ 0.705.",
+     "win": "θ = 90°: T = 20 / (2 cos 45°) = 10√2 ≈ 14.1 N. Just under the limit.",
+     "short": "Works, but it can go wider.",
+     "long": "Snapped again 💀 The cheap rope can't take that."
+    }
    ],
    "bye": "Bro the video is going viral. You're in the credits 🎬",
-   "sticker": "🧺", "stName": "No-way basket", "badge": "🧺",
-   "ambient": ["Did you see that no-way invention video? 😂", "I'm inventing a machine that studies for me", "Ziad's basket is genuinely genius", "Am Sayed got his tea delivered by rope lol"]
+   "sticker": "🧺",
+   "stName": "No-way basket",
+   "badge": "🧺",
+   "ambient": [
+    "Did you see that no-way invention video? 😂",
+    "I'm inventing a machine that studies for me",
+    "Ziad's basket is genuinely genius",
+    "Am Sayed got his tea delivered by rope lol"
+   ]
   },
   "ar": {
    "name": "أسبوع اختراعات مالهاش حل",
    "npc": "زياد المخترع",
    "lesson": "١-١ و١-٤",
    "topic": "قوتين متساويتين والاتزان",
-   "nour": ["شوفت تريند الاختراعات اللي «مالهاش حل»؟؟ التيك توك كله ناس بتعمل اختراعات تجنن 😂", "زياد اللي في شارعنا عمل واحد: سبت بحبلين بين بلكونتين، يوصّل الشاي لقهوة عم سيد من غير ما حد ينزل.", "ده تحدي الأسبوع: ساعده قبل الأحد بالليل والفيديو يبقى بتاعنا. الأسبوع الجاي حدث جديد 👀"],
-   "hi": ["شوفت تريند «ماله حل»؟ أنا هكسّر الدنيا 😎", "سبت بحبلين من بلكونة لبلكونة. المشكلة إن كل حبل بيستحمل 20 نيوتن بس، والسبت بالشاي وزنه 20."],
+   "nour": [
+    "شوفت تريند الاختراعات اللي «مالهاش حل»؟؟ التيك توك كله ناس بتعمل اختراعات تجنن 😂",
+    "زياد اللي في شارعنا عمل واحد: سبت بحبلين بين بلكونتين، يوصّل الشاي لقهوة عم سيد من غير ما حد ينزل.",
+    "ده تحدي الأسبوع: ساعده قبل الأحد بالليل والفيديو يبقى بتاعنا. الأسبوع الجاي حدث جديد 👀"
+   ],
+   "hi": [
+    "شوفت تريند «ماله حل»؟ أنا هكسّر الدنيا 😎",
+    "سبت بحبلين من بلكونة لبلكونة. المشكلة إن كل حبل بيستحمل 20 نيوتن بس، والسبت بالشاي وزنه 20."
+   ],
    "tasks": [
-    {"ask": "ظبّط الزاوية θ بين الحبلين علشان السبت يطلع لأعلى نقطة من غير ما حبل يتقطع.", "hint": "شدّين متساويين T بينهم زاوية θ: محصلتهم $2T cos(θ/2)$ لازم تساوي الوزن 20. ولو $T = 20$ يبقى $cos(θ/2) = 1/2$.", "win": "$θ = 120°$! كل حبل شايل 20 نيوتن بالظبط، و$2 × 20 × cos 60° = 20$ = الوزن. اختراع ماله حل فعلاً 🔥", "short": "أمان، بس السبت لسه واطي. وسّع الزاوية.", "long": "طاخ! الحبل اتقطع والشاي اتدلق في الشارع 😭 قفّل الزاوية."},
-    {"ask": "زياد جاب حبل أرخص بيستحمل 14.2 نيوتن بس. أوسع زاوية دلوقتي كام؟", "hint": "عايز $20 / (2 cos(θ/2)) ≤ 14.2$، يعني $cos(θ/2) ≥ 0.705$.", "win": "$θ = 90°$: $T = 20 / (2 cos 45°) = 10√2 ≈ 14.1$ نيوتن. تحت الحد على الشعرة.", "short": "شغال، بس ينفع يتوسّع أكتر.", "long": "اتقطع تاني 💀 الحبل الرخيص ما يستحملش كده."}
+    {
+     "ask": "ظبّط الزاوية θ بين الحبلين علشان السبت يطلع لأعلى نقطة من غير ما حبل يتقطع.",
+     "hint": "شدّين متساويين T بينهم زاوية θ: محصلتهم $2T cos(θ/2)$ لازم تساوي الوزن 20. ولو $T = 20$ يبقى $cos(θ/2) = 1/2$.",
+     "win": "$θ = 120°$! كل حبل شايل 20 نيوتن بالظبط، و$2 × 20 × cos 60° = 20$ = الوزن. اختراع ماله حل فعلاً 🔥",
+     "short": "أمان، بس السبت لسه واطي. وسّع الزاوية.",
+     "long": "طاخ! الحبل اتقطع والشاي اتدلق في الشارع 😭 قفّل الزاوية."
+    },
+    {
+     "ask": "زياد جاب حبل أرخص بيستحمل 14.2 نيوتن بس. أوسع زاوية دلوقتي كام؟",
+     "hint": "عايز $20 / (2 cos(θ/2)) ≤ 14.2$، يعني $cos(θ/2) ≥ 0.705$.",
+     "win": "$θ = 90°$: $T = 20 / (2 cos 45°) = 10√2 ≈ 14.1$ نيوتن. تحت الحد على الشعرة.",
+     "short": "شغال، بس ينفع يتوسّع أكتر.",
+     "long": "اتقطع تاني 💀 الحبل الرخيص ما يستحملش كده."
+    }
    ],
    "bye": "يا عم الفيديو بيضرب. إنت في التترات 🎬",
-   "sticker": "🧺", "stName": "سبت ماله حل", "badge": "🧺",
-   "ambient": ["شوفت فيديو الاختراع اللي ماله حل؟ 😂", "أنا هخترع مكنة تذاكر بدالي", "سبت زياد ده عبقري بجد", "عم سيد الشاي بيوصله بالحبل دلوقتي 😂"]
+   "sticker": "🧺",
+   "stName": "سبت ماله حل",
+   "badge": "🧺",
+   "ambient": [
+    "شوفت فيديو الاختراع اللي ماله حل؟ 😂",
+    "أنا هخترع مكنة تذاكر بدالي",
+    "سبت زياد ده عبقري بجد",
+    "عم سيد الشاي بيوصله بالحبل دلوقتي 😂"
+   ]
   }
  }
 }
