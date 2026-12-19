@@ -504,7 +504,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191720';
+const BUILD='12191735';
 {
 /* =========================================================
    Settings
@@ -2342,7 +2342,7 @@ function rTip(k){ const el = document.getElementById('rtip'); if(!el || !R) retu
 function rMarkLane(){ const el = document.getElementById('rq'); if(!el || el.hidden || !R) return; el.querySelectorAll('.ro[data-l]').forEach(b=>b.classList.toggle('sel', +b.dataset.l===R.lane)); }
 function rGateHit(o){
  const g = o.g, ln = Math.round(R.x), pickd = g.lanes.find(x=>x.lane===ln), t = RT(), el = document.getElementById('rq');
- g.passed = ln; g.hit = true; R.done++;
+ g.passed = ln; g.hit = true; R.done++; { const hb = document.querySelector('#rq .rhb'); if(hb) hb.remove(); }
  const ok = !!(pickd && pickd.ok), right = g.lanes.find(x=>x.ok), q = g.q;
  if(ok){
   R.ok++; R.combo++; const f = [40,70,110][g.lv-1]; R.fol += f; R.shield = 1; R.boost = 2.2; sGateOk(); R.streakQ = (R.streakQ||0)+1; const cg = [15,25,40][g.lv-1] * (R.streakQ>=3 ? 2 : 1); if(R.streakQ===3) setTimeout(()=>{ if(R && R.phase==='run') rFlash(GT().x2, '#FFD23F'); }, 3400); gAdd(cg); stuLog(true); dqRight(); save(); rBurst(rW/2, rH*.55, 26, ['#22C77F','#FFD23F','#fff']);
@@ -3437,10 +3437,12 @@ function autoStep(){
   if(g.q.t!=='tf' && !g.hinted && R.done===2 && S.coins>=15){ useHint(); autoStep.t = now+400; return; }
   const b = document.querySelector(`#rq .ro[data-l="${want.lane}"]:not(:disabled)`) || document.querySelector('#rq .ro[data-l]:not(:disabled)'); if(b){ autoStep.t = now+500; b.click(); } return; }
  if(R.phase!=='run' || R.paused) return; autoStep.t = now + 60;
- if(R.si===1 && !R.lrev) return; // stage 2: crash on purpose once, to test the revive question
+ if(R.si===1 && !R.lrev){ R.shield = 0; return; } // stage 2: crash on purpose once, to test the revive question
  // dodge: look ahead in each lane
  const look = l => { let worst = null; for(const o of R.objs){ if(o.gone || o.hit) continue; const z = o.z-R.dist; if(z<0 || z>9) continue; if(['coin','gate','fin'].includes(o.k) || o.k.slice(0,2)==='pw') continue; if(Math.abs(o.lane-l)<.5 || o.full) if(!worst || z<worst.z) worst = {k:o.k, z, full:o.full}; } return worst; };
  const here = look(R.lane);
+ // go for prizes (hearts, magnet, rides) when the lane is safe
+ if(!here) for(const o of R.objs){ if(o.gone || !o.t) continue; const z = o.z-R.dist; if(z>2 && z<14 && o.lane!==R.lane && !look(o.lane)){ rMove(o.lane>R.lane?1:-1); return; } }
  if(here){ if(here.k==='bar' && here.z<4.5) return rJump(); if(here.k==='ban' && here.z<4) return rSlide(); if(here.k==='wall' || (!here.full && here.k!=='bar' && here.k!=='ban')){ const c = [R.lane-1, R.lane+1].filter(l=>l>=-1 && l<=1).sort((a,b)=>{ const A = look(a), B = look(b); return (A?A.z:99) > (B?B.z:99) ? -1 : 1; }); if(c.length){ const d = c[0]-R.lane; rMove(d>0?1:-1); } } }
 }
 
