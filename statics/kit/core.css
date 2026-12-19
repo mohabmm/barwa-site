@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.red{background:var(--red);color:#fff}.btn.teal{background:var(--teal);color:#fff}.btn.ghost{background:var(--card)}.btn.blue{background:var(--blue);color:#fff}
 .btn small{font-family:var(--body);font-size:12px;font-weight:600;opacity:.8}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.m{font-family:"Readex Pro",system-ui,sans-serif;white-space:nowrap}
+.m{font-family:"Readex Pro",system-ui,sans-serif;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
 /* question */
 .qwrap{display:flex;flex-direction:column;gap:12px}
 .qhead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--ink2)}
